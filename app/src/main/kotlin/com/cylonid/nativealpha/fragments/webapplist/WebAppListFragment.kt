@@ -8,7 +8,7 @@ import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
-import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.GridLayoutManager
 import com.cylonid.nativealpha.R
 import com.cylonid.nativealpha.WebAppSettingsActivity
 import com.cylonid.nativealpha.model.AdblockConfig
@@ -31,7 +31,10 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
         adapter = WebAppListAdapter(DataManager.getInstance().activeWebsites, requiredActivity())
 
         list = view.findViewById(R.id.web_app_list)
-        list.layoutManager = LinearLayoutManager(requiredActivity())
+        // App-drawer-style grid: at least two columns, more on wide screens.
+        val columnWidthDp = 110f
+        val columns = (resources.displayMetrics.widthPixels / resources.displayMetrics.density / columnWidthDp).toInt().coerceAtLeast(2)
+        list.layoutManager = GridLayoutManager(requiredActivity(), columns)
         list.adapter = adapter
         list.orientation = DragDropSwipeRecyclerView.ListOrientation.VERTICAL_LIST_WITH_VERTICAL_DRAGGING
         list.dragListener = onItemDragListener
