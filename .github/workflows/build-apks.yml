@@ -101,7 +101,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          VERSION=$(sed -n 's/.*versionName "\([0-9.]*\)".*/\1/p' app/build.gradle | head -n 1)
+          VERSIONNAME=$(sed -n 's/.*versionName "\([^"]*\)".*/\1/p' app/build.gradle | head -n 1)
+          VERSION="${VERSIONNAME%%-*}"
           if [ -z "$VERSION" ]; then
             echo "Could not determine version, skipping release."
             exit 0
@@ -111,15 +112,19 @@ jobs:
             exit 0
           fi
           ./gradlew assembleExtendedGithubRelease --stacktrace
+          PRE=""
+          case "$VERSIONNAME" in
+            *-beta*) PRE="--prerelease" ;;
+          esac
           NOTES=$(mktemp)
           {
             echo "# NativeWebApp v${VERSION}"
             echo ""
-            awk -v v="$VERSION" '$0 == "## Version " v { found=1; next } /^## Version / { if (found) exit; next } found' changelog.md
+            awk -v v="$VERSIONNAME" '$0 == "## Version " v { found=1; next } /^## Version / { if (found) exit; next } found' changelog.md
             echo ""
             awk '/^## Wichtiger Hinweis/ { found=1 } found' RELEASE_NOTES.md
           } > "$NOTES"
-          gh release create "v${VERSION}" \
+          gh release create "v${VERSION}" $PRE \
             --title "NativeWebApp v${VERSION}" \
             --notes-file "$NOTES" \
             app/build/outputs/apk/extendedGithub/release/*.apk
@@ -146,7 +151,7 @@ jobs:
           {
             echo "# NativeWebApp v${VERSION}"
             echo ""
-            awk -v v="$VERSION" '$0 == "## Version " v { found=1; next } /^## Version / { if (found) exit; next } found' changelog.md
+            awk -v v="$VERSION" '$0 ~ "^## Version " v "($|-)" { found=1; next } /^## Version / { if (found) exit; next } found' changelog.md
             echo ""
             awk '/^## Wichtiger Hinweis/ { found=1 } found' RELEASE_NOTES.md
           } > "$NOTES"
