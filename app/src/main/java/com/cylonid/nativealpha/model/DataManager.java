@@ -386,6 +386,9 @@ public class DataManager {
         if(!override || container != Const.NO_CONTAINER) {
             settings.getGlobalWebApp().setOverrideGlobalSettings(true);
             settings.getGlobalWebApp().setContainerId(Const.NO_CONTAINER);
+            // The global template never runs in a sandbox; without this, web apps that
+            // inherit the global settings would enable the sandbox without a valid container id (resolves #18)
+            settings.getGlobalWebApp().setUseContainer(false);
             this.saveGlobalSettings();
         }
     }

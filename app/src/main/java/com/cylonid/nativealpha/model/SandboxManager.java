@@ -37,20 +37,31 @@ public class SandboxManager {
 
     public void registerWebAppToSandbox(WebApp webapp) {
         int sId = webapp.getContainerId();
+        if (sId < 0 || sId >= NUM_OF_SANDBOXES) {
+            Log.e("SBX ", "Invalid container id " + sId + " for web app " + webapp.getTitle() + "; not registering");
+            return;
+        }
         sandboxes[sId].registerWebApp(webapp.getID(), webapp.getBaseUrl());
         Log.d("SBX ", "Sandbox "  + webapp.getContainerId() + " is occupied by " + webapp.getTitle());
     }
 
     public void unregisterWebAppFromSandbox(int sandboxId) {
+        if (sandboxId < 0 || sandboxId >= NUM_OF_SANDBOXES) {
+            Log.e("SBX", "Invalid sandbox id " + sandboxId + "; nothing to unregister");
+            return;
+        }
         if(!sandboxes[sandboxId].isUnoccupied()) {
             WebApp currently_set_webapp = DataManager.getInstance().getWebApp(sandboxes[sandboxId].getCurrentlyRegisteredWebapp());
             sandboxes[sandboxId].unregisterWebApp();
-            Log.d("SBX", "Sandbox " + sandboxId + " is left by " + currently_set_webapp.getTitle());
+            Log.d("SBX", "Sandbox " + sandboxId + " is left by " + (currently_set_webapp != null ? currently_set_webapp.getTitle() : "an unknown web app"));
         }
     }
 
     public boolean isSandboxUsedByAnotherApp(@NonNull WebApp webapp) {
         int sId = webapp.getContainerId();
+        if (sId < 0 || sId >= NUM_OF_SANDBOXES) {
+            return false;
+        }
         return sandboxes[sId].isUsedByAnotherApp(webapp);
     }
 

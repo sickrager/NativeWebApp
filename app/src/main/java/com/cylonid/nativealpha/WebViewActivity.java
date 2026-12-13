@@ -154,21 +154,34 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
         String packageName = this.getPackageName();
 
         boolean hasSandboxing = SandboxManager.getInstance() != null;
+        boolean hasValidContainer = webapp.getContainerId() != Const.NO_CONTAINER;
         // Sandboxed Web App is openend in main process using an old shortcut
         if (packageName.equals(processName) && webapp.isUseContainer() && hasSandboxing) {
-            WebViewLauncher.startWebViewInNewProcess(webapp, this);
+            if (hasValidContainer) {
+                WebViewLauncher.startWebViewInNewProcess(webapp, this);
+            } else {
+                // Sandbox enabled without a valid container id (e.g. inherited from the global
+                // web app template): run in the main process instead of restarting endlessly (resolves #18)
+                Log.e("SBX", "Web app " + webapp.getID() + " has sandbox enabled but no valid container id; running without sandbox");
+            }
         }
 
         if (!packageName.equals(processName) && hasSandboxing) {
-            if (SandboxManager.getInstance().isSandboxUsedByAnotherApp(webapp)) {
-                SandboxManager.getInstance().unregisterWebAppFromSandbox(webapp.getContainerId());
-                WebViewLauncher.startWebViewInNewProcess(webapp, this);
-            }
-            try {
-                SandboxManager.getInstance().registerWebAppToSandbox(webapp);
-                WebView.setDataDirectorySuffix(webapp.getContainerId() + webapp.getAlphanumericBaseUrl() + "_" + webapp.getID());
-            } catch (IllegalStateException e) {
-                e.printStackTrace();
+            if (!hasValidContainer) {
+                // Corrupted sandbox state: continue in this process without sandbox registration
+                // instead of crashing on an invalid container id (resolves #18)
+                Log.e("SBX", "Web app " + webapp.getID() + " started in a sandbox process without a valid container id; skipping sandbox registration");
+            } else {
+                if (SandboxManager.getInstance().isSandboxUsedByAnotherApp(webapp)) {
+                    SandboxManager.getInstance().unregisterWebAppFromSandbox(webapp.getContainerId());
+                    WebViewLauncher.startWebViewInNewProcess(webapp, this);
+                }
+                try {
+                    SandboxManager.getInstance().registerWebAppToSandbox(webapp);
+                    WebView.setDataDirectorySuffix(webapp.getContainerId() + webapp.getAlphanumericBaseUrl() + "_" + webapp.getID());
+                } catch (IllegalStateException e) {
+                    e.printStackTrace();
+                }
             }
         }
 
