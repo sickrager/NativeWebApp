@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Version 1.5.7
+* Reimplemented the biometric access restriction toggle in the activity layer: the switch no longer races between data-binding listener and BiometricPrompt callback, fixing the crash when toggling it (resolves #1, upstream cylonid/NativeAlphaForAndroid#230)
+
 ## Version 1.5.6
 * Adblock diagnostics in the web view context menu now show the last filter list update time instead of the misleading "has downloaded" flag
 
