@@ -178,5 +178,7 @@
     <string name="support_liberapay">Sostienimi su Liberapay</string>
     <string name="adblock_warning_text">Le impostazioni attuali dell\'ad blocker potrebbero causare problemi o arresti anomali. Purtroppo non tutte le liste di filtri funzionano su tutti i dispositivi.\n\nSi consiglia di svuotare le liste di filtri e riempirle nuovamente per testare.</string>
     <string name="save_image">Salva immagine</string>
+    <string name="safe_browsing">Navigazione sicura</string>
+    <string name="ssl_error_affected_page">Pagina interessata:</string>
     <string name="warning">Avviso</string>
 </resources>

@@ -230,7 +230,8 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
             this.showSystemBars();
         }
         wv.setWebViewClient(new CustomBrowser());
-        wv.getSettings().setSafeBrowsingEnabled(false);
+        // Safe Browsing is enabled by default and can be disabled per web app (resolves #5)
+        wv.getSettings().setSafeBrowsingEnabled(webapp.isSafeBrowsing());
         wv.getSettings().setDomStorageEnabled(true);
         wv.getSettings().setDatabaseEnabled(true);
         wv.getSettings().setAllowFileAccess(true);
@@ -1012,6 +1013,9 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
                     message += getString(R.string.ssl_error_notyetvalid) + "\n";
                     break;
             }
+            // Name the affected page explicitly; users repeatedly mistook this warning for a
+            // certificate problem of the app itself (resolves #5, upstream #37/#43)
+            message += getString(R.string.ssl_error_affected_page) + " " + (view.getUrl() != null ? view.getUrl() : "") + "\n";
             message += getString(R.string.ssl_error_msg_line2) + "\n";
 
             builder.setTitle(getString(R.string.ssl_error_title));

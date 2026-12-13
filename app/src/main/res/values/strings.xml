@@ -182,6 +182,8 @@
     <string name="support_liberapay">Support me on Liberapay</string>
     <string name="adblock_warning_text">Your current ad blocker settings may cause problems or crashes. Unfortunately, not all filter lists work on every device.\n\nIt is recommended to clear the filter lists and repopulate them as a test.</string>
     <string name="save_image">Save image</string>
+    <string name="safe_browsing">Safe Browsing</string>
+    <string name="ssl_error_affected_page">Affected page:</string>
     <string name="warning">Warning</string>
 
 </resources>
