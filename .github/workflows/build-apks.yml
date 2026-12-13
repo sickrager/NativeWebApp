@@ -22,9 +22,15 @@ on:
         options:
           - debug
           - release
+      fix_notes_version:
+        description: 'Existing release whose notes should be regenerated from changelog.md (e.g. 1.6.1); empty for a normal build'
+        required: false
+        default: ''
+        type: string
 
 jobs:
   build:
+    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fix_notes_version != '') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -92,7 +98,43 @@ jobs:
             exit 0
           fi
           ./gradlew assembleExtendedGithubRelease --stacktrace
+          NOTES=$(mktemp)
+          {
+            echo "# NativeWebApp v${VERSION}"
+            echo ""
+            awk -v v="$VERSION" '$0 == "## Version " v { found=1; next } /^## Version / { if (found) exit; next } found' changelog.md
+            echo ""
+            awk '/^## Wichtiger Hinweis/ { found=1 } found' RELEASE_NOTES.md
+          } > "$NOTES"
           gh release create "v${VERSION}" \
             --title "NativeWebApp v${VERSION}" \
-            --notes-file RELEASE_NOTES.md \
+            --notes-file "$NOTES" \
             app/build/outputs/apk/extendedGithub/release/*.apk
+  # Manually triggered: regenerate the release notes of an already published
+  # release from the matching changelog.md section plus the standing disclaimer.
+  fix-release-notes:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.fix_notes_version != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Regenerate release notes from changelog.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ inputs.fix_notes_version }}"
+          if ! git ls-remote --tags origin "refs/tags/v${VERSION}" | grep -q .; then
+            echo "Release v${VERSION} does not exist."; exit 1
+          fi
+          NOTES=$(mktemp)
+          {
+            echo "# NativeWebApp v${VERSION}"
+            echo ""
+            awk -v v="$VERSION" '$0 == "## Version " v { found=1; next } /^## Version / { if (found) exit; next } found' changelog.md
+            echo ""
+            awk '/^## Wichtiger Hinweis/ { found=1 } found' RELEASE_NOTES.md
+          } > "$NOTES"
+          gh release edit "v${VERSION}" --notes-file "$NOTES"
