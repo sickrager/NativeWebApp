@@ -44,11 +44,16 @@ class AboutActivity : AppCompatActivity() {
                 NativeWebApp
                 by sickrager ©
                 based on Native Alpha by cylonid ${Year.now().value}
+
+                NativeWebApp turns any website into a borderless, full-screen web app using the Android System WebView. Every web app keeps its own settings (JavaScript, cookies, adblock, sandbox, user agent, dark mode and more) and can be launched from a home screen shortcut.
+
+                There is only one version of NativeWebApp; every feature is included. Prebuilt APKs are published on the GitHub Releases page.
                 """.trimIndent()
             )
             setImage(R.drawable.native_alpha_foreground)
             addItem(Element().setTitle("Version " + BuildConfig.VERSION_NAME))
             addItem(addGitHubCustom("sickrager", "GitHub"))
+            addItem(addReleasesElement())
             addWebsite(
                 "https://github.com/sickrager/NativeWebApp/blob/dev/privacy_policy.md",
                 getString(
@@ -86,6 +91,17 @@ class AboutActivity : AppCompatActivity() {
         gitHubElement.setIntent(intent)
 
         return gitHubElement
+    }
+
+    private fun addReleasesElement(): Element {
+        val element = Element()
+        element.setTitle("APK download (GitHub Releases)")
+        element.setOnClickListener {
+            val i = Intent(Intent.ACTION_VIEW)
+            i.setData(Uri.parse("https://github.com/sickrager/NativeWebApp/releases"))
+            startActivity(i)
+        }
+        return element
     }
 
     fun showEULA(): Element {
