@@ -229,7 +229,9 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
 
         if (webapp.isShowFullscreen) {
             this.hideSystemBars()
-        } else if (DataManager.getInstance().settings.alwaysShowSoftwareButtons) {
+        } else {
+            // With enforced edge-to-edge (Android 15+) the bars must be shown
+            // explicitly, otherwise the WebView draws behind them (fixes #127)
             this.showSystemBars()
         }
         wv!!.setWebViewClient(CustomBrowser())

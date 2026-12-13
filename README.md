@@ -19,6 +19,7 @@ NativeWebApp displays one website per web app in a borderless, full-screen windo
 * sandbox container: the web app runs in a fully separated process, so cookies and data are not shared; multiple log-in sessions of the same website are possible
 * user agent, including a selection of current browser user agent strings with readable version labels (Chrome, Edge, Firefox, Vivaldi, Safari on desktop and mobile platforms)
 * location, camera and microphone access
+* fullscreen mode per web app: when disabled, the status and navigation bars remain visible
 * dark mode, desktop mode, session restore and startup behaviour
 * per-web-app biometric access protection
 
