@@ -37,9 +37,10 @@ class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activit
         viewHolder.titleView.text = item.title
         FaviconUtils.load(item, viewHolder.iconView)
         viewHolder.titleView.setOnClickListener {
-            openWebView(
-                item
-            )
+            openWebView(item)
+        }
+        viewHolder.iconView.setOnClickListener {
+            openWebView(item)
         }
         viewHolder.titleView.setOnLongClickListener {
             FaviconUtils.refresh(item, viewHolder.iconView)
