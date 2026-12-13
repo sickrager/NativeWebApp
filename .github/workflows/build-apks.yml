@@ -56,9 +56,9 @@ jobs:
           fi
 
       # Since API 37 Google publishes platform packages with a minor version
-      # (installed as platforms/android-37.0) while AGP 8.9 looks for
-      # platforms/android-37. Install the real package and add a
-      # compatibility symlink (see actions/runner-images#13859).
+      # (platforms;android-37.0, installed as platforms/android-37.0). Install
+      # the real package and add a compatibility symlink for android-37 (see
+      # actions/runner-images#13859).
       - name: Ensure Android platform 37 is available to AGP
         run: |
           if [ ! -e "$ANDROID_HOME/platforms/android-37" ]; then

@@ -2,7 +2,7 @@
 
 ## Version 1.6.3
 
-* The app now requires Android 17 (API level 37): minSdk raised from 28, compile and target SDK raised to 37; Android Gradle Plugin updated to 8.9.0 and Gradle to 8.11.1
+* The app now requires Android 17 (API level 37): minSdk raised from 28, compile and target SDK raised to 37; build toolchain migrated to Android Gradle Plugin 9.5.3 and Gradle 9.9.3 (required for API 37): built-in Kotlin replaces the Kotlin plugin, removed options dropped by AGP 9, resource-ID switch statements converted to if/else
 * Removed obsolete version branches: pre-Android-10 storage-permission flow for downloads (the DownloadManager needs no storage permission), pre-R system bar code, pre-Q checks in the dark-mode helper and the popup menu; removed the now unused WRITE/READ_EXTERNAL_STORAGE permissions (resolves #30)
 
 ## Version 1.6.2

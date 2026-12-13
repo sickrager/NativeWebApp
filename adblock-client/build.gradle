@@ -1,5 +1,4 @@
 apply plugin: 'com.android.library'
-apply plugin: 'kotlin-android'
 
 android {
     namespace 'io.github.edsuns.adblockclient'
@@ -7,7 +6,7 @@ android {
     ndkVersion '28.2.13676358'
 
     defaultConfig {
-        minSdkVersion 28
+        minSdk = 28
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         consumerProguardFiles 'consumer-rules.pro'
 

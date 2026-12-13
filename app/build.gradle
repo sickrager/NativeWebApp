@@ -1,6 +1,4 @@
 apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-kapt'
 apply plugin: 'com.mikepenz.aboutlibraries.plugin'
 
 aboutLibraries {
@@ -54,8 +52,8 @@ android {
 
     defaultConfig {
         applicationId "com.sickrager.nativewebapp"
-        minSdkVersion 37
-        targetSdkVersion 37
+        minSdk = 37
+        targetSdk = 37
         versionCode 16003
         versionName "1.6.3"
 
@@ -63,8 +61,9 @@ android {
         testInstrumentationRunnerArguments clearPackageData: 'true'
     }
     buildFeatures {
-        dataBinding true
-        viewBinding true
+        dataBinding = true
+        viewBinding = true
+        buildConfig = true
     }
     kotlinOptions {
         jvmTarget = '17'
@@ -183,7 +182,6 @@ dependencies {
     implementation "com.mikepenz:aboutlibraries:11.6.3"
     implementation "com.mikepenz:aboutlibraries-core:11.6.3"
     implementation 'pub.devrel:easypermissions:3.0.0'
-    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlinVersion"
     implementation "androidx.biometric:biometric:1.1.0"
     implementation 'com.ernestoyaquello.dragdropswiperecyclerview:drag-drop-swipe-recyclerview:1.2.0'
     implementation "androidx.fragment:fragment-ktx:1.8.6"
@@ -191,7 +189,6 @@ dependencies {
         exclude group: 'org.jetbrains.anko'
     }
     implementation 'androidx.work:work-runtime:2.10.0'
-    kapt "com.android.databinding:compiler:3.1.4"
     implementation 'com.google.android.material:material:1.12.0'
 
 
