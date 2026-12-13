@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Version 1.5.16
+* Fixed the build failure of 1.5.15: the new find-in-page vector drawables contained only the path data instead of the complete vector XML
+
 ## Version 1.5.15
 * New "Find in page" feature: the web view context menu offers a search bar with match navigation (previous/next), live match counting and highlighting via the WebView find API (resolves #7, upstream cylonid/NativeAlphaForAndroid#155)
 
