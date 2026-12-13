@@ -1,31 +1,58 @@
 # NativeWebApp
 
 ![OS](https://img.shields.io/badge/Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
-![MinVersion](https://img.shields.io/badge/MinVersion-9.0-red)
-![SDK](https://img.shields.io/badge/SDK-35-yellowgreen)
+![MinVersion](https://img.shields.io/badge/MinVersion-17-red)
+![SDK](https://img.shields.io/badge/SDK-37-yellowgreen)
 ![License](https://img.shields.io/badge/License-GPL--3.0-orange)
 
-NativeWebApp turns any website into a borderless, full-screen web app using the Android System WebView. Every web app keeps its own settings (JavaScript, cookies, adblock, permissions, dark mode, and more) and can be launched from a home screen shortcut.
+NativeWebApp turns any website into a borderless, full-screen web app using the Android System WebView. Every web app keeps its own settings and can be launched from a home screen shortcut, exactly like a native app.
 
-This project is a maintained fork of [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) by cylonid, renamed to NativeWebApp. All original code is licensed under the GNU General Public License v3.0; this fork retains the license and the original copyright notices in full.
+This project is a maintained fork of [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) by cylonid, renamed to NativeWebApp. All original code is licensed under the GNU General Public License v3.0; this fork retains the license and the original copyright notices in full. Modifications are documented in the [changelog](changelog.md).
 
-## Features
-* Shows any website in a borderless full-screen window using Android System WebView.
-* Home screen shortcuts with automatically retrieved, high-resolution icons.
-* Per-web-app settings: JavaScript, cookies, adblock filter lists, location/camera/microphone access, user agent, and more.
-* Navigation via multi-touch gestures.
-* Opt-in adblock with user-selectable filter lists.
-* Sandbox containers: web apps are loaded in fully separated processes, cookies and data are not shared.
-* Kiosk mode, biometric access protection per web app, time-span force dark mode.
+## What it does
 
-## Notable differences to upstream
-* Native adblock engine is built in-repo with 16 KB page-size alignment (NDK 28), making the app installable on modern 16 KB devices and acceptable for Google Play.
-* Automated APK builds via GitHub Actions on every push.
+NativeWebApp displays one website per web app in a borderless, full-screen window powered by the Android System WebView. Each web app is a separate entry in the app, can be pinned to the launcher as a shortcut with its own high-resolution icon, and carries its own configuration:
+
+* JavaScript, cookies and third-party cookies
+* opt-in adblock with user-selectable filter lists (up to 8 sources)
+* sandbox container: the web app runs in a fully separated process, so cookies and data are not shared; multiple log-in sessions of the same website are possible
+* user agent, including a selection of current browser user agent strings (Chrome, Edge, Firefox, Safari on desktop and mobile platforms)
+* location, camera and microphone access
+* dark mode, desktop mode, session restore and startup behaviour
+* per-web-app biometric access protection
+
+Further highlights:
+
+* favicons are fetched automatically and can be re-downloaded at any time via a long press on the web app title; a fallback chain (direct /favicon.ico download and the DuckDuckGo icon service) covers sites that do not serve an icon directly
+* navigation via multi-touch gestures
+* kiosk mode and time-span force dark mode
+* find-in-page with match navigation, save image via the context menu
+* Safe Browsing enabled by default with a per-web-app switch, and a clear SSL error dialog
+* passkeys (WebAuthn) and improved password manager integration
+
+## Versions
+
+There is exactly one version of NativeWebApp, and it is the one built from this repository. There is no Plus edition, no paid variant and no feature-restricted build; every feature listed above is included. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Download
-No prebuilt binaries are published. Build it yourself with Android Studio or via the included GitHub Actions workflow (artifacts appear under the "Actions" tab). The GitHub release is functionally equivalent to the Plus version.
+
+Prebuilt APKs are published for every release on the [GitHub Releases page](https://github.com/sickrager/NativeWebApp/releases). Download the APK of the latest release, transfer it to your device and install it (allowing installation from unknown sources). The application ID is `com.sickrager.nativewebapp`, so the app can be installed alongside the original Native Alpha.
+
+Alternatively, build it yourself with Android Studio or via the included GitHub Actions workflow (artifacts appear under the "Actions" tab).
+
+## Requirements
+
+* Android 17 (API level 37) or newer
+* an up-to-date Android System WebView; NativeWebApp relies on the system WebView and does not ship its own browser engine
+
+## Notable differences to upstream
+
+* Native adblock engine is built in-repo with 16 KB page-size alignment (NDK 28), making the app installable on modern 16 KB devices and acceptable for Google Play.
+* Automated APK builds via GitHub Actions on every push, with a stable signing key and automatic release publishing.
+* Entire codebase migrated to Kotlin.
 
 ## FAQ
+
 <details>
 <summary>Q: Why would I need this app if any mobile browser can do the same?</summary>
 Mobile browsers usually can only create shortcuts with a native look if the website offers a PWA manifest. Most websites do not. Additionally, you cannot configure different settings per website in a regular browser.
@@ -42,8 +69,13 @@ No. It relies on the system built-in Android WebView. Always keep your WebView i
 </details>
 
 <details>
-<summary>Q: What is the minimum Android version?</summary>
-Android 9 and newer.
+<summary>Q: Is there a Plus or paid version with more features?</summary>
+No. There is only one version of NativeWebApp, built from this repository, and it contains every feature. Prebuilt APKs are available on the Releases page.
+</details>
+
+<details>
+<summary>Q: Where do I get the APK?</summary>
+From the GitHub Releases page of this repository, or by building it yourself. See the Download section above.
 </details>
 
 ## Notable used libraries
@@ -51,7 +83,7 @@ Android 9 and newer.
 * [AdblockAndroid](https://github.com/Edsuns/AdblockAndroid) (vendored in-repo, 16 KB aligned)
 * [Android About Page](https://github.com/medyo/android-about-page)
 * [AboutLibraries](https://github.com/mikepenz/AboutLibraries)
-* [Drag & Drop n' Swipe Recyclerview](https://github.com/ernestoyaquello/DragDropSwipeRecyclerview)
+* [Drag & Drop n ' Swipe Recyclerview](https://github.com/ernestoyaquello/DragDropSwipeRecyclerview)
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) for testing
 
 ## License
