@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.6.2
+
+* Web app list: every entry now shows the website favicon, fetched directly from the site (jsoup, /favicon.ico fallback) and cached on disk; a colored letter avatar is displayed as fallback (resolves #40)
+
 ## Version 1.6.1
 
 * New app icon: abstract geometric mark in violet tones on a light violet background (adaptive launcher icon, shortcut icon and launch screen logo)

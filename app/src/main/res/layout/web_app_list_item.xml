@@ -21,6 +21,17 @@
         android:scaleType="center"
         app:tint="?attr/colorOnSurface" />
 
+    <ImageView
+        android:background="?attr/colorSurface"
+        android:id="@+id/webAppIcon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="center_vertical"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:scaleType="centerInside"
+        android:contentDescription="@null" />
+
     <TextView
         android:background="?attr/colorSurface"
         android:id="@+id/btnWebAppTitle"
@@ -28,7 +39,8 @@
         android:layout_height="match_parent"
         android:layout_weight="4"
         android:maxLines="1"
-        android:gravity="center"
+        android:gravity="center_vertical"
+        android:layout_marginEnd="16dp"
         android:textAllCaps="true"
         android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
         android:ellipsize="end" />
