@@ -204,7 +204,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             wv = findViewById(R.id.adblockwebview)
             wv!!.visibility = View.VISIBLE
 
-            adFilter!!.setupWebView(wv)
+            adFilter!!.setupWebView(wv!!)
             adblockLifecycleHelper.beforeAdblockOperation { adblockProviderApiHelper.synchronizeAdblockProviderWithSettings(adblockConfigs) }
 
             adFilter!!.viewModel.onDirty.observe(this) { wv!!.clearCache(false) }
@@ -232,36 +232,36 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         }
         wv!!.setWebViewClient(CustomBrowser())
         // Safe Browsing is enabled by default and can be disabled per web app (resolves #5)
-        wv!!.settings.isSafeBrowsingEnabled = webapp.isSafeBrowsing
-        wv!!.settings.isDomStorageEnabled = true
-        wv!!.settings.isDatabaseEnabled = true
-        wv!!.settings.isAllowFileAccess = true
-        wv!!.settings.isBlockNetworkLoads = false
+        wv!!.settings.setSafeBrowsingEnabled(webapp.isSafeBrowsing)
+        wv!!.settings.setDomStorageEnabled(true)
+        wv!!.settings.setDatabaseEnabled(true)
+        wv!!.settings.setAllowFileAccess(true)
+        wv!!.settings.setBlockNetworkLoads(false)
         this.setDarkModeIfNeeded()
 
-        wv!!.settings.isJavaScriptEnabled = webapp.isAllowJs
+        wv!!.settings.setJavaScriptEnabled(webapp.isAllowJs)
 
         CookieManager.getInstance().setAcceptCookie(webapp.isAllowCookies)
         CookieManager.getInstance().setAcceptThirdPartyCookies(wv, webapp.isAllowThirdPartyCookies)
 
         if (webapp.isBlockImages)
-            wv!!.settings.isBlockNetworkImage = true
+            wv!!.settings.setBlockNetworkImage(true)
 
         if (webapp.isRequestDesktop) {
             wv!!.settings.userAgentString = Const.DESKTOP_USER_AGENT
-            wv!!.settings.isUseWideViewPort = true
-            wv!!.settings.isLoadWithOverviewMode = true
+            wv!!.settings.setUseWideViewPort(true)
+            wv!!.settings.setLoadWithOverviewMode(true)
 
-            wv!!.settings.isSupportZoom = true
-            wv!!.settings.isBuiltInZoomControls = true
-            wv!!.settings.isDisplayZoomControls = false
+            wv!!.settings.setSupportZoom(true)
+            wv!!.settings.setBuiltInZoomControls(true)
+            wv!!.settings.setDisplayZoomControls(false)
 
             wv!!.setScrollBarStyle(WebView.SCROLLBARS_OUTSIDE_OVERLAY)
             wv!!.isScrollbarFadingEnabled = false
         }
         if (webapp.isEnableZooming) {
-            wv!!.settings.isSupportZoom = true
-            wv!!.settings.isBuiltInZoomControls = true
+            wv!!.settings.setSupportZoom(true)
+            wv!!.settings.setBuiltInZoomControls(true)
         }
 
         CUSTOM_HEADERS = initCustomHeaders(webapp.isSendSavedataRequest)
@@ -410,7 +410,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) {}
 
             override fun afterTextChanged(s: Editable) {
-                if (s.length() > 0) {
+                if (s.length > 0) {
                     wv!!.findAllAsync(s.toString())
                 } else {
                     wv!!.clearMatches()
@@ -617,7 +617,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
                 val providersFilter = AdFilter.Companion.get()
                 val message = StringBuilder()
                 if (providersFilter != null && providersFilter.viewModel.filters.value != null) {
-                    for (entry in providersFilter.viewModel.filters.value.entries) {
+                    for (entry in providersFilter.viewModel.filters.value!!.entries) {
                         val filter = entry.value
                         message.append(filter.url)
                             .append(" - Letzte Aktualisierung: ")
@@ -734,13 +734,13 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
                 webApp.isAllowHttp = true
                 webApp.isOverrideGlobalSettings = true
                 DataManager.getInstance().saveWebAppData()
-                view.loadUrl(url, CUSTOM_HEADERS)
+                view.loadUrl(url, CUSTOM_HEADERS!!)
             }
             builder.setNegativeButton(getString(android.R.string.cancel)) { _, _ -> finish() }
             val dialog = builder.create()
             dialog.show()
         } else
-            view.loadUrl(url, CUSTOM_HEADERS)
+            view.loadUrl(url, CUSTOM_HEADERS!!)
     }
 
     private fun hideSystemBars() {
@@ -887,7 +887,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             (window.decorView as FrameLayout).removeView(this.mCustomView)
             this.mCustomView = null
             window.decorView.setSystemUiVisibility(this.mOriginalSystemUiVisibility)
-            this.requestedOrientation = this.mOriginalOrientation
+            this@WebViewActivity.requestedOrientation = this.mOriginalOrientation
             this.mCustomViewCallback!!.onCustomViewHidden()
             this.mCustomViewCallback = null
             showSystemBars()
@@ -900,7 +900,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             }
             this.mCustomView = pView
             this.mOriginalSystemUiVisibility = window.decorView.getSystemUiVisibility()
-            this.mOriginalOrientation = this.requestedOrientation
+            this.mOriginalOrientation = this@WebViewActivity.requestedOrientation
             this.mCustomViewCallback = pViewCallback
             (window.decorView as FrameLayout).addView(this.mCustomView, FrameLayout.LayoutParams(-1, -1))
             hideSystemBars()
@@ -1011,7 +1011,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
 
                 val host = uri.host
                 if (host != null) {
-                    if (!host.endsWith(webapp_uri.host)) {
+                    if (!host.endsWith(webapp_uri.host!!)) {
                         return WebResourceResponse("text/plain", "utf-8", null)
                     }
                 }
@@ -1085,7 +1085,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
                 val base_url = webapp.baseUrl
                 val uri = Uri.parse(base_url)
                 val host = uri.host
-                if (!url.contains(host)) {
+                if (!url.contains(host!!)) {
                     view.context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     return true
                 }
