@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased (next minor release)
+## Version 1.5.3
 * Project renamed to NativeWebApp; About screen, privacy policy link and GitHub references now point to sickrager/NativeAlphaForAndroid
 * Vendored adblock-client module with 16 KB page-size alignment (NDK 28), fixing installation on 16 KB devices (resolves #4)
 * Continuous APK builds via GitHub Actions
