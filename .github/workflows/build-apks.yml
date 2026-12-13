@@ -24,11 +24,23 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build all flavors (debug)
-        run: ./gradlew assembleDebug --stacktrace
+      # The project's build script moves AndroidManifest.xml aside during the
+      # build and restores it afterwards (sandbox code generation). Building
+      # multiple flavors in one invocation races on these files, therefore
+      # every flavor is built in its own sequential Gradle invocation.
+      - name: Build flavor standard (debug)
+        run: ./gradlew assembleStandardDebug --stacktrace
+      - name: Build flavor extended (debug)
+        run: ./gradlew assembleExtendedDebug --stacktrace
+      - name: Build flavor extendedGithub (debug)
+        run: ./gradlew assembleExtendedGithubDebug --stacktrace
 
-      - name: Build all flavors (release, unsigned)
-        run: ./gradlew assembleRelease --stacktrace
+      - name: Build flavor standard (release, unsigned)
+        run: ./gradlew assembleStandardRelease --stacktrace
+      - name: Build flavor extended (release, unsigned)
+        run: ./gradlew assembleExtendedRelease --stacktrace
+      - name: Build flavor extendedGithub (release, unsigned)
+        run: ./gradlew assembleExtendedGithubRelease --stacktrace
 
       - name: Upload debug APKs
         uses: actions/upload-artifact@v5
