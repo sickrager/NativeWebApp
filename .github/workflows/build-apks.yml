@@ -1,6 +1,8 @@
-name: Build APK (on demand)
+name: Build APK
 
 on:
+  push:
+    branches: [dev]
   workflow_dispatch:
     inputs:
       flavor:
@@ -51,5 +53,5 @@ jobs:
         with:
           name: apk-${{ inputs.flavor }}-${{ inputs.buildType }}
           path: app/build/outputs/apk/**/${{ inputs.buildType }}/*.apk
-          retention-days: 1
+          retention-days: 7
           if-no-files-found: error
