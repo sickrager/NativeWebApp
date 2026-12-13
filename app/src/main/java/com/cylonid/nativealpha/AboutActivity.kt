@@ -50,7 +50,7 @@ class AboutActivity : AppCompatActivity() {
             addItem(Element().setTitle("Version " + BuildConfig.VERSION_NAME))
             addItem(addGitHubCustom("sickrager", "GitHub"))
             addWebsite(
-                "https://github.com/sickrager/NativeAlphaForAndroid/blob/dev/privacy_policy.md",
+                "https://github.com/sickrager/NativeWebApp/blob/dev/privacy_policy.md",
                 getString(
                     R.string.privacy_policy
                 )

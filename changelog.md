@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## Version 1.6.0
+First stable release of NativeWebApp, summarizing all changes since Native Alpha v1.5.2:
+
+* Project renamed to NativeWebApp (new application ID com.sickrager.nativewebapp, installable alongside the original); About screen, launcher and news pages now reflect the fork
+* Vendored adblock-client module with 16 KB page-size alignment (NDK 28): installation on modern 16 KB devices
+* Robust adblock initialization: a failing engine no longer crashes the app at launch or when opening web apps
+* Fixed the launch crash of web apps introduced by the application-ID change (activities are resolved via the Java package name)
+* Fixed crashes: biometric access toggle, image/download saving, long-tap context menu, settings save screen, sandbox restart loops
+* Context menu: image saving and a find-in-page search bar with match navigation and counting
+* Security: Safe Browsing is enabled by default with a per-web-app switch; the SSL error dialog names the affected page
+* Passkeys (WebAuthn) enabled through the native androidx.webkit Credential Manager integration; explicit WebView autofill for password managers
+* Dependency updates: jsoup 1.24.1, androidx.webkit 1.14.0
+* Continuous APK builds via GitHub Actions with a stable signing key (debug APKs install as updates); releases are published on the GitHub Releases page
+
+Wichtiger Hinweis: NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Garantie und ohne Gewährleistung bereitgestellt (GPL-3.0); die APKs sind mit einem selbst erzeugten, nicht offiziellen Signaturzertifikat signiert.
+
+
 ## Version 1.5.17
 * Passkeys (WebAuthn) are now enabled in the WebView through the native androidx.webkit Credential Manager integration, in browser mode so requests are made for the loaded websites (resolves #8, upstream cylonid/NativeAlphaForAndroid#204)
 * Both WebViews now explicitly participate in autofill, improving URL-based suggestions from password managers such as Bitwarden (resolves #8, upstream #121)
