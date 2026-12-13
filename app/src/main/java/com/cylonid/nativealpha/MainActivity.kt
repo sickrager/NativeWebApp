@@ -43,7 +43,13 @@ class MainActivity : AppCompatActivity() {
         fab.setOnClickListener { buildAddWebsiteDialog(getString(R.string.add_webapp)) }
         personalizeToolbar()
 
-        AdblockLifecycleHelper(this).trySyncOperation({ AdFilter.create(applicationContext) })
+        // Defensive adblock initialization: a failing adblock engine must never
+        // prevent the app from launching (issue #2).
+        try {
+            AdblockLifecycleHelper(this).trySyncOperation({ AdFilter.create(applicationContext) })
+        } catch (t: Throwable) {
+            t.printStackTrace()
+        }
 
     }
 
