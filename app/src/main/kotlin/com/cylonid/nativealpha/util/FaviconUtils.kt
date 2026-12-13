@@ -72,7 +72,11 @@ object FaviconUtils {
         load(webApp, view)
     }
 
-    private fun fetch(webApp: WebApp, cache: File): Boolean {
+    private fun fetch(webApp: WebApp, cache: File): Boolean =
+        fetchFromPage(webApp, cache) || fetchDirect(webApp, cache) || fetchViaIconService(webApp, cache)
+
+    /** Primary strategy: parse the site HTML for link[rel~=icon], falling back to /favicon.ico relative to the page. */
+    private fun fetchFromPage(webApp: WebApp, cache: File): Boolean {
         return try {
             val doc = Jsoup.connect(webApp.baseUrl)
                 .userAgent(USER_AGENT)
@@ -91,7 +95,36 @@ object FaviconUtils {
             if (bestHref.isNullOrBlank()) {
                 bestHref = URL(URL(doc.baseUri()), "/favicon.ico").toExternalForm()
             }
-            val bytes = Jsoup.connect(bestHref)
+            downloadImage(bestHref, cache)
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    /** Fallback 1: downloads /favicon.ico directly, without fetching the HTML page. */
+    private fun fetchDirect(webApp: WebApp, cache: File): Boolean {
+        return try {
+            downloadImage("https://" + URL(webApp.baseUrl).host + "/favicon.ico", cache)
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    /**
+     * Fallback 2: queries the DuckDuckGo icon service (icons.duckduckgo.com) as a last
+     * resort for sites that block direct fetches (bot protection, no reachable icon).
+     */
+    private fun fetchViaIconService(webApp: WebApp, cache: File): Boolean {
+        return try {
+            downloadImage("https://icons.duckduckgo.com/ip3/" + URL(webApp.baseUrl).host + ".ico", cache)
+        } catch (e: Exception) {
+            false
+        }
+    }
+
+    private fun downloadImage(url: String, cache: File): Boolean {
+        return try {
+            val bytes = Jsoup.connect(url)
                 .userAgent(USER_AGENT)
                 .ignoreContentType(true)
                 .timeout(CONNECT_TIMEOUT_MS)

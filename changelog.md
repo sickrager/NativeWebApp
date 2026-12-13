@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.7.4
+
+* Favicon download with fallback chain for sites that do not serve an icon directly (e.g. facebook.com, hofer.at, geizhals.at): direct /favicon.ico download and the DuckDuckGo icon service are tried as fallbacks (resolves #102)
+
 ## Version 1.7.3
 
 * The favicon of a web app in the list can be re-downloaded via a long press on its title (resolves #98)
