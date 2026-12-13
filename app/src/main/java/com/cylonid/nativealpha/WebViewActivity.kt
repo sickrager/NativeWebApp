@@ -1001,7 +1001,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         override fun onPageFinished(view: WebView, url: String) {
             if (url == "about:blank") {
                 val langExtension = LocaleUtils.fileEnding
-                wv!!.loadUrl("https://" + WebViewAssetLoader.DOMAIN + "/assets/errorSite/error_" + langExtension + ".html")
+                wv!!.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html")
             }
             wv!!.evaluateJavascript("document.addEventListener(\"visibilitychange\",function (event) {event.stopImmediatePropagation();},true);", null)
             super.onPageFinished(view, url)
@@ -1016,7 +1016,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
             if (urlOnFirstPageload == "") urlOnFirstPageload = request.url.toString()
 
-            if (request.url.host == WebViewAssetLoader.DOMAIN) {
+            if (request.url.host == WebViewAssetLoader.DEFAULT_DOMAIN) {
                 return assetLoader.shouldInterceptRequest(request.url)
             }
 
