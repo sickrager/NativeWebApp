@@ -81,8 +81,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun personalizeToolbar() {
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
-        @StringRes val appName =
-            if (BuildConfig.FLAVOR == "extended") R.string.app_name_plus else R.string.app_name
+        @StringRes val appName = R.string.app_name
         toolbar.setTitle(appName)
         setSupportActionBar(toolbar)
     }
