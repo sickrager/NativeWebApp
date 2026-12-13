@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Version 1.5.10
+* Fixed a regression from 1.5.9 where the context menu was never shown again after its first use (the popup menu reference was never reset)
+* Added a "Save image" entry to the context menu when the long press hit an image; the download logic was extracted from the DownloadListener and is reused for image saving (resolves #19)
+* Cookie header is only added to download requests when cookies exist for the URL
+
 ## Version 1.5.9
 * Fixed crashes when saving images and downloads: aborting the download when the URL cannot be parsed instead of crashing on a null request, plus a null-safe MIME type check (resolves #3, upstream cylonid/NativeAlphaForAndroid#109)
 * Fixed crashes when long-pressing: the context menu now resolves menu items by ID with null checks instead of fixed index positions, and guards against a missing anchor view (resolves #3, upstream cylonid/NativeAlphaForAndroid#115)

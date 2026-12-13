@@ -27,6 +27,11 @@
             android:id="@+id/cmItemShareUrl"
             android:iconTint="?attr/colorOnSurface"
             android:icon="@drawable/ic_baseline_share_24"/>
+        <item android:title="@string/save_image"
+            android:id="@+id/cmItemSaveImage"
+            android:visible="false"
+            android:iconTint="?attr/colorOnSurface"
+            android:icon="@drawable/ic_baseline_file_download_24"/>
         <item android:title="@string/reload"
             android:id="@+id/cmItemReload"
             android:iconTint="?attr/colorOnSurface"

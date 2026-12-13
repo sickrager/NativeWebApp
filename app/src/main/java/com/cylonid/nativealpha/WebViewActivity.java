@@ -265,71 +265,8 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
         });
 
 
-        wv.setDownloadListener((dl_url, userAgent, contentDisposition, mimeType, contentLength) -> {
-
-            if ("application/pdf".equals(mimeType)) {
-                Intent i = new Intent(Intent.ACTION_VIEW);
-                i.setData(Uri.parse(dl_url));
-                startActivity(i);
-            } else {
-                if(dl_url != null && !dl_url.equals("")) {
-                    if(dl_url.startsWith("blob:")) {
-                        dl_url = dl_url.replace("blob:", "");
-                        try {
-                            dl_url = URLDecoder.decode(dl_url, "UTF-8");
-                        } catch (UnsupportedEncodingException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                    DownloadManager.Request request = null;
-                    try {
-                        request = new DownloadManager.Request(
-                                Uri.parse(dl_url));
-                    }
-                    catch(Exception e) {
-                        NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
-                    }
-                    // Uri.parse failed for this download URL (e.g. malformed or unsupported scheme);
-                    // abort instead of crashing on a null request (resolves #3, upstream issue #109)
-                    if (request == null) {
-                        return;
-                    }
-                  String file_name = Utility.getFileNameFromDownload(dl_url, contentDisposition, mimeType);
-
-                  request.setMimeType(mimeType);
-                  request.addRequestHeader("cookie", CookieManager.getInstance().getCookie(dl_url));
-                  request.addRequestHeader("User-Agent", userAgent);
-                  request.setTitle(file_name);
-                  request.allowScanningByMediaScanner();
-                  request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                  request.setDestinationInExternalPublicDir(
-                          Environment.DIRECTORY_DOWNLOADS, file_name);
-
-                  DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
-
-                  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                      String[] perms = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE};
-                      if (!EasyPermissions.hasPermissions(WebViewActivity.this, perms)) {
-                          dl_request = request;
-                          EasyPermissions.requestPermissions(WebViewActivity.this, getString(R.string.permission_storage_rationale), Const.PERMISSION_RC_STORAGE, perms);
-                      } else {
-                          if (dm != null) {
-                              dm.enqueue(request);
-                              NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
-                          }
-                      }
-                  }
-                  //No storage permission needed for Android 10+
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                      if (dm != null) {
-                          dm.enqueue(request);
-                          NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
-                      }
-                  }
-                }
-
-            }
-        });
+        wv.setDownloadListener((dl_url, userAgent, contentDisposition, mimeType, contentLength) ->
+                startDownload(dl_url, userAgent, contentDisposition, mimeType));
         wv.setOnTouchListener(new View.OnTouchListener() {
             private int mode = NONE;
             private float startX;
@@ -440,10 +377,80 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
     }
 
     @SuppressLint("NonConstantResourceId")
+    private void startDownload(String dl_url, String userAgent, String contentDisposition, String mimeType) {
+        // Extracted from the DownloadListener so that the context menu can reuse it (resolves #19)
+        if ("application/pdf".equals(mimeType)) {
+            Intent i = new Intent(Intent.ACTION_VIEW);
+            i.setData(Uri.parse(dl_url));
+            startActivity(i);
+        } else {
+            if (dl_url != null && !dl_url.equals("")) {
+                if (dl_url.startsWith("blob:")) {
+                    dl_url = dl_url.replace("blob:", "");
+                    try {
+                        dl_url = URLDecoder.decode(dl_url, "UTF-8");
+                    } catch (UnsupportedEncodingException ex) {
+                        ex.printStackTrace();
+                    }
+                }
+                DownloadManager.Request request = null;
+                try {
+                    request = new DownloadManager.Request(Uri.parse(dl_url));
+                } catch (Exception ex) {
+                    NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
+                }
+                // Uri.parse failed (malformed or unsupported scheme); abort instead of crashing (resolves #3)
+                if (request == null) {
+                    return;
+                }
+                String file_name = Utility.getFileNameFromDownload(dl_url, contentDisposition, mimeType);
+                request.setMimeType(mimeType);
+                String cookie = CookieManager.getInstance().getCookie(dl_url);
+                if (cookie != null) {
+                    request.addRequestHeader("cookie", cookie);
+                }
+                request.addRequestHeader("User-Agent", userAgent);
+                request.setTitle(file_name);
+                request.allowScanningByMediaScanner();
+                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, file_name);
+                DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                    String[] perms = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE};
+                    if (!EasyPermissions.hasPermissions(this, perms)) {
+                        dl_request = request;
+                        EasyPermissions.requestPermissions(this, getString(R.string.permission_storage_rationale), Const.PERMISSION_RC_STORAGE, perms);
+                    } else {
+                        if (dm != null) {
+                            dm.enqueue(request);
+                            NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
+                        }
+                    }
+                }
+                // No storage permission needed for Android 10+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    if (dm != null) {
+                        dm.enqueue(request);
+                        NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
+                    }
+                }
+            }
+        }
+    }
+
     private void showWebViewPopupMenu() {
         View center = findViewById(R.id.anchorCenterScreen);
-        if (center == null || mPopupMenu != null) return;
+        if (center == null) return;
         mPopupMenu = IconPopupMenuHelper.getMenu(center, R.menu.wv_context_menu, WebViewActivity.this);
+
+        // Offer image saving when the long press hit an image (resolves #19)
+        WebView.HitTestResult hitResult = wv.getHitTestResult();
+        final String imageUrl = (hitResult != null
+                && (hitResult.getType() == WebView.HitTestResult.IMAGE_TYPE
+                    || hitResult.getType() == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE))
+                ? hitResult.getExtra() : null;
+        MenuItem saveImageItem = mPopupMenu.getMenu().findItem(R.id.cmItemSaveImage);
+        if (saveImageItem != null) saveImageItem.setVisible(imageUrl != null);
 
         String currentUrl = wv.getUrl();
         String title = "";
@@ -499,6 +506,11 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
                 case R.id.cmItemCloseWebApp:
                     finishAndRemoveTask();
                     return true;
+                case R.id.cmItemSaveImage:
+                    if (imageUrl != null) {
+                        startDownload(imageUrl, wv.getSettings().getUserAgentString(), null, null);
+                    }
+                    return true;
                 case R.id.cmFallbackContextmenuTemp:
                     fallbackToDefaultLongClickBehaviour = true;
                     return true;
@@ -524,6 +536,7 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
             return false;
         });
 
+        mPopupMenu.setOnDismissListener(menu -> mPopupMenu = null);
         mPopupMenu.show();
     }
 
