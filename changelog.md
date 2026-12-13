@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.7.2
+
+* New web apps are now created with the sandbox enabled by default; existing web apps remain unchanged (resolves #97)
+
 ## Version 1.7.1
 
 * New in the web app settings: the custom user agent field offers a selection of current browser user agent strings for Chrome, Edge, Firefox and Safari on desktop and mobile platforms, sourced from whatismybrowser.com (resolves #96)

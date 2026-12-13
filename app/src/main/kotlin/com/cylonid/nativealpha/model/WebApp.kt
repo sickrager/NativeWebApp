@@ -131,6 +131,7 @@ data class WebApp(var baseUrl: String, val ID: Int) {
             */
     fun applySettingsForNewWebApp() {
         isOverrideGlobalSettings = false
+        isUseContainer = true
     }
 
     fun markInactive(activity: Activity) {
