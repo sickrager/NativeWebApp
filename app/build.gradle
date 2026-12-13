@@ -134,10 +134,10 @@ androidComponents {
     onVariants(selector().all()) { variant ->
         variant.outputs.each { output ->
             def versionName = output.versionName.get()
-            def newName = output.outputFileName
+            def newName = output.outputFileName.get()
             newName = newName.replace("app-", "NativeWebApp-")
             newName = newName.replace("-release", "-release-v${versionName}")
-            output.outputFileName = newName
+            output.outputFileName.set(newName)
         }
     }
 }
