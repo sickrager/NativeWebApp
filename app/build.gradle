@@ -42,8 +42,8 @@ android {
         applicationId "com.sickrager.nativewebapp"
         minSdk = 37
         targetSdk = 37
-        versionCode 170003
-        versionName "1.7.0.3-beta"
+        versionCode 170004
+        versionName "1.7.0.4-beta"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
@@ -116,7 +116,7 @@ configurations.all {
 def cleanupGeneratedWebView = tasks.register('cleanupGeneratedWebView') {
     doLast {
         delete fileTree('src/main/java/com/cylonid/nativealpha') {
-            include '**/__WebViewActivity_*.java'
+            include '**/__WebViewActivity_*.kt'
         }
         def generatedManifest = file('src/main/AndroidManifest.xml')
         def originalManifest = file('src/main/AndroidManifest_original.xml')
@@ -229,7 +229,7 @@ preBuild.dependsOn generateWebViewActivities
 
 (0..<NUM_OF_CONTAINERS).each { int i ->
     TaskProvider<Copy> trTask = tasks.register("createWebViewclass${i}", Copy) {
-        from 'src/main/java/com/cylonid/nativealpha/WebViewActivity.java'
+        from 'src/main/java/com/cylonid/nativealpha/WebViewActivity.kt'
         into "src/main/java/com/cylonid/nativealpha/__WebViewActivity_${i}"
         dependsOn(generateWebViewActivities)
         mustRunAfter(i == 0 ? [] : tasks.getByName("createWebViewclass${i-1}"))
@@ -239,7 +239,7 @@ preBuild.dependsOn generateWebViewActivities
         }
 
         rename { String fileName ->
-            fileName.replace("WebViewActivity.java", "__WebViewActivity_${i}.java")
+            fileName.replace("WebViewActivity.kt", "__WebViewActivity_${i}.kt")
         }
     }
 
