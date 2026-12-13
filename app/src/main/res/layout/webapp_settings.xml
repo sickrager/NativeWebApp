@@ -615,6 +615,12 @@
                                     android:text="@={webapp.userAgent}"
                                     tools:ignore="UnusedAttribute" />
 
+                                <Spinner
+                                    android:id="@+id/spinnerUserAgentPresets"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:prompt="@string/insert_custom_user_agent" />
+
                             </LinearLayout>
 
                             <LinearLayout

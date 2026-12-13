@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.7.1
+
+* New in the web app settings: the custom user agent field offers a selection of current browser user agent strings for Chrome, Edge, Firefox and Safari on desktop and mobile platforms, sourced from whatismybrowser.com (resolves #96)
+
 ## Version 1.7.0
 
 * Final release of the Kotlin migration: all classes converted to Kotlin across the beta series 1.7.0.1-beta to 1.7.0.4-beta (progresses #32)
