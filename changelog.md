@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Unreleased (next minor release)
+* Project renamed to NativeWebApp; About screen, privacy policy link and GitHub references now point to sickrager/NativeAlphaForAndroid
+* Vendored adblock-client module with 16 KB page-size alignment (NDK 28), fixing installation on 16 KB devices (resolves #4)
+* Continuous APK builds via GitHub Actions
+
 ## Version 0.85.1
 * Fixed an issue where the app could not restore a backup properly
 * Fixed an issue where an unavailable favicon led to a crash during favicon retrieval 
@@ -17,8 +22,8 @@
 
 ## Version 0.83
 * Multiple Web Apps will be kept open in background (similar to opened tabs in a mobile browser). This behaviour is limited by system settings and your device's RAM.
-* Backup & Restore of Native Alpha settings + Web Apps
-* Refined "Go Back" behaviour to get back to Native Alpha Main Screen from an openend Web App.
+* Backup & Restore of NativeWebApp settings + Web Apps
+* Refined "Go Back" behaviour to get back to NativeWebApp Main Screen from an openend Web App.
 * New multi-touch gesture (two-finger down) to reload page.
  
 ## Version 0.82.1

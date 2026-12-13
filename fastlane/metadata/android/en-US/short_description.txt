@@ -1,1 +1,1 @@
-Native Alpha: Full screen Web Apps with shortcuts and custom settings
+NativeWebApp: Full screen Web Apps with shortcuts and custom settings
