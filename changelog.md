@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.7.0.2-beta
+
+* Kotlin migration stage 2: DataManager converted to Kotlin with identical public APIs (properties surface as the same Java getters/setters); no user-facing changes (progresses #32)
+
 ## Version 1.7.0.1-beta
 
 * Start of the Kotlin migration beta series (1.7.0.x-beta): eight utility and model classes converted to Kotlin with identical public APIs; no user-facing changes; the goal is a fully Kotlin codebase at 1.7.0 (progresses #32)
