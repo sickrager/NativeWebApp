@@ -1,9 +1,25 @@
-name: Build APKs
+name: Build APK (on demand)
 
 on:
-  push:
-    branches: [dev]
   workflow_dispatch:
+    inputs:
+      flavor:
+        description: 'Product flavor'
+        required: true
+        default: 'extendedGithub'
+        type: choice
+        options:
+          - extendedGithub
+          - extended
+          - standard
+      buildType:
+        description: 'Build type'
+        required: true
+        default: 'debug'
+        type: choice
+        options:
+          - debug
+          - release
 
 jobs:
   build:
@@ -24,34 +40,16 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      # The project's build script moves AndroidManifest.xml aside during the
-      # build and restores it afterwards (sandbox code generation). Building
-      # multiple flavors in one invocation races on these files, therefore
-      # every flavor is built in its own sequential Gradle invocation.
-      - name: Build flavor standard (debug)
-        run: ./gradlew assembleStandardDebug --stacktrace
-      - name: Build flavor extended (debug)
-        run: ./gradlew assembleExtendedDebug --stacktrace
-      - name: Build flavor extendedGithub (debug)
-        run: ./gradlew assembleExtendedGithubDebug --stacktrace
+      # Build only the requested variant. The project's build script moves
+      # AndroidManifest.xml aside during the build, so only one variant may
+      # be built per Gradle invocation.
+      - name: Build ${{ inputs.flavor }} (${{ inputs.buildType }})
+        run: ./gradlew assemble${{ inputs.flavor }}${{ inputs.buildType == 'release' && 'Release' || 'Debug' }} --stacktrace
 
-      - name: Build flavor standard (release, unsigned)
-        run: ./gradlew assembleStandardRelease --stacktrace
-      - name: Build flavor extended (release, unsigned)
-        run: ./gradlew assembleExtendedRelease --stacktrace
-      - name: Build flavor extendedGithub (release, unsigned)
-        run: ./gradlew assembleExtendedGithubRelease --stacktrace
-
-      - name: Upload debug APKs
+      - name: Upload APK
         uses: actions/upload-artifact@v5
         with:
-          name: apk-debug
-          path: app/build/outputs/apk/**/debug/*.apk
-          if-no-files-found: error
-
-      - name: Upload release APKs (unsigned)
-        uses: actions/upload-artifact@v5
-        with:
-          name: apk-release-unsigned
-          path: app/build/outputs/apk/**/release/*.apk
+          name: apk-${{ inputs.flavor }}-${{ inputs.buildType }}
+          path: app/build/outputs/apk/**/${{ inputs.buildType }}/*.apk
+          retention-days: 1
           if-no-files-found: error
