@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.7.13
+
+* App drawer: a short tap on the favicon now opens the web app as well, not only the title (resolves #125)
+
 ## Version 1.7.12
 
 * Audit follow-ups (findings 4 to 7): exact host comparison when opening URLs externally, mailto links now open via ACTION_SENDTO, download file names from Content-Disposition are decoded and sanitised against path traversal, and the privacy policy documents the favicon retrieval including the DuckDuckGo icon service fallback (resolves #123)
