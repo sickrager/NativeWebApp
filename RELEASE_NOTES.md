@@ -1,4 +1,4 @@
-# NativeWebApp v1.7.5
+# NativeWebApp v1.7.6
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
@@ -8,7 +8,7 @@ NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL
 - Full Kotlin migration of the codebase (beta series 1.7.0.1-beta to 1.7.0.4-beta, final release 1.7.0)
 - User agent settings: selection of current browser user agent strings (Chrome, Edge, Firefox, Safari; desktop and mobile)
 - Sandbox enabled by default for newly created web apps; existing web apps unchanged
-- Favicons: automatic retrieval with re-download via a long press on the web app title and a fallback chain (direct /favicon.ico download, DuckDuckGo icon service)
+- Favicons: automatic retrieval with re-download via a long press on the web app title and a fallback chain (direct /favicon.ico download, DuckDuckGo icon service); small icons are scaled up to the display size
 - 16 KB page-size support (NDK 28, vendored adblock-client)
 - Robust adblock initialization: a failing engine no longer crashes the app
 - Crash fixes: web app launch, biometric toggle, image/download saving, long-tap context menu, settings save screen, sandbox restart loops

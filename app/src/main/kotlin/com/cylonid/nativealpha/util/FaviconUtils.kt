@@ -43,7 +43,7 @@ object FaviconUtils {
         val id = webApp.ID
         val cached = if (cache.exists()) BitmapFactory.decodeFile(cache.absolutePath) else null
         if (cached != null) {
-            view.setImageBitmap(cached)
+            view.setImageDrawable(normalize(context, cached))
             return
         }
         if (cache.exists()) cache.delete()
@@ -55,7 +55,7 @@ object FaviconUtils {
             if (ok) {
                 view.post {
                     val bmp = BitmapFactory.decodeFile(cache.absolutePath)
-                    if (bmp != null) view.setImageBitmap(bmp) else failed.add(id)
+                    if (bmp != null) view.setImageDrawable(normalize(view.context, bmp)) else failed.add(id)
                 }
             } else {
                 failed.add(id)
@@ -70,6 +70,27 @@ object FaviconUtils {
         if (cache.exists()) cache.delete()
         failed.remove(id)
         load(webApp, view)
+    }
+
+    /**
+     * Scales favicons that are smaller than the target display size up to that size, so
+     * tiny icons (e.g. 16x16 or 32x32 pixel) fill the view like larger ones. The aspect
+     * ratio is preserved; the result is center-cropped to a square of the target size.
+     */
+    private fun normalize(context: Context, bmp: Bitmap): BitmapDrawable {
+        val density = context.resources.displayMetrics.density
+        val target = (ICON_PX * density).toInt().coerceAtLeast(1)
+        if (bmp.width >= target && bmp.height >= target) return BitmapDrawable(context.resources, bmp)
+        val scale = target.toFloat() / maxOf(bmp.width, bmp.height)
+        val w = (bmp.width * scale).toInt().coerceAtLeast(1)
+        val h = (bmp.height * scale).toInt().coerceAtLeast(1)
+        val scaled = Bitmap.createScaledBitmap(bmp, w, h, true)
+        val x = ((w - target) / 2).coerceAtLeast(0)
+        val y = ((h - target) / 2).coerceAtLeast(0)
+        val outW = minOf(w, target)
+        val outH = minOf(h, target)
+        val square = Bitmap.createBitmap(scaled, x, y, outW, outH)
+        return BitmapDrawable(context.resources, square)
     }
 
     private fun fetch(webApp: WebApp, cache: File): Boolean =
