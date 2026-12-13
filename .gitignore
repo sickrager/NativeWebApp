@@ -16,3 +16,6 @@ app/release/**
 app/standard/**
 app/extended/**
 app/extendedGithub/**
+
+# Locally decoded debug signing key
+app/stable-debug.keystore

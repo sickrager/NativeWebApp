@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Version 1.5.12
+* CI now generates and commits a stable debug signing key on the first build; all subsequent debug APKs are signed identically and can be installed as updates over an existing installation (resolves #17)
+
 ## Version 1.5.11
 * Fixed sandbox crashes and restart loops: web apps with sandbox enabled but without a valid container id (e.g. inherited from the global web app template) now run without sandbox instead of restarting endlessly or crashing (resolves #18)
 * Hardened SandboxManager: container and sandbox ids are validated before array access, and a missing web app during unregistration no longer crashes
