@@ -10,6 +10,7 @@ import android.text.Html
 import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
+import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.TimePicker
 import com.cylonid.nativealpha.activities.ToolbarBaseActivity
@@ -71,35 +72,12 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
      */
     private fun setupBiometricSwitch(modifiedWebapp: WebApp) {
         val switchBiometricAccess = binding.switchBiometricAccess
-
-        val listener = android.widget.CompoundButton.OnCheckedChangeListener { _, checked ->
-            // Revert immediately; the new value is applied only after successful authentication.
-            switchBiometricAccess.setOnCheckedChangeListener(null)
-            switchBiometricAccess.isChecked = !checked
-            switchBiometricAccess.setOnCheckedChangeListener(listener)
-
-            val promptTitle = getString(
-                if (checked) R.string.bioprompt_enable_restriction
-                else R.string.bioprompt_disable_restricition
-            )
-            BiometricPromptHelper(this).showPrompt(
-                {
-                    if (isFinishing || isDestroyed) return@showPrompt
-                    modifiedWebapp.isBiometricProtection = checked
-                    switchBiometricAccess.setOnCheckedChangeListener(null)
-                    switchBiometricAccess.isChecked = checked
-                    switchBiometricAccess.setOnCheckedChangeListener(listener)
-                },
-                {},
-                promptTitle
-            )
-        }
+        val listener = BiometricSwitchListener(this, switchBiometricAccess, modifiedWebapp)
 
         switchBiometricAccess.setOnCheckedChangeListener(null)
         switchBiometricAccess.isChecked = modifiedWebapp.isBiometricProtection
         switchBiometricAccess.setOnCheckedChangeListener(listener)
     }
-
     override fun inflateBinding(layoutInflater: LayoutInflater): WebappSettingsBinding {
         return WebappSettingsBinding.inflate(layoutInflater)
     }
@@ -221,4 +199,41 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
     }
 }
 
+/**
+ * Handles the biometric access restriction switch. The switch must not use two-way data
+ * binding: the new value may only be applied after a successful BiometricPrompt
+ * authentication. The toggle is therefore reverted immediately and only re-applied in
+ * the prompt success callback, with the change listener detached while setting the
+ * checked state programmatically (fixes #1).
+ */
+private class BiometricSwitchListener(
+    private val activity: WebAppSettingsActivity,
+    private val switchBiometricAccess: CompoundButton,
+    private val webapp: WebApp
+) : CompoundButton.OnCheckedChangeListener {
 
+    override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
+        // Revert immediately; the new value is applied only after successful authentication.
+        applySilently(!isChecked)
+
+        val promptTitle = activity.getString(
+            if (isChecked) R.string.bioprompt_enable_restriction
+            else R.string.bioprompt_disable_restricition
+        )
+        BiometricPromptHelper(activity).showPrompt(
+            {
+                if (activity.isFinishing || activity.isDestroyed) return@showPrompt
+                webapp.isBiometricProtection = isChecked
+                applySilently(isChecked)
+            },
+            {},
+            promptTitle
+        )
+    }
+
+    private fun applySilently(value: Boolean) {
+        switchBiometricAccess.setOnCheckedChangeListener(null)
+        switchBiometricAccess.isChecked = value
+        switchBiometricAccess.setOnCheckedChangeListener(this)
+    }
+}
