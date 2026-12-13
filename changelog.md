@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Version 1.5.14
+* Updated jsoup from 1.14.1 (2021) to 1.24.1, pulling in several years of security and robustness fixes for favicon and metadata retrieval; jsoup is used for icon/title fetching and PWA manifest parsing (resolves #6, upstream cylonid/NativeAlphaForAndroid#161)
+
 ## Version 1.5.13
 * Safe Browsing is no longer globally disabled: it is enabled by default and can be switched per web app in the expert settings (resolves #5, upstream cylonid/NativeAlphaForAndroid#229)
 * The SSL error dialog now names the affected page explicitly, so the warning is no longer mistaken for a certificate problem of the app itself (resolves #5, upstream #37/#43)
