@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.5.13
+* Safe Browsing is no longer globally disabled: it is enabled by default and can be switched per web app in the expert settings (resolves #5, upstream cylonid/NativeAlphaForAndroid#229)
+* The SSL error dialog now names the affected page explicitly, so the warning is no longer mistaken for a certificate problem of the app itself (resolves #5, upstream #37/#43)
+
 ## Version 1.5.12
 * CI now generates and commits a stable debug signing key on the first build; all subsequent debug APKs are signed identically and can be installed as updates over an existing installation (resolves #17)
 

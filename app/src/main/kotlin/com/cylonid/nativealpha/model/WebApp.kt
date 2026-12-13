@@ -39,7 +39,7 @@ data class WebApp(var baseUrl: String, val ID: Int) {
     var timespanDarkModeEnd: String? = "06:00"
     var isIgnoreSslErrors = false
     var isShowExpertSettings = false
-    var isSafeBrowsing = false
+    var isSafeBrowsing = true
     var isBlockThirdPartyRequests = false
     var containerId: Int = Const.NO_CONTAINER
     var isUseContainer = false
