@@ -1,0 +1,45 @@
+name: Build APKs
+
+on:
+  push:
+    branches: [dev]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build all flavors (debug)
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Build all flavors (release, unsigned)
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Upload debug APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-debug
+          path: app/build/outputs/apk/**/debug/*.apk
+          if-no-files-found: error
+
+      - name: Upload release APKs (unsigned)
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-release-unsigned
+          path: app/build/outputs/apk/**/release/*.apk
+          if-no-files-found: error
