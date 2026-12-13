@@ -16,6 +16,7 @@ import com.cylonid.nativealpha.WebAppSettingsActivity
 import com.cylonid.nativealpha.model.DataManager
 import com.cylonid.nativealpha.model.WebApp
 import com.cylonid.nativealpha.util.Const
+import com.cylonid.nativealpha.util.FaviconUtils
 import com.cylonid.nativealpha.util.WebViewLauncher.startWebView
 import com.ernestoyaquello.dragdropswiperecyclerview.DragDropSwipeAdapter
 import com.google.android.material.internal.VisibilityAwareImageButton
@@ -27,12 +28,13 @@ class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activit
     class ViewHolder(webAppLayout: View) : DragDropSwipeAdapter.ViewHolder(webAppLayout) {
         val dragAnchor : ImageView = itemView.findViewById(R.id.dragAnchor)
         val titleView: TextView = itemView.findViewById(R.id.btnWebAppTitle)
-
+        val iconView: ImageView = itemView.findViewById(R.id.webAppIcon)
     }
 
     override fun getViewHolder(itemView: View) = ViewHolder(itemView)
     override fun onBindViewHolder(item: WebApp, viewHolder: ViewHolder, position: Int) {
         viewHolder.titleView.text = item.title
+        FaviconUtils.load(item, viewHolder.iconView)
         viewHolder.titleView.setOnClickListener {
             openWebView(
                 item
