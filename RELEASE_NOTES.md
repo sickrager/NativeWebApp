@@ -1,4 +1,4 @@
-# NativeWebApp v1.7.13
+# NativeWebApp v1.7.14
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
@@ -12,6 +12,7 @@ NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL
 - 16 KB page-size support (NDK 28, vendored adblock-client)
 - Robust adblock initialization: a failing engine no longer crashes the app
 - Crash fixes: web app launch, biometric toggle, image/download saving, long-tap context menu, settings save screen, sandbox restart loops
+- Fix: the per-web-app fullscreen switch is now honoured under enforced edge-to-edge; with fullscreen disabled, system bars stay visible
 - Context menu: save image; new find-in-page search bar with match navigation and counting
 - Security: Safe Browsing enabled by default with a per-web-app switch; SSL error dialog names the affected page
 - Security hardening: centralised network security config; mixed content blocked by default unless HTTP was explicitly consented per web app

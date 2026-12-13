@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.7.14
+
+* Fix: the per-web-app fullscreen switch now works as expected; with fullscreen disabled the status bar and navigation bar are always visible and the page no longer draws behind them under enforced edge-to-edge (resolves #127)
+
 ## Version 1.7.13
 
 * App drawer: a short tap on the favicon now opens the web app as well, not only the title (resolves #125)
