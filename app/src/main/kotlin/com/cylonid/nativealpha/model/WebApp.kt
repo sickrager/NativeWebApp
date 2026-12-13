@@ -4,10 +4,7 @@ import android.app.Activity
 import android.view.View
 import android.widget.*
 import androidx.appcompat.widget.SwitchCompat
-import androidx.fragment.app.FragmentActivity
 import com.cylonid.nativealpha.R
-import com.cylonid.nativealpha.WebAppSettingsActivity
-import com.cylonid.nativealpha.helper.BiometricPromptHelper
 import com.cylonid.nativealpha.util.Const
 import com.cylonid.nativealpha.util.ShortcutIconUtils
 import com.cylonid.nativealpha.util.Utility
@@ -153,58 +150,6 @@ data class WebApp(var baseUrl: String, val ID: Int) {
         if (isChecked) switchThirdPCookies.isEnabled = true else {
             switchThirdPCookies.isEnabled = false
             switchThirdPCookies.isChecked = false
-        }
-    }
-
-    private fun disableSwitchBiometricAccessChangeListener(switchBiometricAccess: SwitchCompat) {
-        switchBiometricAccess.setOnCheckedChangeListener(null)
-    }
-
-    private fun enableSwitchBiometricAccessChangeListener(switchBiometricAccess: SwitchCompat,
-                                                          activity: WebAppSettingsActivity) {
-        switchBiometricAccess.setOnCheckedChangeListener { switch, checked ->
-            onSwitchBiometricAccessChanged(
-                switch,
-                checked,
-                activity
-            )
-        }
-    }
-
-    private fun setSwitchBiometricAccessSilently(newValue: Boolean,
-                                                 switchBiometricAccess: SwitchCompat,
-                                                 activity: WebAppSettingsActivity) {
-        disableSwitchBiometricAccessChangeListener(switchBiometricAccess)
-        switchBiometricAccess.isChecked = newValue
-        enableSwitchBiometricAccessChangeListener(switchBiometricAccess, activity)
-    }
-
-    fun onSwitchBiometricAccessChanged(
-        mSwitch: CompoundButton,
-        isChecked: Boolean,
-        activity: WebAppSettingsActivity
-    ) {
-        val switchBiometricAccess =
-            mSwitch.rootView.findViewById<SwitchCompat>(R.id.switchBiometricAccess)
-
-        // reset to value before user toggled, actual setting of value is done by prompt success callback
-        setSwitchBiometricAccessSilently(!switchBiometricAccess.isChecked, switchBiometricAccess, activity)
-
-        if (!switchBiometricAccess.isChecked) {
-            BiometricPromptHelper(activity as FragmentActivity).showPrompt(
-                {
-                    setSwitchBiometricAccessSilently(true, switchBiometricAccess, activity)
-                    isBiometricProtection = true
-                },
-                {}, activity.getString(R.string.bioprompt_enable_restriction)
-            )
-        }
-        if (switchBiometricAccess.isChecked) {
-            BiometricPromptHelper(activity as FragmentActivity).showPrompt({
-                setSwitchBiometricAccessSilently(false, switchBiometricAccess, activity)
-                isBiometricProtection = false
-            }, {}, activity.getString(R.string.bioprompt_disable_restricition)
-            )
         }
     }
 

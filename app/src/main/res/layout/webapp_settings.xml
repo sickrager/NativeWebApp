@@ -211,8 +211,6 @@
                                 android:id="@+id/switchBiometricAccess"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:checked="@={webapp.biometricProtection}"
-                                android:onCheckedChanged="@{(switch, checked) -> webapp.onSwitchBiometricAccessChanged(switch, checked, activity)}"
                                 android:text="@string/enable_access_restriction" />
 
 

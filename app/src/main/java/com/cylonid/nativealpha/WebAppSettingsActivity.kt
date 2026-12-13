@@ -20,6 +20,7 @@ import com.cylonid.nativealpha.util.Const
 import com.cylonid.nativealpha.util.DateUtils.convertStringToCalendar
 import com.cylonid.nativealpha.util.DateUtils.getHourMinFormat
 import com.cylonid.nativealpha.util.ProcessUtils.closeAllWebAppsAndProcesses
+import com.cylonid.nativealpha.helper.BiometricPromptHelper
 import com.cylonid.nativealpha.util.Utility
 import java.util.Calendar
 
@@ -57,7 +58,46 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
         setupDesktopUserAgentHint()
         setupShortcutButton()
         setupSwitchListeners(webapp!!)
+        setupBiometricSwitch(modifiedWebapp)
 
+    }
+
+
+    /**
+     * The biometric access switch must not use two-way data binding: the new value may only
+     * be applied after a successful BiometricPrompt authentication. Toggling is therefore
+     * reverted immediately and only re-applied in the prompt success callback, with the
+     * listener detached while the checked state is set programmatically (fixes #1).
+     */
+    private fun setupBiometricSwitch(modifiedWebapp: WebApp) {
+        val switchBiometricAccess = binding.switchBiometricAccess
+
+        val listener = android.widget.CompoundButton.OnCheckedChangeListener { _, checked ->
+            // Revert immediately; the new value is applied only after successful authentication.
+            switchBiometricAccess.setOnCheckedChangeListener(null)
+            switchBiometricAccess.isChecked = !checked
+            switchBiometricAccess.setOnCheckedChangeListener(listener)
+
+            val promptTitle = getString(
+                if (checked) R.string.bioprompt_enable_restriction
+                else R.string.bioprompt_disable_restricition
+            )
+            BiometricPromptHelper(this).showPrompt(
+                {
+                    if (isFinishing || isDestroyed) return@showPrompt
+                    modifiedWebapp.isBiometricProtection = checked
+                    switchBiometricAccess.setOnCheckedChangeListener(null)
+                    switchBiometricAccess.isChecked = checked
+                    switchBiometricAccess.setOnCheckedChangeListener(listener)
+                },
+                {},
+                promptTitle
+            )
+        }
+
+        switchBiometricAccess.setOnCheckedChangeListener(null)
+        switchBiometricAccess.isChecked = modifiedWebapp.isBiometricProtection
+        switchBiometricAccess.setOnCheckedChangeListener(listener)
     }
 
     override fun inflateBinding(layoutInflater: LayoutInflater): WebappSettingsBinding {
