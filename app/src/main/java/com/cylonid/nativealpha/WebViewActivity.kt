@@ -56,6 +56,7 @@ import androidx.core.app.ActivityCompat
 import androidx.core.app.ShareCompat
 import androidx.core.content.ContextCompat
 import androidx.webkit.WebSettingsCompat
+import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewFeature
 import com.cylonid.nativealpha.databinding.DialogHttpAuthBinding
 import com.cylonid.nativealpha.helper.AdblockLifecycleHelper
@@ -236,7 +237,9 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         wv!!.settings.setSafeBrowsingEnabled(webapp.isSafeBrowsing)
         wv!!.settings.setDomStorageEnabled(true)
         wv!!.settings.setDatabaseEnabled(true)
-        wv!!.settings.setAllowFileAccess(true)
+        // File access stays disabled unless the web app itself is a file:// target;
+        // bundled error pages are served via WebViewAssetLoader instead (audit finding #113/2).
+        wv!!.settings.setAllowFileAccess(webapp.baseUrl.startsWith("file:"))
         wv!!.settings.setBlockNetworkLoads(false)
         // Mixed content is blocked by default; it is only relaxed for web apps whose
         // user explicitly consented to HTTP (isAllowHttp), hardening HTTPS targets
@@ -972,6 +975,14 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             .show()
     }
 
+    // Serves bundled error pages over an https-style origin instead of file:// URLs, so
+    // file access in the WebView can remain disabled (audit finding #113/2).
+    private val assetLoader by lazy {
+        WebViewAssetLoader.Builder()
+            .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            .build()
+    }
+
     private inner class CustomBrowser : WebViewClient() {
 
         private var adblockClient: AdFilter? = null
@@ -990,7 +1001,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         override fun onPageFinished(view: WebView, url: String) {
             if (url == "about:blank") {
                 val langExtension = LocaleUtils.fileEnding
-                wv!!.loadUrl("file:///android_asset/errorSite/error_" + langExtension + ".html")
+                wv!!.loadUrl("https://" + WebViewAssetLoader.DOMAIN + "/assets/errorSite/error_" + langExtension + ".html")
             }
             wv!!.evaluateJavascript("document.addEventListener(\"visibilitychange\",function (event) {event.stopImmediatePropagation();},true);", null)
             super.onPageFinished(view, url)
@@ -1004,6 +1015,10 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
 
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
             if (urlOnFirstPageload == "") urlOnFirstPageload = request.url.toString()
+
+            if (request.url.host == WebViewAssetLoader.DOMAIN) {
+                return assetLoader.shouldInterceptRequest(request.url)
+            }
 
             if (webapp!!.isUseAdblock) {
                 val interceptFilter = getAdFilter()
