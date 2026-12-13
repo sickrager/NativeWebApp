@@ -7,10 +7,11 @@ object ProcessUtils {
     @JvmStatic
     fun closeAllWebAppsAndProcesses(activityManager: ActivityManager) {
         for (task in activityManager.appTasks) {
-            val id = task.taskInfo.baseIntent.getIntExtra(Const.INTENT_WEBAPPID, -1)
+            val baseIntent = task.taskInfo?.baseIntent ?: continue
+            val id = baseIntent.getIntExtra(Const.INTENT_WEBAPPID, -1)
             if (id != -1) task.finishAndRemoveTask()
         }
-        for (processInfo in activityManager.runningAppProcesses) {
+        activityManager.runningAppProcesses?.forEach { processInfo ->
             if (processInfo.processName.contains("web_sandbox")) {
                 Process.killProcess(processInfo.pid)
             }
@@ -19,7 +20,7 @@ object ProcessUtils {
 
 
     fun killWebSandbox(id: Int, activityManager: ActivityManager) {
-        for (processInfo in activityManager.runningAppProcesses) {
+        activityManager.runningAppProcesses?.forEach { processInfo ->
             if (processInfo.processName.contains("web_sandbox_$id")) {
                 Process.killProcess(processInfo.pid)
             }

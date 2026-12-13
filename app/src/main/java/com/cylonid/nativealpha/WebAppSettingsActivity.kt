@@ -106,13 +106,14 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
                 DataManager.getInstance().saveGlobalSettings()
             } else {
                 for (task in activityManager.appTasks) {
-                    val id = task.taskInfo.baseIntent.getIntExtra(
+                    val baseIntent = task.taskInfo?.baseIntent ?: continue
+                    val id = baseIntent.getIntExtra(
                         Const.INTENT_WEBAPPID,
                         -1
                     )
                     if (id == webappID) task.finishAndRemoveTask()
                 }
-                for (processInfo in activityManager.runningAppProcesses) {
+                activityManager.runningAppProcesses?.forEach { processInfo ->
                     if (processInfo.processName.contains("web_sandbox_" + modifiedWebapp.containerId)) {
                         Process.killProcess(processInfo.pid)
                     }

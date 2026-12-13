@@ -267,7 +267,7 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
 
         wv.setDownloadListener((dl_url, userAgent, contentDisposition, mimeType, contentLength) -> {
 
-            if (mimeType.equals("application/pdf")) {
+            if ("application/pdf".equals(mimeType)) {
                 Intent i = new Intent(Intent.ACTION_VIEW);
                 i.setData(Uri.parse(dl_url));
                 startActivity(i);
@@ -288,6 +288,11 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
                     }
                     catch(Exception e) {
                         NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
+                    }
+                    // Uri.parse failed for this download URL (e.g. malformed or unsupported scheme);
+                    // abort instead of crashing on a null request (resolves #3, upstream issue #109)
+                    if (request == null) {
+                        return;
                     }
                   String file_name = Utility.getFileNameFromDownload(dl_url, contentDisposition, mimeType);
 
@@ -437,6 +442,7 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
     @SuppressLint("NonConstantResourceId")
     private void showWebViewPopupMenu() {
         View center = findViewById(R.id.anchorCenterScreen);
+        if (center == null || mPopupMenu != null) return;
         mPopupMenu = IconPopupMenuHelper.getMenu(center, R.menu.wv_context_menu, WebViewActivity.this);
 
         String currentUrl = wv.getUrl();
@@ -452,17 +458,20 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
         spanStringWebAppTitle.setSpan(foregroundColorSpan, 0,     spanStringWebAppTitle.length(), 0);
 
         spanStringWebAppTitle.setSpan(new StyleSpan(android.graphics.Typeface.BOLD), 0, spanStringWebAppTitle.length(), 0);
-        mPopupMenu.getMenu().getItem(0).setTitle(spanStringWebAppTitle);
+        MenuItem titleItem = mPopupMenu.getMenu().findItem(R.id.cmUrl);
+        if (titleItem != null) titleItem.setTitle(spanStringWebAppTitle);
 
         for (int i = 0; i < mPopupMenu.getMenu().size(); i++) {
             MenuItem item = mPopupMenu.getMenu().getItem(i);
-            SpannableString spanString = new SpannableString(item.getTitle());
+            SpannableString spanString = new SpannableString(item.getTitle() == null ? "" : item.getTitle());
             spanString.setSpan(foregroundColorSpan, 0, spanString.length(),0);
             item.setTitle(spanString);
         }
-        if(wv.canGoForward()) mPopupMenu.getMenu().getItem(2).setVisible(true);
-        if(BuildConfig.DEBUG) {
-            mPopupMenu.getMenu().getItem(6).setVisible(true);
+        MenuItem forwardItem = mPopupMenu.getMenu().findItem(R.id.cmItemForward);
+        if (wv.canGoForward() && forwardItem != null) forwardItem.setVisible(true);
+        if (BuildConfig.DEBUG) {
+            MenuItem adblockItem = mPopupMenu.getMenu().findItem(R.id.cmShowAdblockProviders);
+            if (adblockItem != null) adblockItem.setVisible(true);
         }
         mPopupMenu.setOnMenuItemClickListener(menuItem -> {
             switch(menuItem.getItemId()) {
