@@ -55,6 +55,8 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.app.ActivityCompat
 import androidx.core.app.ShareCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewFeature
@@ -228,10 +230,13 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         }
 
         if (webapp.isShowFullscreen) {
+            this.applyWindowInsets(false)
             this.hideSystemBars()
         } else {
-            // With enforced edge-to-edge (Android 15+) the bars must be shown
-            // explicitly, otherwise the WebView draws behind them (fixes #127)
+            // Under enforced edge-to-edge (Android 15+) the bars must be shown
+            // and the insets applied as padding, otherwise the WebView draws
+            // behind the system bars (fixes #127, resolves #129)
+            this.applyWindowInsets(true)
             this.showSystemBars()
         }
         wv!!.setWebViewClient(CustomBrowser())
@@ -753,6 +758,26 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             dialog.show()
         } else
             view.loadUrl(url, CUSTOM_HEADERS!!)
+    }
+
+    /**
+     * Under enforced edge-to-edge (Android 15+) Window.setDecorFitsSystemWindows has no
+     * effect, so the system bar insets must be applied as padding on the content view.
+     * The IME inset is always honoured so the keyboard never covers page inputs
+     * (resolves #129).
+     */
+    private fun applyWindowInsets(showBars: Boolean) {
+        val content = findViewById<View>(android.R.id.content)
+        ViewCompat.setOnApplyWindowInsetsListener(content) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
+            if (showBars) {
+                v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
+            } else {
+                v.setPadding(0, 0, 0, ime.bottom)
+            }
+            insets
+        }
     }
 
     private fun hideSystemBars() {
