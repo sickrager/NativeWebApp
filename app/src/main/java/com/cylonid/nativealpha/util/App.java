@@ -4,6 +4,8 @@ import android.annotation.SuppressLint;
 import android.app.Application;
 import android.content.Context;
 
+import com.google.android.material.color.DynamicColors;
+
 import androidx.work.Configuration;
 import androidx.work.WorkManager;
 
@@ -15,6 +17,7 @@ public class App extends Application {
 
     public void onCreate() {
         super.onCreate();
+        DynamicColors.applyToActivitiesIfAvailable(this);
 
         App.context = getApplicationContext();
        if(!WorkManager.isInitialized()) {
