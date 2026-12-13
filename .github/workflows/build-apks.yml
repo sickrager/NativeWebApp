@@ -74,3 +74,25 @@ jobs:
           path: app/build/outputs/apk/**/${{ inputs.buildType || 'debug' }}/*.apk
           retention-days: 7
           if-no-files-found: error
+
+      # On pushes to dev, publish the release APK to the GitHub Releases page once per
+      # version. Runs a second, separate Gradle invocation (only one variant per invocation).
+      - name: Publish release APK to GitHub Releases
+        if: ${{ github.event_name == 'push' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(sed -n 's/.*versionName "\([0-9.]*\)".*/\1/p' app/build.gradle | head -n 1)
+          if [ -z "$VERSION" ]; then
+            echo "Could not determine version, skipping release."
+            exit 0
+          fi
+          if git ls-remote --tags origin "refs/tags/v${VERSION}" | grep -q .; then
+            echo "Release v${VERSION} already exists, skipping."
+            exit 0
+          fi
+          ./gradlew assembleExtendedGithubRelease --stacktrace
+          gh release create "v${VERSION}" \
+            --title "NativeWebApp v${VERSION}" \
+            --notes-file RELEASE_NOTES.md \
+            app/build/outputs/apk/extendedGithub/release/*.apk

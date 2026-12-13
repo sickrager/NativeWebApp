@@ -56,8 +56,8 @@ android {
         applicationId "com.sickrager.nativewebapp"
         minSdkVersion 28
         targetSdkVersion 35
-        versionCode 15170
-        versionName "1.5.17"
+        versionCode 16000
+        versionName "1.6.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
@@ -90,6 +90,11 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Release APKs are signed with the same stable key as debug builds so they are
+            // installable and update-compatible (hobby project, self-signed key by design)
+            if (file('stable-debug.keystore.b64').exists()) {
+                signingConfig signingConfigs.stableDebug
+            }
         }
         debug {
           applicationIdSuffix = ".debug"
