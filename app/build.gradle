@@ -112,6 +112,16 @@ android {
     }
 
     namespace 'com.cylonid.nativealpha'
+// Replace the 4KB-aligned native adblock-client artifact from JitPack with the
+// vendored :adblock-client module built with 16 KB page size alignment (see issue #4).
+configurations.all {
+    resolutionStrategy {
+        dependencySubstitution {
+            substitute module('com.github.Edsuns.AdblockAndroid:adblock-client') using project(':adblock-client')
+        }
+    }
+}
+
 
 }
 repositories {
