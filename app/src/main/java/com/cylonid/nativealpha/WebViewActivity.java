@@ -124,7 +124,13 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
         super.onCreate(savedInstanceState);
 
         adblockLifecycleHelper = new AdblockLifecycleHelper(this);
-        adblockLifecycleHelper.trySyncOperation(() -> adFilter = AdFilter.Companion.get(getApplicationContext()));
+        try {
+            adblockLifecycleHelper.trySyncOperation(() -> adFilter = AdFilter.Companion.get(getApplicationContext()));
+        } catch (Throwable tr) {
+            // A failing adblock engine must never crash the app; fall back to the plain WebView.
+            adFilter = null;
+            tr.printStackTrace();
+        }
 
         adblockProviderApiHelper = new AdblockProviderApiHelper(adFilter);
         webappID = getIntent().getIntExtra(Const.INTENT_WEBAPPID, -1);
@@ -178,7 +184,7 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
         progressBar = findViewById(R.id.progressBar);
 
         List<AdblockConfig> adblockConfigs = DataManager.getInstance().getSettings().getGlobalWebApp().getAdBlockSettings();
-        if (webapp.isUseAdblock() && !adblockConfigs.isEmpty()) {
+        if (webapp.isUseAdblock() && !adblockConfigs.isEmpty() && adFilter != null) {
             wv.setVisibility(View.GONE);
             wv = findViewById(R.id.adblockwebview);
             wv.setVisibility(View.VISIBLE);
@@ -492,11 +498,14 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
                     startActivity(intent);
                     return true;
                 case R.id.cmShowAdblockProviders:
+                    AdFilter providersFilter = AdFilter.Companion.get();
                     StringBuilder message = new StringBuilder();
-                    for(Map.Entry<String, Filter> entry :  Objects.requireNonNull(AdFilter.Companion.get().getViewModel().getFilters().getValue()).entrySet()) {
+                    if (providersFilter != null && providersFilter.getViewModel().getFilters().getValue() != null) {
+                    for(Map.Entry<String, Filter> entry :  providersFilter.getViewModel().getFilters().getValue().entrySet()) {
                         Filter filter = entry.getValue();
                         message.append(filter.getUrl()).append(" has downloaded: ").append(filter.hasDownloaded()).append("\n\n");
                 }
+                    }
                     NotificationUtils.showToast(this, message.toString());
                     return true;
 
@@ -884,7 +893,14 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
 
     private class CustomBrowser extends WebViewClient {
 
-        private AdFilter adFilter = AdFilter.Companion.get();
+        private AdFilter adblockClient = null;
+
+        private AdFilter getAdFilter() {
+            if (adblockClient == null) {
+                adblockClient = AdFilter.Companion.get();
+            }
+            return adblockClient;
+        }
 
         @Override
         public void onReceivedHttpAuthRequest(WebView view, HttpAuthHandler handler, String host, String realm) {
@@ -903,7 +919,8 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
 
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
-            adFilter.performScript(view, url);
+            AdFilter scriptFilter = getAdFilter();
+            if (scriptFilter != null) scriptFilter.performScript(view, url);
             super.onPageStarted(view, url, favicon);
         }
 
@@ -913,7 +930,11 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
             if(urlOnFirstPageload.equals("")) urlOnFirstPageload = request.getUrl().toString();
 
             if(webapp.isUseAdblock()) {
-                return (adFilter.shouldIntercept(view, request)).getResourceResponse();
+                AdFilter interceptFilter = getAdFilter();
+                if (interceptFilter != null) {
+                    return (interceptFilter.shouldIntercept(view, request)).getResourceResponse();
+                }
+                return super.shouldInterceptRequest(view, request);
             }
             if (webapp.isBlockThirdPartyRequests()) {
                 Uri uri = request.getUrl();
