@@ -49,16 +49,12 @@ class AboutActivity : AppCompatActivity() {
             setImage(R.drawable.native_alpha_foreground)
             addItem(Element().setTitle("Version " + BuildConfig.VERSION_NAME))
             addItem(addGitHubCustom("sickrager", "GitHub"))
-            addPlayStore("com.cylonid.nativealpha.pro", "Play Store")
             addWebsite(
                 "https://github.com/sickrager/NativeAlphaForAndroid/blob/dev/privacy_policy.md",
                 getString(
                     R.string.privacy_policy
                 )
             )
-            if(BuildConfig.FLAVOR == "extendedGithub") {
-                addItem(showLiberaPay())
-            }
             addGroup(getString(R.string.eula_title))
             addItem(showEULA())
             addGroup(getString(R.string.license))
@@ -111,33 +107,9 @@ class AboutActivity : AppCompatActivity() {
         return license
     }
 
-    fun showLiberaPay(): Element {
-        val element = Element()
-        element.setTitle(getString(R.string.support_liberapay))
-        element.setIconDrawable(R.drawable.liberapay_logo)
-        element.skipTint = true
+}
 
-        element.setOnClickListener {
-            val url = "https://liberapay.com/cylonid"
-            val i = Intent(Intent.ACTION_VIEW)
-            i.setData(Uri.parse(url))
-            startActivity(i)
-        }
-        return element
-    }
-
-    fun showPayPal(): Element {
-        val license = Element()
-
-        license.setTitle(getString(R.string.paypal))
-        license.setOnClickListener {
-            val url = "https://paypal.me/cylonid"
-            val i = Intent(Intent.ACTION_VIEW)
-            i.setData(Uri.parse(url))
-            startActivity(i)
-        }
-        return license
-    }
+}
 
     fun showOpenSourcelibs(): Element {
         val os = Element()
