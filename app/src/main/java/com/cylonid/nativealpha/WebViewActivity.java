@@ -195,6 +195,11 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
 
         setContentView(R.layout.full_webview);
 
+        // Enable passkeys (WebAuthn) through the native WebView Credential Manager
+        // integration when the installed WebView supports it (resolves #8, upstream #204)
+        enableWebAuthn(findViewById(R.id.webview));
+        enableWebAuthn(findViewById(R.id.adblockwebview));
+
         if(webapp.isKeepAwake()) {
             getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         }
@@ -464,6 +469,25 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
         InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
         if (imm != null) {
             imm.hideSoftInputFromWindow(findInPageInput.getWindowToken(), 0);
+        }
+    }
+
+    private void enableWebAuthn(WebView webView) {
+        if (webView == null) {
+            return;
+        }
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_AUTHENTICATION)) {
+            try {
+                // Browser mode: WebAuthn calls are made for the websites loaded in the
+                // WebView, which is the correct semantics for a browser shell
+                WebSettingsCompat.setWebAuthenticationSupport(
+                        webView.getSettings(),
+                        WebSettingsCompat.WEB_AUTHENTICATION_SUPPORT_FOR_BROWSER);
+            } catch (RuntimeException e) {
+                Log.e("WEBAUTHN", "Could not enable WebAuthn support", e);
+            }
+        } else {
+            Log.w("WEBAUTHN", "WebView does not support WebAuthn; passkeys are unavailable");
         }
     }
 

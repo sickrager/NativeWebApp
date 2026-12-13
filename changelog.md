@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Version 1.5.17
+* Passkeys (WebAuthn) are now enabled in the WebView through the native androidx.webkit Credential Manager integration, in browser mode so requests are made for the loaded websites (resolves #8, upstream cylonid/NativeAlphaForAndroid#204)
+* Both WebViews now explicitly participate in autofill, improving URL-based suggestions from password managers such as Bitwarden (resolves #8, upstream #121)
+* androidx.webkit updated from 1.13.0 to 1.14.0
+
 ## Version 1.5.16
 * Fixed the build failure of 1.5.15: the new find-in-page vector drawables contained only the path data instead of the complete vector XML
 

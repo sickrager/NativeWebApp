@@ -15,6 +15,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:focusable="true"
+            android:importantForAutofill="yes"
             android:forceDarkAllowed="false"
             android:focusableInTouchMode="true"
             tools:ignore="MissingConstraints" />
@@ -25,6 +26,7 @@
             android:layout_height="match_parent"
             android:visibility="gone"
             android:focusable="true"
+            android:importantForAutofill="yes"
             android:focusableInTouchMode="true"
             tools:ignore="MissingConstraints" />
 
