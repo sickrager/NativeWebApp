@@ -218,7 +218,7 @@ class DataManager private constructor() {
     fun saveSharedPreferencesToFile(uri: Uri?): Boolean {
         var result = false
         try {
-            val fos = App.getAppContext()!!.contentResolver.openOutputStream(uri) as FileOutputStream
+            val fos = App.getAppContext()!!.contentResolver.openOutputStream(uri!!) as FileOutputStream
             val b64os = Base64OutputStream(fos, Base64.DEFAULT)
             ObjectOutputStream(b64os).use { oos ->
                 appdata = App.getAppContext()!!.getSharedPreferences(SHARED_PREF_KEY, Context.MODE_PRIVATE)
@@ -239,7 +239,7 @@ class DataManager private constructor() {
     fun loadSharedPreferencesFromFile(uri: Uri?): Boolean {
         var result = false
         try {
-            val fis = App.getAppContext()!!.contentResolver.openInputStream(uri) as FileInputStream
+            val fis = App.getAppContext()!!.contentResolver.openInputStream(uri!!) as FileInputStream
             val b64is = Base64InputStream(fis, Base64.DEFAULT)
             ObjectInputStream(b64is).use { ois ->
                 val prefEdit = App.getAppContext()!!.getSharedPreferences(SHARED_PREF_KEY, Context.MODE_PRIVATE).edit()
