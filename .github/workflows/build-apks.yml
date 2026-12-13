@@ -26,9 +26,28 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+
+      # A stable debug signing key is committed once so that CI debug APKs
+      # keep the same signature and can be installed as updates (resolves #17).
+      - name: Ensure stable debug signing key
+        run: |
+          if [ ! -f app/stable-debug.keystore.b64 ]; then
+            keytool -genkeypair -keystore stable-debug.keystore \
+              -storepass android -keypass android -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10950 \
+              -dname "CN=NativeWebApp Debug, O=sickrager, C=AT"
+            base64 -w 0 stable-debug.keystore > app/stable-debug.keystore.b64
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add app/stable-debug.keystore.b64
+            git commit -m "ci: add stable debug signing key"
+            git push
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
