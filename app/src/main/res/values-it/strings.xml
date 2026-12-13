@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Native Alpha</string>
+    <string name="app_name" translatable="false">NativeWebApp</string>
     <string name="action_settings">Impostazioni</string>
     <!-- Strings used for fragments for navigation -->
     <string name="spinner_prompt">Modalità UI</string>
@@ -84,8 +84,8 @@
     <string name="dialog_permission_location_txt">Si desidera concedere a questa Web App l\'accesso alla propria posizione? È possibile revocare questa decisione in qualsiasi momento nel menu Impostazioni della Web App.</string>
     <string name="dialog_permission_drm_title">Contenuto DRM</string>
     <string name="dialog_permission_drm_txt">Si desidera consentire a questa Web App di caricare contenuti protetti da DRM?</string>
-    <string name="permission_location_rationale">Se si desidera che le Web App siano in grado di recuperare la propria posizione, è possibile concedere a Native Alpha l\'autorizzazione ad accedere alla posizione. Si può decidere di concedere l\'autorizzazione per ogni Web App individualmente.</string>
-    <string name="permission_storage_rationale">Se si desidera che le Web App Native Alpha siano in grado di scaricare i file, è necessario accettare la richiesta di autorizzazione all\'archiviazione.</string>
+    <string name="permission_location_rationale">Se si desidera che le Web App siano in grado di recuperare la propria posizione, è possibile concedere a NativeWebApp l\'autorizzazione ad accedere alla posizione. Si può decidere di concedere l\'autorizzazione per ogni Web App individualmente.</string>
+    <string name="permission_storage_rationale">Se si desidera che le Web App NativeWebApp siano in grado di scaricare i file, è necessario accettare la richiesta di autorizzazione all\'archiviazione.</string>
     <string name="file_download">Scaricamento file in corso…</string>
     <string name="custom_icon">Seleziona un\'icona personalizzata</string>
     <string name="show_progress_bar_during_page_load">Mostra barra di avanzamento durante il caricamento della pagina</string>

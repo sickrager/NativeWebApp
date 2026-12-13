@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">Native Alpha</string>
+    <string name="app_name" translatable="false">NativeWebApp</string>
     <string name="action_settings">Configuraciones</string>
     <!-- Strings used for fragments for navigation -->
     <string name="spinner_prompt">Modo de interfaz</string>
@@ -85,8 +85,8 @@
     <string name="dialog_permission_location_txt">¿Desea conceder a esta Aplicación Web acceso a su ubicación? Puedes revocar esta decisión en cualquier momento en el menú de configuración de la Aplicación Web.</string>
     <string name="dialog_permission_drm_title">Contenido DRM</string>
     <string name="dialog_permission_drm_txt">¿Quiere permitir que esta aplicación web cargue contenidos protegidos por DRM?</string>
-    <string name="permission_location_rationale">Si desea que las aplicaciones web puedan recuperar su ubicación, puede conceder a Native Alpha el permiso para acceder a la ubicación. Puedes decidir conceder el permiso para cada Aplicación Web individualmente.</string>
-    <string name="permission_storage_rationale">Si quieres que las Aplicaciones Web de Native Alpha sean capaces de descargar archivos, tienes que aceptar la solicitud de permiso de almacenamiento.</string>
+    <string name="permission_location_rationale">Si desea que las aplicaciones web puedan recuperar su ubicación, puede conceder a NativeWebApp el permiso para acceder a la ubicación. Puedes decidir conceder el permiso para cada Aplicación Web individualmente.</string>
+    <string name="permission_storage_rationale">Si quieres que las Aplicaciones Web de NativeWebApp sean capaces de descargar archivos, tienes que aceptar la solicitud de permiso de almacenamiento.</string>
     <string name="file_download">El archivo se está descargando...</string>
     <string name="file_download_failed">Descarga fallida.</string>
     <string name="custom_icon">Seleccione un icono personalizado</string>
@@ -136,7 +136,7 @@
     <string name="allow_microphone_access">Permitir el acceso al micrófono</string>
     <string name="dialog_permission_microphone_title">Acceso al micrófono</string>
     <string name="dialog_permission_microphone_txt">¿Desea conceder a esta Aplicación Web acceso a su micrófono? Puedes revocar esta decisión en cualquier momento en el menú de configuración de la Aplicación Web.</string>
-    <string name="app_name_plus" translatable="false">Native Alpha +</string>
+    <string name="app_name_plus" translatable="false">NativeWebApp +</string>
     <string name="shortcut_already_exists">Ya existe un acceso directo con este nombre. Por favor, elija otro nombre o elimine el acceso directo existente.</string>
     <string name="back">Volver</string>
     <string name="forward">Avanzar</string>
