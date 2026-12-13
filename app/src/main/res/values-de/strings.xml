@@ -179,5 +179,9 @@
     <string name="save_image">Bild speichern</string>
     <string name="safe_browsing">Safe Browsing (Schutz vor gefährlichen Websites)</string>
     <string name="ssl_error_affected_page">Betroffene Seite:</string>
+    <string name="find_in_page">Seite durchsuchen</string>
+    <string name="find_previous">Vorheriger Treffer</string>
+    <string name="find_next">Nächster Treffer</string>
+    <string name="close_search">Suche schließen</string>
     <string name="warning">Warnung</string>
 </resources>

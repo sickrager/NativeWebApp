@@ -36,6 +36,10 @@
             android:id="@+id/cmItemReload"
             android:iconTint="?attr/colorOnSurface"
             android:icon="@drawable/ic_baseline_refresh_24" />
+        <item android:title="@string/find_in_page"
+            android:id="@+id/cmItemFindInPage"
+            android:iconTint="?attr/colorOnSurface"
+            android:icon="@drawable/ic_baseline_search_24"/>
         <item android:title="@string/to_main_menu"
             android:id="@+id/cmMainMenu"
             android:iconTint="?attr/colorOnSurface"
