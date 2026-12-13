@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.7.0.3-beta
+
+* Kotlin migration stage 3: ShortcutDialogFragment converted to Kotlin with identical public APIs; no user-facing changes (progresses #32)
+
 ## Version 1.7.0.2-beta
 
 * Kotlin migration stage 2: DataManager converted to Kotlin with identical public APIs (properties surface as the same Java getters/setters); no user-facing changes (progresses #32)
