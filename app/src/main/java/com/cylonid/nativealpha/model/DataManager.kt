@@ -215,7 +215,7 @@ class DataManager private constructor() {
         ShortcutIconUtils.deleteShortcuts(shortcutsToBeRemoved, App.getAppContext()!!)
     }
 
-    fun saveSharedPreferencesToFile(uri: Uri): Boolean {
+    fun saveSharedPreferencesToFile(uri: Uri?): Boolean {
         var result = false
         try {
             val fos = App.getAppContext()!!.contentResolver.openOutputStream(uri) as FileOutputStream
@@ -236,7 +236,7 @@ class DataManager private constructor() {
     }
 
     @Suppress("UNCHECKED_CAST")
-    fun loadSharedPreferencesFromFile(uri: Uri): Boolean {
+    fun loadSharedPreferencesFromFile(uri: Uri?): Boolean {
         var result = false
         try {
             val fis = App.getAppContext()!!.contentResolver.openInputStream(uri) as FileInputStream
