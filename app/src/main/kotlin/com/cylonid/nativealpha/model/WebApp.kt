@@ -228,7 +228,7 @@ data class WebApp(var baseUrl: String, val ID: Int) {
 
     fun onSwitchSandboxChanged(mSwitch: CompoundButton?, isChecked: Boolean) {
         containerId = if (isChecked) {
-            SandboxManager.getInstance().calculateNextFreeContainerId()
+            SandboxManager.getInstance()!!.calculateNextFreeContainerId()
         } else {
             Const.NO_CONTAINER
         }
