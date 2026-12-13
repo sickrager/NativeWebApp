@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Version 1.5.5
+* Updated in-app news pages (de/en) to reflect the NativeWebApp fork, new application ID, 16 KB page-size support and robust adblock initialization
+
 ## Version 1.5.4
 * Robust adblock engine initialization: a failing or missing adblock engine no longer crashes the app at launch or when opening web apps; the app falls back to the plain WebView (resolves #2, upstream cylonid/NativeAlphaForAndroid#180)
 
