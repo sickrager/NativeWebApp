@@ -28,6 +28,7 @@ Further highlights:
 * kiosk mode and time-span force dark mode
 * find-in-page with match navigation, save image via the context menu
 * Safe Browsing enabled by default with a per-web-app switch, and a clear SSL error dialog
+* explicit network security configuration: mixed content is blocked by default and only permitted for web apps with explicit HTTP consent
 * passkeys (WebAuthn) and improved password manager integration
 
 ## Versions
