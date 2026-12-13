@@ -41,16 +41,17 @@ class AboutActivity : AppCompatActivity() {
         val page = AboutPage(this).apply {
             setDescription(
                 """
-                Native Alpha for Android
-                by cylonid © ${Year.now().value}
+                NativeWebApp
+                by sickrager ©
+                based on Native Alpha by cylonid ${Year.now().value}
                 """.trimIndent()
             )
             setImage(R.drawable.native_alpha_foreground)
             addItem(Element().setTitle("Version " + BuildConfig.VERSION_NAME))
-            addItem(addGitHubCustom("cylonid", "GitHub"))
+            addItem(addGitHubCustom("sickrager", "GitHub"))
             addPlayStore("com.cylonid.nativealpha.pro", "Play Store")
             addWebsite(
-                "https://github.com/cylonid/NativeAlphaForAndroid/blob/dev/privacy_policy.md",
+                "https://github.com/sickrager/NativeAlphaForAndroid/blob/dev/privacy_policy.md",
                 getString(
                     R.string.privacy_policy
                 )
