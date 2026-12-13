@@ -1098,16 +1098,19 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
                 return true
             }
             if (url.startsWith("mailto:")) {
-                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
+                val intent = Intent(Intent.ACTION_SENDTO, Uri.parse(url))
                 startActivity(intent)
                 return true
             }
 
             if (webapp.isOpenUrlExternal) {
-                val base_url = webapp.baseUrl
-                val uri = Uri.parse(base_url)
-                val host = uri.host
-                if (!url.contains(host!!)) {
+                // Exact host comparison (equal or subdomain) instead of a substring check,
+                // so e.g. "https://example.com.attacker.tld/" opens externally (audit finding #113/4).
+                val baseHost = Uri.parse(webapp.baseUrl).host
+                val targetHost = Uri.parse(url).host
+                val staysInternal = baseHost != null && targetHost != null &&
+                    (targetHost == baseHost || targetHost.endsWith("." + baseHost))
+                if (!staysInternal) {
                     view.context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
                     return true
                 }

@@ -32,6 +32,7 @@ Further highlights:
 * explicit network security configuration: mixed content is blocked by default and only permitted for web apps with explicit HTTP consent
 * WebView file access disabled unless the web app is a file:// target; bundled error pages served via the androidx WebViewAssetLoader
 * the web app list (URLs and per-web-app settings) is excluded from ADB and cloud backups via explicit backup rules
+* external URL opening uses an exact host comparison (equal or subdomain); mailto links open via ACTION_SENDTO; download file names are decoded and sanitised
 * passkeys (WebAuthn) and improved password manager integration
 
 ## Versions

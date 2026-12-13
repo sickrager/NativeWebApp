@@ -36,9 +36,18 @@ object Utility {
                 Pattern.CASE_INSENSITIVE
             )
             val m = pattern.matcher(content_disposition)
-            file_name = if (m.matches()) m.group(2) else null
+            // The ext-value is RFC 5987 encoded; decode it before using it as a file name
+            // and reject anything that could escape the download directory (audit finding #113/6).
+            file_name = if (m.matches()) {
+                try {
+                    java.net.URLDecoder.decode(m.group(2) ?: "", "UTF-8")
+                } catch (ex: Exception) {
+                    null
+                }
+            } else null
         }
-        if (file_name == null) {
+        if (file_name == null || file_name.isEmpty() ||
+            file_name.contains("..") || file_name.contains("/") || file_name.contains("\\")) {
             file_name = URLUtil.guessFileName(url, content_disposition, mime_type)
         }
 
