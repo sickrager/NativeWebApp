@@ -107,10 +107,6 @@ class AboutActivity : AppCompatActivity() {
         return license
     }
 
-}
-
-}
-
     fun showOpenSourcelibs(): Element {
         val os = Element()
         os.setTitle(getString(R.string.open_source_libs))
