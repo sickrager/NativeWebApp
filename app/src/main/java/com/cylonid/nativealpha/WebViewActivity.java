@@ -17,7 +17,9 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
+import android.text.Editable;
 import android.text.SpannableString;
+import android.text.TextWatcher;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
 import android.util.Log;
@@ -28,6 +30,8 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.webkit.CookieManager;
 import android.webkit.GeolocationPermissions;
 import android.webkit.HttpAuthHandler;
@@ -39,7 +43,11 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.PopupMenu;
 import android.widget.ProgressBar;
 
@@ -195,6 +203,7 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
 
         wv = findViewById(R.id.webview);
         progressBar = findViewById(R.id.progressBar);
+        setupFindInPage();
 
         List<AdblockConfig> adblockConfigs = DataManager.getInstance().getSettings().getGlobalWebApp().getAdBlockSettings();
         if (webapp.isUseAdblock() && !adblockConfigs.isEmpty() && adFilter != null) {
@@ -391,6 +400,73 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
     }
 
     @SuppressLint("NonConstantResourceId")
+    // Find in page (resolves #7, upstream cylonid/NativeAlphaForAndroid#155)
+    private void setupFindInPage() {
+        EditText findInPageInput = findViewById(R.id.findInPageInput);
+        TextView findInPageStatus = findViewById(R.id.findInPageStatus);
+        ImageButton findInPagePrev = findViewById(R.id.findInPagePrev);
+        ImageButton findInPageNext = findViewById(R.id.findInPageNext);
+        ImageButton findInPageClose = findViewById(R.id.findInPageClose);
+
+        findInPageInput.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                if (s.length() > 0) {
+                    wv.findAllAsync(s.toString());
+                } else {
+                    wv.clearMatches();
+                    findInPageStatus.setText("");
+                }
+            }
+        });
+        findInPageInput.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                wv.findNext(true);
+                return true;
+            }
+            return false;
+        });
+        wv.setFindListener((activeMatchOrdinal, numberOfMatches, isDoneCounting) -> {
+            if (isDoneCounting) {
+                findInPageStatus.setText(numberOfMatches == 0
+                        ? "0/0"
+                        : (activeMatchOrdinal + 1) + "/" + numberOfMatches);
+            }
+        });
+        findInPagePrev.setOnClickListener(v -> wv.findNext(false));
+        findInPageNext.setOnClickListener(v -> wv.findNext(true));
+        findInPageClose.setOnClickListener(v -> hideFindInPage());
+    }
+
+    private void showFindInPage() {
+        EditText findInPageInput = findViewById(R.id.findInPageInput);
+        findViewById(R.id.findInPageBar).setVisibility(View.VISIBLE);
+        findInPageInput.requestFocus();
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) {
+            imm.showSoftInput(findInPageInput, InputMethodManager.SHOW_IMPLICIT);
+        }
+    }
+
+    private void hideFindInPage() {
+        EditText findInPageInput = findViewById(R.id.findInPageInput);
+        findViewById(R.id.findInPageBar).setVisibility(View.GONE);
+        wv.clearMatches();
+        findInPageInput.setText("");
+        InputMethodManager imm = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        if (imm != null) {
+            imm.hideSoftInputFromWindow(findInPageInput.getWindowToken(), 0);
+        }
+    }
+
     private void startDownload(String dl_url, String userAgent, String contentDisposition, String mimeType) {
         // Extracted from the DownloadListener so that the context menu can reuse it (resolves #19)
         if ("application/pdf".equals(mimeType)) {
@@ -524,6 +600,9 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
                     if (imageUrl != null) {
                         startDownload(imageUrl, wv.getSettings().getUserAgentString(), null, null);
                     }
+                    return true;
+                case R.id.cmItemFindInPage:
+                    showFindInPage();
                     return true;
                 case R.id.cmFallbackContextmenuTemp:
                     fallbackToDefaultLongClickBehaviour = true;

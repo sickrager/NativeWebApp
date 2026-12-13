@@ -180,5 +180,9 @@
     <string name="save_image">Salva immagine</string>
     <string name="safe_browsing">Navigazione sicura</string>
     <string name="ssl_error_affected_page">Pagina interessata:</string>
+    <string name="find_in_page">Cerca nella pagina</string>
+    <string name="find_previous">Corrispondenza precedente</string>
+    <string name="find_next">Corrispondenza successiva</string>
+    <string name="close_search">Chiudi ricerca</string>
     <string name="warning">Avviso</string>
 </resources>
