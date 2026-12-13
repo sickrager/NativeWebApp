@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Version 1.5.9
+* Fixed crashes when saving images and downloads: aborting the download when the URL cannot be parsed instead of crashing on a null request, plus a null-safe MIME type check (resolves #3, upstream cylonid/NativeAlphaForAndroid#109)
+* Fixed crashes when long-pressing: the context menu now resolves menu items by ID with null checks instead of fixed index positions, and guards against a missing anchor view (resolves #3, upstream cylonid/NativeAlphaForAndroid#115)
+* Fixed crashes on the settings save screen: null-safe handling of app tasks and running app processes when closing web apps and killing sandbox processes (resolves #3, upstream cylonid/NativeAlphaForAndroid#105)
+
 ## Version 1.5.8
 * Fixed a compilation error in the biometric switch refactoring of 1.5.7 (self-referencing listener variable)
 
