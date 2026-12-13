@@ -48,9 +48,11 @@ class DataManager private constructor() {
             generalInfo.edit().putInt(LAST_SHOWN_UPDATE, newValue).apply()
         }
 
-    var settings: GlobalSettings = GlobalSettings()
+    private var _settings = GlobalSettings()
+    var settings: GlobalSettings
+        get() = _settings
         set(value) {
-            field = value
+            _settings = value
             saveGlobalSettings()
         }
 
@@ -119,7 +121,7 @@ class DataManager private constructor() {
             val json = appdata!!.getString(shared_pref_globalsettings, "")
             val oldDataFormat = DataVersionConverter.getDataFormat(json!!)
             val currentDataFormattedJson = checkDataFormat(oldDataFormat, json)
-            settings = gson.fromJson(currentDataFormattedJson, GlobalSettings::class.java)
+            _settings = gson.fromJson(currentDataFormattedJson, GlobalSettings::class.java)
             assertGlobalWebappData()
             if (oldDataFormat != DataVersionConverter.getDataFormat(currentDataFormattedJson)) saveGlobalSettings()
         }
