@@ -133,7 +133,7 @@ tasks.matching { it.name.startsWith('assemble') }.configureEach { finalizedBy cl
 androidComponents {
     onVariants(selector().all()) { variant ->
         variant.outputs.each { output ->
-            def versionName = variant.versionName.get()
+            def versionName = output.versionName.get()
             def newName = output.outputFileName
             newName = newName.replace("app-", "NativeWebApp-")
             newName = newName.replace("-release", "-release-v${versionName}")
