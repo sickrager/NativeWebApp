@@ -107,7 +107,7 @@ class DataManager private constructor() {
         }
 
         maxAssignedID = appdata!!.getInt(shared_pref_max_id, maxAssignedID)
-        SandboxManager.getInstance()?.setNextContainer(appdata!!.getInt(shared_pref_next_container, 0))
+        SandboxManager.getInstance()?.let { it.nextContainer = appdata!!.getInt(shared_pref_next_container, 0) }
 
         if (appdata!!.getBoolean(shared_pref_global_settings_json, false)) {
             loadGlobalSettingsLegacy()
