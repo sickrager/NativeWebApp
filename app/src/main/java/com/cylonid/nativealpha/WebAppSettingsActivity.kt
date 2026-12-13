@@ -1,5 +1,7 @@
 package com.cylonid.nativealpha
 
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.TimePickerDialog
@@ -57,6 +59,7 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
         setupDarkModeElements()
         setupPlusSettings()
         setupDesktopUserAgentHint()
+        setupUserAgentPresets()
         setupShortcutButton()
         setupSwitchListeners(webapp!!)
         setupBiometricSwitch(modifiedWebapp)
@@ -151,6 +154,35 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
         val txt = binding.txthintUserAgent
         txt.text = Html.fromHtml(getString(R.string.hint_user_agent), Html.FROM_HTML_MODE_LEGACY)
         txt.movementMethod = LinkMovementMethod.getInstance()
+    }
+
+    /**
+     * Offers a selection of current browser user agent strings (sourced from
+     * whatismybrowser.com) for the custom user agent field. Selecting an entry
+     * writes it into the text field; the two-way data binding then applies it
+     * to the web app. The initial selection event fired while attaching the
+     * listener is ignored so the stored user agent is not overwritten.
+     */
+    private fun setupUserAgentPresets() {
+        val labels = resources.getStringArray(R.array.user_agent_preset_labels)
+        val values = resources.getStringArray(R.array.user_agent_preset_values)
+        val spinner = binding.spinnerUserAgentPresets
+        spinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, labels).also {
+            it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        }
+        var selectionFromUser = false
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                if (!selectionFromUser) return
+                binding.textUserAgent.setText(values[position])
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+        spinner.setOnTouchListener { _, _ ->
+            selectionFromUser = true
+            false
+        }
     }
 
     private fun setupShortcutButton() {
