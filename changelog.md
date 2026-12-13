@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Version 1.5.6
+* Adblock diagnostics in the web view context menu now show the last filter list update time instead of the misleading "has downloaded" flag
+
 ## Version 1.5.5
 * Updated in-app news pages (de/en) to reflect the NativeWebApp fork, new application ID, 16 KB page-size support and robust adblock initialization
 

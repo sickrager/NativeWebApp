@@ -503,7 +503,9 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
                     if (providersFilter != null && providersFilter.getViewModel().getFilters().getValue() != null) {
                     for(Map.Entry<String, Filter> entry :  providersFilter.getViewModel().getFilters().getValue().entrySet()) {
                         Filter filter = entry.getValue();
-                        message.append(filter.getUrl()).append(" has downloaded: ").append(filter.hasDownloaded()).append("\n\n");
+                        message.append(filter.getUrl())
+                                .append(" - Letzte Aktualisierung: ").append(filter.getUpdateTime() > 0 ? DateUtils.getDayHourMinuteSecondsFormat().format(new java.util.Date(filter.getUpdateTime())) : "-")
+                                .append("\n\n");
                 }
                     }
                     NotificationUtils.showToast(this, message.toString());
