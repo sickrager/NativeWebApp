@@ -45,13 +45,13 @@ jobs:
       # Build only the requested variant. The project's build script moves
       # AndroidManifest.xml aside during the build, so only one variant may
       # be built per Gradle invocation.
-      - name: Build ${{ inputs.flavor }} (${{ inputs.buildType }})
-        run: ./gradlew assemble${{ inputs.flavor }}${{ inputs.buildType == 'release' && 'Release' || 'Debug' }} --stacktrace
+      - name: Build ${{ inputs.flavor || 'extendedGithub' }} (${{ inputs.buildType || 'debug' }})
+        run: ./gradlew assemble${{ inputs.flavor || 'extendedGithub' }}${{ inputs.buildType == 'release' && 'Release' || 'Debug' }} --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v5
         with:
-          name: apk-${{ inputs.flavor }}-${{ inputs.buildType }}
-          path: app/build/outputs/apk/**/${{ inputs.buildType }}/*.apk
+          name: apk-${{ inputs.flavor || 'extendedGithub' }}-${{ inputs.buildType || 'debug' }}
+          path: app/build/outputs/apk/**/${{ inputs.buildType || 'debug' }}/*.apk
           retention-days: 7
           if-no-files-found: error
