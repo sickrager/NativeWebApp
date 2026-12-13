@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Version 1.6.1
+
+* New app icon: abstract geometric mark in violet tones on a light violet background (adaptive launcher icon, shortcut icon and launch screen logo)
+* App accent color changed from red to violet (#8E24AA): the complete Material 3 palette (light and dark theme, medium and high contrast variants), the status bar color and the shortcut backgrounds were recolored; error, swipe-action and neutral greys are unchanged (resolves #29)
+
 ## Version 1.6.0
 First stable release of NativeWebApp, summarizing all changes since Native Alpha v1.5.2:
 
