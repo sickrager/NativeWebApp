@@ -55,13 +55,16 @@ jobs:
             git push
           fi
 
-# The hosted runner image does not always ship newer platform packages;
-      # install android-37 on demand so compileSdk 37 builds work (resolves this issue).
-      - name: Ensure Android platform 37 is installed
+      # Since API 37 Google publishes platform packages with a minor version
+      # (installed as platforms/android-37.0) while AGP 8.9 looks for
+      # platforms/android-37. Install the real package and add a
+      # compatibility symlink (see actions/runner-images#13859).
+      - name: Ensure Android platform 37 is available to AGP
         run: |
-          if [ ! -d "$ANDROID_HOME/platforms/android-37" ]; then
+          if [ ! -e "$ANDROID_HOME/platforms/android-37" ]; then
             yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" > /dev/null
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" > /dev/null
+            ln -s "$ANDROID_HOME/platforms/android-37.0" "$ANDROID_HOME/platforms/android-37"
           fi
 
 
