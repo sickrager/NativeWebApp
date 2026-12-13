@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Version 1.5.6
+* Adblock diagnostics in the web view context menu now show the last filter list update time instead of the misleading "has downloaded" flag
+
 ## Version 1.5.4
 * Robust adblock engine initialization: a failing or missing adblock engine no longer crashes the app at launch or when opening web apps; the app falls back to the plain WebView (resolves #2, upstream cylonid/NativeAlphaForAndroid#180)
 
