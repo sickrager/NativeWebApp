@@ -30,6 +30,7 @@ Further highlights:
 * Safe Browsing enabled by default with a per-web-app switch, and a clear SSL error dialog
 * explicit network security configuration: mixed content is blocked by default and only permitted for web apps with explicit HTTP consent
 * WebView file access disabled unless the web app is a file:// target; bundled error pages served via the androidx WebViewAssetLoader
+* the web app list (URLs and per-web-app settings) is excluded from ADB and cloud backups via explicit backup rules
 * passkeys (WebAuthn) and improved password manager integration
 
 ## Versions

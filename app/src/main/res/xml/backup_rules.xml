@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Full backup is kept enabled so settings survive device migration, but the
+  web app list (SharedPreferences WEBSITEDATA: URLs and per-web-app settings)
+  is excluded from ADB and cloud backups, since a backup extract would reveal
+  the user's web app list on any machine with access to the backup (audit
+  finding #113/3).
+-->
+<full-backup-content>
+    <exclude domain="sharedpref" path="WEBSITEDATA.xml" />
+</full-backup-content>
