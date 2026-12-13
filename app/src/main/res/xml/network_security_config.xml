@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext (HTTP) is intentionally permitted: NativeWebApp loads user-defined
+  websites, and HTTP targets are only reachable after an explicit per-web-app
+  consent dialog (see WebViewActivity.loadURL). Secondary channels (favicon
+  fallback via icons.duckduckgo.com, direct /favicon.ico download) use HTTPS.
+  This file makes the cleartext decision explicit and centrally auditable
+  instead of the opaque android:usesCleartextTraffic flag (audit finding #113/1).
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

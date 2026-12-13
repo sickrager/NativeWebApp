@@ -42,6 +42,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.WebSettings
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageButton
@@ -237,6 +238,12 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         wv!!.settings.setDatabaseEnabled(true)
         wv!!.settings.setAllowFileAccess(true)
         wv!!.settings.setBlockNetworkLoads(false)
+        // Mixed content is blocked by default; it is only relaxed for web apps whose
+        // user explicitly consented to HTTP (isAllowHttp), hardening HTTPS targets
+        // against passive network attackers (audit finding #113/1).
+        wv!!.settings.mixedContentMode =
+            if (webapp.isAllowHttp) WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
+            else WebSettings.MIXED_CONTENT_NEVER_ALLOW
         this.setDarkModeIfNeeded()
 
         wv!!.settings.setJavaScriptEnabled(webapp.isAllowJs)
