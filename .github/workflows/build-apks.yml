@@ -55,6 +55,16 @@ jobs:
             git push
           fi
 
+# The hosted runner image does not always ship newer platform packages;
+      # install android-37 on demand so compileSdk 37 builds work (resolves this issue).
+      - name: Ensure Android platform 37 is installed
+        run: |
+          if [ ! -d "$ANDROID_HOME/platforms/android-37" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" > /dev/null
+          fi
+
+
       - name: Set up JDK 17
         uses: actions/setup-java@v5
         with:
