@@ -1,48 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- App-drawer-style tile: favicon centered, title below, small drag handle top end. -->
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/webAppListItem"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/line_height"
+    android:layout_height="112dp"
     android:background="?attr/colorSurface"
     android:foreground="?android:attr/selectableItemBackground"
     android:clickable="true"
     android:focusable="true"
-    android:orientation="horizontal">
+    android:orientation="vertical"
+    android:padding="8dp">
 
     <ImageView
         android:background="?attr/colorSurface"
         android:id="@+id/dragAnchor"
-        android:layout_weight="0.5"
-        android:layout_width="wrap_content"
-        android:layout_height="match_parent"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_gravity="end"
         android:src="@drawable/baseline_drag_indicator_24"
-        android:scaleType="center"
+        android:scaleType="centerInside"
+        android:contentDescription="@null"
         app:tint="?attr/colorOnSurface" />
 
     <ImageView
         android:background="?attr/colorSurface"
         android:id="@+id/webAppIcon"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_gravity="center_vertical"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="8dp"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
         android:scaleType="centerInside"
         android:contentDescription="@null" />
 
     <TextView
         android:background="?attr/colorSurface"
         android:id="@+id/btnWebAppTitle"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_weight="4"
-        android:maxLines="1"
-        android:gravity="center_vertical"
-        android:layout_marginEnd="16dp"
-        android:textAllCaps="true"
-        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-        android:ellipsize="end" />
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:maxLines="2"
+        android:gravity="center"
+        android:textAllCaps="false"
+        android:ellipsize="end"
+        android:textAppearance="?attr/textAppearanceBodyMedium" />
 
 </LinearLayout>

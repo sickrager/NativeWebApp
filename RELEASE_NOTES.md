@@ -1,4 +1,4 @@
-# NativeWebApp v1.7.10
+# NativeWebApp v1.7.11
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
@@ -16,6 +16,7 @@ NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL
 - Security: Safe Browsing enabled by default with a per-web-app switch; SSL error dialog names the affected page
 - Security hardening: centralised network security config; mixed content blocked by default unless HTTP was explicitly consented per web app
 - Security hardening: WebView file access disabled unless the web app is a file:// target; error pages served via WebViewAssetLoader
+- New: app-drawer-style web app list (responsive grid, several tiles per row)
 - Security hardening: web app list excluded from ADB and cloud backups via explicit backup rules
 - Passkeys (WebAuthn) via the native androidx.webkit Credential Manager integration; explicit WebView autofill for password managers
 - Dependency updates: jsoup 1.24.1, androidx.webkit 1.14.0
