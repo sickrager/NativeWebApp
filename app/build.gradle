@@ -112,21 +112,25 @@ configurations.all {
 
 
 }
-androidComponents {
-    onAllVariants { variant ->
-        variant.assemble.configure {
-            doLast {
-                delete fileTree('src/main/java/com/cylonid/nativealpha') {
-                    include '**/__WebViewActivity_*.java'
-                }
-                delete fileTree('src/main') {
-                    include '**/AndroidManifest.xml'
-                }
-                ant.move(file: 'src/main/AndroidManifest_original.xml', tofile: 'src/main/AndroidManifest.xml')
-            }
+def cleanupGeneratedWebView = tasks.register('cleanupGeneratedWebView') {
+    doLast {
+        delete fileTree('src/main/java/com/cylonid/nativealpha') {
+            include '**/__WebViewActivity_*.java'
+        }
+        def generatedManifest = file('src/main/AndroidManifest.xml')
+        def originalManifest = file('src/main/AndroidManifest_original.xml')
+        if (generatedManifest.exists()) {
+            generatedManifest.delete()
+        }
+        if (originalManifest.exists()) {
+            ant.move(file: 'src/main/AndroidManifest_original.xml', tofile: 'src/main/AndroidManifest.xml')
         }
     }
-    onAllVariants { variant ->
+}
+tasks.matching { it.name.startsWith('assemble') }.configureEach { finalizedBy cleanupGeneratedWebView }
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
         variant.outputs.each { output ->
             def versionName = variant.versionName.get()
             def newName = output.outputFileName
