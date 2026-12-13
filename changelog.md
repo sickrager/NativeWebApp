@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Version 1.5.11
+* Fixed sandbox crashes and restart loops: web apps with sandbox enabled but without a valid container id (e.g. inherited from the global web app template) now run without sandbox instead of restarting endlessly or crashing (resolves #18)
+* Hardened SandboxManager: container and sandbox ids are validated before array access, and a missing web app during unregistration no longer crashes
+* The global web app template can no longer advertise sandbox usage to inheriting web apps
+
 ## Version 1.5.10
 * Fixed a regression from 1.5.9 where the context menu was never shown again after its first use (the popup menu reference was never reset)
 * Added a "Save image" entry to the context menu when the long press hit an image; the download logic was extracted from the DownloadListener and is reused for image saving (resolves #19)
