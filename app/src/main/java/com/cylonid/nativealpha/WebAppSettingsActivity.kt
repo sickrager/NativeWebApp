@@ -155,7 +155,7 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
 
     private fun setupShortcutButton() {
         binding.btnRecreateShortcut.setOnClickListener {
-            val frag = ShortcutDialogFragment.newInstance(webapp)
+            val frag = ShortcutDialogFragment.newInstance(webapp!!)
             frag.show(supportFragmentManager, "SCFetcher-" + webapp!!.ID)
         }
     }

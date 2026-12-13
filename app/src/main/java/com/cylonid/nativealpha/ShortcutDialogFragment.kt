@@ -172,25 +172,25 @@ class ShortcutDialogFragment : DialogFragment() {
 
         try {
             // Connect to the website
-            var doc = Jsoup.connect(baseUrl).ignoreHttpErrors(true).userAgent(Const.DESKTOP_USER_AGENT).followRedirects(true).get()
+            var doc = Jsoup.connect(baseUrl!!).ignoreHttpErrors(true).userAgent(Const.DESKTOP_USER_AGENT).followRedirects(true).get()
 
             // Step 1: Check for META Redirect
             val metaTags = doc.select("meta[http-equiv=refresh]")
             if (metaTags.isNotEmpty()) {
-                val metaTag = metaTags.first()
+                val metaTag = metaTags.first()!!
                 val content = metaTag.attr("content")
                 val pattern = Pattern.compile(".*URL='?(.*)$", Pattern.CASE_INSENSITIVE)
                 val m = pattern.matcher(content)
                 val redirectUrl = if (m.matches()) m.group(1) else null
                 if (redirectUrl != null) {
                     baseUrl = redirectUrl
-                    doc = Jsoup.connect(baseUrl).followRedirects(true).get()
+                    doc = Jsoup.connect(baseUrl!!).followRedirects(true).get()
                 }
             }
             // Step 2: Check PWA manifest
             val manifest = doc.select("link[rel=manifest]")
             if (manifest.isNotEmpty()) {
-                val mf = manifest.first()
+                val mf = manifest.first()!!
                 val data = Jsoup.connect(mf.absUrl("href")).ignoreContentType(true).execute().body()
                 val json = JSONObject(data)
 
@@ -225,7 +225,7 @@ class ShortcutDialogFragment : DialogFragment() {
 
                 val htmlTitle = doc.select("title")
                 if (htmlTitle.isNotEmpty())
-                    result[IconFetchResult.TITLE.index] = htmlTitle.first().text()
+                    result[IconFetchResult.TITLE.index] = htmlTitle.first()?.text()
 
                 val icons = doc.select("link[rel=icon]")
                 icons.addAll(doc.select("link[rel=shortcut icon]"))
@@ -302,7 +302,7 @@ class ShortcutDialogFragment : DialogFragment() {
                 .setIcon(icon)
                 .setShortLabel(finalTitle)
                 .setLongLabel(finalTitle)
-                .setIntent(intent)
+                .setIntent(intent!!)
                 .build()
             val newScId = pinShortcutInfo.id
             val scManager = App.getAppContext()!!.getSystemService(ShortcutManager::class.java)
