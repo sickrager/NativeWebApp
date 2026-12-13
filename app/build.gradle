@@ -65,9 +65,6 @@ android {
         viewBinding = true
         buildConfig = true
     }
-    kotlinOptions {
-        jvmTarget = '17'
-    }
     signingConfigs {
         stableDebug {
             // Fixed debug signing key committed as base64 (generated once by CI) so that
