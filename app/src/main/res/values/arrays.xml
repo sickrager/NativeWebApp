@@ -1,21 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Preset user agent strings, sourced from whatismybrowser.com
-         (latest user agent guides, retrieved 2026-12-13). Labels are
+         (latest user agent guides, retrieved 2026-12-13). Labels carry the
+         browser version from the respective user agent string and are
          language neutral, so a single values file is sufficient. -->
     <string-array name="user_agent_preset_labels">
-        <item>Chrome (Windows)</item>
-        <item>Chrome (macOS)</item>
-        <item>Chrome (Linux)</item>
-        <item>Chrome (Android)</item>
-        <item>Edge (Windows)</item>
-        <item>Firefox (Windows)</item>
-        <item>Firefox (macOS)</item>
-        <item>Firefox (Linux)</item>
-        <item>Firefox (Android)</item>
-        <item>Safari (macOS)</item>
-        <item>Safari (iPhone)</item>
-        <item>Safari (iPad)</item>
+        <item>Chrome 158 (Windows)</item>
+        <item>Chrome 158 (macOS)</item>
+        <item>Chrome 158 (Linux)</item>
+        <item>Chrome 159 (Android)</item>
+        <item>Edge 159 (Windows)</item>
+        <item>Firefox 162 (Windows)</item>
+        <item>Firefox 162 (macOS)</item>
+        <item>Firefox 162 (Linux)</item>
+        <item>Firefox 162 (Android)</item>
+        <item>Safari 27 (macOS)</item>
+        <item>Safari 27 (iPhone)</item>
+        <item>Safari 27 (iPad)</item>
+        <item>Vivaldi 8.1 (Windows)</item>
     </string-array>
     <string-array name="user_agent_preset_values">
         <item>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36</item>
@@ -30,5 +32,6 @@
         <item>Mozilla/5.0 (Macintosh; Intel Mac OS X 15_8_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15</item>
         <item>Mozilla/5.0 (iPhone; CPU iPhone OS 18_7_12 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1</item>
         <item>Mozilla/5.0 (iPad; CPU OS 18_7_12 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1</item>
+        <item>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Vivaldi/8.1.4087.61</item>
     </string-array>
 </resources>
