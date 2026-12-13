@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## Version 1.5.8
+* Fixed a compilation error in the biometric switch refactoring of 1.5.7 (self-referencing listener variable)
+
 ## Version 1.5.7
 * Reimplemented the biometric access restriction toggle in the activity layer: the switch no longer races between data-binding listener and BiometricPrompt callback, fixing the crash when toggling it (resolves #1, upstream cylonid/NativeAlphaForAndroid#230)
 
