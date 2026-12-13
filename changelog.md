@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.7.3
+
+* The favicon of a web app in the list can be re-downloaded via a long press on its title (resolves #98)
+
 ## Version 1.7.2
 
 * New web apps are now created with the sandbox enabled by default; existing web apps remain unchanged (resolves #97)

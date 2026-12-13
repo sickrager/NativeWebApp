@@ -190,4 +190,6 @@
     <string name="close_search">Close search</string>
     <string name="warning">Warning</string>
 
+
+    <string name="favicon_refresh_started">Refreshing favicon…</string>
 </resources>
