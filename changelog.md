@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## Version 1.6.3
+
+* The app now requires Android 17 (API level 37): minSdk raised from 28, compile and target SDK raised to 37; Android Gradle Plugin updated to 8.9.0 and Gradle to 8.11.1
+* Removed obsolete version branches: pre-Android-10 storage-permission flow for downloads (the DownloadManager needs no storage permission), pre-R system bar code, pre-Q checks in the dark-mode helper and the popup menu; removed the now unused WRITE/READ_EXTERNAL_STORAGE permissions (resolves #30)
+
 ## Version 1.6.2
 
 * Web app list: every entry now shows the website favicon, fetched directly from the site (jsoup, /favicon.ico fallback) and cached on disk; a colored letter avatar is displayed as fallback (resolves #40)

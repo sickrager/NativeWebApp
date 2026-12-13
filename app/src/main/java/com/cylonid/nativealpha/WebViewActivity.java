@@ -111,7 +111,6 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
     private boolean currently_reloading = true;
     private GeolocationPermissions.Callback mGeoPermissionRequestCallback = null;
     private String mGeoPermissionRequestOrigin = null;
-    private DownloadManager.Request dl_request = null;
     private Map<String, String> CUSTOM_HEADERS;
     protected ValueCallback<Uri[]> filePathCallback;
 
@@ -368,39 +367,38 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
                 DateUtils.isInInterval(DateUtils.convertStringToCalendar(webapp.getTimespanDarkModeBegin()), Calendar.getInstance(), DateUtils.convertStringToCalendar(webapp.getTimespanDarkModeEnd()))
                 || (!webapp.isUseTimespanDarkMode() && webapp.isForceDarkMode());
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            boolean isForceDarkSupported = WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK);
-            boolean isForceDarkStrategySupported = WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK_STRATEGY);
-            boolean isAlgorithmicDarkeningSupported = WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING);
+        boolean isForceDarkSupported = WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK);
+        boolean isForceDarkStrategySupported = WebViewFeature.isFeatureSupported(WebViewFeature.FORCE_DARK_STRATEGY);
+        boolean isAlgorithmicDarkeningSupported = WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING);
 
-            if (needsForcedDarkMode) {
-                wv.setBackgroundColor(Color.BLACK);
-                wv.setForceDarkAllowed(true);
-                getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_YES);
-                if (isForceDarkSupported) {
-                    WebSettingsCompat.setForceDark(wv.getSettings(), WebSettingsCompat.FORCE_DARK_ON);
-                }
-                if (isForceDarkStrategySupported) {
-                    WebSettingsCompat.setForceDarkStrategy(wv.getSettings(), WebSettingsCompat.DARK_STRATEGY_PREFER_WEB_THEME_OVER_USER_AGENT_DARKENING);
-                }
-                if (isAlgorithmicDarkeningSupported) {
-                    WebSettingsCompat.setAlgorithmicDarkeningAllowed(wv.getSettings(), true);
-                }
-            } else {
-                getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
-                wv.setBackgroundColor(Color.WHITE);
+        if (needsForcedDarkMode) {
+            wv.setBackgroundColor(Color.BLACK);
+            wv.setForceDarkAllowed(true);
+            getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            if (isForceDarkSupported) {
+                WebSettingsCompat.setForceDark(wv.getSettings(), WebSettingsCompat.FORCE_DARK_ON);
+            }
+            if (isForceDarkStrategySupported) {
+                WebSettingsCompat.setForceDarkStrategy(wv.getSettings(), WebSettingsCompat.DARK_STRATEGY_PREFER_WEB_THEME_OVER_USER_AGENT_DARKENING);
+            }
+            if (isAlgorithmicDarkeningSupported) {
+                WebSettingsCompat.setAlgorithmicDarkeningAllowed(wv.getSettings(), true);
+            }
+        } else {
+            getDelegate().setLocalNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM);
+            wv.setBackgroundColor(Color.WHITE);
 
-                if (isForceDarkSupported) {
-                    WebSettingsCompat.setForceDark(wv.getSettings(), WebSettingsCompat.FORCE_DARK_OFF);
-                }
-                if (isForceDarkStrategySupported) {
-                    WebSettingsCompat.setForceDarkStrategy(wv.getSettings(), WebSettingsCompat.DARK_STRATEGY_WEB_THEME_DARKENING_ONLY);
-                }
-                if (isAlgorithmicDarkeningSupported) {
-                    WebSettingsCompat.setAlgorithmicDarkeningAllowed(wv.getSettings(), false);
-                }
+            if (isForceDarkSupported) {
+                WebSettingsCompat.setForceDark(wv.getSettings(), WebSettingsCompat.FORCE_DARK_OFF);
+            }
+            if (isForceDarkStrategySupported) {
+                WebSettingsCompat.setForceDarkStrategy(wv.getSettings(), WebSettingsCompat.DARK_STRATEGY_WEB_THEME_DARKENING_ONLY);
+            }
+            if (isAlgorithmicDarkeningSupported) {
+                WebSettingsCompat.setAlgorithmicDarkeningAllowed(wv.getSettings(), false);
             }
         }
+
 
     }
 
@@ -529,24 +527,10 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
                 request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
                 request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, file_name);
                 DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
-                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                    String[] perms = {Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE};
-                    if (!EasyPermissions.hasPermissions(this, perms)) {
-                        dl_request = request;
-                        EasyPermissions.requestPermissions(this, getString(R.string.permission_storage_rationale), Const.PERMISSION_RC_STORAGE, perms);
-                    } else {
-                        if (dm != null) {
-                            dm.enqueue(request);
-                            NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
-                        }
-                    }
-                }
-                // No storage permission needed for Android 10+
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    if (dm != null) {
-                        dm.enqueue(request);
-                        NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
-                    }
+                // No storage permission needed since Android 10 (minSdk 37, resolves #30)
+                if (dm != null) {
+                    dm.enqueue(request);
+                    NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
                 }
             }
         }
@@ -771,43 +755,24 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
 
     }
     private void hideSystemBars() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            getWindow().setDecorFitsSystemWindows(false);
-            WindowInsetsController controller = getWindow().getInsetsController();
-            if(controller != null) {
-                controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+        getWindow().setDecorFitsSystemWindows(false);
+        WindowInsetsController controller = getWindow().getInsetsController();
+        if(controller != null) {
+            controller.hide(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
 
-                controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-            }
-        }
-        else {
-            getWindow().getDecorView().setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_FULLSCREEN
-                            | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                            | View.SYSTEM_UI_FLAG_IMMERSIVE
-                            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+            controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
         }
     }
 
     private void showSystemBars() {
 
         if(webapp.isShowFullscreen()) return;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
 
-            getWindow().setDecorFitsSystemWindows(true);
-            WindowInsetsController controller = getWindow().getInsetsController();
-            if (controller != null) {
-                controller.show(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
-                controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-            }
-        } else {
-            getWindow().getDecorView().setSystemUiVisibility(
-                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                            | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
-
+        getWindow().setDecorFitsSystemWindows(true);
+        WindowInsetsController controller = getWindow().getInsetsController();
+        if (controller != null) {
+            controller.show(WindowInsets.Type.statusBars() | WindowInsets.Type.navigationBars());
+            controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
         }
     }
 
@@ -838,17 +803,6 @@ public class WebViewActivity extends AppCompatActivity implements EasyPermission
         }
         if (requestCode == Const.PERMISSION_CAMERA) {
             enablePermissionBoolOnWebApp(() -> webapp.setCameraPermission(true));
-        }
-        if (requestCode == Const.PERMISSION_RC_STORAGE) {
-            if (dl_request != null) {
-                DownloadManager dm = (DownloadManager) getSystemService(DOWNLOAD_SERVICE);
-                if (dm != null) {
-                    dm.enqueue(dl_request);
-                    NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT);
-                }
-                dl_request = null;
-
-            }
         }
     }
 

@@ -15,7 +15,6 @@ public class Const {
     public static final int NO_CONTAINER = -1;
 
     public static final int PERMISSION_RC_LOCATION = 123;
-    public static final int PERMISSION_RC_STORAGE = 132;
     public static final int PERMISSION_CAMERA = 100;
     public static final int PERMISSION_AUDIO = 101;
 
