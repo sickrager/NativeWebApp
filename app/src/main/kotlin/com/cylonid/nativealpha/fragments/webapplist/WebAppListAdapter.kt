@@ -20,6 +20,7 @@ import com.cylonid.nativealpha.util.FaviconUtils
 import com.cylonid.nativealpha.util.WebViewLauncher.startWebView
 import com.ernestoyaquello.dragdropswiperecyclerview.DragDropSwipeAdapter
 import com.google.android.material.internal.VisibilityAwareImageButton
+import com.google.android.material.snackbar.Snackbar
 import java.util.ArrayList
 
 class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activityOfFragment: Activity)
@@ -39,6 +40,11 @@ class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activit
             openWebView(
                 item
             )
+        }
+        viewHolder.titleView.setOnLongClickListener {
+            FaviconUtils.refresh(item, viewHolder.iconView)
+            Snackbar.make(it, R.string.favicon_refresh_started, Snackbar.LENGTH_SHORT).show()
+            true
         }
     }
 

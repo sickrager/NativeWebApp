@@ -63,6 +63,15 @@ object FaviconUtils {
         }
     }
 
+    /** Re-fetches the favicon: clears the disk cache and any failed marker, then loads again. */
+    fun refresh(webApp: WebApp, view: ImageView) {
+        val id = webApp.ID
+        val cache = cacheFile(view.context, id)
+        if (cache.exists()) cache.delete()
+        failed.remove(id)
+        load(webApp, view)
+    }
+
     private fun fetch(webApp: WebApp, cache: File): Boolean {
         return try {
             val doc = Jsoup.connect(webApp.baseUrl)
