@@ -37,12 +37,9 @@ class App : Application() {
             try {
                 val file = File(filesDir, CRASH_LOG_FILE)
                 val timestamp = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
-                file.appendText("$timestamp FATAL EXCEPTION in thread ${thread.name}
-")
+                file.appendText("$timestamp FATAL EXCEPTION in thread ${thread.name}\n")
                 file.appendText(Log.getStackTraceString(throwable))
-                file.appendText("
-
-")
+                file.appendText("\n\n")
                 // Keep the log bounded to roughly the last crashes.
                 if (file.length() > MAX_CRASH_LOG_BYTES) {
                     val content = file.readText()
