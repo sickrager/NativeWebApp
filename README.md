@@ -42,7 +42,7 @@ There is exactly one version of NativeWebApp, and it is the one built from this 
 
 ## Download
 
-Prebuilt APKs are published for every release on the [GitHub Releases page](https://github.com/sickrager/NativeWebApp/releases). Download the APK of the latest release, transfer it to your device and install it (allowing installation from unknown sources). The application ID is `com.sickrager.nativewebapp`, so the app can be installed alongside the original Native Alpha.
+Prebuilt APKs are published for every release on the [GitHub Releases page](https://github.com/sickrager/NativeWebApp/releases). The current version is always available as the [latest release](https://github.com/sickrager/NativeWebApp/releases/latest). Download its APK, transfer it to your device and install it (allowing installation from unknown sources). The application ID is `com.sickrager.nativewebapp`, so the app can be installed alongside the original Native Alpha.
 
 Alternatively, build it yourself with Android Studio or via the included GitHub Actions workflow (artifacts appear under the "Actions" tab).
 
