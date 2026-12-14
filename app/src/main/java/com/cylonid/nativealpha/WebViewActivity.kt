@@ -869,7 +869,6 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         private var mCustomView: View? = null
         private var mCustomViewCallback: WebChromeClient.CustomViewCallback? = null
         private var mOriginalOrientation = 0
-        private var mOriginalSystemUiVisibility = 0
 
         private fun handlePermissionRequest(
             resId: String,
@@ -936,7 +935,6 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         override fun onHideCustomView() {
             (window.decorView as FrameLayout).removeView(this.mCustomView)
             this.mCustomView = null
-            window.decorView.setSystemUiVisibility(this.mOriginalSystemUiVisibility)
             this@WebViewActivity.requestedOrientation = this.mOriginalOrientation
             this.mCustomViewCallback!!.onCustomViewHidden()
             this.mCustomViewCallback = null
@@ -949,7 +947,6 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
                 return
             }
             this.mCustomView = pView
-            this.mOriginalSystemUiVisibility = window.decorView.getSystemUiVisibility()
             this.mOriginalOrientation = this@WebViewActivity.requestedOrientation
             this.mCustomViewCallback = pViewCallback
             (window.decorView as FrameLayout).addView(this.mCustomView, FrameLayout.LayoutParams(-1, -1))
