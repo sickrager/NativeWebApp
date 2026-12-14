@@ -49,6 +49,7 @@ import android.widget.ImageButton
 import android.widget.PopupMenu
 import android.widget.ProgressBar
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -141,6 +142,12 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             }
             setupWebView()
         }
+
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                handleBackPress()
+            }
+        })
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -336,7 +343,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
                                     WebViewLauncher.startWebView(DataManager.getInstance().getSuccessor(webappID), this@WebViewActivity)
                                     finish()
                                 } else if (DataManager.getInstance().settings.isTwoFingerMultitouch)
-                                    onBackPressed()
+                                    handleBackPress()
                             }
                             return true
                         }
@@ -595,7 +602,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
                 wv!!.goForward()
                 true
             } else if (itemId == R.id.cmItemBack) {
-                onBackPressed()
+                handleBackPress()
                 true
             } else if (itemId == R.id.cmItemReload) {
                 wv!!.reload()
@@ -658,8 +665,14 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         this.setDarkModeIfNeeded()
     }
 
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
+    /**
+     * Central back handling for the system back gesture, the context menu entry
+     * and the two-finger multitouch gesture. The deprecated Activity.onBackPressed
+     * is no longer invoked because the OnBackInvoked API is enabled by default
+     * on Android 16+ (targetSdk 36+), so the back navigation is registered on the
+     * OnBackPressedDispatcher instead (resolves #131).
+     */
+    private fun handleBackPress() {
         val webapp = DataManager.getInstance().getWebApp(webappID)!!
 
         if (wv!!.canGoBack()) {

@@ -26,7 +26,7 @@ NativeWebApp displays one website per web app in a borderless, full-screen windo
 Further highlights:
 
 * favicons are fetched automatically and can be re-downloaded at any time via a long press on the web app title; a fallback chain (direct /favicon.ico download and the DuckDuckGo icon service) covers sites that do not serve an icon directly; small icons are scaled up to the display size
-* navigation via multi-touch gestures
+* navigation via multi-touch gestures and the system back gesture (one page back in the history)
 * kiosk mode and time-span force dark mode
 * find-in-page with match navigation, save image via the context menu
 * Safe Browsing enabled by default with a per-web-app switch, and a clear SSL error dialog
