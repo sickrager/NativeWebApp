@@ -113,8 +113,9 @@ jobs:
           fi
           ./gradlew assembleExtendedGithubRelease --stacktrace
           PRE=""
+          LATEST="--latest"
           case "$VERSIONNAME" in
-            *-beta*) PRE="--prerelease" ;;
+            *-beta*) PRE="--prerelease"; LATEST="" ;;
           esac
           NOTES=$(mktemp)
           {
@@ -124,7 +125,7 @@ jobs:
             echo ""
             awk '/^## Wichtiger Hinweis/ { found=1 } found' RELEASE_NOTES.md
           } > "$NOTES"
-          gh release create "v${VERSION}" $PRE \
+          gh release create "v${VERSION}" $PRE $LATEST \
             --title "NativeWebApp v${VERSION}" \
             --notes-file "$NOTES" \
             app/build/outputs/apk/extendedGithub/release/*.apk
