@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.cylonid.nativealpha">
+    package="com.sickrager.nativewebapp">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="com.android.launcher.permission.INSTALL_SHORTCUT" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
@@ -11,7 +11,7 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
-        android:name="com.cylonid.nativealpha.util.App"
+        android:name="com.sickrager.nativewebapp.util.App"
         android:allowBackup="true"
         android:icon="@mipmap/native_alpha"
         android:label="@string/app_name"
@@ -24,7 +24,7 @@
         android:fullBackupContent="@xml/backup_rules">
 
         <activity
-            android:name="com.cylonid.nativealpha.MainActivity"
+            android:name="com.sickrager.nativewebapp.MainActivity"
             android:launchMode="singleTask"
             android:theme="@style/AppTheme.Launcher"
             android:exported="true">
@@ -49,22 +49,14 @@
  
         <!--Placeholder-->
         <activity
-            android:name="com.cylonid.nativealpha.SettingsActivity"
+            android:name="com.sickrager.nativewebapp.SettingsActivity"
             android:parentActivityName=".MainActivity"
             android:icon="@mipmap/native_alpha"
             android:roundIcon="@mipmap/native_alpha"
             android:theme="@style/AppTheme">
         </activity>
         <activity
-            android:name="com.cylonid.nativealpha.WebAppSettingsActivity"
-            android:parentActivityName=".MainActivity"
-            android:icon="@mipmap/native_alpha"
-            android:roundIcon="@mipmap/native_alpha"
-            android:theme="@style/AppTheme">
-        </activity>
-
-        <activity
-            android:name="com.cylonid.nativealpha.AboutActivity"
+            android:name="com.sickrager.nativewebapp.WebAppSettingsActivity"
             android:parentActivityName=".MainActivity"
             android:icon="@mipmap/native_alpha"
             android:roundIcon="@mipmap/native_alpha"
@@ -72,7 +64,7 @@
         </activity>
 
         <activity
-            android:name="com.cylonid.nativealpha.activities.NewsActivity"
+            android:name="com.sickrager.nativewebapp.AboutActivity"
             android:parentActivityName=".MainActivity"
             android:icon="@mipmap/native_alpha"
             android:roundIcon="@mipmap/native_alpha"
@@ -80,7 +72,15 @@
         </activity>
 
         <activity
-            android:name="com.cylonid.nativealpha.activities.AdblockConfigActivity"
+            android:name="com.sickrager.nativewebapp.activities.NewsActivity"
+            android:parentActivityName=".MainActivity"
+            android:icon="@mipmap/native_alpha"
+            android:roundIcon="@mipmap/native_alpha"
+            android:theme="@style/AppTheme">
+        </activity>
+
+        <activity
+            android:name="com.sickrager.nativewebapp.activities.AdblockConfigActivity"
             android:parentActivityName=".SettingsActivity"
             android:icon="@mipmap/native_alpha"
             android:roundIcon="@mipmap/native_alpha"

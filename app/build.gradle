@@ -100,7 +100,7 @@ android {
         targetCompatibility JavaVersion.VERSION_17
     }
 
-    namespace 'com.cylonid.nativealpha'
+    namespace 'com.sickrager.nativewebapp'
 // Replace the 4KB-aligned native adblock-client artifact from JitPack with the
 // vendored :adblock-client module built with 16 KB page size alignment (see issue #4).
 configurations.all {
@@ -115,7 +115,7 @@ configurations.all {
 }
 def cleanupGeneratedWebView = tasks.register('cleanupGeneratedWebView') {
     doLast {
-        delete fileTree('src/main/java/com/cylonid/nativealpha') {
+        delete fileTree('src/main/java/com/sickrager/nativewebapp') {
             include '**/__WebViewActivity_*.kt'
         }
         def generatedManifest = file('src/main/AndroidManifest.xml')
@@ -229,8 +229,8 @@ preBuild.dependsOn generateWebViewActivities
 
 (0..<NUM_OF_CONTAINERS).each { int i ->
     TaskProvider<Copy> trTask = tasks.register("createWebViewclass${i}", Copy) {
-        from 'src/main/java/com/cylonid/nativealpha/WebViewActivity.kt'
-        into "src/main/java/com/cylonid/nativealpha/__WebViewActivity_${i}"
+        from 'src/main/java/com/sickrager/nativewebapp/WebViewActivity.kt'
+        into "src/main/java/com/sickrager/nativewebapp/__WebViewActivity_${i}"
         dependsOn(generateWebViewActivities)
         mustRunAfter(i == 0 ? [] : tasks.getByName("createWebViewclass${i-1}"))
 
