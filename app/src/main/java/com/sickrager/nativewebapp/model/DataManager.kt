@@ -26,6 +26,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.io.ObjectInputStream
 import java.io.ObjectOutputStream
+import java.text.Collator
 import java.util.TreeMap
 
 class DataManager private constructor() {
@@ -103,6 +104,12 @@ class DataManager private constructor() {
             val newWebsites: ArrayList<WebApp> = gson.fromJson(currentDataFormattedJson, type) ?: ArrayList()
             checkIfWebAppIdsCollide(_websites, newWebsites)
             _websites = newWebsites
+            // Backfill the creation timestamp for web apps created before v1.9.0
+            // (resolves #147): Gson leaves it at 0, so use the migration date.
+            val migrationDate = System.currentTimeMillis()
+            for (webapp in _websites) {
+                if (webapp.creationTimestamp == 0L) webapp.creationTimestamp = migrationDate
+            }
             if (oldDataFormat != DataVersionConverter.getDataFormat(currentDataFormattedJson)) saveWebAppData()
         }
 
@@ -163,6 +170,20 @@ class DataManager private constructor() {
             }
             activeWebapps.sortWith(compareBy { it.order })
             return activeWebapps
+        }
+
+    // The order of the web app list as displayed in the drawer, honouring the
+    // global sorting mode (resolves #147).
+    val displayedWebsites: ArrayList<WebApp>
+        get() {
+            val list = activeWebsites
+            when (settings.sortingMode) {
+                Const.SORTING_NAME_AZ -> list.sortWith { a, b -> Collator.getInstance().compare(a.title, b.title) }
+                Const.SORTING_NAME_ZA -> list.sortWith { a, b -> Collator.getInstance().compare(b.title, a.title) }
+                Const.SORTING_NEWEST_FIRST -> list.sortWith(compareByDescending { it.creationTimestamp })
+                Const.SORTING_OLDEST_FIRST -> list.sortWith(compareBy { it.creationTimestamp })
+            }
+            return list
         }
 
     val activeWebsitesCount: Int

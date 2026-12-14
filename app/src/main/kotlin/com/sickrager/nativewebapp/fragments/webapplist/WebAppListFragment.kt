@@ -28,7 +28,7 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        adapter = WebAppListAdapter(DataManager.getInstance().activeWebsites, requiredActivity())
+        adapter = WebAppListAdapter(DataManager.getInstance().displayedWebsites, requiredActivity())
 
         list = view.findViewById(R.id.web_app_list)
         // App-drawer-style grid: at least two columns, more on wide screens.
@@ -94,6 +94,8 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
     }
 
     private fun saveCurrentDisplayedOrderOfWebAppsToDisk() {
+        // In computed sorting modes the order field is not used (resolves #147).
+        if (DataManager.getInstance().settings.sortingMode != Const.SORTING_MANUAL) return
         for ((i, webapp) in adapter.dataSet.withIndex()) {
             // Do not use "i" as index here, since adapter.dataSet includes only active website.
             // The DataManager's websites array contains both active and inactive websites.
