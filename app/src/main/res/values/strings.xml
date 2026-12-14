@@ -2,6 +2,8 @@
     <string name="app_name" translatable="false">NativeWebApp</string>
     <string name="action_settings">Settings</string>
     <string name="action_sort">Sort by</string>
+    <string name="send_crash_log">Send crash log</string>
+    <string name="crash_log_empty">No crash has been recorded yet</string>
     <string name="sort_manual">Manual order</string>
     <string name="sort_name_az">Name (A-Z)</string>
     <string name="sort_name_za">Name (Z-A)</string>

@@ -10,6 +10,8 @@
     <string name="save">Speichern</string>
     <string name="action_settings">Einstellungen</string>
     <string name="action_sort">Sortierung</string>
+    <string name="send_crash_log">Fehlerprotokoll senden</string>
+    <string name="crash_log_empty">Es wurde noch kein Absturz aufgezeichnet</string>
     <string name="sort_manual">Manuelle Reihenfolge</string>
     <string name="sort_name_az">Name (A-Z)</string>
     <string name="sort_name_za">Name (Z-A)</string>
