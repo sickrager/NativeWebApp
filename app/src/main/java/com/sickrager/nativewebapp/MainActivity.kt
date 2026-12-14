@@ -101,7 +101,24 @@ class MainActivity : AppCompatActivity() {
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         // Inflate the menu; this adds items to the action bar if it is present.
         menuInflater.inflate(R.menu.menu_main, menu)
+        menu.findItem(sortingModeToMenuId(DataManager.getInstance().settings.sortingMode))?.isChecked = true
         return true
+    }
+
+    private fun sortingModeToMenuId(mode: Int): Int = when (mode) {
+        Const.SORTING_NAME_AZ -> R.id.action_sort_name_az
+        Const.SORTING_NAME_ZA -> R.id.action_sort_name_za
+        Const.SORTING_NEWEST_FIRST -> R.id.action_sort_newest
+        Const.SORTING_OLDEST_FIRST -> R.id.action_sort_oldest
+        else -> R.id.action_sort_manual
+    }
+
+    private fun menuIdToSortingMode(id: Int): Int = when (id) {
+        R.id.action_sort_name_az -> Const.SORTING_NAME_AZ
+        R.id.action_sort_name_za -> Const.SORTING_NAME_ZA
+        R.id.action_sort_newest -> Const.SORTING_NEWEST_FIRST
+        R.id.action_sort_oldest -> Const.SORTING_OLDEST_FIRST
+        else -> Const.SORTING_MANUAL
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -118,6 +135,15 @@ class MainActivity : AppCompatActivity() {
         if (id == R.id.action_about) {
             val intent = Intent(this, AboutActivity::class.java)
             startActivity(intent)
+            return true
+        }
+        if (id == R.id.action_sort_manual || id == R.id.action_sort_name_az || id == R.id.action_sort_name_za
+            || id == R.id.action_sort_newest || id == R.id.action_sort_oldest
+        ) {
+            DataManager.getInstance().settings.sortingMode = menuIdToSortingMode(id)
+            DataManager.getInstance().saveGlobalSettings()
+            item.isChecked = true
+            webAppListFragment.updateWebAppList()
             return true
         }
 
