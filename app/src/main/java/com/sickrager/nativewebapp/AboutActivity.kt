@@ -8,7 +8,10 @@ import android.view.View
 import androidx.activity.addCallback
 import androidx.appcompat.app.AppCompatActivity
 import com.sickrager.nativewebapp.databinding.ActivityToolbarBaseBinding
+import android.widget.Toast
+import com.sickrager.nativewebapp.util.App
 import com.sickrager.nativewebapp.util.ColorUtils.getColorResFromThemeAttr
+import java.io.File
 import com.mikepenz.aboutlibraries.LibsBuilder
 import mehdi.sakout.aboutpage.AboutPage
 import mehdi.sakout.aboutpage.Element
@@ -66,6 +69,7 @@ class AboutActivity : AppCompatActivity() {
             addGroup(getString(R.string.license))
             addItem(showLicense())
             addItem(showOpenSourcelibs())
+            addItem(showCrashLog())
         }
 
         return page.create()
@@ -122,6 +126,25 @@ class AboutActivity : AppCompatActivity() {
             startActivity(i)
         }
         return license
+    }
+
+    fun showCrashLog(): Element {
+        val crashLog = Element()
+        crashLog.setTitle(getString(R.string.send_crash_log))
+        crashLog.setOnClickListener {
+            val logFile = File(filesDir, App.CRASH_LOG_FILE)
+            val log = if (logFile.exists()) logFile.readText().trim() else ""
+            if (log.isEmpty()) {
+                Toast.makeText(this, getString(R.string.crash_log_empty), Toast.LENGTH_SHORT).show()
+            } else {
+                val intent = Intent(Intent.ACTION_SEND)
+                intent.type = "text/plain"
+                intent.putExtra(Intent.EXTRA_SUBJECT, "NativeWebApp crash log")
+                intent.putExtra(Intent.EXTRA_TEXT, log)
+                startActivity(Intent.createChooser(intent, getString(R.string.send_crash_log)))
+            }
+        }
+        return crashLog
     }
 
     fun showOpenSourcelibs(): Element {
