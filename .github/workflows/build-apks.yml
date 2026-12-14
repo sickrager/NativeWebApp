@@ -3,6 +3,8 @@ name: Build APK
 on:
   push:
     branches: [dev]
+  pull_request:
+    branches: [dev]
   workflow_dispatch:
     inputs:
       flavor:
@@ -85,6 +87,10 @@ jobs:
       # be built per Gradle invocation.
       - name: Build ${{ inputs.flavor || 'extendedGithub' }} (${{ inputs.buildType || 'debug' }})
         run: ./gradlew assemble${{ inputs.flavor || 'extendedGithub' }}${{ inputs.buildType == 'release' && 'Release' || 'Debug' }} --stacktrace
+
+      - name: Run unit tests
+        if: ${{ github.event_name == 'pull_request' }}
+        run: ./gradlew testExtendedGithubDebugUnitTest --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v5
