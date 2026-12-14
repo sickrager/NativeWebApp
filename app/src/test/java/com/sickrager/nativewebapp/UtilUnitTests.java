@@ -27,33 +27,33 @@ public class UtilUnitTests {
 
     @Test
     public void faviconFromWebManifest() {
-        testShortcutHelper("https://xda-developers.com", "https://static0.xdaimages.com/assets/images/favicon-240x240.43161a66.png", IconFetchResult.FAVICON.index);
+        testShortcutHelper("https://xda-developers.com", "https://static0.xdaimages.com/assets/images/favicon-240x240.43161a66.png", IconFetchResult.FAVICON.getIndex());
     }
 
     @Test
     public void faviconWithoutManifest() {
-        testShortcutHelper("https://orf.at", "https://orf.at/mojo/1_4_1/storyserver//common/images/favicons/favicon-128x128.png", IconFetchResult.FAVICON.index);
+        testShortcutHelper("https://orf.at", "https://orf.at/mojo/1_4_1/storyserver//common/images/favicons/favicon-128x128.png", IconFetchResult.FAVICON.getIndex());
     }
 
     @Test
     public void faviconNull() {
-        testShortcutHelper("https://tugraz.at", null, IconFetchResult.FAVICON.index);
+        testShortcutHelper("https://tugraz.at", null, IconFetchResult.FAVICON.getIndex());
     }
 
     @Test
     public void faviconNonExistingSite() {
-        testShortcutHelper("https://asdfasdfasdfasdf.asdfsdaf", null, IconFetchResult.FAVICON.index);
+        testShortcutHelper("https://asdfasdfasdfasdf.asdfsdaf", null, IconFetchResult.FAVICON.getIndex());
     }
 
 
     @Test
     public void getStartUrlFromWebManifest() {
-        testShortcutHelper("https://online.tugraz.at", "https://online.tugraz.at/tug_online/ee/ui/ca2/app/desktop/#/login?pwa=1", IconFetchResult.NEW_BASEURL.index);
+        testShortcutHelper("https://online.tugraz.at", "https://online.tugraz.at/tug_online/ee/ui/ca2/app/desktop/#/login?pwa=1", IconFetchResult.NEW_BASEURL.getIndex());
     }
 
     @Test
     public void getWebAppTitleFromManifest() {
-        testShortcutHelper("https://online.tugraz.at", "TUGRAZonline Go", IconFetchResult.TITLE.index);
+        testShortcutHelper("https://online.tugraz.at", "TUGRAZonline Go", IconFetchResult.TITLE.getIndex());
     }
 
 }
