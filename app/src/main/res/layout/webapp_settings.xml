@@ -6,11 +6,11 @@
     <data>
         <variable
             name="webapp"
-            type="com.cylonid.nativealpha.model.WebApp" />
+            type="com.sickrager.nativewebapp.model.WebApp" />
 
         <variable
             name="activity"
-            type="com.cylonid.nativealpha.WebAppSettingsActivity"/>
+            type="com.sickrager.nativewebapp.WebAppSettingsActivity"/>
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
