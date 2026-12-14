@@ -22,6 +22,13 @@ object Const {
 
     const val FAVICON_MIN_WIDTH = 96
 
+    // Sorting modes for the web app list (issue #147)
+    const val SORTING_MANUAL = 0
+    const val SORTING_NAME_AZ = 1
+    const val SORTING_NAME_ZA = 2
+    const val SORTING_NEWEST_FIRST = 3
+    const val SORTING_OLDEST_FIRST = 4
+
     @JvmStatic
     fun getDefaultAdBlockConfig(): ArrayList<AdblockConfig> {
         val list = ArrayList<AdblockConfig>()

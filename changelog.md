@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Version 1.9.0
+
+* Feature: the web app list can now be sorted via the app menu: manual order (drag and drop), by name A-Z and Z-A with locale-aware collation, or by creation age newest first and oldest first. The drag handle is hidden in computed sorting modes, the selected mode is persisted globally, and the manual order is restored when switching back. Existing web apps receive the migration date as creation date (resolves #147)
+
 ## Version 1.8.1
 
 * Namespace cleanup: the code namespace is now com.sickrager.nativewebapp instead of the original project's com.cylonid.nativealpha; all sources, tests, the manifest and the sandbox generator were moved accordingly. The applicationId, the sandbox process names and the stored preferences are unchanged, so existing installations update in place with all web apps, sandboxes and settings preserved. Copyright and license notices of the original project remain untouched (resolves #141)

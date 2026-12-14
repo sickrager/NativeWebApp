@@ -1,4 +1,4 @@
-# NativeWebApp v1.8.1
+# NativeWebApp v1.9.0
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
@@ -18,6 +18,7 @@ NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL
 - Cleanup: deprecated API leftovers removed (windowOptOutEdgeToEdgeEnforcement, statusBarColor, systemUiVisibility in the video fullscreen path)
 - Publication metadata: fork maintainer contact data in the privacy policy, releases automatically marked as LATEST
 - Namespace cleanup: code namespace com.sickrager.nativewebapp, update-safe for existing installations
+- Feature: sortable web app list (manual order, name, creation age)
 - Context menu: save image; new find-in-page search bar with match navigation and counting
 - Security: Safe Browsing enabled by default with a per-web-app switch; SSL error dialog names the affected page
 - Security hardening: centralised network security config; mixed content blocked by default unless HTTP was explicitly consented per web app

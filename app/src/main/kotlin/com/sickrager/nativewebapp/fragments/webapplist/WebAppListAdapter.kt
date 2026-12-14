@@ -36,6 +36,10 @@ class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activit
     override fun onBindViewHolder(item: WebApp, viewHolder: ViewHolder, position: Int) {
         viewHolder.titleView.text = item.title
         FaviconUtils.load(item, viewHolder.iconView)
+        // Dragging is only possible in manual sorting mode; the handle is hidden
+        // otherwise because the displayed order is computed (resolves #147).
+        viewHolder.dragAnchor.visibility =
+            if (DataManager.getInstance().settings.sortingMode == Const.SORTING_MANUAL) View.VISIBLE else View.INVISIBLE
         viewHolder.titleView.setOnClickListener {
             openWebView(item)
         }
@@ -50,7 +54,7 @@ class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activit
     }
 
     fun updateWebAppList() {
-        dataSet = DataManager.getInstance().activeWebsites
+        dataSet = DataManager.getInstance().displayedWebsites
     }
 
 
