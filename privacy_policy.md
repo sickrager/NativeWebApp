@@ -9,7 +9,7 @@ When a web app is created or its favicon is refreshed, the app contacts the webs
 ## Questions?
 Reach out to us:
 
-Cylonid Mobile Apps\
-Mandellstraße 14\
-8010 Graz, AUSTRIA\
-cylonid@gmx.net
+Christian Neuherz\
+Dreierschützengasse 10\
+8020 Graz, AUSTRIA\
+chrizn+sickrager@gmail.com
