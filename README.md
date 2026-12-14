@@ -14,6 +14,7 @@ This project is a maintained fork of [Native Alpha](https://github.com/cylonid/N
 NativeWebApp displays one website per web app in a borderless, full-screen window powered by the Android System WebView. Each web app is a separate entry in the app, can be pinned to the launcher as a shortcut with its own high-resolution icon, and carries its own configuration:
 
 * App-drawer-style web app list: a responsive grid shows several web apps per row; tapping the favicon or the title opens the web app; swipe actions remove a web app or open its settings
+* sortable web app list: manual order via drag and drop, by name, or by creation date, selectable from the app menu
 * JavaScript, cookies and third-party cookies
 * opt-in adblock with user-selectable filter lists (up to 8 sources)
 * sandbox container: the web app runs in a fully separated process, so cookies and data are not shared; multiple log-in sessions of the same website are possible
