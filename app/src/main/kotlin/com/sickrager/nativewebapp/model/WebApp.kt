@@ -52,6 +52,7 @@ data class WebApp(var baseUrl: String, val ID: Int) {
     var isBiometricProtection = false
     var isAllowMediaPlaybackInBackground = false
     var order = 0
+    var creationTimestamp: Long = System.currentTimeMillis()
     var alwaysUseFallbackContextMenu = false
     var adBlockSettings = mutableListOf<AdblockConfig>()
 
@@ -114,6 +115,7 @@ data class WebApp(var baseUrl: String, val ID: Int) {
         isBiometricProtection = other.isBiometricProtection
         isAllowMediaPlaybackInBackground = other.isAllowMediaPlaybackInBackground
         order = other.order
+        creationTimestamp = other.creationTimestamp
         alwaysUseFallbackContextMenu = other.alwaysUseFallbackContextMenu
         adBlockSettings = other.adBlockSettings
     }
