@@ -1,0 +1,107 @@
+package com.sickrager.nativewebapp.fragments.webapplist
+
+import android.content.DialogInterface
+import android.content.Intent
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.View
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.FragmentActivity
+import androidx.recyclerview.widget.GridLayoutManager
+import com.sickrager.nativewebapp.R
+import com.sickrager.nativewebapp.WebAppSettingsActivity
+import com.sickrager.nativewebapp.model.AdblockConfig
+import com.sickrager.nativewebapp.model.DataManager
+import com.sickrager.nativewebapp.model.WebApp
+import com.sickrager.nativewebapp.util.Const
+import com.ernestoyaquello.dragdropswiperecyclerview.DragDropSwipeRecyclerView
+import com.ernestoyaquello.dragdropswiperecyclerview.listener.OnItemDragListener
+import com.ernestoyaquello.dragdropswiperecyclerview.listener.OnItemSwipeListener
+import com.google.android.material.snackbar.Snackbar
+
+class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
+    private lateinit var adapter: WebAppListAdapter
+
+    private lateinit var list: DragDropSwipeRecyclerView
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        adapter = WebAppListAdapter(DataManager.getInstance().activeWebsites, requiredActivity())
+
+        list = view.findViewById(R.id.web_app_list)
+        // App-drawer-style grid: at least two columns, more on wide screens.
+        val columnWidthDp = 110f
+        val columns = (resources.displayMetrics.widthPixels / resources.displayMetrics.density / columnWidthDp).toInt().coerceAtLeast(2)
+        list.layoutManager = GridLayoutManager(requiredActivity(), columns)
+        list.adapter = adapter
+        list.orientation = DragDropSwipeRecyclerView.ListOrientation.VERTICAL_LIST_WITH_VERTICAL_DRAGGING
+        list.dragListener = onItemDragListener
+        list.swipeListener = onItemSwipeListener
+    }
+
+    fun updateWebAppList() {
+        adapter.updateWebAppList()
+    }
+
+    private fun requiredActivity(): FragmentActivity {
+        return requireNotNull(activity) { "WebAppListFragment is not attached to an activity." }
+    }
+
+    private val onItemSwipeListener = object : OnItemSwipeListener<WebApp> {
+        override fun onItemSwiped(
+            position: Int,
+            direction: OnItemSwipeListener.SwipeDirection,
+            item: WebApp
+        ): Boolean {
+            if(direction == OnItemSwipeListener.SwipeDirection.RIGHT_TO_LEFT) {
+                item.markInactive(requiredActivity())
+                saveCurrentDisplayedOrderOfWebAppsToDisk()
+
+                val itemSwipedSnackBar =
+                    view?.let { Snackbar.make(it, getString(R.string.x_was_removed, item.title), Snackbar.LENGTH_SHORT) }
+                itemSwipedSnackBar?.setAction(getString(R.string.undo).uppercase()) {
+                    item.isActiveEntry = true
+                    DataManager.getInstance().saveWebAppData()
+                    updateWebAppList()
+                }
+                itemSwipedSnackBar?.show()
+            }
+            if(direction == OnItemSwipeListener.SwipeDirection.LEFT_TO_RIGHT) {
+                val intent = Intent(
+                    activity,
+                    WebAppSettingsActivity::class.java
+                )
+                intent.putExtra(Const.INTENT_WEBAPPID, item.ID)
+                intent.setAction(Intent.ACTION_VIEW)
+                context?.let { ContextCompat.startActivity(it, intent, null) }
+                return true
+            }
+            return false
+        }
+    }
+
+    private val onItemDragListener = object : OnItemDragListener<WebApp> {
+
+        override fun onItemDropped(initialPosition: Int, finalPosition: Int, item: WebApp) {
+            saveCurrentDisplayedOrderOfWebAppsToDisk()
+
+        }
+
+        override fun onItemDragged(previousPosition: Int, newPosition: Int, item: WebApp) {
+        }
+    }
+
+    private fun saveCurrentDisplayedOrderOfWebAppsToDisk() {
+        for ((i, webapp) in adapter.dataSet.withIndex()) {
+            // Do not use "i" as index here, since adapter.dataSet includes only active website.
+            // The DataManager's websites array contains both active and inactive websites.
+            DataManager.getInstance().websites[webapp.ID].order = i
+        }
+        DataManager.getInstance().saveWebAppData()
+    }
+    companion object {
+        fun newInstance() = WebAppListFragment()
+    }
+}
