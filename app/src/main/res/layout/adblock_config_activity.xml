@@ -7,7 +7,7 @@
 
         <variable
             name="webapp"
-            type="com.cylonid.nativealpha.model.WebApp" />
+            type="com.sickrager.nativewebapp.model.WebApp" />
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -53,7 +53,7 @@
 
                     <androidx.fragment.app.FragmentContainerView
                         android:id="@+id/adblock_fragment_container_view"
-                        android:name="com.cylonid.nativealpha.fragments.adblocklist.AdblockListFragment"
+                        android:name="com.sickrager.nativewebapp.fragments.adblocklist.AdblockListFragment"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent" />
 

@@ -10,7 +10,7 @@
             android:id="@+id/fragment_container_view"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:name="com.cylonid.nativealpha.fragments.webapplist.WebAppListFragment" />
+            android:name="com.sickrager.nativewebapp.fragments.webapplist.WebAppListFragment" />
 
 
 </androidx.constraintlayout.widget.ConstraintLayout>
