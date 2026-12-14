@@ -2,6 +2,7 @@ package com.sickrager.nativewebapp
 
 import android.content.Intent
 import android.net.Uri
+import android.util.Log
 import android.os.Bundle
 import android.view.View
 import androidx.activity.addCallback
@@ -127,12 +128,18 @@ class AboutActivity : AppCompatActivity() {
         val os = Element()
         os.setTitle(getString(R.string.open_source_libs))
         os.setOnClickListener {
-            startActivity(
-                LibsBuilder()
-                    .withEdgeToEdge(true)
-                    .withSearchEnabled(true)
-                    .intent(this)
-            )
+            Log.i("NativeWebApp", "Opening the AboutLibraries screen (aboutlibraries 12.2.4)")
+            try {
+                startActivity(
+                    LibsBuilder()
+                        .withEdgeToEdge(true)
+                        .withSearchEnabled(true)
+                        .intent(this)
+                )
+            } catch (e: Exception) {
+                Log.e("NativeWebApp", "Failed to open the AboutLibraries screen", e)
+                throw e
+            }
         }
         return os
     }

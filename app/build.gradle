@@ -42,8 +42,8 @@ android {
         applicationId "com.sickrager.nativewebapp"
         minSdk = 37
         targetSdk = 37
-        versionCode 19001
-        versionName "1.9.1"
+        versionCode 19002
+        versionName "1.9.2"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'
@@ -173,8 +173,8 @@ dependencies {
     androidTestUtil 'androidx.test:orchestrator:1.5.1'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
-    implementation "com.mikepenz:aboutlibraries:11.6.3"
-    implementation "com.mikepenz:aboutlibraries-core:11.6.3"
+    implementation "com.mikepenz:aboutlibraries:12.2.4"
+    implementation "com.mikepenz:aboutlibraries-core:12.2.4"
     implementation 'pub.devrel:easypermissions:3.0.0'
     implementation "androidx.biometric:biometric:1.1.0"
     implementation 'com.ernestoyaquello.dragdropswiperecyclerview:drag-drop-swipe-recyclerview:1.2.0'
