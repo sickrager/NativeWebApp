@@ -1,6 +1,12 @@
 <resources>
     <string name="app_name" translatable="false">NativeWebApp</string>
     <string name="action_settings">Settings</string>
+    <string name="action_sort">Sort by</string>
+    <string name="sort_manual">Manual order</string>
+    <string name="sort_name_az">Name (A-Z)</string>
+    <string name="sort_name_za">Name (Z-A)</string>
+    <string name="sort_newest">Newest first</string>
+    <string name="sort_oldest">Oldest first</string>
     <!-- Strings used for fragments for navigation -->
     <string name="spinner_prompt">UI Mode</string>
     <string name="global_settings">Global Settings</string>

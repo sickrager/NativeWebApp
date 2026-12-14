@@ -3,6 +3,31 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:context="com.sickrager.nativewebapp.MainActivity">
     <item
+        android:id="@+id/action_sort"
+        android:orderInCategory="90"
+        android:title="@string/action_sort"
+        app:showAsAction="never">
+        <menu>
+            <group android:id="@+id/group_sorting" android:checkableBehavior="single">
+                <item
+                    android:id="@+id/action_sort_manual"
+                    android:title="@string/sort_manual" />
+                <item
+                    android:id="@+id/action_sort_name_az"
+                    android:title="@string/sort_name_az" />
+                <item
+                    android:id="@+id/action_sort_name_za"
+                    android:title="@string/sort_name_za" />
+                <item
+                    android:id="@+id/action_sort_newest"
+                    android:title="@string/sort_newest" />
+                <item
+                    android:id="@+id/action_sort_oldest"
+                    android:title="@string/sort_oldest" />
+            </group>
+        </menu>
+    </item>
+    <item
         android:id="@+id/action_settings"
         android:orderInCategory="100"
         android:title="@string/action_settings"

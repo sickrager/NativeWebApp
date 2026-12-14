@@ -9,6 +9,12 @@
     <string name="select_ui_mode">Farbschema wählen</string>
     <string name="save">Speichern</string>
     <string name="action_settings">Einstellungen</string>
+    <string name="action_sort">Sortierung</string>
+    <string name="sort_manual">Manuelle Reihenfolge</string>
+    <string name="sort_name_az">Name (A-Z)</string>
+    <string name="sort_name_za">Name (Z-A)</string>
+    <string name="sort_newest">Neueste zuerst</string>
+    <string name="sort_oldest">Älteste zuerst</string>
 
     <string-array name="ui_modes">
         <item>Systemeinstellung übernehmen</item>
