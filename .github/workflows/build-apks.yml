@@ -92,8 +92,9 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         # Only hermetic tests: UtilUnitTests' favicon tests fetch live websites
         # (xda-developers, orf.at, tugraz.at) and are not deterministic on CI;
+        # RoboTests contains no runnable methods and fails initialization;
         # all test sources still compile, and the pure utility test still runs.
-        run: ./gradlew testExtendedGithubDebugUnitTest --tests "com.sickrager.nativewebapp.DateUtilsTest" --tests "com.sickrager.nativewebapp.RoboTests" --tests "com.sickrager.nativewebapp.UtilUnitTests.getWidthFromHTMLElementString" --stacktrace
+        run: ./gradlew testExtendedGithubDebugUnitTest --tests "com.sickrager.nativewebapp.DateUtilsTest" --tests "com.sickrager.nativewebapp.UtilUnitTests.getWidthFromHTMLElementString" --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v5
