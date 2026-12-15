@@ -39,8 +39,8 @@ class FaviconIcoExtractionTest {
     }
 
     private fun pngBytes(size: Int): ByteArray {
-        val head = byteArrayOf((-119).toByte(), 0x50, 0x4E, 0x47)
-        return head + ByteArray(size - head.size) { 0x11 }
+        val head = byteArrayOf((-119).toByte(), 0x50.toByte(), 0x4E.toByte(), 0x47.toByte())
+        return head + ByteArray(size - head.size) { 0x11.toByte() }
     }
 
     @Test
@@ -59,7 +59,7 @@ class FaviconIcoExtractionTest {
 
     @Test
     fun returnsNullForIcoWithoutPngEntry() {
-        val bmpEntry = ByteArray(64) { 0x7F }
+        val bmpEntry = ByteArray(64) { 0x7F.toByte() }
         assertNull(FaviconUtils.extractPngFromIco(ico(Triple(32, 32, bmpEntry))))
     }
 }
