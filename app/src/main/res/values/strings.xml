@@ -4,6 +4,10 @@
     <string name="action_sort">Sort by</string>
     <string name="send_crash_log">Send crash log</string>
     <string name="crash_log_empty">No crash has been recorded yet</string>
+    <string name="diagnostic_log_on">Diagnostic log is ON - tap to disable</string>
+    <string name="diagnostic_log_off">Diagnostic log is OFF - tap to enable</string>
+    <string name="send_diagnostic_log">Send diagnostic log</string>
+    <string name="diagnostic_log_empty">The diagnostic log is empty (disabled or nothing logged yet)</string>
     <string name="sort_manual">Manual order</string>
     <string name="sort_name_az">Name (A-Z)</string>
     <string name="sort_name_za">Name (Z-A)</string>

@@ -11,6 +11,7 @@ import com.sickrager.nativewebapp.databinding.ActivityToolbarBaseBinding
 import android.widget.Toast
 import com.sickrager.nativewebapp.activities.ChangelogActivity
 import com.sickrager.nativewebapp.util.App
+import com.sickrager.nativewebapp.util.DiagnosticLog
 import com.sickrager.nativewebapp.util.ColorUtils.getColorResFromThemeAttr
 import java.io.File
 import com.mikepenz.aboutlibraries.LibsBuilder
@@ -72,6 +73,8 @@ class AboutActivity : AppCompatActivity() {
             addItem(showLicense())
             addItem(showOpenSourcelibs())
             addItem(showCrashLog())
+            addItem(showDiagnosticLogToggle())
+            addItem(showSendDiagnosticLog())
         }
 
         return page.create()
@@ -147,6 +150,42 @@ class AboutActivity : AppCompatActivity() {
             }
         }
         return crashLog
+    }
+
+    /** Toggles the optional diagnostic log on the About page (refs #196). */
+    private fun showDiagnosticLogToggle(): Element {
+        val element = Element()
+        element.setTitle(diagnosticLogToggleTitle())
+        element.setOnClickListener {
+            DiagnosticLog.setEnabled(this, !DiagnosticLog.isEnabled(this))
+            val title = diagnosticLogToggleTitle()
+            element.setTitle(title)
+            Toast.makeText(this, title, Toast.LENGTH_SHORT).show()
+        }
+        return element
+    }
+
+    private fun diagnosticLogToggleTitle(): String =
+        getString(if (DiagnosticLog.isEnabled(this)) R.string.diagnostic_log_on else R.string.diagnostic_log_off)
+
+    /** Shares the diagnostic log like the crash log (refs #196). */
+    private fun showSendDiagnosticLog(): Element {
+        val element = Element()
+        element.setTitle(getString(R.string.send_diagnostic_log))
+        element.setOnClickListener {
+            val logFile = DiagnosticLog.logFile(this)
+            val log = if (logFile.exists()) logFile.readText().trim() else ""
+            if (log.isEmpty()) {
+                Toast.makeText(this, getString(R.string.diagnostic_log_empty), Toast.LENGTH_SHORT).show()
+            } else {
+                val intent = Intent(Intent.ACTION_SEND)
+                intent.type = "text/plain"
+                intent.putExtra(Intent.EXTRA_SUBJECT, "NativeWebApp diagnostic log")
+                intent.putExtra(Intent.EXTRA_TEXT, log)
+                startActivity(Intent.createChooser(intent, getString(R.string.send_diagnostic_log)))
+            }
+        }
+        return element
     }
 
     fun showChangelog(): Element {

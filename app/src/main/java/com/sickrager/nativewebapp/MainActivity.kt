@@ -21,6 +21,7 @@ import com.sickrager.nativewebapp.helper.AdblockLifecycleHelper
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
+import com.sickrager.nativewebapp.util.DiagnosticLog
 import com.sickrager.nativewebapp.util.EntryPointUtils.entryPointReached
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import io.github.edsuns.adfilter.AdFilter
@@ -203,6 +204,7 @@ class MainActivity : AppCompatActivity() {
                     DataManager.getInstance().incrementedID,
                     DataManager.getInstance().incrementedOrder
                 )
+                DiagnosticLog.i("AddDialog", "OK: url=" + urlWithProtocol + " id=" + newSite.ID + " order=" + newSite.order)
                 newSite.applySettingsForNewWebApp()
                 DataManager.getInstance().addWebsite(newSite)
 

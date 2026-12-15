@@ -13,6 +13,7 @@ import com.sickrager.nativewebapp.model.deserializer.GlobalSettingsDeserializer
 import com.sickrager.nativewebapp.model.deserializer.WebAppDeserializer
 import com.sickrager.nativewebapp.util.App
 import com.sickrager.nativewebapp.util.Const
+import com.sickrager.nativewebapp.util.DiagnosticLog
 import com.sickrager.nativewebapp.util.InvalidChecksumException
 import com.sickrager.nativewebapp.util.ShortcutIconUtils
 import com.sickrager.nativewebapp.util.Utility
@@ -84,6 +85,7 @@ class DataManager private constructor() {
         editor.putInt(shared_pref_max_id, maxAssignedID)
         SandboxManager.getInstance()?.let { editor.putInt(shared_pref_next_container, it.nextContainer) }
         editor.apply()
+        DiagnosticLog.i("DataManager", "saveWebAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active), maxID=" + maxAssignedID)
     }
 
     fun loadAppData() {
@@ -110,6 +112,7 @@ class DataManager private constructor() {
             }
             if (oldDataFormat != DataVersionConverter.getDataFormat(currentDataFormattedJson)) saveWebAppData()
         }
+        DiagnosticLog.i("DataManager", "loadAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active)")
 
         maxAssignedID = appdata!!.getInt(shared_pref_max_id, maxAssignedID)
         SandboxManager.getInstance()?.let { it.nextContainer = appdata!!.getInt(shared_pref_next_container, 0) }
@@ -156,6 +159,7 @@ class DataManager private constructor() {
 
     fun addWebsite(newSite: WebApp) {
         _websites.add(newSite)
+        DiagnosticLog.i("DataManager", "addWebsite: id=" + newSite.ID + " url=" + newSite.baseUrl + " order=" + newSite.order)
         saveWebAppData()
     }
 

@@ -55,7 +55,10 @@ object FaviconUtils {
             if (ok) {
                 view.post {
                     val bmp = BitmapFactory.decodeFile(cache.absolutePath)
-                    if (bmp != null) view.setImageDrawable(normalize(view.context, bmp)) else failed.add(id)
+                    if (bmp != null) view.setImageDrawable(normalize(view.context, bmp)) else {
+                        DiagnosticLog.i("Favicon", "decode failed for id=" + id + " after successful download")
+                        failed.add(id)
+                    }
                 }
             } else {
                 failed.add(id)
@@ -93,8 +96,19 @@ object FaviconUtils {
         return BitmapDrawable(context.resources, square)
     }
 
-    private fun fetch(webApp: WebApp, cache: File): Boolean =
-        fetchFromPage(webApp, cache) || fetchDirect(webApp, cache) || fetchViaIconService(webApp, cache)
+    private fun fetch(webApp: WebApp, cache: File): Boolean {
+        // Each fallback path is logged while the diagnostic log is enabled so
+        // failing icon fetches can be diagnosed in the field (refs #196).
+        val fromPage = fetchFromPage(webApp, cache)
+        DiagnosticLog.i("Favicon", "fetchFromPage " + webApp.baseUrl + ": ok=" + fromPage)
+        if (fromPage) return true
+        val direct = fetchDirect(webApp, cache)
+        DiagnosticLog.i("Favicon", "fetchDirect " + webApp.baseUrl + ": ok=" + direct)
+        if (direct) return true
+        val viaService = fetchViaIconService(webApp, cache)
+        DiagnosticLog.i("Favicon", "fetchViaIconService " + webApp.baseUrl + ": ok=" + viaService)
+        return viaService
+    }
 
     /** Primary strategy: parse the site HTML for link[rel~=icon], falling back to /favicon.ico relative to the page. */
     private fun fetchFromPage(webApp: WebApp, cache: File): Boolean {
