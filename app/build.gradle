@@ -8,6 +8,18 @@ apply plugin: 'com.mikepenz.aboutlibraries.plugin'
 
 aboutLibraries {
     excludeFields = ["generated"]
+    collect {
+        // Only collect the release runtime dependencies: test and build-only
+        // libraries (e.g. Mockito, Espresso, Robolectric) stay out of the
+        // used-libraries screen (refs #175)
+        filterVariants.addAll("release")
+        includePlatform = false
+    }
+    library {
+        // Merge duplicate entries so every library is listed exactly once
+        duplicationMode = com.mikepenz.aboutlibraries.plugin.DuplicateMode.LINK
+        duplicationRule = com.mikepenz.aboutlibraries.plugin.DuplicateRule.SIMPLE
+    }
 }
 
 //https://gist.github.com/shakalaca/6422811
