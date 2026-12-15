@@ -61,6 +61,15 @@ jobs:
           fi
 
 
+      # The runner images no longer ship the pinned NDK version required by the
+      # vendored adblock-client module (same pattern as the platform 37 issue).
+      - name: Ensure NDK 28.2 is available to Gradle
+        run: |
+          if [ ! -d "$ANDROID_HOME/ndk/28.2.13676358" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" > /dev/null
+          fi
+
       - name: Set up JDK 21
         uses: actions/setup-java@v5
         with:
