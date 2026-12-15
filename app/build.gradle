@@ -191,7 +191,6 @@ dependencies {
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
     implementation "com.mikepenz:aboutlibraries:12.2.4"
     implementation "com.mikepenz:aboutlibraries-core:12.2.4"
-    implementation 'pub.devrel:easypermissions:3.0.0'
     implementation "androidx.biometric:biometric:1.1.0"
     implementation 'com.ernestoyaquello.dragdropswiperecyclerview:drag-drop-swipe-recyclerview:1.2.0'
     implementation "androidx.fragment:fragment-ktx:1.8.6"

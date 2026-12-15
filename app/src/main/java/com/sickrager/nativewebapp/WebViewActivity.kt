@@ -54,6 +54,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.app.ActivityCompat
+import android.content.pm.PackageManager
 import androidx.core.app.ShareCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -85,9 +86,8 @@ import java.io.UnsupportedEncodingException
 import java.net.URLDecoder
 import java.util.Calendar
 import java.util.Collections
-import pub.devrel.easypermissions.EasyPermissions
 
-class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks {
+class WebViewActivity : AppCompatActivity() {
 
     companion object {
         // Constants for touchlistener
@@ -813,8 +813,14 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<String>, grantResults: IntArray) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
 
-        // Forward results to EasyPermissions
-        EasyPermissions.onRequestPermissionsResult(requestCode, permissions, grantResults, this)
+        // Dispatch the result to our own handlers (replaces the unmaintained
+        // EasyPermissions library; refs #153)
+        val allGranted = grantResults.isNotEmpty() && grantResults.all { it == PackageManager.PERMISSION_GRANTED }
+        if (allGranted) {
+            onPermissionsGranted(requestCode)
+        } else {
+            onPermissionsDenied(requestCode)
+        }
     }
 
     fun interface PermissionGrantedCallback {
@@ -828,7 +834,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         wv!!.reload()
     }
 
-    override fun onPermissionsGranted(requestCode: Int, list: MutableList<String>) {
+    fun onPermissionsGranted(requestCode: Int) {
         if (requestCode == Const.PERMISSION_RC_LOCATION) {
             enablePermissionBoolOnWebApp { webapp!!.isAllowLocationAccess = true }
             this.handleGeoPermissionCallback(true)
@@ -838,7 +844,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         }
     }
 
-    override fun onPermissionsDenied(requestCode: Int, list: MutableList<String>) {
+    fun onPermissionsDenied(requestCode: Int) {
         if (requestCode == Const.PERMISSION_RC_LOCATION) {
             this.handleGeoPermissionCallback(false)
         }
@@ -867,6 +873,12 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
         private var mCustomViewCallback: WebChromeClient.CustomViewCallback? = null
         private var mOriginalOrientation = 0
 
+        private fun hasPermissions(permissions: Array<String>): Boolean {
+            return permissions.all {
+                ContextCompat.checkSelfPermission(this@WebViewActivity, it) == PackageManager.PERMISSION_GRANTED
+            }
+        }
+
         private fun handlePermissionRequest(
             resId: String,
             currentState: Boolean,
@@ -876,7 +888,7 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
             webkitPermission: Array<String>,
             successCallback: PermissionGrantedCallback
         ) {
-            val androidPermissionsMissing = !EasyPermissions.hasPermissions(this@WebViewActivity, *androidPermissions)
+            val androidPermissionsMissing = !hasPermissions(androidPermissions)
             if (currentState && androidPermissionsMissing) {
                 ActivityCompat.requestPermissions(this@WebViewActivity, androidPermissions, requestCode)
                 return
