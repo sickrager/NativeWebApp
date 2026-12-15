@@ -54,9 +54,11 @@ class NewsActivity : AppCompatActivity(), View.OnTouchListener {
         binding.newsContent.addJavascriptInterface(WebAppInterface(), "NAlpha")
         val hideEula = DataManager.getInstance().eulaData;
 
+        // The published variant is the former extendedGithub flavour, so the
+        // LiberaPay section stays visible (refs #142).
         binding.newsContent.webViewClient = NewsWebViewClient(
             hideEula = hideEula,
-            showLiberaPay = BuildConfig.FLAVOR == "extendedGithub"
+            showLiberaPay = true
         )
     }
 

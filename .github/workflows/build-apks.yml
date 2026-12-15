@@ -7,15 +7,6 @@ on:
     branches: [dev]
   workflow_dispatch:
     inputs:
-      flavor:
-        description: 'Product flavor'
-        required: true
-        default: 'extendedGithub'
-        type: choice
-        options:
-          - extendedGithub
-          - extended
-          - standard
       buildType:
         description: 'Build type'
         required: true
@@ -85,20 +76,20 @@ jobs:
       # Build only the requested variant. The project's build script moves
       # AndroidManifest.xml aside during the build, so only one variant may
       # be built per Gradle invocation.
-      - name: Build ${{ inputs.flavor || 'extendedGithub' }} (${{ inputs.buildType || 'debug' }})
-        run: ./gradlew assemble${{ inputs.flavor || 'extendedGithub' }}${{ inputs.buildType == 'release' && 'Release' || 'Debug' }} --stacktrace
+      - name: Build ${{ inputs.buildType || 'debug' }}
+        run: ./gradlew assemble${{ inputs.buildType == 'release' && 'Release' || 'Debug' }} --stacktrace
 
       - name: Run unit tests
         if: ${{ github.event_name == 'pull_request' }}
         # All tests are hermetic since #163: the former live-website favicon
         # tests are replaced by fixture-based tests via the network seams.
         # (Retry comment: previous run failed on a transient Maven Central 429.)
-        run: ./gradlew testExtendedGithubDebugUnitTest --stacktrace
+        run: ./gradlew testDebugUnitTest --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
-          name: apk-${{ inputs.flavor || 'extendedGithub' }}-${{ inputs.buildType || 'debug' }}
+          name: apk-${{ inputs.buildType || 'debug' }}
           path: app/build/outputs/apk/**/${{ inputs.buildType || 'debug' }}/*.apk
           retention-days: 7
           if-no-files-found: error
@@ -120,7 +111,7 @@ jobs:
             echo "Release v${VERSION} already exists, skipping."
             exit 0
           fi
-          ./gradlew assembleExtendedGithubRelease --stacktrace
+          ./gradlew assembleRelease --stacktrace
           PRE=""
           LATEST="--latest"
           case "$VERSIONNAME" in
@@ -137,7 +128,7 @@ jobs:
           gh release create "v${VERSION}" $PRE $LATEST \
             --title "NativeWebApp v${VERSION}" \
             --notes-file "$NOTES" \
-            app/build/outputs/apk/extendedGithub/release/*.apk
+            app/build/outputs/apk/release/*.apk
   # Manually triggered: regenerate the release notes of an already published
   # release from the matching changelog.md section plus the standing disclaimer.
   fix-release-notes:

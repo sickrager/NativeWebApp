@@ -61,7 +61,6 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
 
         setupSaveAndCancel(modifiedWebapp)
         setupDarkModeElements()
-        setupPlusSettings()
         setupDesktopUserAgentHint()
         setupUserAgentPresets()
         setupShortcutButton()
@@ -242,16 +241,6 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
             frag.show(supportFragmentManager, "SCFetcher-" + webapp!!.ID)
         }
     }
-
-    private fun setupPlusSettings() {
-        if (!BuildConfig.FLAVOR.contains("extended")) {
-            binding.sectionDarkmode.visibility = View.GONE
-            binding.sectionSandbox.visibility = View.GONE
-            binding.sectionKioskMode.visibility = View.GONE
-            binding.sectionAccessRestriction.visibility = View.GONE
-        }
-    }
-
     private fun showTimePicker(txtField: EditText) {
         val c = convertStringToCalendar(txtField.text.toString())
         val timePickerDialog = TimePickerDialog(

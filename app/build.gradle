@@ -20,23 +20,11 @@ android {
             universalApk true
         }
     }
-    flavorDimensions "default"
-    productFlavors {
-        extended {
-            dimension "default"
-            applicationIdSuffix ".pro"
-            resValue "string", "app_name", "NativeWebApp +"
-        }
-        extendedGithub {
-            dimension "default"
-            resValue "string", "app_name", "NativeWebApp"
-        }
-        standard {
-            dimension "default"
-            isDefault true
-            resValue "string", "app_name", "NativeWebApp"
-        }
-    }
+    // Product flavours were removed (refs #142): all features are available in
+    // every build, releases have always been published as a single variant.
+    // The applicationId stays com.sickrager.nativewebapp (no suffix), the
+    // release app name comes from strings.xml ("NativeWebApp"); the debug
+    // build type still overrides it with "_DEBUG-NativeWebApp".
 
     defaultConfig {
         applicationId "com.sickrager.nativewebapp"
