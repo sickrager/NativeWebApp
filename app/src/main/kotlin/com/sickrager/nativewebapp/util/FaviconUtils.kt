@@ -166,6 +166,14 @@ object FaviconUtils {
                 .execute()
                 .bodyAsBytes()
             if (bytes.isEmpty()) return false
+            // A 200 response is not enough: bot-protection pages return HTML and
+            // BitmapFactory cannot decode real .ico files, so a fetch that cannot
+            // produce a bitmap must count as a failure and let the fallback chain
+            // continue (resolves #195).
+            if (BitmapFactory.decodeByteArray(bytes, 0, bytes.size) == null) {
+                DiagnosticLog.i("Favicon", "downloaded bytes are not a decodable image: " + url)
+                return false
+            }
             cache.parentFile?.mkdirs()
             cache.writeBytes(bytes)
             true
