@@ -31,7 +31,9 @@ class ShortcutDialogFragmentTest {
 
     private fun html(title: String? = null, manifestHref: String? = null, iconHref: String? = null, metaRefresh: String? = null): String {
         val head = StringBuilder("<html><head>")
-        if (metaRefresh != null) head.append("<meta http-equiv='refresh' content='").append(metaRefresh).append("'>")
+        // Single quotes inside the value must be entity-encoded, otherwise they
+        // would terminate the single-quoted HTML attribute prematurely.
+        if (metaRefresh != null) head.append("<meta http-equiv='refresh' content='").append(metaRefresh.replace("'", "&apos;")).append("'>")
         if (manifestHref != null) head.append("<link rel='manifest' href='").append(manifestHref).append("'>")
         if (iconHref != null) head.append("<link rel='icon' href='").append(iconHref).append("' sizes='192x192'>")
         if (title != null) head.append("<title>").append(title).append("</title>")
