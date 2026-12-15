@@ -75,6 +75,13 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
                     updateWebAppList()
                 }
                 itemSwipedSnackBar?.show()
+                // The item has already been removed from display (updateWebAppList)
+                // and persisted. Returning true tells the library that the app
+                // handled the removal; returning false makes it call
+                // removeItem(position) on the already-shrunk data set, which crashes
+                // when the last tile was swiped (IndexOutOfBounds) or visually
+                // removes the wrong successor otherwise (resolves #192).
+                return true
             }
             if(direction == OnItemSwipeListener.SwipeDirection.LEFT_TO_RIGHT) {
                 val intent = Intent(
