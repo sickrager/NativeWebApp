@@ -181,7 +181,11 @@ dependencies {
         exclude group: 'org.jetbrains.anko'
     }
     implementation 'androidx.work:work-runtime:2.12.0'
-    implementation 'com.google.android.material:material:1.14.0'
+    // Material pinned to 1.12.0: 1.13+/1.14.0 removed R.attr.colorControlNormal
+    // from the generated Material R class, which crashes AboutLibraries' view UI
+    // with a NoSuchFieldError (resolves #155, cf. beemdevelopment/Aegis#1872);
+    // long-term fix is the Compose-based AboutLibraries of #153
+    implementation 'com.google.android.material:material:1.12.0'
 
 
 }
