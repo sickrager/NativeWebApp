@@ -167,10 +167,6 @@ object FaviconUtils {
                 .bodyAsBytes()
             if (bytes.isEmpty()) return false
             // A 200 response is not enough: bot-protection pages return HTML and
-            // BitmapFactory cannot decode real .ico files, so a fetch that cannot
-            // produce a bitmap must count as a failure and let the fallback chain
-            // continue (resolves #195).
-            // A 200 response is not enough: bot-protection pages return HTML and
             // BitmapFactory cannot decode .ico containers, so a fetch that cannot
             // produce a bitmap must count as a failure and let the fallback chain
             // continue (resolves #195). ICO containers with an embedded PNG are
