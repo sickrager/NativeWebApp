@@ -1,7 +1,6 @@
 package com.sickrager.nativewebapp
 
 import android.widget.AdapterView
-import android.widget.ArrayAdapter
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.TimePickerDialog
@@ -12,8 +11,11 @@ import android.text.Html
 import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
+import android.widget.BaseAdapter
 import android.widget.CompoundButton
 import android.widget.EditText
+import android.widget.TextView
 import android.widget.TimePicker
 import com.sickrager.nativewebapp.activities.ToolbarBaseActivity
 import com.sickrager.nativewebapp.databinding.WebappSettingsBinding
@@ -24,6 +26,8 @@ import com.sickrager.nativewebapp.util.DateUtils.convertStringToCalendar
 import com.sickrager.nativewebapp.util.DateUtils.getHourMinFormat
 import com.sickrager.nativewebapp.util.ProcessUtils.closeAllWebAppsAndProcesses
 import com.sickrager.nativewebapp.helper.BiometricPromptHelper
+import com.sickrager.nativewebapp.util.UserAgentPreset
+import com.sickrager.nativewebapp.util.UserAgentPresetStore
 import com.sickrager.nativewebapp.util.Utility
 import java.util.Calendar
 
@@ -157,24 +161,28 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
     }
 
     /**
-     * Offers a selection of current browser user agent strings (sourced from
-     * whatismybrowser.com) for the custom user agent field. Selecting an entry
-     * writes it into the text field; the two-way data binding then applies it
-     * to the web app. The initial selection event fired while attaching the
-     * listener is ignored so the stored user agent is not overwritten.
+     * Offers a selection of current browser user agent strings for the custom
+     * user agent field. Entries are grouped by browser and platform (refs
+     * #140) and are refreshed from whatismybrowser.com once per day; the
+     * bundled resource arrays serve as the initial and fallback source.
+     * Selecting an entry writes it into the text field; the trailing
+     * "Custom" entry clears the field for manual input. The initial
+     * selection event fired while attaching the listener is ignored so the
+     * stored user agent is not overwritten.
      */
     private fun setupUserAgentPresets() {
-        val labels = resources.getStringArray(R.array.user_agent_preset_labels)
-        val values = resources.getStringArray(R.array.user_agent_preset_values)
         val spinner = binding.spinnerUserAgentPresets
-        spinner.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, labels).also {
-            it.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        }
         var selectionFromUser = false
+        val adapter = UserAgentPresetAdapter(UserAgentPresetStore.loadPresets(this))
+        spinner.adapter = adapter
         spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 if (!selectionFromUser) return
-                binding.textUserAgent.setText(values[position])
+                val preset = adapter.presetAt(position)
+                if (preset.value.isEmpty())
+                    binding.textUserAgent.setText("")
+                else
+                    binding.textUserAgent.setText(preset.value)
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) {}
@@ -182,6 +190,49 @@ class WebAppSettingsActivity : ToolbarBaseActivity<WebappSettingsBinding>() {
         spinner.setOnTouchListener { _, _ ->
             selectionFromUser = true
             false
+        }
+        UserAgentPresetStore.refreshIfStale(this) { refreshed ->
+            if (!isFinishing && !isDestroyed) adapter.update(refreshed)
+        }
+    }
+
+    /**
+     * Two-line spinner adapter for user agent presets: browser and version on
+     * the first line, platform on the second line. A trailing "Custom" entry
+     * (empty value) allows manual input.
+     */
+    private inner class UserAgentPresetAdapter(presets: List<UserAgentPreset>) : BaseAdapter() {
+        private var entries: List<UserAgentPreset> = presets + customEntry()
+
+        private fun customEntry(): UserAgentPreset =
+            UserAgentPreset(getString(R.string.user_agent_preset_custom), "", "")
+
+        fun presetAt(position: Int): UserAgentPreset = entries[position]
+
+        fun update(presets: List<UserAgentPreset>) {
+            entries = presets + customEntry()
+            notifyDataSetChanged()
+        }
+
+        override fun getCount(): Int = entries.size
+
+        override fun getItem(position: Int): Any = entries[position]
+
+        override fun getItemId(position: Int): Long = position.toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View =
+            bindView(position, convertView, parent, R.layout.item_user_agent_preset, false)
+
+        override fun getDropDownView(position: Int, convertView: View?, parent: ViewGroup): View =
+            bindView(position, convertView, parent, R.layout.item_user_agent_preset_dropdown, true)
+
+        private fun bindView(position: Int, convertView: View?, parent: ViewGroup, layout: Int, withPlatform: Boolean): View {
+            val view = convertView ?: layoutInflater.inflate(layout, parent, false)
+            val preset = entries[position]
+            view.findViewById<TextView>(R.id.textPresetTitle).text = preset.label
+            if (withPlatform)
+                view.findViewById<TextView>(R.id.textPresetPlatform).text = preset.platform
+            return view
         }
     }
 
