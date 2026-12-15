@@ -191,7 +191,7 @@ open class ShortcutDialogFragment : DialogFragment() {
             if (metaTags.isNotEmpty()) {
                 val metaTag = metaTags.first()!!
                 val content = metaTag.attr("content")
-                val pattern = Pattern.compile(".*URL\s*=\s*[\"']?(.*?)[\"']?$", Pattern.CASE_INSENSITIVE)
+                val pattern = Pattern.compile(".*URL\\s*=\\s*[\"']?(.*?)[\"']?$", Pattern.CASE_INSENSITIVE)
                 val m = pattern.matcher(content)
                 val redirectUrl = if (m.matches()) m.group(1) else null
                 if (redirectUrl != null) {
