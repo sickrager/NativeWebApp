@@ -1,4 +1,4 @@
-# NativeWebApp v1.9.3
+# NativeWebApp v1.9.4
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
@@ -22,6 +22,7 @@ NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL
 - Dependencies updated to current stable versions (part of #153)
 - Fix: crash on opening the used-libraries screen, AboutLibraries 12.2.4
 - Diagnostics: crash log file, shareable from the About screen
+- Fix: used-libraries screen crash resolved (transitive R classes)
 - Context menu: save image; new find-in-page search bar with match navigation and counting
 - Security: Safe Browsing enabled by default with a per-web-app switch; SSL error dialog names the affected page
 - Security hardening: centralised network security config; mixed content blocked by default unless HTTP was explicitly consented per web app
