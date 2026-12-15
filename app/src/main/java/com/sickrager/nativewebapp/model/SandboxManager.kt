@@ -2,7 +2,6 @@ package com.sickrager.nativewebapp.model
 
 import android.util.Log
 import androidx.annotation.NonNull
-import com.sickrager.nativewebapp.BuildConfig
 
 class SandboxManager private constructor() {
 
@@ -51,13 +50,13 @@ class SandboxManager private constructor() {
         private const val TAG = "SBX "
         private var instance: SandboxManager? = null
 
+        // Flavour gating removed (refs #142): the sandbox manager exists in the
+        // single remaining variant. The nullable return type is kept so that
+        // existing callers do not need to change.
         @JvmStatic
         fun getInstance(): SandboxManager? {
-            if (BuildConfig.FLAVOR.contains("extended")) {
-                if (instance == null) instance = SandboxManager()
-                return instance
-            }
-            return null
+            if (instance == null) instance = SandboxManager()
+            return instance
         }
     }
 }
