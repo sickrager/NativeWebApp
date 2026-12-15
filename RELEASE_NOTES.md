@@ -1,9 +1,10 @@
-# NativeWebApp v1.10.3
+# NativeWebApp v1.10.4
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since Native Alpha v1.5.2
 
+- Fix: duplicate entries on the used-libraries screen are merged into a single card
 - Fix: the used-libraries list is shorter and deduplicated (release runtime dependencies only)
 - Fix: web app titles in the app drawer are no longer clipped
 - Fix: the used-libraries screen lists the bundled libraries again after restoring the AboutLibraries JSON generation in CI
