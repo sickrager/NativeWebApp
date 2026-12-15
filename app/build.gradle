@@ -113,6 +113,16 @@ configurations.all {
 
 
 }
+// Print failing tests with their full stacktraces to the build log so CI
+// failures are diagnosable from the Actions output (refs #157).
+tasks.withType(Test).configureEach {
+    testLogging {
+        events "failed"
+        exceptionFormat "full"
+        showStandardStreams = false
+    }
+}
+
 def cleanupGeneratedWebView = tasks.register('cleanupGeneratedWebView') {
     doLast {
         delete fileTree('src/main/java/com/sickrager/nativewebapp') {
