@@ -3,6 +3,7 @@ package com.sickrager.nativewebapp.util
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.URLUtil
+import java.security.MessageDigest
 import java.util.regex.Pattern
 
 object Utility {
@@ -24,6 +25,16 @@ object Utility {
     fun Assert(condition: Boolean, message: String?) {
         if (!condition) {
             throw AssertionError(message)
+        }
+    }
+
+    // SHA-256 as lowercase hex. Replaces the unmaintained Hasher JitPack library;
+    // the output format is identical so existing backups remain restorable (refs #153).
+    @JvmStatic
+    fun sha256Hex(value: String): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        return digest.digest(value.toByteArray()).joinToString("") {
+            String.format("%02x", it.toInt() and 0xFF)
         }
     }
 

@@ -19,8 +19,6 @@ import com.sickrager.nativewebapp.util.Utility
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
-import com.himanshurawat.hasher.HashType
-import com.himanshurawat.hasher.Hasher
 import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
@@ -245,7 +243,7 @@ class DataManager private constructor() {
                 appdata = App.getAppContext()!!.getSharedPreferences(SHARED_PREF_KEY, Context.MODE_PRIVATE)
                 val sharedPrefMap = TreeMap<String, Any?>(appdata!!.all)
 
-                oos.writeObject(Hasher.Companion.hash(sharedPrefMap.toString(), HashType.SHA_256))
+                oos.writeObject(Utility.sha256Hex(sharedPrefMap.toString()))
                 oos.writeObject(sharedPrefMap)
 
                 result = true
@@ -267,7 +265,7 @@ class DataManager private constructor() {
                 prefEdit.clear()
                 val checksum = ois.readObject() as String
                 val sharedPrefMap = ois.readObject() as TreeMap<String, Any?>
-                val newChecksum = Hasher.Companion.hash(sharedPrefMap.toString(), HashType.SHA_256)
+                val newChecksum = Utility.sha256Hex(sharedPrefMap.toString())
 
                 if (checksum != newChecksum) throw InvalidChecksumException("Checksums between backup and restored settings do not match.")
                 for ((key, v) in sharedPrefMap) {
