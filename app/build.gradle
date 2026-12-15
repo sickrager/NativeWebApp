@@ -16,8 +16,10 @@ aboutLibraries {
         includePlatform = false
     }
     library {
-        // Merge duplicate entries so every library is listed exactly once
-        duplicationMode = com.mikepenz.aboutlibraries.plugin.DuplicateMode.LINK
+        // Merge duplicate entries so every library is listed exactly once.
+        // LINK only cross-references duplicates; the View UI still renders one
+        // card per artifact, so duplicates remained visible (refs #175).
+        duplicationMode = com.mikepenz.aboutlibraries.plugin.DuplicateMode.MERGE
         duplicationRule = com.mikepenz.aboutlibraries.plugin.DuplicateRule.SIMPLE
     }
 }
