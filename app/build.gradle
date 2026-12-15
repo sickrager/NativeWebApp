@@ -12,7 +12,7 @@ aboutLibraries {
         // Only collect the release runtime dependencies: test and build-only
         // libraries (e.g. Mockito, Espresso, Robolectric) stay out of the
         // used-libraries screen (refs #175)
-        filterVariants.addAll("release")
+        filterVariants = ["release"]
         includePlatform = false
     }
     library {
