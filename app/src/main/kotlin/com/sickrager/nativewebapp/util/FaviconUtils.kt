@@ -170,17 +170,70 @@ object FaviconUtils {
             // BitmapFactory cannot decode real .ico files, so a fetch that cannot
             // produce a bitmap must count as a failure and let the fallback chain
             // continue (resolves #195).
-            if (BitmapFactory.decodeByteArray(bytes, 0, bytes.size) == null) {
+            // A 200 response is not enough: bot-protection pages return HTML and
+            // BitmapFactory cannot decode .ico containers, so a fetch that cannot
+            // produce a bitmap must count as a failure and let the fallback chain
+            // continue (resolves #195). ICO containers with an embedded PNG are
+            // unwrapped instead, because the DuckDuckGo icon service and many
+            // sites deliver exactly that format.
+            val storable = if (BitmapFactory.decodeByteArray(bytes, 0, bytes.size) != null) {
+                bytes
+            } else {
+                extractPngFromIco(bytes)?.also {
+                    DiagnosticLog.i("Favicon", "ICO container: extracted embedded PNG (" + it.size + " bytes) from " + url)
+                }
+            }
+            if (storable == null) {
                 DiagnosticLog.i("Favicon", "downloaded bytes are not a decodable image: " + url)
                 return false
             }
             cache.parentFile?.mkdirs()
-            cache.writeBytes(bytes)
+            cache.writeBytes(storable)
             true
         } catch (e: Exception) {
             false
         }
     }
+
+    /**
+     * Extracts the largest embedded PNG from a Windows ICO container, or null
+     * if the bytes are not an ICO or contain no PNG entry. Android's
+     * BitmapFactory cannot decode ICO files, but modern ICOs embed the image
+     * as a PNG, which is extracted here so the fetch can still succeed (#195).
+     */
+    internal fun extractPngFromIco(bytes: ByteArray): ByteArray? {
+        // ICO header: 2 bytes reserved (0), 2 bytes type (1 = icon), 2 bytes entry count.
+        if (bytes.size < 6) return null
+        if (bytes[0] != 0.toByte() || bytes[1] != 0.toByte()) return null
+        if (bytes[2] != 0.toByte() || bytes[3] != 1.toByte()) return null
+        val count = ((bytes[5].toInt() and 0xFF) shl 8) or (bytes[4].toInt() and 0xFF)
+        if (count <= 0) return null
+        var best: ByteArray? = null
+        var cursor = 6
+        repeat(count) {
+            if (cursor + 16 > bytes.size) return@repeat
+            val bytesInRes = readIntLE(bytes, cursor + 8)
+            val imageOffset = readIntLE(bytes, cursor + 12)
+            if (imageOffset >= 0 && bytesInRes > 0 && imageOffset + bytesInRes <= bytes.size) {
+                val candidate = bytes.copyOfRange(imageOffset, imageOffset + bytesInRes)
+                if (candidate.size > 4 && isPngSignature(candidate)) {
+                    if (best == null || candidate.size > best.size) best = candidate
+                }
+            }
+            cursor += 16
+        }
+        return best
+    }
+
+    private fun isPngSignature(b: ByteArray): Boolean =
+        (b[0].toInt() and 0xFF) == 0x89 && (b[1].toInt() and 0xFF) == 0x50 &&
+            (b[2].toInt() and 0xFF) == 0x4E && (b[3].toInt() and 0xFF) == 0x47
+
+    private fun readIntLE(b: ByteArray, offset: Int): Int =
+        (b[offset].toInt() and 0xFF) or
+            ((b[offset + 1].toInt() and 0xFF) shl 8) or
+            ((b[offset + 2].toInt() and 0xFF) shl 16) or
+            ((b[offset + 3].toInt() and 0xFF) shl 24)
 
     private fun letterAvatar(context: Context, title: String): BitmapDrawable {
         val density = context.resources.displayMetrics.density
