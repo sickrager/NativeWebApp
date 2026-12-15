@@ -4,6 +4,7 @@ NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL
 
 ## Highlights since Native Alpha v1.5.2
 
+- Fix: deleting a web app via the swipe gesture works again in every sorting mode; deleted entries stay deleted after a restart (issue #192)
 - New: in-app changelog on the About page
 - Change: dependency cleanup, replacing unmaintained libraries (Hasher, easypermissions) with in-house code
 - Change: process-phoenix 3.0.0 and androidx.biometric 1.4.0
