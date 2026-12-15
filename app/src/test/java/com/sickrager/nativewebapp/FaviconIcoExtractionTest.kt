@@ -28,7 +28,14 @@ class FaviconIcoExtractionTest {
             payloadOffset += payload.size
             cursor += 16
         }
-        return dir + payloads.flatten().toByteArray()
+        val out = ByteArray(dir.size + payloads.sumOf { it.size })
+        dir.copyInto(out, 0)
+        var offset = dir.size
+        for (p in payloads) {
+            p.copyInto(out, offset)
+            offset += p.size
+        }
+        return out
     }
 
     private fun writeIntLE(b: ByteArray, offset: Int, value: Int) {
