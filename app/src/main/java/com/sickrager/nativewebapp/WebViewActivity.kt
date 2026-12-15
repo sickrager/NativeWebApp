@@ -378,9 +378,6 @@ class WebViewActivity : AppCompatActivity(), EasyPermissions.PermissionCallbacks
     @SuppressLint("RequiresFeature")
     private fun setDarkModeIfNeeded() {
         val webapp = this.webapp!!
-        if (!BuildConfig.FLAVOR.contains("extended")) {
-            return
-        }
 
         val needsForcedDarkMode = webapp.isUseTimespanDarkMode &&
                 DateUtils.isInInterval(DateUtils.convertStringToCalendar(webapp.timespanDarkModeBegin)!!, Calendar.getInstance(), DateUtils.convertStringToCalendar(webapp.timespanDarkModeEnd)!!)
