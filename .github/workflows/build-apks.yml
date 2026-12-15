@@ -96,7 +96,7 @@ jobs:
         run: ./gradlew testExtendedGithubDebugUnitTest --stacktrace
 
       - name: Upload APK
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v6
         with:
           name: apk-${{ inputs.flavor || 'extendedGithub' }}-${{ inputs.buildType || 'debug' }}
           path: app/build/outputs/apk/**/${{ inputs.buildType || 'debug' }}/*.apk
