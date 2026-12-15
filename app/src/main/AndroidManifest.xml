@@ -72,6 +72,14 @@
         </activity>
 
         <activity
+            android:name="com.sickrager.nativewebapp.activities.ChangelogActivity"
+            android:parentActivityName="com.sickrager.nativewebapp.AboutActivity"
+            android:icon="@mipmap/native_alpha"
+            android:roundIcon="@mipmap/native_alpha"
+            android:theme="@style/AppTheme">
+        </activity>
+
+        <activity
             android:name="com.sickrager.nativewebapp.activities.NewsActivity"
             android:parentActivityName=".MainActivity"
             android:icon="@mipmap/native_alpha"

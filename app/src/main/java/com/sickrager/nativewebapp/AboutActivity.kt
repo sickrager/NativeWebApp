@@ -9,6 +9,7 @@ import androidx.activity.addCallback
 import androidx.appcompat.app.AppCompatActivity
 import com.sickrager.nativewebapp.databinding.ActivityToolbarBaseBinding
 import android.widget.Toast
+import com.sickrager.nativewebapp.activities.ChangelogActivity
 import com.sickrager.nativewebapp.util.App
 import com.sickrager.nativewebapp.util.ColorUtils.getColorResFromThemeAttr
 import java.io.File
@@ -56,6 +57,7 @@ class AboutActivity : AppCompatActivity() {
             )
             setImage(R.drawable.native_alpha_foreground)
             addItem(Element().setTitle("Version " + BuildConfig.VERSION_NAME))
+            addItem(showChangelog())
             addItem(addGitHubCustom("sickrager", "GitHub"))
             addItem(addReleasesElement())
             addWebsite(
@@ -145,6 +147,15 @@ class AboutActivity : AppCompatActivity() {
             }
         }
         return crashLog
+    }
+
+    fun showChangelog(): Element {
+        val cl = Element()
+        cl.setTitle(getString(R.string.changelog))
+        cl.setOnClickListener {
+            startActivity(Intent(this, ChangelogActivity::class.java))
+        }
+        return cl
     }
 
     fun showOpenSourcelibs(): Element {
