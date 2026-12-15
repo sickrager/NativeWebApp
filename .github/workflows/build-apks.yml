@@ -76,6 +76,12 @@ jobs:
       # Build only the requested variant. The project's build script moves
       # AndroidManifest.xml aside during the build, so only one variant may
       # be built per Gradle invocation.
+      - name: Generate AboutLibraries definitions
+        # 12.x main plugin does not hook the Android build automatically; the
+        # generated res/raw/aboutlibraries.json is read by the used-libraries
+        # screen at runtime (refs #155)
+        run: ./gradlew :app:exportLibraryDefinitions -PaboutLibraries.outputFile=src/main/res/raw/aboutlibraries.json
+
       - name: Build ${{ inputs.buildType || 'debug' }}
         run: ./gradlew assemble${{ inputs.buildType == 'release' && 'Release' || 'Debug' }} --stacktrace
 
