@@ -92,6 +92,7 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         # All tests are hermetic since #163: the former live-website favicon
         # tests are replaced by fixture-based tests via the network seams.
+        # (Retry comment: previous run failed on a transient Maven Central 429.)
         run: ./gradlew testExtendedGithubDebugUnitTest --stacktrace
 
       - name: Upload APK
