@@ -1,5 +1,8 @@
 apply plugin: 'com.android.application'
-apply plugin: 'com.mikepenz.aboutlibraries.plugin'
+// The .android variant of the AboutLibraries plugin hooks the JSON generation
+// into the Android build automatically; since 12.x the main plugin no longer
+// registers Android tasks, which left the used-libraries screen empty (refs #155)
+apply plugin: 'com.mikepenz.aboutlibraries.plugin.android'
 
 aboutLibraries {
     excludeFields = ["generated"]
