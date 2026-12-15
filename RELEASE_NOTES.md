@@ -1,9 +1,11 @@
-# NativeWebApp v1.11.0
+# NativeWebApp v1.12.0
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since Native Alpha v1.5.2
 
+- New: optional diagnostic log on the About page (off by default), shareable like the crash log (issue #196)
+- Fix: favicon downloads behind bot protection now use the fallback chain instead of failing silently (issue #195)
 - Fix: deleting a web app via the swipe gesture works again in every sorting mode; deleted entries stay deleted after a restart (issue #192)
 - New: in-app changelog on the About page
 - Change: dependency cleanup, replacing unmaintained libraries (Hasher, easypermissions) with in-house code
