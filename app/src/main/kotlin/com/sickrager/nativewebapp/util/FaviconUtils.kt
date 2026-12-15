@@ -107,7 +107,10 @@ object FaviconUtils {
         if (direct) return true
         val viaService = fetchViaIconService(webApp, cache)
         DiagnosticLog.i("Favicon", "fetchViaIconService " + webApp.baseUrl + ": ok=" + viaService)
-        return viaService
+        if (viaService) return true
+        val viaGoogle = fetchViaGoogleIconService(webApp, cache)
+        DiagnosticLog.i("Favicon", "fetchViaGoogleIconService " + webApp.baseUrl + ": ok=" + viaGoogle)
+        return viaGoogle
     }
 
     /** Primary strategy: parse the site HTML for link[rel~=icon], falling back to /favicon.ico relative to the page. */
@@ -132,6 +135,7 @@ object FaviconUtils {
             }
             downloadImage(bestHref, cache)
         } catch (e: Exception) {
+            logFetchError("fromPage " + webApp.baseUrl, e)
             false
         }
     }
@@ -141,6 +145,7 @@ object FaviconUtils {
         return try {
             downloadImage("https://" + URL(webApp.baseUrl).host + "/favicon.ico", cache)
         } catch (e: Exception) {
+            logFetchError("direct " + webApp.baseUrl, e)
             false
         }
     }
@@ -153,6 +158,21 @@ object FaviconUtils {
         return try {
             downloadImage("https://icons.duckduckgo.com/ip3/" + URL(webApp.baseUrl).host + ".ico", cache)
         } catch (e: Exception) {
+            logFetchError("iconService " + webApp.baseUrl, e)
+            false
+        }
+    }
+
+    /**
+     * Fallback 3: queries the Google favicon service, which serves favicons as PNG
+     * even for hosts where the DuckDuckGo icon service has no entry and /favicon.ico
+     * is unreachable (404) or blocked (#195, e.g. kunert.de).
+     */
+    private fun fetchViaGoogleIconService(webApp: WebApp, cache: File): Boolean {
+        return try {
+            downloadImage("https://www.google.com/s2/favicons?sz=64&domain=" + URL(webApp.baseUrl).host, cache)
+        } catch (e: Exception) {
+            logFetchError("googleIconService " + webApp.baseUrl, e)
             false
         }
     }
@@ -187,8 +207,14 @@ object FaviconUtils {
             cache.writeBytes(storable)
             true
         } catch (e: Exception) {
+            logFetchError("download " + url, e)
             false
         }
+    }
+
+    /** Logs the cause of a failed fetch path so field diagnosis can distinguish HTTP errors from decode errors (refs #195/#196). */
+    private fun logFetchError(path: String, e: Exception) {
+        DiagnosticLog.i("Favicon", path + " failed: " + e.javaClass.simpleName + ": " + e.message)
     }
 
     /**
