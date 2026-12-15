@@ -92,8 +92,8 @@ jobs:
         if: ${{ github.event_name == 'pull_request' }}
         # Only hermetic tests: UtilUnitTests' favicon tests fetch live websites
         # (xda-developers, orf.at, tugraz.at) and are not deterministic on CI;
-        # RoboTests contains no runnable methods and fails initialization;
-        # all test sources still compile, and the pure utility test still runs.
+        # hermetizing them is tracked in #163. All test sources still compile,
+        # and the pure utility test still runs.
         run: ./gradlew testExtendedGithubDebugUnitTest --tests "com.sickrager.nativewebapp.DateUtilsTest" --tests "com.sickrager.nativewebapp.UtilUnitTests.getWidthFromHTMLElementString" --stacktrace
 
       - name: Upload APK
