@@ -57,7 +57,12 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
         ): Boolean {
             if(direction == OnItemSwipeListener.SwipeDirection.RIGHT_TO_LEFT) {
                 item.markInactive(requiredActivity())
+                // Persist the inactive state regardless of the sorting mode:
+                // saveCurrentDisplayedOrderOfWebAppsToDisk() returns early in
+                // computed sorting modes (resolves #147) and would drop the change.
+                DataManager.getInstance().saveWebAppData()
                 saveCurrentDisplayedOrderOfWebAppsToDisk()
+                updateWebAppList()
 
                 val itemSwipedSnackBar =
                     view?.let { Snackbar.make(it, getString(R.string.x_was_removed, item.title), Snackbar.LENGTH_SHORT) }
