@@ -34,6 +34,7 @@ import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import org.jsoup.Jsoup
+import org.jsoup.nodes.Document
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
@@ -46,7 +47,7 @@ enum class IconFetchResult(val index: Int) {
     NEW_BASEURL(2)
 }
 
-class ShortcutDialogFragment : DialogFragment() {
+open class ShortcutDialogFragment : DialogFragment() {
 
     private var webapp: WebApp? = null
     private var baseUrl: String? = null
@@ -135,10 +136,10 @@ class ShortcutDialogFragment : DialogFragment() {
         return bmp
     }
 
-    private fun buildIconMap(): TreeMap<Int, String> {
+    private fun buildIconMap(url: String?): TreeMap<Int, String> {
         val foundIcons = TreeMap<Int, String>()
-        if (baseUrl == null || baseUrl == "") return foundIcons
-        val hostPart = baseUrl!!.replace("http://", "").replace("https://", "").replace("www.", "")
+        if (url == null || url == "") return foundIcons
+        val hostPart = url.replace("http://", "").replace("https://", "").replace("www.", "")
 
         // No suitable icon
 
@@ -166,13 +167,24 @@ class ShortcutDialogFragment : DialogFragment() {
         return foundIcons
     }
 
-    fun fetchWebappData(): Array<String?> {
+    // Seam for hermetic tests (refs #163): subclasses replace network access
+    // without changing the production behaviour.
+    open fun fetchDocument(url: String): Document =
+        Jsoup.connect(url).ignoreHttpErrors(true).userAgent(Const.DESKTOP_USER_AGENT).followRedirects(true).get()
+
+    open fun fetchBody(url: String): String =
+        Jsoup.connect(url).ignoreContentType(true).execute().body()
+
+    fun fetchWebappData(): Array<String?> = fetchWebappData(baseUrl)
+
+    fun fetchWebappData(startUrl: String?): Array<String?> {
+        var currentUrl = startUrl
         val result = arrayOfNulls<String>(3)
-        val foundIcons = buildIconMap()
+        val foundIcons = buildIconMap(startUrl)
 
         try {
             // Connect to the website
-            var doc = Jsoup.connect(baseUrl!!).ignoreHttpErrors(true).userAgent(Const.DESKTOP_USER_AGENT).followRedirects(true).get()
+            var doc = fetchDocument(currentUrl!!)
 
             // Step 1: Check for META Redirect
             val metaTags = doc.select("meta[http-equiv=refresh]")
@@ -183,15 +195,15 @@ class ShortcutDialogFragment : DialogFragment() {
                 val m = pattern.matcher(content)
                 val redirectUrl = if (m.matches()) m.group(1) else null
                 if (redirectUrl != null) {
-                    baseUrl = redirectUrl
-                    doc = Jsoup.connect(baseUrl!!).followRedirects(true).get()
+                    currentUrl = redirectUrl
+                    doc = fetchDocument(currentUrl!!)
                 }
             }
             // Step 2: Check PWA manifest
             val manifest = doc.select("link[rel=manifest]")
             if (manifest.isNotEmpty()) {
                 val mf = manifest.first()!!
-                val data = Jsoup.connect(mf.absUrl("href")).ignoreContentType(true).execute().body()
+                val data = fetchBody(mf.absUrl("href"))
                 val json = JSONObject(data)
 
                 try {

@@ -1,6 +1,5 @@
 package com.sickrager.nativewebapp;
 
-import com.sickrager.nativewebapp.model.WebApp;
 import com.sickrager.nativewebapp.util.ShortcutIconUtils;
 
 import org.junit.Test;
@@ -8,9 +7,8 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 /**
- * Example local unit test, which will execute on the development machine (host).
- *
- * @see <a href="http://d.android.com/tools/testing">Testing documentation</a>
+ * Hermetic unit tests. The former live-website favicon tests were replaced by
+ * the fixture-based ShortcutDialogFragmentTest (refs #163).
  */
 public class UtilUnitTests {
 
@@ -18,43 +16,4 @@ public class UtilUnitTests {
     public void getWidthFromHTMLElementString() {
         assertEquals(192, ShortcutIconUtils.getWidthFromIcon("192x192"));
     }
-    public void testShortcutHelper(String base_url, final String expected, final int result_index) {
-        WebApp webapp = new WebApp(base_url, Integer.MAX_VALUE);
-        ShortcutDialogFragment frag = ShortcutDialogFragment.newInstance(webapp);
-        String[] result = frag.fetchWebappData();
-        assertEquals(result[result_index], expected);
-    }
-
-    @Test
-    public void faviconFromWebManifest() {
-        testShortcutHelper("https://xda-developers.com", "https://static0.xdaimages.com/assets/images/favicon-240x240.43161a66.png", IconFetchResult.FAVICON.getIndex());
-    }
-
-    @Test
-    public void faviconWithoutManifest() {
-        testShortcutHelper("https://orf.at", "https://orf.at/mojo/1_4_1/storyserver//common/images/favicons/favicon-128x128.png", IconFetchResult.FAVICON.getIndex());
-    }
-
-    @Test
-    public void faviconNull() {
-        testShortcutHelper("https://tugraz.at", null, IconFetchResult.FAVICON.getIndex());
-    }
-
-    @Test
-    public void faviconNonExistingSite() {
-        testShortcutHelper("https://asdfasdfasdfasdf.asdfsdaf", null, IconFetchResult.FAVICON.getIndex());
-    }
-
-
-    @Test
-    public void getStartUrlFromWebManifest() {
-        testShortcutHelper("https://online.tugraz.at", "https://online.tugraz.at/tug_online/ee/ui/ca2/app/desktop/#/login?pwa=1", IconFetchResult.NEW_BASEURL.getIndex());
-    }
-
-    @Test
-    public void getWebAppTitleFromManifest() {
-        testShortcutHelper("https://online.tugraz.at", "TUGRAZonline Go", IconFetchResult.TITLE.getIndex());
-    }
-
 }
-
