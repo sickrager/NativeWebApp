@@ -23,6 +23,8 @@ import org.robolectric.Robolectric
  *  4. Adapter-Update (sofortige Anzeige) bzw.
  *  5. loadAppData() (Anzeige nach App-Neustart).
  *
+ * Hinweis: Reine Diagnose-Tests, keine Produktionsaenderung (refs #190).
+ *
  * Da der DataManager ein JVM-Singleton ist und Robolectric die Application
  * pro Test neu erzeugt, werden die Tests gegen den Zustand vor dem Add
  * getestet (Delta- und Mitglieds-Assertions statt absoluter Groessen).
