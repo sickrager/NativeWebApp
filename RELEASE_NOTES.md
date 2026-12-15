@@ -1,9 +1,11 @@
-# NativeWebApp v1.10.2
+# NativeWebApp v1.10.3
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since Native Alpha v1.5.2
 
+- Fix: the used-libraries list is shorter and deduplicated (release runtime dependencies only)
+- Fix: web app titles in the app drawer are no longer clipped
 - Fix: the used-libraries screen lists the bundled libraries again after restoring the AboutLibraries JSON generation in CI
 - Fix: the used-libraries screen opens again after pinning Material Components to 1.12.0 (Material 1.14 removed an attribute that AboutLibraries' view UI references)
 - New: the user agent presets are refreshed automatically once a day directly in the app from whatismybrowser.com, grouped by browser and platform; more browsers (Brave, Opera, Yandex Browser) and a custom entry for manual input
