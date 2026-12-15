@@ -25,10 +25,12 @@
     <main>
       <article id="update">
         <h1>News</h1>
-        <h3>Version: v1.12.0</h3>
+        <h3>Version: v1.12.1</h3>
         <div class="list-wrapper">
           <ul>
 
+<li>Fix: crash when swiping to delete a web app resolved (regression from v1.12.0); deleting the last tile no longer crashes and middle positions remove the correct entry</li>
+<li>Fix: favicons delivered as ICO containers now load; the largest embedded PNG is extracted, so the DuckDuckGo fallback and many /favicon.ico files succeed</li>
 <li>New: optional diagnostic log on the About page (off by default); logs adding, deleting, saving/loading web app data and favicon fetches with timestamps and can be shared like the crash log</li>
 <li>Fix: favicons behind bot protection now load via the fallback chain; undecodable downloads no longer block the remaining fetch paths</li>
 <li>Fix: web apps can be deleted via the swipe gesture again, immediately and in every sorting mode; deleted entries stay deleted after a restart</li>
