@@ -31,9 +31,9 @@ class ShortcutDialogFragmentTest {
 
     private fun html(title: String? = null, manifestHref: String? = null, iconHref: String? = null, metaRefresh: String? = null): String {
         val head = StringBuilder("<html><head>")
-        if (metaRefresh != null) head.append("<meta http-equiv="refresh" content="").append(metaRefresh).append("">")
-        if (manifestHref != null) head.append("<link rel="manifest" href="").append(manifestHref).append("">")
-        if (iconHref != null) head.append("<link rel="icon" href="").append(iconHref).append("" sizes="192x192">")
+        if (metaRefresh != null) head.append("<meta http-equiv='refresh' content='").append(metaRefresh).append("'>")
+        if (manifestHref != null) head.append("<link rel='manifest' href='").append(manifestHref).append("'>")
+        if (iconHref != null) head.append("<link rel='icon' href='").append(iconHref).append("' sizes='192x192'>")
         if (title != null) head.append("<title>").append(title).append("</title>")
         head.append("</head><body></body></html>")
         return head.toString()
