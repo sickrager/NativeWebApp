@@ -15,6 +15,7 @@ import com.sickrager.nativewebapp.model.AdblockConfig
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
+import com.sickrager.nativewebapp.util.DiagnosticLog
 import com.ernestoyaquello.dragdropswiperecyclerview.DragDropSwipeRecyclerView
 import com.ernestoyaquello.dragdropswiperecyclerview.listener.OnItemDragListener
 import com.ernestoyaquello.dragdropswiperecyclerview.listener.OnItemSwipeListener
@@ -56,6 +57,7 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
             item: WebApp
         ): Boolean {
             if(direction == OnItemSwipeListener.SwipeDirection.RIGHT_TO_LEFT) {
+                DiagnosticLog.i("WebAppList", "onItemSwiped RIGHT_TO_LEFT: id=" + item.ID + " title=" + item.title + " sortingMode=" + DataManager.getInstance().settings.sortingMode)
                 item.markInactive(requiredActivity())
                 // Persist the inactive state regardless of the sorting mode:
                 // saveCurrentDisplayedOrderOfWebAppsToDisk() returns early in
@@ -67,6 +69,7 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
                 val itemSwipedSnackBar =
                     view?.let { Snackbar.make(it, getString(R.string.x_was_removed, item.title), Snackbar.LENGTH_SHORT) }
                 itemSwipedSnackBar?.setAction(getString(R.string.undo).uppercase()) {
+                    DiagnosticLog.i("WebAppList", "undo swipe delete: id=" + item.ID)
                     item.isActiveEntry = true
                     DataManager.getInstance().saveWebAppData()
                     updateWebAppList()
