@@ -339,6 +339,20 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
     }
 
     companion object {
+        /** Material 3 WindowWidthSizeClass threshold: Expanded at >= 840dp. */
+        internal const val EXPANDED_WIDTH_DP = 840f
+
+        /**
+         * Pure helper of the two-pane switch so the threshold is hermetically
+         * testable (MainActivityTwoPaneTest); density guarded against
+         * division by zero (refs #260).
+         */
+        @VisibleForTesting
+        internal fun isExpandedWidth(widthPx: Float, density: Float): Boolean {
+            if (density <= 0f) return false
+            return widthPx / density >= EXPANDED_WIDTH_DP
+        }
+
         private val URL_PATTERN = Regex("""\bhttps?://\S+""")
 
         /**
@@ -349,21 +363,5 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
         @JvmStatic
         fun extractFirstUrl(text: String): String? =
             URL_PATTERN.find(text)?.value?.trimEnd('.', ',', ';', ')', ']', '>')
-    }
-
-    companion object {
-        /** Material 3 WindowWidthSizeClass threshold: Expanded at >= 840dp. */
-        internal const val EXPANDED_WIDTH_DP = 840f
-
-        /**
-         * Pure helper of the pane switch so the threshold is hermetically
-         * testable (MainActivityTwoPaneTest); density guarded against
-         * division by zero.
-         */
-        @VisibleForTesting
-        internal fun isExpandedWidth(widthPx: Float, density: Float): Boolean {
-            if (density <= 0f) return false
-            return widthPx / density >= EXPANDED_WIDTH_DP
-        }
     }
 }
