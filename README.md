@@ -5,9 +5,9 @@
 ![SDK](https://img.shields.io/badge/SDK-37-yellowgreen)
 ![License](https://img.shields.io/badge/License-GPL--3.0-orange)
 
-NativeWebApp verwandelt jede Website mit der Android-System-WebView in eine rahmenlose Vollbild-Web-App. Jede Web-App behält ihre eigenen Einstellungen und lässt sich über eine Verknüpfung auf dem Startbildschirm starten, genau wie eine native App.
+NativeWebApp turns any website into a borderless, full-screen web app using the Android System WebView. Each web app keeps its own settings and can be launched from a shortcut on the home screen, just like a native app.
 
-Dieses Projekt ist ein gepflegter Fork von [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) von cylonid, umbenannt in NativeWebApp. Der gesamte ursprüngliche Code steht unter der GNU General Public License v3.0; dieser Fork behält die Lizenz und die ursprünglichen Urheberrechtshinweise vollständig bei. Änderungen sind im [Changelog](changelog.md) dokumentiert.
+This project is a maintained fork of [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) by cylonid, renamed to NativeWebApp. All original code is licensed under the GNU General Public License v3.0; this fork fully retains the licence and the original copyright notices. Changes are documented in the [Changelog](changelog.md).
 
 ## Languages
 
