@@ -5,7 +5,7 @@ NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL
 ## Highlights since Native Alpha v1.5.2
 
 - New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled (resolves #266)
-- New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available (resolves #248)
+- New: discreet update check on the About page; once a day the app queries the public GitHub API and shows a hint when a newer release is available (resolves #248)
 - Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer (resolves #267)
 - Change: the diagnostic log no longer records the meaningless legacy value maxID (resolves #259)
 - Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search) (resolves #153)
@@ -76,5 +76,3 @@ NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL
 NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Garantie und ohne Gewährleistung bereitgestellt (GPL-3.0, "as is"). Die APK ist mit einem selbst erzeugten, nicht offiziellen Signaturzertifikat signiert.
 
 NativeWebApp is a hobby project. The software is provided "as is", without warranty of any kind. The APK is signed with a self-created, unofficial signing certificate.
-
-<!-- CI rerun after transient build failure (rule 18) -->
