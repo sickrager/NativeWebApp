@@ -34,3 +34,5 @@ main {
     color: black;
   }
 }
+
+/* CI rerun after a short-lived early runner failure (rule 18) */
