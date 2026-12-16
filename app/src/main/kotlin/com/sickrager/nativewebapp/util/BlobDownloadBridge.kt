@@ -81,7 +81,7 @@ class BlobDownloadBridge(
             return
         }
         val markerIndex = dataUrl?.indexOf(BASE64_MARKER) ?: -1
-        if (markerIndex < 0) {
+        if (dataUrl == null || markerIndex < 0) {
             listener.onBlobFailed(Failure.INVALID_DATA)
             return
         }
