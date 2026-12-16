@@ -635,9 +635,9 @@ class WebViewActivity : AppCompatActivity() {
         val mime = if (mimeType.isNullOrEmpty()) "application/octet-stream" else mimeType
         val token = blobDownloadBridge.begin(fileName, mime)
         val script = BLOB_FETCH_SCRIPT
-            .replace("__TOKEN__") { _ -> token }
-            .replace("__MAX_BYTES__") { _ -> BlobDownloadBridge.DEFAULT_MAX_BLOB_BYTES.toString() }
-            .replace("__URL__") { _ -> JSONObject.quote(blobUrl) }
+            .replace("__TOKEN__", token)
+            .replace("__MAX_BYTES__", BlobDownloadBridge.DEFAULT_MAX_BLOB_BYTES.toString())
+            .replace("__URL__", JSONObject.quote(blobUrl))
         wv?.evaluateJavascript(script, null)
     }
 
