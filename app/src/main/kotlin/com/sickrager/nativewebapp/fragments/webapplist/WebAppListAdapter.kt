@@ -35,6 +35,9 @@ class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activit
     override fun getViewHolder(itemView: View) = ViewHolder(itemView)
     override fun onBindViewHolder(item: WebApp, viewHolder: ViewHolder, position: Int) {
         viewHolder.titleView.text = item.title
+        // TalkBack: das klickbare Kachel-Icon muss den Namen der Web-App
+        // ankündigen, kein unbeschrifteter Button (resolves #251).
+        viewHolder.iconView.contentDescription = item.title
         FaviconUtils.load(item, viewHolder.iconView)
         // Dragging is only possible in manual sorting mode; the handle is hidden
         // otherwise because the displayed order is computed (resolves #147).

@@ -647,7 +647,8 @@
 
                                         android:layout_marginEnd="@dimen/settings_bottom_innersection"
                                         android:background="@android:drawable/ic_dialog_alert"
-                                        android:backgroundTint="?attr/colorError" />
+                                        android:backgroundTint="?attr/colorError"
+                                        android:contentDescription="@null" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
