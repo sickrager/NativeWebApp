@@ -7,16 +7,23 @@ import android.text.Editable
 import android.text.Html
 import android.text.TextWatcher
 import android.view.Menu
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
 import android.view.MenuItem
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AlertDialog
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.activity.addCallback
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.sickrager.nativewebapp.databinding.AddWebsiteDialogueBinding
 import com.sickrager.nativewebapp.fragments.webapplist.WebAppListFragment
+import com.sickrager.nativewebapp.fragments.webappsettings.WebAppSettingsFragment
 import com.sickrager.nativewebapp.helper.AdblockLifecycleHelper
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
@@ -27,7 +34,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import io.github.edsuns.adfilter.AdFilter
 
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListener, WebAppSettingsFragment.Host {
     private lateinit var webAppListFragment: WebAppListFragment
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +54,7 @@ class MainActivity : AppCompatActivity() {
         webAppListFragment =
             supportFragmentManager.findFragmentById(R.id.fragment_container_view) as WebAppListFragment
         entryPointReached(this)
+        setUpPanes()
 
         if (DataManager.getInstance().websites.size == 0) {
             buildAddWebsiteDialog(getString(R.string.welcome_msg))
@@ -152,6 +160,85 @@ class MainActivity : AppCompatActivity() {
         }
 
         return super.onOptionsItemSelected(item)
+    }
+
+    // ------------------------------------------------------------------
+    // Two-pane support on expanded screens (refs #260)
+    // ------------------------------------------------------------------
+
+    private val closeDetailPaneCallback = onBackPressedDispatcher.addCallback(this, false) {
+        closeDetailPane()
+    }
+
+    /**
+     * Switches the content layout between the single-pane phone form (list
+     * full width, detail pane hidden) and the two-pane form on expanded
+     * screens (list at a fixed width, detail pane taking the remaining
+     * space). Runs before the first layout pass in onCreate; the activity
+     * recreates on configuration changes, so the panes re-evaluate on every
+     * rotation or fold.
+     */
+    private fun setUpPanes() {
+        val listPane = findViewById<View>(R.id.list_pane) ?: return
+        val detailPane = findViewById<View>(R.id.detail_pane_container) ?: return
+        if (isExpandedWidth(windowManager.currentWindowMetrics.bounds.width().toFloat(), resources.displayMetrics.density)) {
+            val listWidth = resources.getDimensionPixelSize(R.dimen.two_pane_list_width)
+            listPane.layoutParams = LinearLayout.LayoutParams(listWidth, ViewGroup.LayoutParams.MATCH_PARENT)
+            detailPane.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
+            detailPane.visibility = View.VISIBLE
+            // Keep the FAB over the list pane so it never covers the detail
+            // pane's save/cancel buttons
+            val fab = findViewById<FloatingActionButton>(R.id.fab)
+            (fab.layoutParams as? CoordinatorLayout.LayoutParams)?.gravity = Gravity.BOTTOM or Gravity.START
+        } else {
+            listPane.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            detailPane.visibility = View.GONE
+        }
+    }
+
+    /**
+     * Called by WebAppListFragment when a tile is swiped to the right.
+     * On expanded screens the settings screen opens in the detail pane;
+     * on compact screens this returns false and the fragment launches the
+     * WebAppSettingsActivity exactly as before (refs #260).
+     */
+    override fun openWebAppSettings(webappID: Int): Boolean {
+        val detailPane = findViewById<View>(R.id.detail_pane_container) ?: return false
+        if (detailPane.visibility != View.VISIBLE) return false
+        findViewById<View>(R.id.detail_pane_hint)?.visibility = View.GONE
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.detail_pane_container, WebAppSettingsFragment.newInstance(webappID))
+            .commit()
+        closeDetailPaneCallback.isEnabled = true
+        return true
+    }
+
+    private fun closeDetailPane() {
+        val detailPane = findViewById<View>(R.id.detail_pane_container) ?: return
+        supportFragmentManager.findFragmentById(R.id.detail_pane_container)?.let {
+            supportFragmentManager.beginTransaction().remove(it).commit()
+        }
+        findViewById<View>(R.id.detail_pane_hint)?.visibility = View.VISIBLE
+        findViewById<Toolbar>(R.id.toolbar).setTitle(R.string.app_name)
+        closeDetailPaneCallback.isEnabled = false
+    }
+
+    // WebAppSettingsFragment.Host
+
+    override fun updateToolbarTitle(title: String) {
+        findViewById<Toolbar>(R.id.toolbar).title = title
+    }
+
+    override fun finishAndRelaunchMain() {
+        // Saving from the detail pane: refresh the tiles and close the pane.
+        // No activity relaunch is needed because we are already on the main
+        // screen (compact-screen flow still relaunches via the activity host).
+        closeDetailPane()
+        updateWebAppList()
+    }
+
+    override fun finishHost() {
+        closeDetailPane()
     }
 
     private fun buildImportSuccessDialog() {
@@ -263,6 +350,20 @@ class MainActivity : AppCompatActivity() {
         fun extractFirstUrl(text: String): String? =
             URL_PATTERN.find(text)?.value?.trimEnd('.', ',', ';', ')', ']', '>')
     }
+
+    companion object {
+        /** Material 3 WindowWidthSizeClass threshold: Expanded at >= 840dp. */
+        internal const val EXPANDED_WIDTH_DP = 840f
+
+        /**
+         * Pure helper of the pane switch so the threshold is hermetically
+         * testable (MainActivityTwoPaneTest); density guarded against
+         * division by zero.
+         */
+        @VisibleForTesting
+        internal fun isExpandedWidth(widthPx: Float, density: Float): Boolean {
+            if (density <= 0f) return false
+            return widthPx / density >= EXPANDED_WIDTH_DP
+        }
+    }
 }
-
-
