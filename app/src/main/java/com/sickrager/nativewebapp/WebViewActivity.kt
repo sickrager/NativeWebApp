@@ -39,6 +39,7 @@ import android.webkit.PermissionRequest
 import android.webkit.SslErrorHandler
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
+import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
@@ -85,6 +86,7 @@ import io.github.edsuns.adfilter.AdFilter
 import io.github.edsuns.adfilter.Filter
 import java.io.UnsupportedEncodingException
 import java.net.URLDecoder
+import java.net.URLEncoder
 import java.util.Calendar
 import java.util.Collections
 
@@ -1064,6 +1066,21 @@ class WebViewActivity : AppCompatActivity() {
             val scriptFilter = getAdFilter()
             if (scriptFilter != null) scriptFilter.performScript(view, url)
             super.onPageStarted(view, url, favicon)
+        }
+
+        /**
+         * Loads the localized in-app error page for main frame failures (resolves
+         * #264). Failures of sub resources must not replace the page, so they are
+         * ignored. The error page shows a "try again" button that reloads the
+         * web app URL passed via the retry query parameter; on a successful reload
+         * the regular page replaces the error view automatically.
+         */
+        override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
+            super.onReceivedError(view, request, error)
+            if (!request.isForMainFrame) return
+            val langExtension = LocaleUtils.fileEnding
+            val retryTarget = URLEncoder.encode(webapp!!.baseUrl, "UTF-8")
+            view.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html?retry=" + retryTarget)
         }
 
         override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
