@@ -1,0 +1,37 @@
+name: Icon-Assets generieren
+
+# Erzeugt die Store-/Branding-PNGs aus der Logo-Geometrie und committet sie
+# auf den auslösenden Branch (refs #210). Auslöser: manuelles Dispatch oder
+# Änderung am Generator-Skript.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/210-icon-assets
+    paths:
+      - "scripts/generate_icon_assets.py"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: PNGs generieren
+        run: python3 scripts/generate_icon_assets.py
+
+      - name: Änderungen committen und pushen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Keine Änderungen an den Icon-Assets."
+          else
+            git commit -m "Icon-Assets aus der Logo-Geometrie generiert (refs #210)"
+            git push
+          fi
