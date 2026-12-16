@@ -2,6 +2,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.15.5
+
+* Ispravak: mreža pločica više ne skakuće vidljivo između različitih brojeva stupaca tijekom pomicanja ni tijekom sustavnih snimaka pomicanja; privremeni broj stupaca sada se procjenjuje iz širine prozora umjesto od nule, neutvrđene širine popisa zanemaruju se, a svaka stvarna promjena stupaca bilježi se u dijagnostičkom zapisniku (ispravlja nalaz nove provjere na uređaju ispravka mreže v1.15.4, refs #260)
+
 ## Version 1.15.4
 
 * Ispravak: na proširenim zaslonima (od 840 dp, npr. tableti i preklopni uređaji u pejzažnom načinu) mreža pločica u popisnom oknu dvopaneinskog načina sada izračunava broj stupaca prema vlastitoj širini okna umjesto preko pune širine zaslona; prethodno su pločice bile stisnute u previše uskih stupaca, pa favikone više nije bilo moguće prepoznati, a naslovi su bili odrezani (ispravlja regresiju ustanovljenu u provjeri na uređaju za v1.15.3, refs #260)

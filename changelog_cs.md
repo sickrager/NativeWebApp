@@ -2,6 +2,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.15.5
+
+* Oprava: mřížka dlaždic už při posouvání ani při systémových zachyceních posouvání viditelně nepřepíná mezi různými počty sloupců; předběžný počet sloupců se nyní odhaduje ze šířky okna místo z nuly, neustálené šířky seznamu se ignorují a každá skutečná změna počtu sloupců se zapíše do diagnostického protokolu (opravuje zjištění z nového testu na zařízení opravy mřížky v1.15.4, refs #260)
+
 ## Version 1.15.4
 
 * Oprava: na rozšířených obrazovkách (od 840 dp, např. tablety a skládací zařízení na šířku) mřížka dlaždic v seznamovém podokně dvoupanelového režimu nyní počítá počet sloupců podle vlastní šířky podokna místo celé šířky obrazovky; dříve byly dlaždice stlačeny do příliš mnohých úzkých sloupců, takže favikony nebyly rozpoznatelné a názvy byly oříznuty (opravuje regresi zjištěnou při testu na zařízení verze v1.15.3, refs #260)
