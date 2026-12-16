@@ -98,6 +98,7 @@
     <string name="permission_location_rationale">Ha azt szeretné, hogy a Web Appok lekérhessék a tartózkodási helyét, engedélyezze a NativeWebApp számára a helyzethozzáférést. Az engedélyt minden Web Appnál egyedileg eldöntheti.</string>
     <string name="permission_storage_rationale">Ha azt szeretné, hogy a NativeWebApp Web Appok fájlokat tölthessenek le, el kell fogadnia a tárolási engedély kérését.</string>
     <string name="file_download">A fájl letöltése folyamatban…</string>
+    <string name="no_pdf_viewer">Nincs telepített PDF-megjelenítő</string>
     <string name="file_download_failed">A fájl nem tölthető le.</string>
     <string name="custom_icon">Egyéni ikon kiválasztása</string>
     <string name="show_progress_bar_during_page_load">Folyamatjelző megjelenítése az oldal betöltése közben</string>

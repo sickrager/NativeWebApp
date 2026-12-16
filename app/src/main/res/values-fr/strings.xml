@@ -100,6 +100,7 @@
     <string name="permission_location_rationale">Si vous souhaitez que les Web Apps puissent déterminer votre position, vous devez accorder à NativeWebApp l’autorisation d’y accéder. Vous pouvez décider d’accorder l’autorisation pour chaque Web App individuellement.</string>
     <string name="permission_storage_rationale">Si vous souhaitez que les Web Apps de NativeWebApp puissent télécharger des fichiers, vous devez accepter la demande d’autorisation de stockage.</string>
     <string name="file_download">Téléchargement du fichier en cours…</string>
+    <string name="no_pdf_viewer">Aucun lecteur PDF installé</string>
     <string name="file_download_failed">Impossible de télécharger le fichier.</string>
     <string name="custom_icon">Sélectionner une icône personnalisée</string>
     <string name="show_progress_bar_during_page_load">Afficher la barre de progression pendant le chargement de la page</string>

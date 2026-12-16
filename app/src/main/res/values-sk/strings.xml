@@ -98,6 +98,7 @@
     <string name="permission_location_rationale">Ak chcete, aby webové aplikácie mohli zisťovať vašu polohu, musíte aplikácii NativeWebApp udeliť povolenie na prístup k polohe. Povolenie môžete rozhodnúť pre každú webovú aplikáciu samostatne.</string>
     <string name="permission_storage_rationale">Ak chcete, aby webové aplikácie NativeWebApp mohli sťahovať súbory, musíte prijať žiadosť o povolenie na prístup k ukladaniu.</string>
     <string name="file_download">Súbor sa sťahuje…</string>
+    <string name="no_pdf_viewer">Nie je nainštalovaný žiadny prehliadač PDF</string>
     <string name="file_download_failed">Súbor sa nepodarilo stiahnuť.</string>
     <string name="custom_icon">Vybrať vlastnú ikonu</string>
     <string name="show_progress_bar_during_page_load">Zobraziť ukazovateľ priebehu počas načítania stránky</string>

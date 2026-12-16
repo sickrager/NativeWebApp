@@ -100,6 +100,7 @@
     <string name="permission_location_rationale">Щоб вебзастосунки могли визначати ваше розташування, надайте NativeWebApp відповідний дозвіл. Дозвіл можна надавати для кожного вебзастосунку окремо.</string>
     <string name="permission_storage_rationale">Щоб вебзастосунки NativeWebApp могли завантажувати файли, необхідно прийняти запит на дозвіл доступу до сховища.</string>
     <string name="file_download">Файл завантажується…</string>
+    <string name="no_pdf_viewer">Не встановлено переглядач PDF</string>
     <string name="file_download_failed">Не вдалося завантажити файл.</string>
     <string name="custom_icon">Вибрати власний значок</string>
     <string name="show_progress_bar_during_page_load">Показувати індикатор прогресу під час завантаження сторінки</string>

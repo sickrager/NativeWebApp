@@ -6,6 +6,7 @@ import android.app.Application
 import android.app.DownloadManager
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Bitmap
@@ -506,7 +507,13 @@ class WebViewActivity : AppCompatActivity() {
         if ("application/pdf" == mimeType) {
             val i = Intent(Intent.ACTION_VIEW)
             i.data = Uri.parse(dl_url)
-            startActivity(i)
+            // Without an installed PDF viewer the intent throws an
+            // ActivityNotFoundException and crashes the app (resolves #267).
+            try {
+                startActivity(i)
+            } catch (e: ActivityNotFoundException) {
+                NotificationUtils.showInfoSnackbar(this, getString(R.string.no_pdf_viewer), Snackbar.LENGTH_SHORT)
+            }
         } else {
             if (dl_url != null && dl_url != "") {
                 var dl_url = dl_url
