@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <link rel="stylesheet" href="error.css">
+  <meta name="color-scheme" content="light dark">
+</head>
+
+<body>
+  <main>
+    <img class="logo" src="../logo.svg">
+    <h3>Az oldal nem tölthető be</h3>
+    <p>Ellenőrizze, hogy érvényes címet adott-e meg.</p>
+    <button id="retry" class="retry" hidden>Újra</button>
+  </main>
+  <script>
+    var target = new URLSearchParams(window.location.search).get('retry');
+    var button = document.getElementById('retry');
+    if (target) {
+      button.addEventListener('click', function () {
+        window.location.href = target;
+      });
+      button.hidden = false;
+    }
+  </script>
+</body>
+
+</html>

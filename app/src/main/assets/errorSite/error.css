@@ -14,8 +14,23 @@ main {
   text-align: center;
 }
 
+.retry {
+  margin-top: 16px;
+  padding: 8px 24px;
+  border: none;
+  border-radius: 20px;
+  background: #666;
+  color: white;
+  font-size: 14px;
+}
+
 @media (prefers-color-scheme: dark) {
   body {
     background: black;
+  }
+
+  .retry {
+    background: #ddd;
+    color: black;
   }
 }
