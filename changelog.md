@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## Version 1.15.2
+
+* New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored (resolves #264)
+* New: favicons are cached for seven days; the cached icon shows instantly, a failed refresh keeps the previous icon, and deactivating a web app clears its cache (resolves #250)
+* New: the web app session is restored when Android killed the app process in the background; the page continues where it left off, a cold start still opens the base address (resolves #247)
+* Change: TalkBack accessibility: the add button, the back navigation and the web app tiles announce localized labels, the tile announces the web app name, and the find-in-page buttons meet the 48dp touch target minimum (resolves #251)
+* Change: CI hardening: publishing requires a free tag, a filled changelog section and an open release issue; every run verifies the key, placeholder and CDATA parity of the translation files (resolves #283)
+
+**Deutsch**
+
+* Neu: Lässt sich der Hauptinhalt einer Seite nicht laden (zum Beispiel offline), zeigt die App eine lokalisierte Fehlerseite mit „Erneut versuchen“-Schaltfläche statt einer leeren Seite; Fehler einzelner Unterressourcen werden ignoriert (resolves #264)
+* Neu: Favicons werden sieben Tage gecacht; das gecachte Icon erscheint sofort, ein fehlgeschlagener Aktualisierungsversuch behält das bisherige Icon, und beim Deaktivieren einer Web-App wird ihr Cache gelöscht (resolves #250)
+* Neu: Die Sitzung einer Web-App wird wiederhergestellt, wenn Android den Prozess im Hintergrund beendet hat; die Seite setzt sich an der letzten Position fort, ein Kaltstart öffnet weiterhin die Basisadresse (resolves #247)
+* Änderung: TalkBack: Der Plus-Button, die Zurück-Navigation und die Kacheln kündigen lokalisierte Beschriftungen an, die Kachel nennt den Namen der Web-App, und die Find-in-Page-Schaltflächen erfüllen die 48dp-Mindestgröße (resolves #251)
+* Änderung: CI-Härtung: Ein Release erfordert einen freien Tag, eine gefüllte Changelog-Sektion und ein offenes Release-Issue; jeder Lauf prüft die Schlüssel-, Platzhalter- und CDATA-Parität der Übersetzungsdateien (resolves #283)
+
 ## Version 1.15.1
 
 * New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled (resolves #266)

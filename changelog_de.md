@@ -2,6 +2,14 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.15.2
+
+* Neu: Lässt sich der Hauptinhalt einer Seite nicht laden (zum Beispiel offline), zeigt die App eine lokalisierte Fehlerseite mit „Erneut versuchen“-Schaltfläche statt einer leeren Seite; Fehler einzelner Unterressourcen werden ignoriert (resolves #264)
+* Neu: Favicons werden sieben Tage gecacht; das gecachte Icon erscheint sofort, ein fehlgeschlagener Aktualisierungsversuch behält das bisherige Icon, und beim Deaktivieren einer Web-App wird ihr Cache gelöscht (resolves #250)
+* Neu: Die Sitzung einer Web-App wird wiederhergestellt, wenn Android den Prozess im Hintergrund beendet hat; die Seite setzt sich an der letzten Position fort, ein Kaltstart öffnet weiterhin die Basisadresse (resolves #247)
+* Änderung: TalkBack: Der Plus-Button, die Zurück-Navigation und die Kacheln kündigen lokalisierte Beschriftungen an, die Kachel nennt den Namen der Web-App, und die Find-in-Page-Schaltflächen erfüllen die 48dp-Mindestgröße (resolves #251)
+* Änderung: CI-Härtung: Ein Release erfordert einen freien Tag, eine gefüllte Changelog-Sektion und ein offenes Release-Issue; jeder Lauf prüft die Schlüssel-, Platzhalter- und CDATA-Parität der Übersetzungsdateien (resolves #283)
+
 ## Version 1.15.1
 
 * Neu: Eine über das Android-Teilen-Menü geteilte URL öffnet den Anlegen-Dialog mit vorbelegter URL (resolves #266)
