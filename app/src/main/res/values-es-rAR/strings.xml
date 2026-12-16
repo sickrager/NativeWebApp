@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Español (Argentina): hereda de values-es; solo diferencias regionales. -->
+    <string name="create_shortcut_on_home_screen">Crear atajo en la pantalla principal</string>
+</resources>
