@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## Version 1.15.1
+
+* New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled (resolves #266)
+* New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available (resolves #248)
+* Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer (resolves #267)
+* Change: the diagnostic log no longer records the meaningless legacy value maxID (resolves #259)
+
+**Deutsch**
+
+* Neu: Eine über das Android-Teilen-Menü geteilte URL öffnet den Anlegen-Dialog mit vorbelegter URL (resolves #266)
+* Neu: Dezente Update-Prüfung auf der Info-Seite; einmal täglich fragt die App die öffentliche GitHub-API ab und zeigt einen Hinweis, wenn eine neuere Version verfügbar ist (resolves #248)
+* Fix: Das Öffnen eines PDFs ohne installierten PDF-Viewer führt nicht mehr zum Absturz; ein Hinweis weist auf den fehlenden Viewer hin (resolves #267)
+* Änderung: Das Diagnose-Protokoll protokolliert den bedeutungslosen Legacy-Wert maxID nicht länger (resolves #259)
+
 ## Version 1.15.0
 
 * Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search) (resolves #153)

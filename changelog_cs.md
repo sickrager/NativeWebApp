@@ -2,6 +2,13 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.15.1
+
+* Nové: adresa URL sdílená z jiné aplikace přes androidní nabídku sdílení otevře dialog přidání webové aplikace s předvyplněnou URL (resolves #266)
+* Nové: diskrétní kontrola aktualizací na stránce s informacemi; jednou denně aplikace odešle požadavek veřejnému GitHub API a zobrazí upozornění, když je k dispozici novější verze (resolves #248)
+* Oprava: otevření PDF bez nainstalovaného prohlížeče PDF už nezpůsobuje pád; zpráva upozorňuje na chybějící prohlížeč (resolves #267)
+* Změna: diagnostický protokol už nezaznamenává nesmyslnou zděděnou hodnotu maxID (resolves #259)
+
 ## Version 1.15.0
 
 * Změna: obrazovka použitých knihoven je postavena na AboutLibraries 15.3.0 s moderním rozhraním Compose (tmavý režim a vestavěné hledání) (resolves #153)

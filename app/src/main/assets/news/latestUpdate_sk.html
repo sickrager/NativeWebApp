@@ -25,15 +25,19 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.15.0</h3>
+        <h3>Version: v1.15.1</h3>
         <div class="list-wrapper">
           <ul>
-<li>Zmena: obrazovka použitých knižníc je postavená na AboutLibraries 15.3.0 s moderným rozhraním Compose (tmavý režim a vstavané vyhľadávanie)</li>
-<li>Oprava: zoznam predvolieb používateľského agenta už nezobrazuje viackrát vizuálne identické položky</li>
-<li>Zmena: stránka O aplikácii upozorňuje, že obrazovka použitých knižníc je dostupná iba v angličtine</li>
+<li>Nové: URL adresa zdieľaná z inej aplikácie prostredníctvom androidového menu zdieľania otvorí dialóg na pridanie webovej aplikácie s vopred vyplnenou URL</li>
+<li>Nové: diskrétna kontrola aktualizácií na stránke s informáciami; raz za deň aplikácia odošle žiadosť verejnému GitHub API a zobrazí upozornenie, keď je k dispozícii novšia verzia</li>
+<li>Oprava: otvorenie PDF bez nainštalovaného PDF prehliadača už nespôsobuje pád; správa upozorňuje na chýbajúci prehliadač</li>
+<li>Zmena: diagnostický protokol už nezaznamenáva nezmyselnú zastaranú hodnotu maxID</li>
           </ul>
 <h3>Staršie novinky (po anglicky)</h3>
 <ul>
+<li>Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search)</li>
+<li>Fix: the user agent preset list no longer shows visually identical entries multiple times</li>
+<li>Change: the About page notes that the used-libraries screen is available in English only</li>
 <li>Fix: the news dialog is shown again after an update; the obsolete versionCode threshold never fired with sequential version codes</li>
 <li>Fix: the in-app changelog is displayed in the app language; the current release section is translated, older history stays in English</li>
 <li>Fix: the privacy policy entry on the About page opens the localized file for the app language</li>
