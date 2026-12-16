@@ -1,6 +1,7 @@
 package com.sickrager.nativewebapp
 
 import android.app.Activity
+import android.view.ContextThemeWrapper
 import android.view.LayoutInflater
 import com.sickrager.nativewebapp.fragments.webapplist.WebAppListAdapter
 import com.sickrager.nativewebapp.model.WebApp
@@ -29,7 +30,11 @@ class WebAppListAdapterAccessibilityTest {
         val item = WebApp("https://accessibility.invalid", 99999, 0)
         item.title = title
         val adapter = WebAppListAdapter(listOf(item), activity)
-        val itemView = LayoutInflater.from(activity).inflate(R.layout.web_app_list_item, null, false)
+        // Das Kachel-Layout loest Material-Theme-Attribute (?attr/colorSurface);
+        // der plain-Activity-Kontext hat kein AppCompat/Material-Theme, daher
+        // wird das App-Theme (Theme.Material3) explizit auf den Kontext gelegt.
+        val themedContext = ContextThemeWrapper(activity, R.style.AppTheme)
+        val itemView = LayoutInflater.from(themedContext).inflate(R.layout.web_app_list_item, null, false)
         // getViewHolder ist in der Bibliotheksbasisklasse protected und damit
         // aus dem Test nicht aufrufbar; der ViewHolder ist eine oeffentlich
         // konstruierbare verschachtelte Klasse und wird direkt instanziiert.
