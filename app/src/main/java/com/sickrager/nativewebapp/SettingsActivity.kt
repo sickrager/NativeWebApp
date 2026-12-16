@@ -7,7 +7,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.webkit.CookieManager
 import android.webkit.WebStorage
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
+import com.sickrager.nativewebapp.util.LanguageUtils
 import androidx.databinding.DataBindingUtil
 import com.sickrager.nativewebapp.activities.AdblockConfigActivity
 import com.sickrager.nativewebapp.activities.ToolbarBaseActivity
@@ -55,6 +59,10 @@ class SettingsActivity : ToolbarBaseActivity<GlobalSettingsBinding>() {
         }
 
 
+        binding.btnAppLanguage.setOnClickListener { v: View? ->
+            showLanguagePicker()
+        }
+
         binding.btnExportSettings.setOnClickListener { v: View? ->
             val intent =
                 Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
@@ -100,6 +108,42 @@ class SettingsActivity : ToolbarBaseActivity<GlobalSettingsBinding>() {
         binding.btnCancel.setOnClickListener {
             finish()
         }
+    }
+
+    /**
+     * In-app UI language switch via per-app locales (refs #223).
+     * Applies immediately via AppCompatDelegate; activities are recreated by the framework.
+     * "System default" clears the app locales so the system locale is used again.
+     */
+    private fun showLanguagePicker() {
+        val tags = LanguageUtils.SUPPORTED_LANGUAGE_TAGS
+        val current = AppCompatDelegate.getApplicationLocales()
+        val currentLocale = if (current.isEmpty) null else current.get(0)
+
+        val labels = ArrayList<String>(tags.size + 1)
+        labels.add(getString(R.string.app_language_system))
+        var checkedItem = 0
+        for (tag in tags) {
+            labels.add(LanguageUtils.displayName(tag))
+            if (currentLocale != null && currentLocale == java.util.Locale.forLanguageTag(tag)) {
+                checkedItem = labels.size - 1
+            }
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.app_language)
+            .setSingleChoiceItems(labels.toTypedArray(), checkedItem) { dialog, which ->
+                if (which == 0) {
+                    AppCompatDelegate.setApplicationLocales(LocaleListCompat.getEmptyLocaleList())
+                } else {
+                    AppCompatDelegate.setApplicationLocales(
+                        LocaleListCompat.forLanguageTags(tags[which - 1])
+                    )
+                }
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .show()
     }
 
     override fun inflateBinding(layoutInflater: LayoutInflater): GlobalSettingsBinding {

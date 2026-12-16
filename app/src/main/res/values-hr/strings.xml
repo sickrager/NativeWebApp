@@ -202,4 +202,6 @@
     <string name="about_description">NativeWebApp\nautor sickrager ©\ntemelji na Native Alpha autora cylonid %1$s\n\nNativeWebApp pretvara bilo koje web-mjesto u web-aplikaciju preko cijelog zaslona, bez okvira, pomoću Android sustavskog WebView-a. Svaka web-aplikacija zadržava svoje postavke (JavaScript, kolačići, blokiranje reklama, sandbox, korisnički agent, tamni način i više) i pokreće se iz prečaca na početnom zaslonu.\n\nPostoji samo jedna verzija NativeWebAppa; sve su značajke uključene. Unaprijed izgrađene APK datoteke objavljuju se na GitHub stranici izdanja.</string>
     <string name="about_version">Verzija %1$s</string>
     <string name="about_apk_download">Preuzimanje APK-a (GitHub izdanja)</string>
+    <string name="app_language">Jezik aplikacije</string>
+    <string name="app_language_system">Zadano sustavom</string>
 </resources>
