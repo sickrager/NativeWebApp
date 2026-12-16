@@ -100,10 +100,13 @@ jobs:
       # AndroidManifest.xml aside during the build, so only one variant may
       # be built per Gradle invocation.
       - name: Generate AboutLibraries definitions
-        # 12.x main plugin does not hook the Android build automatically; the
+        # 15.x main plugin does not hook the Android build automatically; the
         # generated res/raw/aboutlibraries.json is read by the used-libraries
-        # screen at runtime (refs #155)
-        run: ./gradlew :app:exportLibraryDefinitions -PaboutLibraries.outputFile=src/main/res/raw/aboutlibraries.json
+        # screen at runtime. The output path is configured in the
+        # aboutLibraries export block of app/build.gradle (the
+        # -PaboutLibraries.outputFile property was removed in 15.0.0,
+        # refs #153, #155)
+        run: ./gradlew :app:exportLibraryDefinitions
 
       # Bundle the changelog as an asset for the in-app changelog screen;
       # the screen reads assets/changelog.md (single source of truth: changelog.md).

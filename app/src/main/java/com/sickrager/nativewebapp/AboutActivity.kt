@@ -15,7 +15,7 @@ import com.sickrager.nativewebapp.util.DiagnosticLog
 import com.sickrager.nativewebapp.util.LocaleUtils
 import com.sickrager.nativewebapp.util.ColorUtils.getColorResFromThemeAttr
 import java.io.File
-import com.mikepenz.aboutlibraries.LibsBuilder
+import com.sickrager.nativewebapp.activities.LibsComposeActivity
 import mehdi.sakout.aboutpage.AboutPage
 import mehdi.sakout.aboutpage.Element
 import java.time.Year
@@ -195,14 +195,9 @@ class AboutActivity : AppCompatActivity() {
         val os = Element()
         os.setTitle(getString(R.string.open_source_libs))
         os.setOnClickListener {
-            Log.i("NativeWebApp", "Opening the AboutLibraries screen (aboutlibraries 12.2.4)")
+            Log.i("NativeWebApp", "Opening the AboutLibraries screen (aboutlibraries 15.3.0, Compose)")
             try {
-                startActivity(
-                    LibsBuilder()
-                        .withEdgeToEdge(true)
-                        .withSearchEnabled(true)
-                        .intent(this)
-                )
+                startActivity(Intent(this, LibsComposeActivity::class.java))
             } catch (e: Exception) {
                 Log.e("NativeWebApp", "Failed to open the AboutLibraries screen", e)
                 throw e
