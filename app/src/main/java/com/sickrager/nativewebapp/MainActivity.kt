@@ -50,6 +50,8 @@ class MainActivity : AppCompatActivity() {
 
         if (DataManager.getInstance().websites.size == 0) {
             buildAddWebsiteDialog(getString(R.string.welcome_msg))
+        } else {
+            handleSharedText(intent)
         }
 
         val fab = findViewById<FloatingActionButton>(R.id.fab)
@@ -85,6 +87,7 @@ class MainActivity : AppCompatActivity() {
             updateWebAppList()
             intent.putExtra(Const.INTENT_WEBAPP_CHANGED, false)
         }
+        handleSharedText(intent)
     }
 
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
@@ -190,7 +193,21 @@ class MainActivity : AppCompatActivity() {
             .create().show()
     }
 
-    private fun buildAddWebsiteDialog(title: String) {
+    /**
+     * Pre-fills the add dialog with a URL received via ACTION_SEND (resolves
+     * #266). Uses the first URL contained in the shared text; non-URL shares
+     * are ignored silently.
+     */
+    private fun handleSharedText(intent: Intent?) {
+        if (intent == null || intent.action != Intent.ACTION_SEND) return
+        if (intent.type != null && intent.type != "text/plain") return
+        val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
+        val url = extractFirstUrl(sharedText) ?: return
+        intent.putExtra(Intent.EXTRA_TEXT, (null as String?))
+        buildAddWebsiteDialog(getString(R.string.add_webapp), url)
+    }
+
+    private fun buildAddWebsiteDialog(title: String, prefillUrl: String? = null) {
         val localBinding = AddWebsiteDialogueBinding.inflate(layoutInflater)
         val dialog = AlertDialog.Builder(this@MainActivity)
             .setView(localBinding.root)
@@ -219,7 +236,10 @@ class MainActivity : AppCompatActivity() {
 
         dialog.show()
         val okButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-        okButton.isEnabled = false
+        if (prefillUrl != null) {
+            localBinding.websiteUrl.setText(prefillUrl)
+        }
+        okButton.isEnabled = !localBinding.websiteUrl.text.isNullOrBlank()
         localBinding.websiteUrl.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 okButton.isEnabled = !s.isNullOrBlank()
@@ -229,6 +249,19 @@ class MainActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
 
+    }
+
+    companion object {
+        private val URL_PATTERN = Regex("""\bhttps?://\S+""")
+
+        /**
+         * Returns the first URL contained in shared text, trimmed of common
+         * trailing punctuation (resolves #266). Returns null when the text
+         * contains no URL.
+         */
+        @JvmStatic
+        fun extractFirstUrl(text: String): String? =
+            URL_PATTERN.find(text)?.value?.trimEnd('.', ',', ';', ')', ']', '>')
     }
 }
 
