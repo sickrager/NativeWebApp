@@ -107,8 +107,14 @@ jobs:
 
       # Bundle the changelog as an asset for the in-app changelog screen;
       # the screen reads assets/changelog.md (single source of truth: changelog.md).
-      - name: Bundle changelog asset
-        run: cp changelog.md app/src/main/assets/changelog.md
+      - name: Bundle changelog assets
+        # changelog.md stays bilingual in the repository for the release-notes
+        # extraction; the English base asset gets the German block stripped, and
+        # every language variant is bundled for the in-app changelog (refs #236).
+        run: |
+          cp changelog.md app/src/main/assets/changelog.md
+          cp changelog_*.md app/src/main/assets/
+          sed -i '/^\*\*Deutsch\*\*$/,/^## Version / { /^## Version /!d; }' app/src/main/assets/changelog.md
 
       - name: Build ${{ inputs.buildType || 'debug' }}
         run: ./gradlew assemble${{ inputs.buildType == 'release' && 'Release' || 'Debug' }} --stacktrace
