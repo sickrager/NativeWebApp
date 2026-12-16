@@ -11,3 +11,7 @@ Reach out to us:
 
 chrizn+sickrager@gmail.com\
 GitHub: https://github.com/sickrager/NativeWebApp
+
+---
+
+This privacy policy is also available in other languages: [Deutsch](privacy_policy.de.md), [Español](privacy_policy.es.md), [Português (Brasil)](privacy_policy.pt.md), [Magyar](privacy_policy.hu.md), [Slovenščina](privacy_policy.sl.md), [Hrvatski](privacy_policy.hr.md), [Slovenčina](privacy_policy.sk.md), [Čeština](privacy_policy.cs.md), [Italiano](privacy_policy.it.md), [Français](privacy_policy.fr.md), [Українська](privacy_policy.uk.md).

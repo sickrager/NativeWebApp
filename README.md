@@ -5,9 +5,13 @@
 ![SDK](https://img.shields.io/badge/SDK-37-yellowgreen)
 ![License](https://img.shields.io/badge/License-GPL--3.0-orange)
 
-NativeWebApp turns any website into a borderless, full-screen web app using the Android System WebView. Every web app keeps its own settings and can be launched from a home screen shortcut, exactly like a native app.
+NativeWebApp verwandelt jede Website mit der Android-System-WebView in eine rahmenlose Vollbild-Web-App. Jede Web-App behält ihre eigenen Einstellungen und lässt sich über eine Verknüpfung auf dem Startbildschirm starten, genau wie eine native App.
 
-This project is a maintained fork of [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) by cylonid, renamed to NativeWebApp. All original code is licensed under the GNU General Public License v3.0; this fork retains the license and the original copyright notices in full. Modifications are documented in the [changelog](changelog.md).
+Dieses Projekt ist ein gepflegter Fork von [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) von cylonid, umbenannt in NativeWebApp. Der gesamte ursprüngliche Code steht unter der GNU General Public License v3.0; dieser Fork behält die Lizenz und die ursprünglichen Urheberrechtshinweise vollständig bei. Änderungen sind im [Changelog](changelog.md) dokumentiert.
+
+## Languages
+
+This README is also available in other languages: [Deutsch](README.de.md), [Español](README.es.md), [Português (Brasil)](README.pt.md), [Magyar](README.hu.md), [Slovenščina](README.sl.md), [Hrvatski](README.hr.md), [Slovenčina](README.sk.md), [Čeština](README.cs.md), [Italiano](README.it.md), [Français](README.fr.md), [Українська](README.uk.md).
 
 ## What it does
 
