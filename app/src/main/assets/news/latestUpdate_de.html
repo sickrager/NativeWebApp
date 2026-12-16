@@ -16,10 +16,12 @@
     <main>
       <article id="update">
         <h1>Aktuelle Neuerungen</h1>
-        <h3>Version: v1.12.1</h3>
+        <h3>Version: v1.12.2</h3>
         <div class="list-wrapper">
           <ul>
 
+<li>Fix: Favicons laden nun auch fuer Sites, bei denen bisher alle Abrufpfade scheiterten (kein DuckDuckGo-Eintrag, /favicon.ico nicht erreichbar, Bot-Schutz); ein vierter Abrufpfad holt das groesste verfuegbare Icon als PNG ueber den Google-Icon-Dienst</li>
+<li>Aenderung: Fehlgeschlagene Favicon-Abrufe protokollieren ihre Ursache (Ausnahmeklasse und Meldung je Abrufpfad) im Diagnose-Protokoll</li>
 <li>Fix: Absturz beim Wischen-Löschen behoben (Regression aus v1.12.0); das Löschen der letzten Kachel führt nicht mehr zum Absturz und mittlere Kacheln entfernen den richtigen Eintrag</li>
 <li>Fix: Favicons im ICO-Format werden unterstützt; das größte eingebettete PNG wird extrahiert, sodass der DuckDuckGo-Fallback und viele /favicon.ico-Dateien nun laden</li>
 <li>Neu: Optionales Diagnose-Protokoll auf der Info-Seite (standardmäßig aus); protokolliert Anlegen, Löschen, Speichern/Laden der Web-App-Daten und Favicon-Abrufe mit Zeitstempel und lässt sich wie das Fehlerprotokoll teilen</li>
