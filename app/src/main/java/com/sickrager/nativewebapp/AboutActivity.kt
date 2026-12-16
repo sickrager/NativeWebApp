@@ -12,6 +12,7 @@ import android.widget.Toast
 import com.sickrager.nativewebapp.activities.ChangelogActivity
 import com.sickrager.nativewebapp.util.App
 import com.sickrager.nativewebapp.util.DiagnosticLog
+import com.sickrager.nativewebapp.util.LocaleUtils
 import com.sickrager.nativewebapp.util.ColorUtils.getColorResFromThemeAttr
 import java.io.File
 import com.mikepenz.aboutlibraries.LibsBuilder
@@ -51,8 +52,11 @@ class AboutActivity : AppCompatActivity() {
             addItem(showChangelog())
             addItem(addGitHubCustom("sickrager", "GitHub"))
             addItem(addReleasesElement())
+            // Link to the privacy policy in the app language (refs #237);
+            // the base file covers English.
+            val privacySuffix = if (LocaleUtils.fileEnding == "en") "" else "." + LocaleUtils.fileEnding
             addWebsite(
-                "https://github.com/sickrager/NativeWebApp/blob/dev/privacy_policy.md",
+                "https://github.com/sickrager/NativeWebApp/blob/dev/privacy_policy" + privacySuffix + ".md",
                 getString(
                     R.string.privacy_policy
                 )

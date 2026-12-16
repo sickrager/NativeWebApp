@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.sickrager.nativewebapp.R
 import com.sickrager.nativewebapp.databinding.ActivityChangelogBinding
+import com.sickrager.nativewebapp.util.LocaleUtils
 
 // In-app changelog screen, opened from the About page (analogous to the
 // used-libraries screen). The content comes from assets/changelog.md, which
@@ -29,8 +30,15 @@ class ChangelogActivity : ToolbarBaseActivity<ActivityChangelogBinding>() {
         val textColor = typedArray.getColor(0, Color.BLACK)
         typedArray.recycle()
 
+        // Localized changelog (news schema): current release section in the app
+        // language, older history in English; changelog.md is the English base (refs #236).
         val lines = try {
-            assets.open("changelog.md").bufferedReader().readLines()
+            val stream = try {
+                assets.open("changelog_" + LocaleUtils.fileEnding + ".md")
+            } catch (e: Exception) {
+                assets.open("changelog.md")
+            }
+            stream.bufferedReader().readLines()
         } catch (e: Exception) {
             emptyList()
         }
