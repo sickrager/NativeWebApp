@@ -22,3 +22,4 @@ object LocaleUtils {
         }
 }
 
+// refs #231: no-op comment to re-trigger CI after transient failure (rule 18)
