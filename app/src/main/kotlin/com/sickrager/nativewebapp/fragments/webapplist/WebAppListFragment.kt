@@ -23,6 +23,16 @@ import com.ernestoyaquello.dragdropswiperecyclerview.listener.OnItemSwipeListene
 import com.google.android.material.snackbar.Snackbar
 
 class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
+
+    /**
+     * Implemented by hosts that show the settings screen in a two-pane
+     * detail pane (refs #260). Return true if the request was handled;
+     * returning false makes the fragment launch WebAppSettingsActivity
+     * as before.
+     */
+    interface SettingsOpenListener {
+        fun openWebAppSettings(webappID: Int): Boolean
+    }
     private lateinit var adapter: WebAppListAdapter
 
     private lateinit var list: DragDropSwipeRecyclerView
@@ -87,13 +97,18 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
                 return true
             }
             if(direction == OnItemSwipeListener.SwipeDirection.LEFT_TO_RIGHT) {
-                val intent = Intent(
-                    activity,
-                    WebAppSettingsActivity::class.java
-                )
-                intent.putExtra(Const.INTENT_WEBAPPID, item.ID)
-                intent.setAction(Intent.ACTION_VIEW)
-                context?.let { ContextCompat.startActivity(it, intent, null) }
+                // On expanded screens the host shows the settings in its
+                // two-pane detail pane; on compact screens the activity
+                // is launched exactly as before (refs #260).
+                if ((activity as? SettingsOpenListener)?.openWebAppSettings(item.ID) != true) {
+                    val intent = Intent(
+                        activity,
+                        WebAppSettingsActivity::class.java
+                    )
+                    intent.putExtra(Const.INTENT_WEBAPPID, item.ID)
+                    intent.setAction(Intent.ACTION_VIEW)
+                    context?.let { ContextCompat.startActivity(it, intent, null) }
+                }
                 return true
             }
             return false
