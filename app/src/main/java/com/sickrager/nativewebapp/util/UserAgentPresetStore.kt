@@ -180,7 +180,7 @@ object UserAgentPresetStore {
      * User Agents"; the user agents follow as list items starting with
      * "Mozilla/5.0".
      */
-    private fun parsePage(browser: String, doc: Document): List<UserAgentPreset> {
+    internal fun parsePage(browser: String, doc: Document): List<UserAgentPreset> {
         val result = ArrayList<UserAgentPreset>()
         var platform = ""
         for (element: Element in doc.select("h2, li")) {
@@ -196,7 +196,7 @@ object UserAgentPresetStore {
     }
 
     /** "Latest Chrome on Windows 10 User Agents" -> "Windows". */
-    private fun platformFromHeading(heading: String): String {
+    internal fun platformFromHeading(heading: String): String {
         val onIndex = heading.indexOf(" on ")
         val uaIndex = heading.indexOf(" User Agents")
         if (onIndex < 0 || uaIndex <= onIndex) return ""
@@ -206,13 +206,13 @@ object UserAgentPresetStore {
     }
 
     /** Builds the display label, e.g. "Edge 159". */
-    private fun browserLabel(browser: String, value: String): String? {
+    internal fun browserLabel(browser: String, value: String): String? {
         val versionToken = versionTokenOf(value) ?: return null
         return "$browser $versionToken"
     }
 
     /** Extracts the relevant version token of a user agent string. */
-    private fun versionTokenOf(value: String): String? {
+    internal fun versionTokenOf(value: String): String? {
         for (token in listOf(
             "YaBrowser/", "Vivaldi/", "OPR/", "Edg/", "Firefox/", "Version/", "Chrome/"
         )) {
@@ -228,9 +228,22 @@ object UserAgentPresetStore {
     }
 
     /** Groups by browser, then by platform, both in display order. */
-    private fun sort(presets: List<UserAgentPreset>): List<UserAgentPreset> {
-        return presets
-            .distinctBy { it.label + "|" + it.platform + "|" + it.value }
+    internal fun sort(presets: List<UserAgentPreset>): List<UserAgentPreset> {
+        // Deduplicate by the visible key (label + platform): the source lists
+        // several UA variants of the same browser major version per platform,
+        // and headings like "Windows 10" and "Windows 11" both normalise to
+        // "Windows". Otherwise the spinner shows visually identical entries
+        // (fixes #269). Identical values are filtered across keys as well;
+        // the first occurrence (source page order) wins.
+        val byDisplayKey = LinkedHashMap<String, UserAgentPreset>()
+        val seenValues = HashSet<String>()
+        for (preset in presets) {
+            val displayKey = preset.label + "|" + preset.platform
+            if (byDisplayKey.containsKey(displayKey)) continue
+            if (!seenValues.add(preset.value)) continue
+            byDisplayKey[displayKey] = preset
+        }
+        return byDisplayKey.values
             .sortedWith(
                 compareBy(
                     { browserRank(it.label.substringBeforeLast(' ')) },
