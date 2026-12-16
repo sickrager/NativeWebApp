@@ -190,4 +190,19 @@
     <string name="find_next">Coincidencia siguiente</string>
     <string name="close_search">Cerrar búsqueda</string>
     <string name="warning">Advertencia</string>
+
+    <string name="action_sort">Ordenar por</string>
+    <string name="send_crash_log">Enviar registro de errores</string>
+    <string name="crash_log_empty">Aún no se ha registrado ningún error</string>
+    <string name="diagnostic_log_on">El registro de diagnóstico está ACTIVADO - toque para desactivarlo</string>
+    <string name="diagnostic_log_off">El registro de diagnóstico está DESACTIVADO - toque para activarlo</string>
+    <string name="send_diagnostic_log">Enviar registro de diagnóstico</string>
+    <string name="diagnostic_log_empty">El registro de diagnóstico está vacío (desactivado o aún no se ha registrado nada)</string>
+    <string name="sort_manual">Orden manual</string>
+    <string name="sort_name_az">Nombre (A-Z)</string>
+    <string name="sort_name_za">Nombre (Z-A)</string>
+    <string name="sort_newest">Más recientes primero</string>
+    <string name="sort_oldest">Más antiguos primero</string>
+    <string name="user_agent_preset_custom">Personalizado</string>
+    <string name="favicon_refresh_started">Actualizando favicon…</string>
 </resources>

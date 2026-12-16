@@ -187,4 +187,20 @@
     <string name="find_next">Corrispondenza successiva</string>
     <string name="close_search">Chiudi ricerca</string>
     <string name="warning">Avviso</string>
+
+    <string name="action_sort">Ordina per</string>
+    <string name="send_crash_log">Invia registro arresti anomali</string>
+    <string name="crash_log_empty">Nessun arresto anomalo è stato ancora registrato</string>
+    <string name="diagnostic_log_on">Il registro diagnostico è ATTIVO - tocca per disattivarlo</string>
+    <string name="diagnostic_log_off">Il registro diagnostico è DISATTIVO - tocca per attivarlo</string>
+    <string name="send_diagnostic_log">Invia registro diagnostico</string>
+    <string name="diagnostic_log_empty">Il registro diagnostico è vuoto (disattivato o nessun evento registrato)</string>
+    <string name="sort_manual">Ordine manuale</string>
+    <string name="sort_name_az">Nome (A-Z)</string>
+    <string name="sort_name_za">Nome (Z-A)</string>
+    <string name="sort_newest">Prima i più recenti</string>
+    <string name="sort_oldest">Prima i più vecchi</string>
+    <string name="file_download_failed">Impossibile scaricare il file.</string>
+    <string name="user_agent_preset_custom">Personalizzato</string>
+    <string name="favicon_refresh_started">Aggiornamento favicon…</string>
 </resources>

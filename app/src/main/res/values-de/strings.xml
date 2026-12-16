@@ -196,4 +196,10 @@
     <string name="warning">Warnung</string>
 
     <string name="favicon_refresh_started">Favicon wird erneut geladen…</string>
+
+    <string name="diagnostic_log_on">Diagnose-Protokoll ist EIN - tippen zum Deaktivieren</string>
+    <string name="diagnostic_log_off">Diagnose-Protokoll ist AUS - tippen zum Aktivieren</string>
+    <string name="send_diagnostic_log">Diagnose-Protokoll senden</string>
+    <string name="diagnostic_log_empty">Das Diagnose-Protokoll ist leer (deaktiviert oder noch nichts protokolliert)</string>
+    <string name="user_agent_preset_custom">Benutzerdefiniert</string>
 </resources>

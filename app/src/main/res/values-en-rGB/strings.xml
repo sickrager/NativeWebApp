@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- British English overrides; everything else falls back to the default
+         English strings (values/). -->
+    <string name="eula_title">End-user licence agreement</string>
+    <string name="license">Licence</string>
+</resources>
