@@ -203,6 +203,7 @@
     <string name="about_description">NativeWebApp\nautor sickrager ©\nzaloženo na Native Alpha od autora cylonid %1$s\n\nNativeWebApp mění libovolný web na webovou aplikaci přes celou obrazovku bez rámců pomocí systémového WebView Androidu. Každá webová aplikace si zachovává vlastní nastavení (JavaScript, soubory cookie, blokování reklam, sandbox, uživatelský agent, tmavý režim a další) a lze ji spustit ze zástupce na domovské obrazovce.\n\nExistuje pouze jedna verze NativeWebApp; všechny funkce jsou zahrnuty. Předpřipravené APK jsou zveřejňovány na stránce vydání GitHub.</string>
     <string name="about_version">Verze %1$s</string>
     <string name="about_apk_download">Stažení APK (vydání GitHub)</string>
+    <string name="update_available">K dispozici je nová verze: %1$s</string>
     <string name="app_language">Jazyk aplikace</string>
     <string name="app_language_system">Výchozí nastavení systému</string>
 </resources>
