@@ -1,9 +1,13 @@
-# NativeWebApp v1.14.0
+# NativeWebApp v1.14.1
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since Native Alpha v1.5.2
 
+- Fix: the news dialog is shown again after an update; the obsolete versionCode threshold never fired with sequential version codes (issue #235)
+- Fix: in-app changelog in the app language; current release section translated, older history in English (issue #236)
+- Fix: the privacy policy entry on the About page opens the localized file for the app language (issue #237)
+- Fix: the main screen toolbar shows the colored app icon instead of the plain white variant (issue #238)
 - New: in-app language switch in the settings ("App language"): twelve languages plus the system default, applied immediately via per-app locales (issue #223)
 - New: About page localized in all supported languages (issue #172)
 - New: news dialog in ten more languages; current release section translated, older news in English (issue #172)

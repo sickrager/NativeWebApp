@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## Version 1.14.1
+
+* Fix: the news dialog is shown again after an update; the obsolete versionCode threshold never fired with sequential version codes (resolves #235)
+* Fix: the in-app changelog is displayed in the app language; the current release section is translated, older history stays in English (resolves #236)
+* Fix: the privacy policy entry on the About page opens the localized file for the app language (resolves #237)
+* Fix: the toolbar of the main screen shows the colored app icon instead of the plain white variant (resolves #238)
+
+**Deutsch**
+
+* Fix: Der News-Dialog wird nach einem Update wieder angezeigt; die veraltete versionCode-Schwelle feuerte bei fortlaufenden Versionsnummern nie (resolves #235)
+* Fix: Der In-App-Changelog erscheint in der App-Sprache; die aktuelle Release-Sektion ist übersetzt, die ältere Historie bleibt englisch (resolves #236)
+* Fix: Der Datenschutz-Eintrag der Info-Seite öffnet die Datei in der App-Sprache (resolves #237)
+* Fix: Die Toolbar der Hauptansicht zeigt das farbige App-Icon statt der rein weißen Variante (resolves #238)
+
 ## Version 1.14.0
 
 * New: the app language can now be selected in the settings ("App language"): twelve languages plus the system default, applied immediately (resolves #223)

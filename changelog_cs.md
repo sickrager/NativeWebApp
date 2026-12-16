@@ -2,6 +2,13 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.14.1
+
+* Oprava: dialog s novinkami se po aktualizaci znovu zobrazí; zastaralý práh kódu verze se při sekvenčních kódech nikdy nespustil (resolves #235)
+* Oprava: seznam změn v aplikaci se zobrazuje v jazyku aplikace; aktuální vydání je přeloženo, starší historie zůstává v angličtině (resolves #236)
+* Oprava: zásady ochrany osobních údajů na stránce O aplikaci otevírají lokalizovaný soubor pro jazyk aplikace (resolves #237)
+* Oprava: panel nástrojů hlavní obrazovky zobrazuje barevnou ikonu aplikace místo prosté bílé varianty (resolves #238)
+
 ## Version 1.14.0
 
 * Nové: jazyk aplikace je nyní možné vybrat v nastavení; dvanáct jazyků a výchozí nastavení systému, použito okamžitě (resolves #223)

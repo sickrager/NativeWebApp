@@ -2,6 +2,13 @@
 
 Este documento contiene las novedades del release actual en español. Historia completa (inglés): changelog.md
 
+## Version 1.14.1
+
+* Corrección: el diálogo de novedades se muestra de nuevo tras una actualización; el umbral obsoleto del código de versión nunca se activaba con códigos secuenciales (resolves #235)
+* Corrección: el registro de cambios de la aplicación se muestra en el idioma de la aplicación; la sección del release actual está traducida, el historial anterior permanece en inglés (resolves #236)
+* Corrección: la entrada de política de privacidad de la página Acerca de abre el archivo localizado del idioma de la aplicación (resolves #237)
+* Corrección: la barra de la pantalla principal muestra el icono en color de la aplicación en lugar de la variante blanca (resolves #238)
+
 ## Version 1.14.0
 
 * Nuevo: el idioma de la aplicación se puede elegir en los ajustes; doce idiomas más el predeterminado del sistema, aplicado al instante (resolves #223)

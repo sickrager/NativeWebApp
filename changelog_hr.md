@@ -2,6 +2,13 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.14.1
+
+* Popravak: dijalog s novostima ponovno se prikazuje nakon ažuriranja; zastarjeli prag koda verzije nikad se nije aktivirao uz uzastopne kodove (resolves #235)
+* Popravak: changelog u aplikaciji prikazuje se na jeziku aplikacije; trenutačno izdanje je prevedeno, starija povijest ostaje na engleskom (resolves #236)
+* Popravak: unos politike privatnosti na stranici O aplikaciji otvara lokaliziranu datoteku za jezik aplikacije (resolves #237)
+* Popravak: alatna traka glavnog zaslona prikazuje obojenu ikonu aplikacije umjesto jednostavne bijele varijante (resolves #238)
+
 ## Version 1.14.0
 
 * Novo: jezik aplikacije sada se može odabrati u postavkama; dvanaest jezika i zadana postavka sustava, primijenjeno odmah (resolves #223)

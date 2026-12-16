@@ -2,6 +2,13 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.14.1
+
+* Fix: Der News-Dialog wird nach einem Update wieder angezeigt; die veraltete versionCode-Schwelle feuerte bei fortlaufenden Versionsnummern nie (resolves #235)
+* Fix: Der In-App-Changelog erscheint in der App-Sprache; die aktuelle Release-Sektion ist übersetzt, die ältere Historie bleibt englisch (resolves #236)
+* Fix: Der Datenschutz-Eintrag der Info-Seite öffnet die Datei in der App-Sprache (resolves #237)
+* Fix: Die Toolbar der Hauptansicht zeigt das farbige App-Icon statt der rein weißen Variante (resolves #238)
+
 ## Version 1.14.0
 
 * Neu: Die App-Sprache ist in den Einstellungen wählbar („App-Sprache“): zwölf Sprachen plus Systemstandard, sofort wirksam (resolves #223)
