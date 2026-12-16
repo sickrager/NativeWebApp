@@ -98,6 +98,7 @@
     <string name="permission_location_rationale">Ako želite da web aplikacije mogu dohvatiti vašu lokaciju, morate aplikaciji NativeWebApp odobriti dozvolu za pristup lokaciji. Dozvolu možete odlučiti za svaku web aplikaciju posebno.</string>
     <string name="permission_storage_rationale">Ako želite da web aplikacije NativeWebApp mogu preuzimati datoteke, morate prihvatiti zahtjev za dozvolu za pohranu.</string>
     <string name="file_download">Datoteka se preuzima…</string>
+    <string name="no_pdf_viewer">Nije instaliran preglednik PDF-a</string>
     <string name="file_download_failed">Preuzimanje datoteke nije uspjelo.</string>
     <string name="custom_icon">Odaberi prilagođenu ikonu</string>
     <string name="show_progress_bar_during_page_load">Prikaži traku napretka tijekom učitavanja stranice</string>
