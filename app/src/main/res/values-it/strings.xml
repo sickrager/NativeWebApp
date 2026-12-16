@@ -211,4 +211,5 @@
     <string name="app_language_system">Predefinita del sistema</string>
     <string name="download_saved">File salvato in Download.</string>
     <string name="blob_download_requires_js">Questo download richiede che JavaScript sia attivo per questa web app.</string>
+    <string name="two_pane_settings_hint">Scorri una tessera verso destra per aprire qui le sue impostazioni.</string>
 </resources>
