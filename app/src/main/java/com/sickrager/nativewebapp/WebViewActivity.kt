@@ -77,6 +77,7 @@ import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DateUtils
 import com.sickrager.nativewebapp.util.EntryPointUtils
 import com.sickrager.nativewebapp.util.LocaleUtils
+import com.sickrager.nativewebapp.util.SessionRestore
 import com.sickrager.nativewebapp.util.NotificationUtils
 import com.sickrager.nativewebapp.util.Utility
 import com.sickrager.nativewebapp.util.WebViewLauncher
@@ -113,6 +114,7 @@ class WebViewActivity : AppCompatActivity() {
     private var webapp: WebApp? = null
     private var urlOnFirstPageload = ""
     private var fallbackToDefaultLongClickBehaviour = false
+    private var lastInstanceState: Bundle? = null
     private var mPopupMenu: PopupMenu? = null
 
     private var adFilter: AdFilter? = null
@@ -122,6 +124,10 @@ class WebViewActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Der Instance-State ueberlebt den Prozesstod der in den Hintergrund
+        // gedraengten Web-App und wird beim Neustart wieder zugestellt
+        // (resolves #247).
+        lastInstanceState = savedInstanceState
 
         adblockLifecycleHelper = AdblockLifecycleHelper(this)
         try {
@@ -151,6 +157,13 @@ class WebViewActivity : AppCompatActivity() {
                 handleBackPress()
             }
         })
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        // Aktuelle Position der Sitzung persistieren, damit sie den Prozesstod
+        // einer hintergrundten Web-App ueberlebt (resolves #247).
+        wv?.let { SessionRestore.save(outState, webappID, it.url) }
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -206,7 +219,10 @@ class WebViewActivity : AppCompatActivity() {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         }
 
-        val url = webapp.baseUrl
+        // Nach einem Prozesstod wird die gespeicherte Sitzungs-URL
+        // wiederhergestellt; ein Kaltstart ohne Instance-State laedt
+        // unverändert die Basisadresse (resolves #247).
+        val url = SessionRestore.restoreUrl(lastInstanceState, webapp.ID) ?: webapp.baseUrl
 
         wv = findViewById(R.id.webview)
         progressBar = findViewById(R.id.progressBar)
