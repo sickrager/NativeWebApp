@@ -50,7 +50,7 @@
     <string name="shortcut_title">Naslov prečaca</string>
     <string name="eula_title">Licenčni ugovor za krajnjeg korisnika</string>
     <string name="eula_content">Softver se pruža „kakav jest”, bez ikakvih jamstava, izraženih ili podrazumijevanih, uključujući ali ne ograničavajući se na jamstva sposobnosti za prodaju, prikladnosti za određenu svrhu i nepovrede prava. Autori ili nositelji autorskih prava ni u kojem slučaju nisu odgovorni za bilo koju tvrdnju, štetu ili drugu obvezu, bilo u parnici iz ugovora, deliktu ili na drugi način, koja proizlazi iz softvera ili njegove uporabe ili drugih poslova s softverom.</string>
-    <string name="open_source_libs">Prikaži korištene knjižnice</string>
+    <string name="open_source_libs">Prikaži korištene knjižnice (dostupno samo na engleskom)</string>
     <string name="changelog">Dnevnik promjena</string>
     <string name="changelog_unavailable">Dnevnik promjena nije dostupan.</string>
     <string name="gnu_license">Ovaj softver izdan je pod Općom javnom licencom GNU - verzija 3.\nhttps://www.gnu.org/licenses/gpl-3.0.txt</string>

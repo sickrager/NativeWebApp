@@ -50,7 +50,7 @@
     <string name="shortcut_title">Název zástupce</string>
     <string name="eula_title">Licenční smlouva pro koncového uživatele</string>
     <string name="eula_content">Software je poskytován „takový, jaký je“, bez jakýchkoli záruk, výslovných ani implicitních, včetně, ale bez omezení na, záruky obchodovatelnosti, vhodnosti pro konkrétní účel a neporušení práv. Autoři nebo držitelé autorských práv v žádném případě neodpovídají za jakékoli nároky, škody nebo jiné závazky, ať už z kontraktu, deliktu nebo jinak, vyplývající ze softwaru nebo jeho používání nebo jiných obchodů se softwarem.</string>
-    <string name="open_source_libs">Zobrazit použité knihovny</string>
+    <string name="open_source_libs">Zobrazit použité knihovny (dostupné pouze v angličtině)</string>
     <string name="changelog">Seznam změn</string>
     <string name="changelog_unavailable">Seznam změn není k dispozici.</string>
     <string name="gnu_license">Tento software je vydán pod licencí GNU General Public License - verze 3.\nhttps://www.gnu.org/licenses/gpl-3.0.txt</string>

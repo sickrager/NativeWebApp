@@ -41,7 +41,7 @@
 
     <string name="eula_title">Acuerdo de licencia de usuario final</string>
     <string name="eula_content">El software se suministra "tal cual", sin garantía de ningún tipo, expresa o implícita, incluidas, pero sin limitarse a ellas, las garantías de comerciabilidad, idoneidad para un fin determinado y no infracción. En ningún caso los autores o los titulares de los derechos de autor serán responsables de ninguna reclamación, daño u otra responsabilidad, ya sea en una acción contractual, extracontractual o de otro tipo, que surja de, o esté relacionada con el software o el uso u otras operaciones con el software.</string>
-    <string name="open_source_libs">Mostrar las bibliotecas utilizadas</string>
+    <string name="open_source_libs">Mostrar las bibliotecas utilizadas (solo disponible en inglés)</string>
     <string name="changelog">Registro de cambios</string>
     <string name="changelog_unavailable">El registro de cambios no está disponible.</string>
     <string name="gnu_license">Este software se publica bajo la Licencia Pública General GNU - Versión 3.\nhttps://www.gnu.org/licenses/gpl-3.0.txt</string>
