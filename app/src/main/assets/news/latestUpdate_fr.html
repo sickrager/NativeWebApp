@@ -25,16 +25,21 @@
     <main>
       <article id="update">
         <h1>Nouveautés</h1>
-        <h3>Version: v1.15.1</h3>
+        <h3>Version: v1.15.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Nouveau: une URL partagée depuis une autre application via le menu de partage Android ouvre le dialogue d'ajout de site web avec l'URL préremplie</li>
-<li>Nouveau: vérification discrète des mises à jour sur la page d'informations ; une fois par jour, l'application interroge l'API publique de GitHub et affiche un avis lorsqu'une version plus récente est disponible</li>
-<li>Correction: ouvrir un PDF sans visionneuse PDF installée ne provoque plus de plantage ; un message signale la visionneuse manquante</li>
-<li>Modification: le journal de diagnostic n'enregistre plus la valeur héritée sans objet maxID</li>
+<li>Nouveau : lorsque le contenu principal d’une page ne peut pas être chargé (par exemple hors ligne), l’application affiche une page d’erreur localisée avec un bouton « Réessayer » au lieu d’une page vide ; les erreurs des sous-ressources sont ignorées</li>
+<li>Nouveau : les favicons sont mis en cache pendant sept jours ; l’icône en cache s’affiche instantanément, une actualisation échouée conserve la précédente et la désactivation d’une web app efface son cache</li>
+<li>Nouveau : la session d’une web app est restaurée lorsqu’Android a terminé le processus en arrière-plan ; la page reprend là où elle s’était arrêtée, un démarrage à froid ouvre toujours l’adresse de base</li>
+<li>Modification : TalkBack : le bouton d’ajout, la navigation retour et les tuiles des web apps annoncent des libellés localisés, la tuile prononce le nom de la web app et les boutons de recherche dans la page respectent le minimum de 48dp</li>
+<li>Modification : durcissement de la CI : une publication exige un tag libre, une section de journal des modifications remplie et une issue de publication ouverte ; chaque exécution vérifie la parité des clés, des espaces réservés et des CDATA des fichiers de traduction</li>
           </ul>
 <h3>Nouveautés précédentes (en anglais)</h3>
 <ul>
+<li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
+<li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
+<li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>
+<li>Change: the diagnostic log no longer records the meaningless legacy value maxID</li>
 <li>Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search)</li>
 <li>Fix: the user agent preset list no longer shows visually identical entries multiple times</li>
 <li>Change: the About page notes that the used-libraries screen is available in English only</li>
