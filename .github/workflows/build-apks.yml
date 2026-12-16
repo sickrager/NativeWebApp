@@ -137,10 +137,54 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      # Publish-Guard (Regel 37, Nutzer-Daueranweisung): deterministische
+      # Invarianten vor dem Publish-Schritt. Bei Verletzung wird das Publish
+      # uebersprungen und der Lauf bleibt gruen (macht Regel 19 zur CI-Invariante,
+      # Unfallklasse v1.11.0).
+      - name: Publish-Guard (Tag, Changelog-Sektion, Release-Issue)
+        id: publish-guard
+        if: ${{ github.event_name == 'push' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSIONNAME=$(sed -n 's/.*versionName "\([^"]*\)".*/\1/p' app/build.gradle | head -n 1)
+          VERSION="${VERSIONNAME%%-*}"
+          PUBLISH=true
+          REASON=""
+          if [ -z "$VERSION" ]; then
+            PUBLISH=false; REASON="version-undetermined"
+          fi
+          if [ "$PUBLISH" = "true" ] && git ls-remote --tags origin "refs/tags/v${VERSION}" | grep -q .; then
+            echo "Tag v${VERSION} existiert bereits."
+            PUBLISH=false; REASON="tag-exists"
+          fi
+          if [ "$PUBLISH" = "true" ]; then
+            SECTION=$(awk -v v="$VERSIONNAME" '$0 == "## Version " v { found=1; next } /^## Version / { if (found) exit; next } found' changelog.md)
+            if [ -z "$(printf '%s' "$SECTION" | tr -d '[:space:]')" ]; then
+              echo "Changelog-Sektion ${VERSIONNAME} ist leer."
+              PUBLISH=false; REASON="changelog-empty"
+            fi
+          fi
+          if [ "$PUBLISH" = "true" ]; then
+            ISSUE=$(gh api "repos/${{ github.repository }}/issues?state=open&per_page=100" --paginate \
+              | jq -r --arg v "Release v${VERSION} " '.[] | select(.title | startswith($v)) | .number' | head -n 1)
+            if [ -z "$ISSUE" ]; then
+              echo "Kein offenes Release-Issue mit Titel 'Release v${VERSION} ...'."
+              PUBLISH=false; REASON="no-open-release-issue"
+            fi
+          fi
+          if [ "$PUBLISH" = "true" ]; then
+            echo "Publish-Guard gruen: Tag frei, Changelog-Sektion gefuellt, Release-Issue #${ISSUE} offen."
+          else
+            echo "::warning::Publish wird uebersprungen (${REASON}); Lauf bleibt gruen."
+          fi
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
       # On pushes to dev, publish the release APK to the GitHub Releases page once per
       # version. Runs a second, separate Gradle invocation (only one variant per invocation).
       - name: Publish release APK to GitHub Releases
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ github.event_name == 'push' && steps.publish-guard.outputs.publish == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -172,6 +216,77 @@ jobs:
             --title "NativeWebApp v${VERSION}" \
             --notes-file "$NOTES" \
             app/build/outputs/apk/release/*.apk
+  # Locale-Paritaets-Guard (Regel 38, Nutzer-Daueranweisung): prueft bei jedem
+  # Lauf die Schluessel-, Platzhalter- und CDATA-Paritaet aller values-Locale
+  # gegen die Basis (Logik wie die PR-#217-Verifikation) und dass keine
+  # veraenderte Datei ausserhalb der bekannten Projektverzeichnisse liegt
+  # (Fehlerklassen PR #231/#254). Nur lesend, ohne Push-Rechte.
+  locale-parity-guard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Locale-Paritaet (Schluessel, Platzhalter, CDATA)
+        run: python3 .github/scripts/locale_parity.py
+
+      - name: Pfad-Sanity (veraenderte Dateien in bekannten Verzeichnissen)
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            RANGE="${{ github.event.pull_request.base.sha }}..${{ github.sha }}"
+          else
+            BEFORE="${{ github.event.before }}"
+            if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+              RANGE="HEAD~1..HEAD"
+            else
+              RANGE="$BEFORE..${{ github.sha }}"
+            fi
+          fi
+          CHANGED=$(git diff --name-only "$RANGE")
+          if [ -z "$CHANGED" ]; then
+            echo "Keine veraenderten Dateien im Laufbereich."
+            exit 0
+          fi
+          OFFENDERS=$(printf '%s' "$CHANGED" | grep -vE '^(app/|\.github/|gradle/|fastlane/|graphics/|scripts/)|^\.gitignore$|^LICENSE$|^logo\.svg$|^build\.gradle$|^settings\.gradle$|^gradle\.properties$|^gradlew$|^gradlew\.bat$|^changelog[^/]*\.md$|^RELEASE_NOTES[^/]*\.md$|^README[^/]*\.md$|^privacy_policy[^/]*\.md
+  # release from the matching changelog.md section plus the standing disclaimer.
+  fix-release-notes:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.fix_notes_version != '' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Regenerate release notes from changelog.md
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="${{ inputs.fix_notes_version }}"
+          if ! git ls-remote --tags origin "refs/tags/v${VERSION}" | grep -q .; then
+            echo "Release v${VERSION} does not exist."; exit 1
+          fi
+          NOTES=$(mktemp)
+          {
+            echo "# NativeWebApp v${VERSION}"
+            echo ""
+            awk -v v="$VERSION" '$0 ~ "^## Version " v "($|-)" { found=1; next } /^## Version / { if (found) exit; next } found' changelog.md
+            echo ""
+            awk '/^## Wichtiger Hinweis/ { found=1 } found' RELEASE_NOTES.md
+          } > "$NOTES"
+          gh release edit "v${VERSION}" --notes-file "$NOTES"
+ || true)
+          if [ -n "$OFFENDERS" ]; then
+            echo "::error::Dateien ausserhalb der bekannten Projektverzeichnisse:"
+            printf '%s' "$OFFENDERS"
+            exit 1
+          fi
+          echo "Pfad-Sanity ok."
+
   # Manually triggered: regenerate the release notes of an already published
   # release from the matching changelog.md section plus the standing disclaimer.
   fix-release-notes:
