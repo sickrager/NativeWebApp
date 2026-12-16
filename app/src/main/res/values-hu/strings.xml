@@ -208,4 +208,5 @@
     <string name="app_language_system">Rendszer alapértelmezés</string>
     <string name="download_saved">A fájl a Letöltések mappába került.</string>
     <string name="blob_download_requires_js">Ehhez a letöltéshez engedélyezni kell a JavaScriptet ehhez a webalkalmazáshoz.</string>
+    <string name="two_pane_settings_hint">Húzz egy csempét jobbra a beállításainak itt való megnyitásához.</string>
 </resources>

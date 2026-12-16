@@ -208,4 +208,5 @@
     <string name="app_language_system">Výchozí nastavení systému</string>
     <string name="download_saved">Soubor byl uložen do složky Stažené.</string>
     <string name="blob_download_requires_js">Toto stahování vyžaduje povolený JavaScript pro tuto webovou aplikaci.</string>
+    <string name="two_pane_settings_hint">Potáhněte dlaždici doprava a otevřete zde její nastavení.</string>
 </resources>

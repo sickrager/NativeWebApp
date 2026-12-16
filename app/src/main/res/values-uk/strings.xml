@@ -213,4 +213,5 @@
     <string name="app_language_system">Системна стандартна</string>
     <string name="download_saved">Файл збережено в папці «Завантаження».</string>
     <string name="blob_download_requires_js">Для цього завантаження необхідно увімкнути JavaScript для цієї веб-програми.</string>
+    <string name="two_pane_settings_hint">Проведіть плитку праворуч, щоб відкрити тут її налаштування.</string>
 </resources>

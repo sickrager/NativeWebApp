@@ -212,4 +212,5 @@
     <string name="app_language_system">Padrão do sistema</string>
     <string name="download_saved">Arquivo salvo em Downloads.</string>
     <string name="blob_download_requires_js">Este download exige que o JavaScript esteja ativado para este web app.</string>
+    <string name="two_pane_settings_hint">Deslize um bloco para a direita para abrir as configurações dele aqui.</string>
 </resources>

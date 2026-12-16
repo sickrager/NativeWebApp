@@ -214,4 +214,5 @@
     <string name="app_language_system">Predeterminado del sistema</string>
     <string name="download_saved">Archivo guardado en Descargas.</string>
     <string name="blob_download_requires_js">Esta descarga requiere que JavaScript esté activado para esta aplicación web.</string>
+    <string name="two_pane_settings_hint">Desliza un mosaico hacia la derecha para abrir aquí sus ajustes.</string>
 </resources>

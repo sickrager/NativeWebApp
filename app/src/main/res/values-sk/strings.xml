@@ -208,4 +208,5 @@
     <string name="app_language_system">Predvolené systémom</string>
     <string name="download_saved">Súbor bol uložený do priečinka Na stiahnutie.</string>
     <string name="blob_download_requires_js">Toto stiahnutie vyžaduje povolený JavaScript pre túto webovú aplikáciu.</string>
+    <string name="two_pane_settings_hint">Potiahnite dlaždicu doprava a otvorte tu jej nastavenia.</string>
 </resources>
