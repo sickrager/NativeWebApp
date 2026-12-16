@@ -1,11 +1,12 @@
-# NativeWebApp v1.15.1 (Français)
+# NativeWebApp v1.15.2 (Français)
 
 NativeWebApp est un fork maintenu de Native Alpha (cylonid), publié sous GPL-3.0. Il n’existe qu’une seule version de l’application ; les APK précompilées sont disponibles sur la page des versions GitHub.
 
-## Notes de version v1.15.1
-- Nouveau: une URL partagée depuis une autre application via le menu de partage Android ouvre le dialogue d'ajout de site web avec l'URL préremplie (resolves #266)
-- Nouveau: vérification discrète des mises à jour sur la page d'informations ; une fois par jour, l'application interroge l'API publique de GitHub et affiche un avis lorsqu'une version plus récente est disponible (resolves #248)
-- Correction: ouvrir un PDF sans visionneuse PDF installée ne provoque plus de plantage ; un message signale la visionneuse manquante (resolves #267)
-- Modification: le journal de diagnostic n'enregistre plus la valeur héritée sans objet maxID (resolves #259)
+## Notes de version v1.15.2
+- Nouveau : lorsque le contenu principal d’une page ne peut pas être chargé (par exemple hors ligne), l’application affiche une page d’erreur localisée avec un bouton « Réessayer » au lieu d’une page vide ; les erreurs des sous-ressources sont ignorées (resolves #264)
+- Nouveau : les favicons sont mis en cache pendant sept jours ; l’icône en cache s’affiche instantanément, une actualisation échouée conserve la précédente et la désactivation d’une web app efface son cache (resolves #250)
+- Nouveau : la session d’une web app est restaurée lorsqu’Android a terminé le processus en arrière-plan ; la page reprend là où elle s’était arrêtée, un démarrage à froid ouvre toujours l’adresse de base (resolves #247)
+- Modification : TalkBack : le bouton d’ajout, la navigation retour et les tuiles des web apps annoncent des libellés localisés, la tuile prononce le nom de la web app et les boutons de recherche dans la page respectent le minimum de 48dp (resolves #251)
+- Modification : durcissement de la CI : une publication exige un tag libre, une section de journal des modifications remplie et une issue de publication ouverte ; chaque exécution vérifie la parité des clés, des espaces réservés et des CDATA des fichiers de traduction (resolves #283)
 
 Notes complètes (anglais) : RELEASE_NOTES.md

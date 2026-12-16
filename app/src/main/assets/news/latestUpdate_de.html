@@ -16,9 +16,14 @@
     <main>
       <article id="update">
         <h1>Aktuelle Neuerungen</h1>
-        <h3>Version: v1.15.1</h3>
+        <h3>Version: v1.15.2</h3>
         <div class="list-wrapper">
           <ul>
+<li>Neu: Lässt sich der Hauptinhalt einer Seite nicht laden (zum Beispiel offline), zeigt die App eine lokalisierte Fehlerseite mit „Erneut versuchen“-Schaltfläche statt einer leeren Seite; Fehler einzelner Unterressourcen werden ignoriert</li>
+<li>Neu: Favicons werden sieben Tage gecacht; das gecachte Icon erscheint sofort, ein fehlgeschlagener Aktualisierungsversuch behält das bisherige Icon, und beim Deaktivieren einer Web-App wird ihr Cache gelöscht</li>
+<li>Neu: Die Sitzung einer Web-App wird wiederhergestellt, wenn Android den Prozess im Hintergrund beendet hat; die Seite setzt sich an der letzten Position fort, ein Kaltstart öffnet weiterhin die Basisadresse</li>
+<li>Änderung: TalkBack: Der Plus-Button, die Zurück-Navigation und die Kacheln kündigen lokalisierte Beschriftungen an, die Kachel nennt den Namen der Web-App, und die Find-in-Page-Schaltflächen erfüllen die 48dp-Mindestgröße</li>
+<li>Änderung: CI-Härtung: Ein Release erfordert einen freien Tag, eine gefüllte Changelog-Sektion und ein offenes Release-Issue; jeder Lauf prüft die Schlüssel-, Platzhalter- und CDATA-Parität der Übersetzungsdateien</li>
 <li>Neu: Eine über das Android-Teilen-Menü geteilte URL öffnet den Anlegen-Dialog mit vorbelegter URL</li>
 <li>Neu: Dezente Update-Prüfung auf der Info-Seite; einmal täglich fragt die App die öffentliche GitHub-API ab und zeigt einen Hinweis, wenn eine neuere Version verfügbar ist</li>
 <li>Fix: Das Öffnen eines PDFs ohne installierten PDF-Viewer führt nicht mehr zum Absturz; ein Hinweis weist auf den fehlenden Viewer hin</li>

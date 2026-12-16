@@ -1,9 +1,14 @@
-# NativeWebApp v1.15.1
+# NativeWebApp v1.15.2
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since Native Alpha v1.5.2
 
+- New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored (resolves #264)
+- New: favicons are cached for seven days; the cached icon shows instantly, a failed refresh keeps the previous icon, and deactivating a web app clears its cache (resolves #250)
+- New: the web app session is restored when Android killed the app process in the background; the page continues where it left off, a cold start still opens the base address (resolves #247)
+- Change: TalkBack accessibility: the add button, the back navigation and the web app tiles announce localized labels, the tile announces the web app name, and the find-in-page buttons meet the 48dp touch target minimum (resolves #251)
+- Change: CI hardening: publishing requires a free tag, a filled changelog section and an open release issue; every run verifies the key, placeholder and CDATA parity of the translation files (resolves #283)
 - New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled (resolves #266)
 - New: discreet update check on the About page; once a day the app queries the public GitHub API and shows a hint when a newer release is available (resolves #248)
 - Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer (resolves #267)

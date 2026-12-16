@@ -25,16 +25,21 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.15.1</h3>
+        <h3>Version: v1.15.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Nové: adresa URL sdílená z jiné aplikace přes androidní nabídku sdílení otevře dialog přidání webové aplikace s předvyplněnou URL</li>
-<li>Nové: diskrétní kontrola aktualizací na stránce s informacemi; jednou denně aplikace odešle požadavek veřejnému GitHub API a zobrazí upozornění, když je k dispozici novější verze</li>
-<li>Oprava: otevření PDF bez nainstalovaného prohlížeče PDF už nezpůsobuje pád; zpráva upozorňuje na chybějící prohlížeč</li>
-<li>Změna: diagnostický protokol už nezaznamenává nesmyslnou zděděnou hodnotu maxID</li>
+<li>Nové: když se hlavní obsah stránky nepodaří načíst (například offline), aplikace místo prázdné stránky zobrazí lokalizovanou chybovou stránku s tlačítkem pro nový pokus; chyby jednotlivých dílčích zdrojů se ignorují</li>
+<li>Nové: favikony se ukládají do mezipaměti na sedm dní; uložená ikona se zobrazí okamžitě, neúspěšná aktualizace ponechá předchozí a při deaktivaci webové aplikace se její mezipaměť vymaže</li>
+<li>Nové: relace webové aplikace se obnoví, když Android proces na pozadí ukončil; stránka pokračuje tam, kde skončila, studený start stále otevírá základní adresu</li>
+<li>Změna: TalkBack: tlačítko přidání, navigace zpět a dlaždice webových aplikací oznamují lokalizované popisky, dlaždice vysloví název webové aplikace a tlačítka hledání na stránce splňují minimum 48dp</li>
+<li>Změna: posílení CI: vydání vyžaduje volný tag, vyplněnou sekci seznamu změn a otevřený issue vydání; každé spuštění ověřuje paritu klíčů, zástupných symbolů a CDATA překladových souborů</li>
           </ul>
 <h3>Starší novinky (anglicky)</h3>
 <ul>
+<li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
+<li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
+<li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>
+<li>Change: the diagnostic log no longer records the meaningless legacy value maxID</li>
 <li>Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search)</li>
 <li>Fix: the user agent preset list no longer shows visually identical entries multiple times</li>
 <li>Change: the About page notes that the used-libraries screen is available in English only</li>

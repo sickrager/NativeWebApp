@@ -2,6 +2,14 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.15.2
+
+* Nové: když se hlavní obsah stránky nepodaří načíst (například offline), aplikace místo prázdné stránky zobrazí lokalizovanou chybovou stránku s tlačítkem pro nový pokus; chyby jednotlivých dílčích zdrojů se ignorují (resolves #264)
+* Nové: favikony se ukládají do mezipaměti na sedm dní; uložená ikona se zobrazí okamžitě, neúspěšná aktualizace ponechá předchozí a při deaktivaci webové aplikace se její mezipaměť vymaže (resolves #250)
+* Nové: relace webové aplikace se obnoví, když Android proces na pozadí ukončil; stránka pokračuje tam, kde skončila, studený start stále otevírá základní adresu (resolves #247)
+* Změna: TalkBack: tlačítko přidání, navigace zpět a dlaždice webových aplikací oznamují lokalizované popisky, dlaždice vysloví název webové aplikace a tlačítka hledání na stránce splňují minimum 48dp (resolves #251)
+* Změna: posílení CI: vydání vyžaduje volný tag, vyplněnou sekci seznamu změn a otevřený issue vydání; každé spuštění ověřuje paritu klíčů, zástupných symbolů a CDATA překladových souborů (resolves #283)
+
 ## Version 1.15.1
 
 * Nové: adresa URL sdílená z jiné aplikace přes androidní nabídku sdílení otevře dialog přidání webové aplikace s předvyplněnou URL (resolves #266)

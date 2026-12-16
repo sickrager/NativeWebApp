@@ -2,6 +2,14 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.15.2
+
+* Nové: keď sa hlavný obsah stránky nedá načítať (napríklad offline), aplikácia namiesto prázdnej stránky zobrazí lokalizovanú chybovú stránku s tlačidlom na opätovný pokus; chyby jednotlivých čiastkových zdrojov sa ignorujú (resolves #264)
+* Nové: favikony sa ukladajú do vyrovnávacej pamäte na sedem dní; uložená ikona sa zobrazí okamžite, neúspešné obnovenie ponechá predošlú a pri deaktivácii webovej aplikácie sa jej vyrovnávacia pamäť vymaže (resolves #250)
+* Nové: relácia webovej aplikácie sa obnoví, keď Android proces na pozadí ukončil; stránka pokračuje tam, kde skončila, studené spustenie stále otvára základnú adresu (resolves #247)
+* Zmena: TalkBack: tlačidlo pridania, navigácia späť a dlaždice webových aplikácií oznamujú lokalizované popisky, dlaždica vysloví názov webovej aplikácie a tlačidlá hľadania na stránke spĺňajú minimum 48dp (resolves #251)
+* Zmena: posilnenie CI: vydanie vyžaduje voľný tag, vyplnenú sekciu zoznamu zmien a otvorený issue vydania; každé spustenie overuje paritu kľúčov, zástupných symbolov a CDATA prekladových súborov (resolves #283)
+
 ## Version 1.15.1
 
 * Nové: URL adresa zdieľaná z inej aplikácie prostredníctvom androidového menu zdieľania otvorí dialóg na pridanie webovej aplikácie s vopred vyplnenou URL (resolves #266)
