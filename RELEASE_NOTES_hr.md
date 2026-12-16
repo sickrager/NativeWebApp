@@ -1,15 +1,12 @@
-# NativeWebApp v1.14.0 (Hrvatski)
+# NativeWebApp v1.14.1 (Hrvatski)
 
 NativeWebApp je održavani fork programa Native Alpha (cylonid), objavljen pod GPL-3.0. Postoji samo jedna verzija aplikacije; unaprijed izgrađene APK datoteke dostupne su na GitHub stranici izdanja.
 
-## Napomene o izdanju v1.14.0
+## Napomene o izdanju v1.14.1
 
-- Novo: jezik aplikacije sada se može odabrati u postavkama; dvanaest jezika i zadana postavka sustava, primijenjeno odmah (resolves #223)
-- Novo: stranica O aplikaciji prikazuje se na odabranom jeziku (refs #172)
-- Novo: dijalog s novostima dostupan je na još deset jezika; trenutačno izdanje je prevedeno, starije novosti ostaju na engleskom (refs #172)
-- Novo: opisi u trgovini (naslov, kratki i potpuni tekst) dostupni su na trinaest jezika (resolves #211)
-- Novo: README i politika privatnosti dostupni su na GitHubu na dvanaest jezika (refs #213)
-- Promjena: sve slike marke generiraju se iz jednog novog logotipa; stari sadržaji i nazivi native_alpha potpuno su uklonjeni (refs #210)
-- Popravak: uvodni odlomci osnovnog README-ja na engleskom ponovno su na engleskom (refs #227)
+- Popravak: dijalog s novostima ponovno se prikazuje nakon ažuriranja; zastarjeli prag koda verzije nikad se nije aktivirao uz uzastopne kodove (resolves #235)
+- Popravak: changelog u aplikaciji prikazuje se na jeziku aplikacije; trenutačno izdanje je prevedeno, starija povijest ostaje na engleskom (resolves #236)
+- Popravak: unos politike privatnosti na stranici O aplikaciji otvara lokaliziranu datoteku za jezik aplikacije (resolves #237)
+- Popravak: alatna traka glavnog zaslona prikazuje obojenu ikonu aplikacije umjesto jednostavne bijele varijante (resolves #238)
 
 Potpune napomene (na engleskom): RELEASE_NOTES.md

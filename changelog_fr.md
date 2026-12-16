@@ -2,6 +2,13 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.14.1
+
+* Correction : la boîte de dialogue des nouveautés s’affiche de nouveau après une mise à jour ; le seuil obsolète du code de version ne se déclenchait jamais avec des codes séquentiels (resolves #235)
+* Correction : le journal des modifications s’affiche dans la langue de l’application ; la section de la version actuelle est traduite, l’historique plus ancien reste en anglais (resolves #236)
+* Correction : l’entrée de la politique de confidentialité de la page À propos ouvre le fichier localisé dans la langue de l’application (resolves #237)
+* Correction : la barre d’outils de l’écran principal affiche l’icône colorée de l’application au lieu de la simple variante blanche (resolves #238)
+
 ## Version 1.14.0
 
 * Nouveau : la langue de l’application est désormais sélectionnable dans les réglages ; douze langues plus le réglage système, appliqué immédiatement (resolves #223)

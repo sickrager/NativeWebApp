@@ -1,15 +1,12 @@
-# NativeWebApp v1.14.0 (Čeština)
+# NativeWebApp v1.14.1 (Čeština)
 
 NativeWebApp je udržovaný fork projektu Native Alpha (cylonid), publikovaný pod GPL-3.0. Existuje pouze jedna verze aplikace; předpřipravené APK jsou k dispozici na stránce vydání GitHub.
 
-## Poznámky k vydání v1.14.0
+## Poznámky k vydání v1.14.1
 
-- Nové: jazyk aplikace je nyní možné vybrat v nastavení; dvanáct jazyků a výchozí nastavení systému, použito okamžitě (resolves #223)
-- Nové: stránka O aplikaci se zobrazuje ve vybraném jazyce (refs #172)
-- Nové: dialog s novinkami je k dispozici v deseti dalších jazycích; aktuální vydání je přeloženo, starší novinky zůstávají v angličtině (refs #172)
-- Nové: popisy v obchodě (název, krátký a celý text) jsou k dispozici ve třinácti jazycích (resolves #211)
-- Nové: README a zásady ochrany osobních údajů jsou k dispozici na GitHubu ve dvanácti jazycích (refs #213)
-- Změna: všechny obrázky značky se generují z jediného nového loga; staré prostředky a názvy native_alpha jsou zcela odstraněny (refs #210)
-- Oprava: úvodní odstavce základního README v angličtině jsou opět v angličtině (refs #227)
+- Oprava: dialog s novinkami se po aktualizaci znovu zobrazí; zastaralý práh kódu verze se při sekvenčních kódech nikdy nespustil (resolves #235)
+- Oprava: seznam změn v aplikaci se zobrazuje v jazyku aplikace; aktuální vydání je přeloženo, starší historie zůstává v angličtině (resolves #236)
+- Oprava: zásady ochrany osobních údajů na stránce O aplikaci otevírají lokalizovaný soubor pro jazyk aplikace (resolves #237)
+- Oprava: panel nástrojů hlavní obrazovky zobrazuje barevnou ikonu aplikace místo prosté bílé varianty (resolves #238)
 
 Kompletní poznámky (anglicky): RELEASE_NOTES.md

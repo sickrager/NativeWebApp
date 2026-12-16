@@ -1,15 +1,12 @@
-# NativeWebApp v1.14.0 (Español)
+# NativeWebApp v1.14.1 (Español)
 
 NativeWebApp es un fork mantenido de Native Alpha (cylonid), publicado bajo GPL-3.0. Existe una sola versión de la aplicación; los APK precompilados están disponibles en la página de versiones de GitHub.
 
-## Notas de la versión v1.14.0
+## Notas de la versión v1.14.1
 
-- Nuevo: el idioma de la aplicación se puede elegir en los ajustes; doce idiomas más el predeterminado del sistema, aplicado al instante (resolves #223)
-- Nuevo: la página Acerca de se muestra en el idioma seleccionado (refs #172)
-- Nuevo: el diálogo de novedades está disponible en diez idiomas más; la sección del release actual aparece traducida, las novedades antiguas permanecen en inglés (refs #172)
-- Nuevo: las descripciones de la tienda (título, texto corto y completo) están disponibles en trece idiomas (resolves #211)
-- Nuevo: el README y la política de privacidad están disponibles en GitHub en doce idiomas (refs #213)
-- Cambio: todas las imágenes de marca se generan a partir de un único logotipo nuevo; los recursos y nombres antiguos de native_alpha se han eliminado por completo (refs #210)
-- Corrección: los párrafos introductorios del README base en inglés vuelven a estar en inglés (refs #227)
+- Corrección: el diálogo de novedades se muestra de nuevo tras una actualización; el umbral obsoleto del código de versión nunca se activaba con códigos secuenciales (resolves #235)
+- Corrección: el registro de cambios de la aplicación se muestra en el idioma de la aplicación; la sección del release actual está traducida, el historial anterior permanece en inglés (resolves #236)
+- Corrección: la entrada de política de privacidad de la página Acerca de abre el archivo localizado del idioma de la aplicación (resolves #237)
+- Corrección: la barra de la pantalla principal muestra el icono en color de la aplicación en lugar de la variante blanca (resolves #238)
 
 Notas completas (inglés): RELEASE_NOTES.md

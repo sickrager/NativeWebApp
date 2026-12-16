@@ -2,6 +2,13 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.14.1
+
+* Correzione: la finestra delle novità viene mostrata di nuovo dopo un aggiornamento; la soglia obsoleta del codice versione non si attivava mai con codici sequenziali (resolves #235)
+* Correzione: il changelog in-app viene mostrato nella lingua dell’app; la sezione del rilascio attuale è tradotta, la cronologia più vecchia resta in inglese (resolves #236)
+* Correzione: la voce dell’informativa sulla privacy nella pagina Informazioni apre il file localizzato per la lingua dell’app (resolves #237)
+* Correzione: la barra della schermata principale mostra l’icona colorata dell’app invece della semplice variante bianca (resolves #238)
+
 ## Version 1.14.0
 
 * Novità: la lingua dell’app si può ora scegliere nelle impostazioni; dodici lingue più l’impostazione predefinita del sistema, applicata subito (resolves #223)

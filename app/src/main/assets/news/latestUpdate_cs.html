@@ -25,18 +25,22 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.14.0</h3>
+        <h3>Version: v1.14.1</h3>
         <div class="list-wrapper">
           <ul>
-<li>Nové: jazyk aplikace je nyní možné vybrat v nastavení; dvanáct jazyků a výchozí nastavení systému, použito okamžitě</li>
-<li>Nové: stránka O aplikaci se zobrazuje ve vybraném jazyce</li>
-<li>Nové: dialog s novinkami je k dispozici v deseti dalších jazycích; aktuální vydání je přeloženo, starší novinky zůstávají v angličtině</li>
-<li>Nové: popisy v obchodě (název, krátký a celý text) jsou k dispozici ve třinácti jazycích</li>
-<li>Nové: README a zásady ochrany osobních údajů jsou k dispozici na GitHubu ve dvanácti jazycích</li>
-<li>Změna: všechny obrázky značky se generují z jediného nového loga; staré prostředky a názvy native_alpha jsou zcela odstraněny</li>
+<li>Oprava: dialog s novinkami se po aktualizaci znovu zobrazí; zastaralý práh kódu verze se při sekvenčních kódech nikdy nespustil</li>
+<li>Oprava: seznam změn v aplikaci se zobrazuje v jazyku aplikace; aktuální vydání je přeloženo, starší historie zůstává v angličtině</li>
+<li>Oprava: zásady ochrany osobních údajů na stránce O aplikaci otevírají lokalizovaný soubor pro jazyk aplikace</li>
+<li>Oprava: panel nástrojů hlavní obrazovky zobrazuje barevnou ikonu aplikace místo prosté bílé varianty</li>
 </ul>
 <h3>Starší novinky (anglicky)</h3>
 <ul>
+<li>New: the app language can now be selected in the settings ("App language"): twelve languages plus the system default, applied immediately</li>
+<li>New: the About page is displayed in the selected language</li>
+<li>New: the news dialog is available in ten more languages; the current release section appears translated, older news remain in English</li>
+<li>New: the store listings (title, short and full description) are available in thirteen languages</li>
+<li>New: the README and the privacy policy are available in twelve languages on GitHub</li>
+<li>Change: all branding images are generated from a single new logo; the old native_alpha assets and names are fully removed</li>
 <li>New: the app interface is fully translated into twelve languages (German, English, Spanish, Italian, Brazilian Portuguese, Hungarian, Slovenian, Croatian, Slovak, Czech, French, Ukrainian); missing translations fall back to the base language</li>
 <li>Change: the privacy policy now names only an email address and the GitHub repository as contact and documents both favicon services (DuckDuckGo and Google) the host name is sent to</li>
 <li>Fix: favicons now also load for sites where every previous fetch path fails (no DuckDuckGo icon entry, unreachable /favicon.ico, bot protection); a fourth fetch path retrieves the largest available icon as PNG via the Google favicon service</li>
