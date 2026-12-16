@@ -2,6 +2,10 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.15.4
+
+* Correzione: sugli schermi espansi (da 840 dp, ad es. tablet e pieghevoli in orizzontale) la griglia di riquadri del pannello elenco della modalità a due pannelli ora ricava il numero di colonne dalla larghezza del pannello stesso invece che dalla larghezza completa dello schermo; in precedenza i riquadri erano compressi in troppe colonne strette, così le icone non erano più riconoscibili e i titoli erano troncati (corregge la regressione rilevata nel test su dispositivo di v1.15.3, refs #260)
+
 ## Version 1.15.3
 
 * Cambio: l'applicazione non blocca più l'orientamento dello schermo in verticale; su telefoni, tablet e pieghevoli segue l'orientamento del dispositivo, e la rotazione conserva la sessione della web app, poiché i cambi di orientamento vengono gestiti senza riavviare l'attività (resolves #263)

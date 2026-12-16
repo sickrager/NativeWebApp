@@ -55,8 +55,8 @@ android {
         applicationId "com.sickrager.nativewebapp"
         minSdk = 37
         targetSdk = 37
-        versionCode 19020
-        versionName "1.15.3"
+        versionCode 19021
+        versionName "1.15.4"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         testInstrumentationRunnerArguments clearPackageData: 'true'

@@ -2,6 +2,10 @@
 
 Este documento contiene las novedades del release actual en español. Historia completa (inglés): changelog.md
 
+## Version 1.15.4
+
+* Corrección: en pantallas expandidas (desde 840 dp, p. ej. tabletas y plegables en horizontal), la cuadrícula de mosaicos del panel de lista del modo de dos paneles ahora calcula su número de columnas según el ancho propio del panel en lugar del ancho completo de la pantalla; antes los mosaicos se comprimían en demasiadas columnas estrechas, de modo que las imágenes ya no eran reconocibles y los títulos quedaban truncados (corrige la regresión detectada en la prueba de dispositivo de v1.15.3, refs #260)
+
 ## Version 1.15.3
 
 * Cambio: la aplicación ya no bloquea la orientación de la pantalla en vertical; en teléfonos, tabletas y plegables sigue la orientación del dispositivo, y girar la pantalla conserva la sesión de la aplicación web porque los cambios de orientación se gestionan sin reiniciar la actividad (resolves #263)
