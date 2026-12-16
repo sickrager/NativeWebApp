@@ -1,0 +1,1 @@
+NativeWebApp: webové aplikácie na celú obrazovku s odkazmi a nastaveniami

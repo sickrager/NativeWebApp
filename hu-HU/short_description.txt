@@ -1,0 +1,1 @@
+NativeWebApp: teljes képernyős webalkalmazások parancsikonokkal

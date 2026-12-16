@@ -1,0 +1,23 @@
+<h2 id="features">Funciones</h2>
+<ul>
+<li>Muestra cualquier sitio web en una ventana a pantalla completa y sin bordes mediante el WebView del sistema Android.</li>
+<li>Permite crear accesos directos en la pantalla de inicio y obtiene iconos en la resolución adecuada.</li>
+<li>Se pueden configurar diversos ajustes (JavaScript, cookies, bloqueo de publicidad, acceso a ubicación/cámara/micrófono) para cada aplicación web individualmente</li>
+<li>Navegación con gestos multitáctiles mientras se navega.</li>
+<li>Bloqueador de publicidad opcional con listas de filtros seleccionables por el usuario.</li>
+<li>Menor consumo de memoria y sin permisos invasivos de la privacidad en comparación con las aplicaciones nativas</li>
+<li>Modo oscuro para Android 10+</li>
+</ul>
+<h2 id="faq">Preguntas frecuentes</h2>
+<p><em>P: ¿Para qué necesito esta aplicación si cualquier navegador móvil puede hacer lo mismo?</em></p>
+<p>R: Los navegadores móviles normalmente solo pueden crear accesos directos con una experiencia nativa, sin bordes y a pantalla completa, si el sitio web ofrece un manifiesto de Progressive Web App (PWA). Lamentablemente, la mayoría de los sitios todavía no lo ofrece.</p>
+<p><em>P: ¿Puedo mantener varias sesiones iniciadas del mismo sitio?</em></p>
+<p>R: Sí, es posible con la función de aislamiento (sandbox) de NativeWebApp.</p>
+<p><em>P: ¿Por qué la función de sandbox no está activada por defecto?</em></p>
+<p>R: El enfoque de sandbox se recomienda para usos específicos y no para el uso general, porque puede limitar el rendimiento de la aplicación y aumentar el uso de disco. Úselo para sitios que invaden la privacidad o donde desea iniciar sesión dos veces, pero no para cualquier sitio solo porque puede.</p>
+<p><em>P: ¿Por qué no se encuentra un icono para un determinado sitio?</em></p>
+<p>R: Este problema puede deberse a varias razones. En la mayoría de los casos, el sitio no ofrece un icono de alta resolución. Si administra un sitio y su icono no se encuentra, consulte <a href="https://realfavicongenerator.net">RealFaviconGenerator</a> para más información. Si cree que debería funcionar, publique la URL y lo revisaré.</p>
+<p><em>P: ¿Esta aplicación es un navegador dedicado con su propio motor?</em></p>
+<p>R: No. Como se indica, esta aplicación depende del WebView de Android integrado en el sistema para mostrar el sitio. Por razones de privacidad, puede optar por WebViews alternativos como <a href="https://www.bromite.org/system_web_view">Bromite</a> en teléfonos rooteados. ¡Asegúrese siempre de usar la versión más reciente de la implementación de WebView que utilice!</p>
+<p><em>P: ¡Contrariamente a lo prometido, esta aplicación consume mucha memoria!</em></p>
+<p>R: Esto se debe a que NativeWebApp utiliza la caché de la misma manera que su navegador, es decir, guarda contenido web localmente en su dispositivo. Así se carga más rápido si visita la misma página de nuevo. Si el consumo de memoria le preocupa, puede borrar la caché regularmente usted mismo o activar el ajuste &quot;Borrar caché después de usar&quot; en los ajustes globales. Sin embargo, los sitios tardarán más en cargar porque todo deberá descargarse de la red.</p>
