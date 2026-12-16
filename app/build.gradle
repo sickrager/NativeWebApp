@@ -205,9 +205,15 @@ dependencies {
     // aboutlibraries-compose-m3 15.3.0 POM: Compose 1.12.1, M3 1.9.0).
     implementation "com.mikepenz:aboutlibraries-compose-m3:15.3.0"
     implementation "androidx.activity:activity-compose:1.13.0"
-    implementation "androidx.compose.ui:ui:1.12.1"
-    implementation "androidx.compose.foundation:foundation:1.12.1"
-    implementation "androidx.compose.material3:material3:1.9.0"
+    // JetBrains multiplatform coordinates, identical to the runtime deps the
+    // aboutlibraries-compose-m3 POM itself carries (org.jetbrains.compose
+    // 1.12.1 / material3 1.9.0). Declaring them implementation extends the
+    // compile classpath to write composables; androidx stable line is lower
+    // (foundation 1.11.4, material3 1.4.0) and must NOT be mixed with the
+    // versions upstream was compiled against (CI run 2 of PR #245).
+    implementation "org.jetbrains.compose.ui:ui:1.12.1"
+    implementation "org.jetbrains.compose.foundation:foundation:1.12.1"
+    implementation "org.jetbrains.compose.material3:material3:1.9.0"
     implementation "androidx.biometric:biometric:1.4.0"
     implementation 'com.ernestoyaquello.dragdropswiperecyclerview:drag-drop-swipe-recyclerview:1.2.0'
     implementation "androidx.fragment:fragment-ktx:1.8.6"
