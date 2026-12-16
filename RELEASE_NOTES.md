@@ -1,9 +1,11 @@
-# NativeWebApp v1.12.2
+# NativeWebApp v1.13.0
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since Native Alpha v1.5.2
 
+- New: full interface translations for twelve languages, including French and Ukrainian (issues #172, #215)
+- Change: privacy policy reduced to email/GitHub contact; both favicon services documented (issue #214)
 - Fix: favicons load for sites without a DuckDuckGo icon entry or a reachable /favicon.ico via the Google favicon service (issue #195)
 - Fix: crash when swiping to delete a web app resolved (issue #192)
 - Fix: ICO favicon containers now load via embedded PNG extraction (issue #195)

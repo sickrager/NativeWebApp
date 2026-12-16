@@ -25,9 +25,11 @@
     <main>
       <article id="update">
         <h1>News</h1>
-        <h3>Version: v1.12.2</h3>
+        <h3>Version: v1.13.0</h3>
         <div class="list-wrapper">
           <ul>
+<li>New: the app interface is fully translated into twelve languages (German, English, Spanish, Italian, Brazilian Portuguese, Hungarian, Slovenian, Croatian, Slovak, Czech, French, Ukrainian); missing translations fall back to the base language</li>
+<li>Change: the privacy policy now names only an email address and the GitHub repository as contact and documents both favicon services (DuckDuckGo and Google) the host name is sent to</li>
 
 <li>Fix: favicons now also load for sites where every previous fetch path fails (no DuckDuckGo icon entry, unreachable /favicon.ico, bot protection); a fourth fetch path retrieves the largest available icon as PNG via the Google favicon service</li>
 <li>Change: failed favicon fetches record their cause (exception class and message per fetch path) in the diagnostic log</li>
