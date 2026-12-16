@@ -8,9 +8,6 @@
             name="webapp"
             type="com.sickrager.nativewebapp.model.WebApp" />
 
-        <variable
-            name="activity"
-            type="com.sickrager.nativewebapp.WebAppSettingsActivity"/>
     </data>
 
     <androidx.coordinatorlayout.widget.CoordinatorLayout
