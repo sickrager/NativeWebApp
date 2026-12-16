@@ -25,9 +25,13 @@
     <main>
       <article id="update">
         <h1>News</h1>
-        <h3>Version: v1.15.0</h3>
+        <h3>Version: v1.15.1</h3>
         <div class="list-wrapper">
           <ul>
+<li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
+<li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
+<li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>
+<li>Change: the diagnostic log no longer records the meaningless legacy value maxID</li>
 <li>Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search)</li>
 <li>Fix: the user agent preset list no longer shows visually identical entries multiple times</li>
 <li>Change: the About page notes that the used-libraries screen is available in English only</li>

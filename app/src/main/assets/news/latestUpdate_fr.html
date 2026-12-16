@@ -25,15 +25,19 @@
     <main>
       <article id="update">
         <h1>Nouveautés</h1>
-        <h3>Version: v1.15.0</h3>
+        <h3>Version: v1.15.1</h3>
         <div class="list-wrapper">
           <ul>
-<li>Changement: l'écran des bibliothèques utilisées repose sur AboutLibraries 15.3.0 avec une interface Compose moderne (mode sombre et recherche intégrée)</li>
-<li>Correction: la liste des préréglages d'agent utilisateur n'affiche plus plusieurs fois des entrées visuellement identiques</li>
-<li>Changement: la page À propos indique que l'écran des bibliothèques utilisées n'est disponible qu'en anglais</li>
+<li>Nouveau: une URL partagée depuis une autre application via le menu de partage Android ouvre le dialogue d'ajout de site web avec l'URL préremplie</li>
+<li>Nouveau: vérification discrète des mises à jour sur la page d'informations ; une fois par jour, l'application interroge l'API publique de GitHub et affiche un avis lorsqu'une version plus récente est disponible</li>
+<li>Correction: ouvrir un PDF sans visionneuse PDF installée ne provoque plus de plantage ; un message signale la visionneuse manquante</li>
+<li>Modification: le journal de diagnostic n'enregistre plus la valeur héritée sans objet maxID</li>
           </ul>
 <h3>Nouveautés précédentes (en anglais)</h3>
 <ul>
+<li>Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search)</li>
+<li>Fix: the user agent preset list no longer shows visually identical entries multiple times</li>
+<li>Change: the About page notes that the used-libraries screen is available in English only</li>
 <li>Fix: the news dialog is shown again after an update; the obsolete versionCode threshold never fired with sequential version codes</li>
 <li>Fix: the in-app changelog is displayed in the app language; the current release section is translated, older history stays in English</li>
 <li>Fix: the privacy policy entry on the About page opens the localized file for the app language</li>
