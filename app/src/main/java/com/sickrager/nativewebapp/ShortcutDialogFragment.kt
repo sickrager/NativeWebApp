@@ -299,7 +299,7 @@ open class ShortcutDialogFragment : DialogFragment() {
         val icon = if (bitmap != null)
             IconCompat.createWithBitmap(bitmap)
         else
-            IconCompat.createWithResource(requireActivity(), R.mipmap.native_alpha_shortcut)
+            IconCompat.createWithResource(requireActivity(), R.mipmap.nativewebapp_shortcut)
 
         var finalTitle = uiTitle!!.text.toString()
         if (finalTitle == "")

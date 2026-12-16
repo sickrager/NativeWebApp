@@ -56,7 +56,7 @@ class AboutActivity : AppCompatActivity() {
                 There is only one version of NativeWebApp; every feature is included. Prebuilt APKs are published on the GitHub Releases page.
                 """.trimIndent()
             )
-            setImage(R.drawable.native_alpha_foreground)
+            setImage(R.drawable.nativewebapp_foreground)
             addItem(Element().setTitle("Version " + BuildConfig.VERSION_NAME))
             addItem(showChangelog())
             addItem(addGitHubCustom("sickrager", "GitHub"))
