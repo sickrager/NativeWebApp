@@ -2,6 +2,14 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.15.2
+
+* Novo: ko se glavna vsebina strani ne naloži (na primer brez povezave), aplikacija namesto prazne strani prikaže lokalizirano stran z napako in gumbom za ponovni poskus; napake posameznih pod-virov se ne upoštevajo (resolves #264)
+* Novo: favikone se shranjujejo v predpomnilnik za sedem dni; predpomnjen ikon se prikaže takoj, neuspešna osvežitev obdrži prejšnjega, ob izklopu spletne aplikacije pa se njen predpomnilnik izbriše (resolves #250)
+* Novo: seja spletne aplikacije se obnovi, ko je Android proces v ozadju končal; stran se nadaljuje tam, kjer je končala, hladen zagon pa še vedno odpre osnovni naslov (resolves #247)
+* Sprememba: TalkBack: gumb za dodajanje, navigacija nazaj in ploščice spletnih aplikacij naznanijo lokalizirane oznake, ploščica izgovori ime spletne aplikacije, gumbi za iskanje na strani pa izpolnjujejo najmanjšo mero 48dp (resolves #251)
+* Sprememba: okrepitev CI: objava zahteva prost tag, izpolnjen razdelek dnevnika sprememb in odprto izdajo-issue; vsak zagon preveri pariteto ključev, oznak mest in CDATA prevodnih datotek (resolves #283)
+
 ## Version 1.15.1
 
 * Novo: URL, deljen iz druge aplikacije prek Androidovega menija za deljenje, odpre pogovorno okno za dodajanje spletnega mesta z vnaprej izpolnjenim URL-jem (resolves #266)

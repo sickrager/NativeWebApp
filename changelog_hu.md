@@ -2,6 +2,14 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.15.2
+
+* Új: ha egy oldal fő tartalma nem tölthető be (például kapcsolat nélkül), az alkalmazás üres oldal helyett honosított hibaoldalt jelenít meg újrapróbálkozás gombbal; a részerőforrások hibái figyelmen kívül maradnak (resolves #264)
+* Új: a faviconok hét napig gyorsítótárazódnak; a gyorsítótárazott ikon azonnal megjelenik, a sikertelen frissítés megtartja az előzőt, és egy webalkalmazás kikapcsolásakor a gyorsítótára törlődik (resolves #250)
+* Új: a webalkalmazás munkamenete visszaáll, ha az Android a háttérben leállította a folyamatot; az oldal ott folytatódik, ahol abbamaradt, a hideg indítás továbbra is az alapcímet nyitja (resolves #247)
+* Változás: TalkBack: a hozzáadás gomb, a vissza navigáció és a webalkalmazás-csempék honosított feliratokat jelentenek be, a csempe a webalkalmazás nevét mondja ki, és az oldalon keresés gombjai megfelelnek az 48dp-es minimumnak (resolves #251)
+* Változás: CI-megerősítés: a kiadáshoz szabad tag, kitöltött változásnapló-szakasz és nyitott kiadási issue szükséges; minden futás ellenőrzi a fordítási fájlok kulcs-, helyőrző- és CDATA-paritását (resolves #283)
+
 ## Version 1.15.1
 
 * Új: egy másik alkalmazásból az Android megosztási menüjében megosztott URL megnyitja a webhely hozzáadása párbeszédablakot előre kitöltött URL-lel (resolves #266)
