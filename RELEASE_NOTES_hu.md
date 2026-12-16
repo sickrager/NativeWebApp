@@ -1,10 +1,11 @@
-# NativeWebApp v1.15.0 (Magyar)
+# NativeWebApp v1.15.1 (Magyar)
 
 A NativeWebApp a Native Alpha (cylonid) karbantartott forkja, GPL-3.0 alatt publikálva. Az alkalmazásnak csak egy verziója létezik; az előre elkészített APK-k a GitHub kiadási oldalán érhetők el.
 
-## v1.15.0 kiadási jegyzetek
-- Változás: a használt könyvtárak képernyője az AboutLibraries 15.3.0-ra épül, modern Compose felülettel (sötét mód és beépített keresés) (resolves #153)
-- Javítás: a felhasználói ügynök előbeállítások listája többé nem jelenít meg többször vizuálisan azonos bejegyzéseket (resolves #269)
-- Változás: a Névjegy oldal jelzi, hogy a használt könyvtárak képernyője csak angolul érhető el (resolves #239)
+## v1.15.1 kiadási jegyzetek
+- Új: egy másik alkalmazásból az Android megosztási menüjében megosztott URL megnyitja a webhely hozzáadása párbeszédablakot előre kitöltött URL-lel (resolves #266)
+- Új: diszkrét frissítés-ellenőrzés az információs oldalon; naponta egyszer az alkalmazás lekérdezi a nyilvános GitHub API-t, és figyelmeztetést jelenít meg, ha újabb verzió érhető el (resolves #248)
+- Javítás: PDF megnyitása telepített PDF-megjelenítő nélkül többé nem okoz összeomlást; egy üzenet jelzi a hiányzó megjelenítőt (resolves #267)
+- Változás: a diagnosztikai napló többé nem rögzíti a jelentés nélküli örökölt maxID értéket (resolves #259)
 
 Teljes jegyzetek (angolul): RELEASE_NOTES.md
