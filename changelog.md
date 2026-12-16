@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## Version 1.15.4
+
+* Fix: on expanded screens (840dp and wider, e.g. tablets and foldables in landscape) the tile grid in the two-pane list pane now derives its column count from the pane's own width instead of the full screen width; previously the tiles were squeezed into too many narrow columns, so the favicons were no longer recognizable and the titles were clipped (fixes the regression from the v1.15.3 device check, refs #260)
+
+**Deutsch**
+
+* Fix: Auf erweiterten Bildschirmen (ab 840 dp, z. B. Tablets und Foldables im Querformat) bemisst das Kachelraster im Listen-Pane des Two-Pane-Modus seine Spaltenzahl jetzt nach der eigenen Pane-Breite statt nach der vollen Bildschirmbreite; zuvor wurden die Kacheln in zu viele schmale Spalten gepresst, sodass die Favicons nicht mehr erkennbar waren und die Titel abgeschnitten wurden (behebt die Regression aus der Geräteprüfung von v1.15.3, refs #260)
+
 ## Version 1.15.3
 
 * Change: the app no longer locks the screen orientation to portrait; it follows the device orientation on phones, tablets and foldables, and rotating keeps the web app session because orientation changes are handled without an activity restart (resolves #263)

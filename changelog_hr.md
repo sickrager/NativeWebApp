@@ -2,6 +2,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.15.4
+
+* Ispravak: na proširenim zaslonima (od 840 dp, npr. tableti i preklopni uređaji u pejzažnom načinu) mreža pločica u popisnom oknu dvopaneinskog načina sada izračunava broj stupaca prema vlastitoj širini okna umjesto preko pune širine zaslona; prethodno su pločice bile stisnute u previše uskih stupaca, pa favikone više nije bilo moguće prepoznati, a naslovi su bili odrezani (ispravlja regresiju ustanovljenu u provjeri na uređaju za v1.15.3, refs #260)
+
 ## Version 1.15.3
 
 * Promjena: aplikacija više ne zaključava orijentaciju zaslona u portretnom načinu; na telefonima, tabletima i preklopnim uređajima prati orijentaciju uređaja, a okretanje zaslona čuva sesiju web-aplikacije jer se promjene orijentacije obrađuju bez ponovnog pokretanja aktivnosti (resolves #263)

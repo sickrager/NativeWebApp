@@ -2,6 +2,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.15.4
+
+* Popravek: na razširjenih zaslonih (od 840 dp, npr. tablični in zložljivi zasloni ležeče) mreža ploščic v seznamovnem podoknu dvopaneelnega načina zdaj število stolpcev izračuna iz lastne širine podokna namesto iz cele širine zaslona; prej so bile ploščice stisnjene v preveč ozkih stolpcev, tako da favikonov ni bilo več mogoče prepoznati, naslovi pa so bili odrezani (popravlja regresijo, ugotovljeno pri preizkusu naprave različice v1.15.3, refs #260)
+
 ## Version 1.15.3
 
 * Sprememba: aplikacija ne zaklene več usmerjenosti zaslona v pokončni način; na telefonih, tablicah in zložljivih napravah sledi usmerjenosti naprave, obračanje zaslona pa ohranja sejo spletne aplikacije, saj se spremembe usmerjenosti obdelujejo brez ponovnega zagona dejavnosti (resolves #263)

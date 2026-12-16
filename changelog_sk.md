@@ -2,6 +2,10 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.15.4
+
+* Oprava: na rozšírených obrazovkách (od 840 dp, napr. tablety a skladacie zariadenia na šírku) mriežka dlaždíc v zoznamovom paneli dvojpanelového režimu teraz určuje počet stĺpcov podľa vlastnej šírky panelu namiesto celej šírky obrazovky; predtým boli dlaždice stlačené do príliš mnohých úzkych stĺpcov, takže favikony neboli rozpoznateľné a názvy boli skrátené (opravuje regresiu zistenú pri teste na zariadení verzie v1.15.3, refs #260)
+
 ## Version 1.15.3
 
 * Zmena: aplikácia už nezamyká orientáciu obrazovky na portrét; na telefónoch, tabletoch a skladacích zariadeniach sa riadi orientáciou zariadenia a otočenie obrazovky zachováva reláciu webovej aplikácie, pretože zmeny orientácie sa spracúvajú bez reštartu aktivity (resolves #263)

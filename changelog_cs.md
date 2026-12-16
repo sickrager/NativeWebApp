@@ -2,6 +2,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.15.4
+
+* Oprava: na rozšířených obrazovkách (od 840 dp, např. tablety a skládací zařízení na šířku) mřížka dlaždic v seznamovém podokně dvoupanelového režimu nyní počítá počet sloupců podle vlastní šířky podokna místo celé šířky obrazovky; dříve byly dlaždice stlačeny do příliš mnohých úzkých sloupců, takže favikony nebyly rozpoznatelné a názvy byly oříznuty (opravuje regresi zjištěnou při testu na zařízení verze v1.15.3, refs #260)
+
 ## Version 1.15.3
 
 * Změna: aplikace už neuzamyká orientaci obrazovky na režim na výšku; na telefonech, tabletech a skládacích zařízeních se řídí orientací zařízení a otočení obrazovky zachovává relaci webové aplikace, protože změny orientace se zpracovávají bez restartu aktivity (resolves #263)

@@ -2,6 +2,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.15.4
+
+* Correction : sur les écrans étendus (à partir de 840 dp, p. ex. tablettes et pliables en mode paysage), la grille de tuiles du panneau de liste du mode deux volets calcule désormais son nombre de colonnes d'après la largeur du panneau lui-même et non plus d'après la largeur totale de l'écran ; auparavant les tuiles étaient comprimées dans trop de colonnes étroites, si bien que les icônes n'étaient plus reconnaissables et que les titres étaient tronqués (corrige la régression constatée lors du test sur appareil de la v1.15.3, refs #260)
+
 ## Version 1.15.3
 
 * Changement : l'application ne verrouille plus l'orientation de l'écran en mode portrait ; sur téléphones, tablettes et pliables, elle suit l'orientation de l'appareil, et la rotation conserve la session de l'application web, car les changements d'orientation sont gérés sans redémarrer l'activité (resolves #263)
