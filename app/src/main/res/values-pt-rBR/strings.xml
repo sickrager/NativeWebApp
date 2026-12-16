@@ -207,6 +207,7 @@
     <string name="about_description">NativeWebApp\npor sickrager ©\nbaseado no Native Alpha de cylonid %1$s\n\nO NativeWebApp transforma qualquer site em um web app de tela cheia e sem bordas usando o WebView do sistema Android. Cada web app mantém suas próprias configurações (JavaScript, cookies, adblock, sandbox, user agent, modo escuro e mais) e pode ser iniciado por um atalho na tela inicial.\n\nExiste apenas uma versão do NativeWebApp; todos os recursos estão incluídos. As APKs pré-compiladas são publicadas na página de versões do GitHub.</string>
     <string name="about_version">Versão %1$s</string>
     <string name="about_apk_download">Download do APK (versões do GitHub)</string>
+    <string name="update_available">Nova versão disponível: %1$s</string>
     <string name="app_language">Idioma do aplicativo</string>
     <string name="app_language_system">Padrão do sistema</string>
 </resources>
