@@ -206,4 +206,7 @@
 
 
     <string name="favicon_refresh_started">Refreshing favicon…</string>
+    <string name="about_description">NativeWebApp\nby sickrager ©\nbased on Native Alpha by cylonid %1$s\n\nNativeWebApp turns any website into a borderless, full-screen web app using the Android System WebView. Every web app keeps its own settings (JavaScript, cookies, adblock, sandbox, user agent, dark mode and more) and can be launched from a home screen shortcut.\n\nThere is only one version of NativeWebApp; every feature is included. Prebuilt APKs are published on the GitHub Releases page.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_apk_download">APK download (GitHub Releases)</string>
 </resources>

@@ -204,4 +204,7 @@
 
 
     <string name="favicon_refresh_started">Оновлення favicon…</string>
+    <string name="about_description">NativeWebApp\nвід sickrager ©\nстворено на основі Native Alpha від cylonid %1$s\n\nNativeWebApp перетворює будь-який вебсайт на вебзастосунок у повноекранному режимі без рамок за допомогою системної WebView Android. Кожний вебзастосунок зберігає власні налаштування (JavaScript, файли cookie, блокування реклами, пісочниця, агент користувача, темний режим тощо) і запускається з ярлика на головному екрані.\n\nІснує лише одна версія NativeWebApp; усі функції включені. Заздалегідь зібрані APK публікуються на сторінці випусків GitHub.</string>
+    <string name="about_version">Версія %1$s</string>
+    <string name="about_apk_download">Завантаження APK (випуски GitHub)</string>
 </resources>
