@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## Version 1.14.0
+
+* New: the app language can now be selected in the settings ("App language"): twelve languages plus the system default, applied immediately (resolves #223)
+* New: the About page is displayed in the selected language (refs #172)
+* New: the news dialog is available in ten more languages; the current release section appears translated, older news remain in English (refs #172)
+* New: the store listings (title, short and full description) are available in thirteen languages (resolves #211)
+* New: the README and the privacy policy are available in twelve languages on GitHub (refs #213)
+* Change: all branding images are generated from a single new logo; the old native_alpha assets and names are fully removed (refs #210)
+* Fix: the intro paragraphs of the English base README are in English again (refs #227)
+
+**Deutsch**
+
+* Neu: Die App-Sprache ist in den Einstellungen wählbar („App-Sprache“): zwölf Sprachen plus Systemstandard, sofort wirksam (resolves #223)
+* Neu: Die Info-Seite erscheint in der gewählten Sprache (refs #172)
+* Neu: Der News-Dialog ist in zehn weiteren Sprachen verfügbar; die aktuelle Release-Sektion erscheint übersetzt, ältere Neuigkeiten bleiben englisch (refs #172)
+* Neu: Die Store-Beschreibungen (Titel, Kurz- und Volltext) liegen in dreizehn Sprachen vor (resolves #211)
+* Neu: README und Datenschutzerklärung sind auf GitHub in zwölf Sprachen verfügbar (refs #213)
+* Aenderung: Alle Branding-Bilder werden aus einer einzigen neuen Logo-Quelle generiert; die alten native_alpha-Assets und -Namen sind vollständig entfernt (refs #210)
+* Fix: Die Einleitungsabsätze der englischen Basis-README sind wieder englisch (refs #227)
+
 ## Version 1.13.0
 
 * Feature: the app interface is now fully translated into twelve languages (German, English (en-GB), Spanish (incl. es-AR overrides), Italian, Brazilian Portuguese, Hungarian, Slovenian, Croatian, Slovak, Czech, French and Ukrainian); missing keys fall back to the base language (refs #172, #215)
