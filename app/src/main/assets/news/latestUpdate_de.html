@@ -16,9 +16,12 @@
     <main>
       <article id="update">
         <h1>Aktuelle Neuerungen</h1>
-        <h3>Version: v1.15.2</h3>
+        <h3>Version: v1.15.3</h3>
         <div class="list-wrapper">
           <ul>
+<li>Änderung: Die App sperrt die Bildschirmausrichtung nicht mehr auf Hochformat; auf Handys, Tablets und Foldables folgt sie der Geräteorientierung, und eine Drehung erhält die Sitzung der Web-App, da Orientierungswechsel ohne Activity-Neustart verarbeitet werden</li>
+<li>Fix: Downloads von blob:-URLs schließen jetzt ab; zuvor scheiterten sie stumm, weil der System-DownloadManager browser-interne blob-URLs nicht abrufen kann. Der Blob wird per JavaScript innerhalb der Seite gelesen und in Downloads gespeichert; Dateien über 64 MB werden abgelehnt, und bei für die Web-App deaktiviertem JavaScript erscheint ein Hinweis</li>
+<li>Neu: Two-Pane-Layout auf erweiterten Bildschirmen (ab 840 dp, z. B. Tablets und Foldables im Querformat): Die Kacheln bleiben links, ein Wisch einer Kachel nach rechts öffnet ihre Einstellungen im rechten Pane, das Antippen öffnet weiterhin die Web-App; auf kleineren Bildschirmen bleibt das bisherige Layout mit unverändertem Verhalten</li>
 <li>Neu: Lässt sich der Hauptinhalt einer Seite nicht laden (zum Beispiel offline), zeigt die App eine lokalisierte Fehlerseite mit „Erneut versuchen“-Schaltfläche statt einer leeren Seite; Fehler einzelner Unterressourcen werden ignoriert</li>
 <li>Neu: Favicons werden sieben Tage gecacht; das gecachte Icon erscheint sofort, ein fehlgeschlagener Aktualisierungsversuch behält das bisherige Icon, und beim Deaktivieren einer Web-App wird ihr Cache gelöscht</li>
 <li>Neu: Die Sitzung einer Web-App wird wiederhergestellt, wenn Android den Prozess im Hintergrund beendet hat; die Seite setzt sich an der letzten Position fort, ein Kaltstart öffnet weiterhin die Basisadresse</li>

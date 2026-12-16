@@ -2,6 +2,12 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.15.3
+
+* Sprememba: aplikacija ne zaklene več usmerjenosti zaslona v pokončni način; na telefonih, tablicah in zložljivih napravah sledi usmerjenosti naprave, obračanje zaslona pa ohranja sejo spletne aplikacije, saj se spremembe usmerjenosti obdelujejo brez ponovnega zagona dejavnosti (resolves #263)
+* Popravek: prenosi z blob: URL-jev se zdaj dokončajo; prej so tiho spodleteli, ker sistemski DownloadManager ne more pridobiti naslovov blob, notranjih za brskalnik. Blob se prebere znotraj strani s pomočjo JavaScripta in shrani v mapo Prenosi; datoteke nad 64 MB se zavrnejo, ob izklopljenem JavaScriptu za spletno aplikacijo pa se prikaže opomba (resolves #265)
+* Novost: dvopasovna postavitev na razširjenih zaslonih (840dp in več, npr. tablice in zložljive naprave v ležeči usmerjenosti): ploščice ostanejo levo, povlek ploščice desno odpre njene nastavitve v desnem pasu, tapnanje pa še vedno odpre spletno aplikacijo; na manjših zaslonih aplikacija ohranja dosedanjo enopasovno postavitev (resolves #260)
+
 ## Version 1.15.2
 
 * Novo: ko se glavna vsebina strani ne naloži (na primer brez povezave), aplikacija namesto prazne strani prikaže lokalizirano stran z napako in gumbom za ponovni poskus; napake posameznih pod-virov se ne upoštevajo (resolves #264)

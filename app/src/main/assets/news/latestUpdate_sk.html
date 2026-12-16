@@ -25,17 +25,20 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.15.2</h3>
+        <h3>Version: v1.15.3</h3>
         <div class="list-wrapper">
           <ul>
-<li>Nové: keď sa hlavný obsah stránky nedá načítať (napríklad offline), aplikácia namiesto prázdnej stránky zobrazí lokalizovanú chybovú stránku s tlačidlom na opätovný pokus; chyby jednotlivých čiastkových zdrojov sa ignorujú</li>
-<li>Nové: favikony sa ukladajú do vyrovnávacej pamäte na sedem dní; uložená ikona sa zobrazí okamžite, neúspešné obnovenie ponechá predošlú a pri deaktivácii webovej aplikácie sa jej vyrovnávacia pamäť vymaže</li>
-<li>Nové: relácia webovej aplikácie sa obnoví, keď Android proces na pozadí ukončil; stránka pokračuje tam, kde skončila, studené spustenie stále otvára základnú adresu</li>
-<li>Zmena: TalkBack: tlačidlo pridania, navigácia späť a dlaždice webových aplikácií oznamujú lokalizované popisky, dlaždica vysloví názov webovej aplikácie a tlačidlá hľadania na stránke spĺňajú minimum 48dp</li>
-<li>Zmena: posilnenie CI: vydanie vyžaduje voľný tag, vyplnenú sekciu zoznamu zmien a otvorený issue vydania; každé spustenie overuje paritu kľúčov, zástupných symbolov a CDATA prekladových súborov</li>
+<li>Zmena: aplikácia už nezamyká orientáciu obrazovky na portrét; na telefónoch, tabletoch a skladacích zariadeniach sa riadi orientáciou zariadenia a otočenie obrazovky zachováva reláciu webovej aplikácie, pretože zmeny orientácie sa spracúvajú bez reštartu aktivity</li>
+<li>Oprava: sťahovanie z blob: URL teraz prebehne úspešne; predtým potichu zlyhávalo, pretože systémový DownloadManager nedokáže získať URL blob interné pre prehliadač. Blob sa načíta priamo na stránke pomocou JavaScriptu a uloží do priečinka Na stiahnutie; súbory nad 64 MB sa odmietajú a keď má webová aplikácia zakázaný JavaScript, zobrazí sa upozornenie</li>
+<li>Nová funkcia: dvojpanelové rozloženie na rozšírených obrazovkách (840dp a viac, napr. tablety a skladacie zariadenia na šírku): dlaždice zostávajú vľavo, potiahnutie dlaždice doprava otvorí jej nastavenia v pravom paneli a klepnutie na ňu naďalej otvára webovú aplikáciu; na menších obrazovkách si aplikácia zachováva doterajšie jednopanelové rozloženie</li>
           </ul>
 <h3>Staršie novinky (po anglicky)</h3>
 <ul>
+<li>New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored</li>
+<li>New: favicons are cached for seven days; the cached icon shows instantly, a failed refresh keeps the previous icon, and deactivating a web app clears its cache</li>
+<li>New: the web app session is restored when Android killed the app process in the background; the page continues where it left off, a cold start still opens the base address</li>
+<li>Change: TalkBack accessibility: the add button, the back navigation and the web app tiles announce localized labels, the tile announces the web app name, and the find-in-page buttons meet the 48dp touch target minimum</li>
+<li>Change: CI hardening: publishing requires a free tag, a filled changelog section and an open release issue; every run verifies the key, placeholder and CDATA parity of the translation files</li>
 <li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
 <li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
 <li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>

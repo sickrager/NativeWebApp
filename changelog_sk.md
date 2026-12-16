@@ -2,6 +2,12 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.15.3
+
+* Zmena: aplikácia už nezamyká orientáciu obrazovky na portrét; na telefónoch, tabletoch a skladacích zariadeniach sa riadi orientáciou zariadenia a otočenie obrazovky zachováva reláciu webovej aplikácie, pretože zmeny orientácie sa spracúvajú bez reštartu aktivity (resolves #263)
+* Oprava: sťahovanie z blob: URL teraz prebehne úspešne; predtým potichu zlyhávalo, pretože systémový DownloadManager nedokáže získať URL blob interné pre prehliadač. Blob sa načíta priamo na stránke pomocou JavaScriptu a uloží do priečinka Na stiahnutie; súbory nad 64 MB sa odmietajú a keď má webová aplikácia zakázaný JavaScript, zobrazí sa upozornenie (resolves #265)
+* Nová funkcia: dvojpanelové rozloženie na rozšírených obrazovkách (840dp a viac, napr. tablety a skladacie zariadenia na šírku): dlaždice zostávajú vľavo, potiahnutie dlaždice doprava otvorí jej nastavenia v pravom paneli a klepnutie na ňu naďalej otvára webovú aplikáciu; na menších obrazovkách si aplikácia zachováva doterajšie jednoPanelové rozloženie (resolves #260)
+
 ## Version 1.15.2
 
 * Nové: keď sa hlavný obsah stránky nedá načítať (napríklad offline), aplikácia namiesto prázdnej stránky zobrazí lokalizovanú chybovú stránku s tlačidlom na opätovný pokus; chyby jednotlivých čiastkových zdrojov sa ignorujú (resolves #264)

@@ -25,17 +25,20 @@
     <main>
       <article id="update">
         <h1>Nouveautés</h1>
-        <h3>Version: v1.15.2</h3>
+        <h3>Version: v1.15.3</h3>
         <div class="list-wrapper">
           <ul>
-<li>Nouveau : lorsque le contenu principal d’une page ne peut pas être chargé (par exemple hors ligne), l’application affiche une page d’erreur localisée avec un bouton « Réessayer » au lieu d’une page vide ; les erreurs des sous-ressources sont ignorées</li>
-<li>Nouveau : les favicons sont mis en cache pendant sept jours ; l’icône en cache s’affiche instantanément, une actualisation échouée conserve la précédente et la désactivation d’une web app efface son cache</li>
-<li>Nouveau : la session d’une web app est restaurée lorsqu’Android a terminé le processus en arrière-plan ; la page reprend là où elle s’était arrêtée, un démarrage à froid ouvre toujours l’adresse de base</li>
-<li>Modification : TalkBack : le bouton d’ajout, la navigation retour et les tuiles des web apps annoncent des libellés localisés, la tuile prononce le nom de la web app et les boutons de recherche dans la page respectent le minimum de 48dp</li>
-<li>Modification : durcissement de la CI : une publication exige un tag libre, une section de journal des modifications remplie et une issue de publication ouverte ; chaque exécution vérifie la parité des clés, des espaces réservés et des CDATA des fichiers de traduction</li>
+<li>Changement : l'application ne verrouille plus l'orientation de l'écran en mode portrait ; sur téléphones, tablettes et pliables, elle suit l'orientation de l'appareil, et la rotation conserve la session de l'application web, car les changements d'orientation sont gérés sans redémarrer l'activité</li>
+<li>Correction : les téléchargements d'URL blob: aboutissent désormais ; auparavant ils échouaient silencieusement car le DownloadManager du système ne peut pas récupérer les URL blob internes au navigateur. Le blob est lu dans la page via JavaScript et enregistré dans Téléchargements ; les fichiers de plus de 64 Mo sont rejetés et un message s'affiche lorsque JavaScript est désactivé pour l'application web</li>
+<li>Nouveau : disposition à deux volets sur les écrans étendus (840dp ou plus, p. ex. tablettes et pliables en paysage) : les tuiles restent à gauche, balayer une tuile vers la droite ouvre ses paramètres dans le volet droit, la toucher ouvre toujours l'application web ; sur les écrans plus petits, l'application conserve sa disposition à un seul volet inchangée</li>
           </ul>
 <h3>Nouveautés précédentes (en anglais)</h3>
 <ul>
+<li>New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored</li>
+<li>New: favicons are cached for seven days; the cached icon shows instantly, a failed refresh keeps the previous icon, and deactivating a web app clears its cache</li>
+<li>New: the web app session is restored when Android killed the app process in the background; the page continues where it left off, a cold start still opens the base address</li>
+<li>Change: TalkBack accessibility: the add button, the back navigation and the web app tiles announce localized labels, the tile announces the web app name, and the find-in-page buttons meet the 48dp touch target minimum</li>
+<li>Change: CI hardening: publishing requires a free tag, a filled changelog section and an open release issue; every run verifies the key, placeholder and CDATA parity of the translation files</li>
 <li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
 <li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
 <li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>

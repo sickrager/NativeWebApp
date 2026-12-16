@@ -25,17 +25,20 @@
     <main>
       <article id="update">
         <h1>Novedades</h1>
-        <h3>Version: v1.15.2</h3>
+        <h3>Version: v1.15.3</h3>
         <div class="list-wrapper">
           <ul>
-<li>Nuevo: cuando el contenido principal de una página no se puede cargar (por ejemplo sin conexión), la aplicación muestra una página de error localizada con un botón para reintentar en lugar de una página vacía; los errores de subrecursos se ignoran</li>
-<li>Nuevo: los favicons se almacenan en caché durante siete días; el icono en caché aparece al instante, una actualización fallida conserva el anterior y al desactivar una aplicación web se borra su caché</li>
-<li>Nuevo: la sesión de una aplicación web se restaura cuando Android ha terminado el proceso en segundo plano; la página continúa donde se quedó, un inicio en frío sigue abriendo la dirección base</li>
-<li>Cambio: TalkBack: el botón de añadir, la navegación hacia atrás y los iconos de las aplicaciones web anuncian etiquetas localizadas, el icono nombra la aplicación web y los botones de búsqueda en la página cumplen el mínimo de 48dp</li>
-<li>Cambio: refuerzo de CI: una publicación requiere una etiqueta libre, una sección de registro de cambios completa y una incidencia de publicación abierta; cada ejecución verifica la paridad de claves, marcadores y CDATA de los archivos de traducción</li>
+<li>Cambio: la aplicación ya no bloquea la orientación de la pantalla en vertical; en teléfonos, tabletas y plegables sigue la orientación del dispositivo, y girar la pantalla conserva la sesión de la aplicación web porque los cambios de orientación se gestionan sin reiniciar la actividad</li>
+<li>Corrección: las descargas de URLs blob: ahora se completan; antes fallaban silenciosamente porque el DownloadManager del sistema no puede obtener URLs blob internas del navegador. El blob se lee dentro de la página mediante JavaScript y se guarda en Descargas; los archivos de más de 64 MB se rechazan y se muestra un aviso cuando JavaScript está desactivado para la aplicación web</li>
+<li>Nuevo: diseño de dos paneles en pantallas ampliadas (840dp o más, p. ej. tabletas y plegables en horizontal): los mosaicos permanecen a la izquierda, deslizar un mosaico hacia la derecha abre sus ajustes en el panel derecho, y tocarlo sigue abriendo la aplicación web; en pantallas más pequeñas la aplicación mantiene su diseño de un solo panel sin cambios</li>
           </ul>
 <h3>Novedades anteriores (inglés)</h3>
 <ul>
+<li>New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored</li>
+<li>New: favicons are cached for seven days; the cached icon shows instantly, a failed refresh keeps the previous icon, and deactivating a web app clears its cache</li>
+<li>New: the web app session is restored when Android killed the app process in the background; the page continues where it left off, a cold start still opens the base address</li>
+<li>Change: TalkBack accessibility: the add button, the back navigation and the web app tiles announce localized labels, the tile announces the web app name, and the find-in-page buttons meet the 48dp touch target minimum</li>
+<li>Change: CI hardening: publishing requires a free tag, a filled changelog section and an open release issue; every run verifies the key, placeholder and CDATA parity of the translation files</li>
 <li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
 <li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
 <li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>

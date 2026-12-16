@@ -2,6 +2,12 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.15.3
+
+* Mudança: o aplicativo não bloqueia mais a orientação da tela em retrato; em celulares, tablets e dobráveis ele segue a orientação do dispositivo, e girar a tela preserva a sessão do web app porque as mudanças de orientação são tratadas sem reiniciar a activity (resolves #263)
+* Correção: downloads de URLs blob: agora são concluídos; antes falhavam silenciosamente porque o DownloadManager do sistema não consegue buscar URLs blob internas do navegador. O blob é lido dentro da página via JavaScript e salvo em Downloads; arquivos acima de 64 MB são rejeitados e um aviso é exibido quando o JavaScript está desativado para o web app (resolves #265)
+* Novo: layout de dois painéis em telas ampliadas (840dp ou mais, p. ex. tablets e dobráveis na horizontal): os blocos ficam à esquerda, deslizar um bloco para a direita abre as configurações dele no painel direito, e tocá-lo continua abrindo o web app; em telas menores o aplicativo mantém o layout de painel único sem alterações (resolves #260)
+
 ## Version 1.15.2
 
 * Novo: quando o conteúdo principal de uma página não pode ser carregado (por exemplo, sem conexão), o aplicativo mostra uma página de erro localizada com um botão para tentar novamente em vez de uma página em branco; erros de sub-recursos são ignorados (resolves #264)

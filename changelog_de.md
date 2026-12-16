@@ -2,6 +2,12 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.15.3
+
+* Änderung: Die App sperrt die Bildschirmausrichtung nicht mehr auf Hochformat; auf Handys, Tablets und Foldables folgt sie der Geräteorientierung, und eine Drehung erhält die Sitzung der Web-App, da Orientierungswechsel ohne Activity-Neustart verarbeitet werden (resolves #263)
+* Fix: Downloads von blob:-URLs schließen jetzt ab; zuvor scheiterten sie stumm, weil der System-DownloadManager browser-interne blob-URLs nicht abrufen kann. Der Blob wird per JavaScript innerhalb der Seite gelesen und in Downloads gespeichert; Dateien über 64 MB werden abgelehnt, und bei für die Web-App deaktiviertem JavaScript erscheint ein Hinweis (resolves #265)
+* Neu: Two-Pane-Layout auf erweiterten Bildschirmen (ab 840 dp, z. B. Tablets und Foldables im Querformat): Die Kacheln bleiben links, ein Wisch einer Kachel nach rechts öffnet ihre Einstellungen im rechten Pane, das Antippen öffnet weiterhin die Web-App; auf kleineren Bildschirmen bleibt das bisherige Layout mit unverändertem Verhalten (resolves #260)
+
 ## Version 1.15.2
 
 * Neu: Lässt sich der Hauptinhalt einer Seite nicht laden (zum Beispiel offline), zeigt die App eine lokalisierte Fehlerseite mit „Erneut versuchen“-Schaltfläche statt einer leeren Seite; Fehler einzelner Unterressourcen werden ignoriert (resolves #264)

@@ -25,17 +25,20 @@
     <main>
       <article id="update">
         <h1>Novosti</h1>
-        <h3>Version: v1.15.2</h3>
+        <h3>Version: v1.15.3</h3>
         <div class="list-wrapper">
           <ul>
-<li>Novo: kada se glavni sadržaj stranice ne može učitati (na primjer izvan mreže), aplikacija umjesto prazne stranice prikazuje lokaliziranu stranicu s pogreškom i gumbom za ponovni pokušaj; pogreške pojedinačnih podresursa se zanemaruju</li>
-<li>Novo: favikone se pohranjuju u predmemoriju sedam dana; predmemorirana ikona pojavljuje se odmah, neuspješno osvježavanje zadržava prethodnu, a isključivanjem web-aplikacije briše se njezina predmemorija</li>
-<li>Novo: sesija web-aplikacije se obnavlja kad je Android proces u pozadini prekinuo; stranica se nastavlja tamo gdje je stala, hladno pokretanje i dalje otvara osnovnu adresu</li>
-<li>Promjena: TalkBack: gumb za dodavanje, navigacija unatrag i pločice web-aplikacija najavljuju lokalizirane oznake, pločica izgovara ime web-aplikacije, a gumbi za traženje u stranici ispunjavaju minimum od 48dp</li>
-<li>Promjena: ojačanje CI-a: objava zahtijeva slobodan tag, popunjen odjeljak evidencije promjena i otvoreni issue izdanja; svako pokretanje provjerava paritet ključeva, rezerviranih mjesta i CDATA datoteka prijevoda</li>
+<li>Promjena: aplikacija više ne zaključava orijentaciju zaslona u portretnom načinu; na telefonima, tabletima i preklopnim uređajima prati orijentaciju uređaja, a okretanje zaslona čuva sesiju web-aplikacije jer se promjene orijentacije obrađuju bez ponovnog pokretanja aktivnosti</li>
+<li>Ispravak: preuzimanja s blob: URL-ova sada se dovršavaju; prije su tiho sljedeći jer sustavni DownloadManager ne može dohvatiti blob URL-ove interne za preglednik. Blob se čita unutar stranice putem JavaScripta i sprema u mapu Preuzimanja; datoteće veće od 64 MB odbijaju se, a kada je JavaScript onemogućen za web-aplikaciju prikazuje se napomena</li>
+<li>Novo: raspored s dva okna na proširenim zaslonima (840dp i više, npr. tableti i preklopni uređaji u pejzažnom načinu): pločice ostaju lijevo, prijelaz prstom preko pločice udesno otvara njene postavke u desnom oknu, a dodir i dalje otvara web-aplikaciju; na manjim zaslonima aplikacija zadržava dosadašnji raspored s jednim oknom</li>
           </ul>
 <h3>Starije novosti (na engleskom)</h3>
 <ul>
+<li>New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored</li>
+<li>New: favicons are cached for seven days; the cached icon shows instantly, a failed refresh keeps the previous icon, and deactivating a web app clears its cache</li>
+<li>New: the web app session is restored when Android killed the app process in the background; the page continues where it left off, a cold start still opens the base address</li>
+<li>Change: TalkBack accessibility: the add button, the back navigation and the web app tiles announce localized labels, the tile announces the web app name, and the find-in-page buttons meet the 48dp touch target minimum</li>
+<li>Change: CI hardening: publishing requires a free tag, a filled changelog section and an open release issue; every run verifies the key, placeholder and CDATA parity of the translation files</li>
 <li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
 <li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
 <li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>
