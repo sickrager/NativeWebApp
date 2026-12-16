@@ -2,6 +2,13 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.15.1
+
+* Nouveau: une URL partagée depuis une autre application via le menu de partage Android ouvre le dialogue d'ajout de site web avec l'URL préremplie (resolves #266)
+* Nouveau: vérification discrète des mises à jour sur la page d'informations ; une fois par jour, l'application interroge l'API publique de GitHub et affiche un avis lorsqu'une version plus récente est disponible (resolves #248)
+* Correction: ouvrir un PDF sans visionneuse PDF installée ne provoque plus de plantage ; un message signale la visionneuse manquante (resolves #267)
+* Modification: le journal de diagnostic n'enregistre plus la valeur héritée sans objet maxID (resolves #259)
+
 ## Version 1.15.0
 
 * Changement: l'écran des bibliothèques utilisées repose sur AboutLibraries 15.3.0 avec une interface Compose moderne (mode sombre et recherche intégrée) (resolves #153)

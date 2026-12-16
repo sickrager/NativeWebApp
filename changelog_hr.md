@@ -2,6 +2,13 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.15.1
+
+* Novo: URL podijeljen iz druge aplikacije putem Androidovog izbornika za dijeljenje otvara dijalog dodavanja web-lokacije s unaprijed ispunjenim URL-om (resolves #266)
+* Novo: diskretna provjera ažuriranja na stranici s informacijama; jednom dnevno aplikacija šalje upit javnom GitHub API-ju i prikazuje obavijest kada je dostupna novija verzija (resolves #248)
+* Ispravak: otvaranje PDF-a bez instaliranog PDF-preglednika više ne uzrokuje rušenje; poruka upozorava na nedostajući preglednik (resolves #267)
+* Promjena: dijagnostički dnevnik više ne bilježi besmislenu naslijeđenu vrijednost maxID (resolves #259)
+
 ## Version 1.15.0
 
 * Promjena: zaslon korištenih biblioteka temelji se na AboutLibraries 15.3.0 sa modernim Compose sučeljem (tamni način rada i ugrađena pretraga) (resolves #153)

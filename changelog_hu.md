@@ -2,6 +2,13 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.15.1
+
+* Új: egy másik alkalmazásból az Android megosztási menüjében megosztott URL megnyitja a webhely hozzáadása párbeszédablakot előre kitöltött URL-lel (resolves #266)
+* Új: diszkrét frissítés-ellenőrzés az információs oldalon; naponta egyszer az alkalmazás lekérdezi a nyilvános GitHub API-t, és figyelmeztetést jelenít meg, ha újabb verzió érhető el (resolves #248)
+* Javítás: PDF megnyitása telepített PDF-megjelenítő nélkül többé nem okoz összeomlást; egy üzenet jelzi a hiányzó megjelenítőt (resolves #267)
+* Változás: a diagnosztikai napló többé nem rögzíti a jelentés nélküli örökölt maxID értéket (resolves #259)
+
 ## Version 1.15.0
 
 * Változás: a használt könyvtárak képernyője az AboutLibraries 15.3.0-ra épül, modern Compose felülettel (sötét mód és beépített keresés) (resolves #153)

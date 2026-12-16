@@ -2,6 +2,13 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.15.1
+
+* Neu: Eine über das Android-Teilen-Menü geteilte URL öffnet den Anlegen-Dialog mit vorbelegter URL (resolves #266)
+* Neu: Dezente Update-Prüfung auf der Info-Seite; einmal täglich fragt die App die öffentliche GitHub-API ab und zeigt einen Hinweis, wenn eine neuere Version verfügbar ist (resolves #248)
+* Fix: Das Öffnen eines PDFs ohne installierten PDF-Viewer führt nicht mehr zum Absturz; ein Hinweis weist auf den fehlenden Viewer hin (resolves #267)
+* Änderung: Das Diagnose-Protokoll protokolliert den bedeutungslosen Legacy-Wert maxID nicht länger (resolves #259)
+
 ## Version 1.15.0
 
 * Änderung: Die Bibliothekenübersicht basiert auf AboutLibraries 15.3.0 mit einer modernen Compose-Oberfläche (dunkles Design und integrierte Suche) (resolves #153)
