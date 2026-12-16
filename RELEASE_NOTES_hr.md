@@ -1,11 +1,12 @@
-# NativeWebApp v1.15.1 (Hrvatski)
+# NativeWebApp v1.15.2 (Hrvatski)
 
 NativeWebApp je održavani fork programa Native Alpha (cylonid), objavljen pod GPL-3.0. Postoji samo jedna verzija aplikacije; unaprijed izgrađene APK datoteke dostupne su na GitHub stranici izdanja.
 
-## Napomene o izdanju v1.15.1
-- Novo: URL podijeljen iz druge aplikacije putem Androidovog izbornika za dijeljenje otvara dijalog dodavanja web-lokacije s unaprijed ispunjenim URL-om (resolves #266)
-- Novo: diskretna provjera ažuriranja na stranici s informacijama; jednom dnevno aplikacija šalje upit javnom GitHub API-ju i prikazuje obavijest kada je dostupna novija verzija (resolves #248)
-- Ispravak: otvaranje PDF-a bez instaliranog PDF-preglednika više ne uzrokuje rušenje; poruka upozorava na nedostajući preglednik (resolves #267)
-- Promjena: dijagnostički dnevnik više ne bilježi besmislenu naslijeđenu vrijednost maxID (resolves #259)
+## Napomene o izdanju v1.15.2
+- Novo: kada se glavni sadržaj stranice ne može učitati (na primjer izvan mreže), aplikacija umjesto prazne stranice prikazuje lokaliziranu stranicu s pogreškom i gumbom za ponovni pokušaj; pogreške pojedinačnih podresursa se zanemaruju (resolves #264)
+- Novo: favikone se pohranjuju u predmemoriju sedam dana; predmemorirana ikona pojavljuje se odmah, neuspješno osvježavanje zadržava prethodnu, a isključivanjem web-aplikacije briše se njezina predmemorija (resolves #250)
+- Novo: sesija web-aplikacije se obnavlja kad je Android proces u pozadini prekinuo; stranica se nastavlja tamo gdje je stala, hladno pokretanje i dalje otvara osnovnu adresu (resolves #247)
+- Promjena: TalkBack: gumb za dodavanje, navigacija unatrag i pločice web-aplikacija najavljuju lokalizirane oznake, pločica izgovara ime web-aplikacije, a gumbi za traženje u stranici ispunjavaju minimum od 48dp (resolves #251)
+- Promjena: ojačanje CI-a: objava zahtijeva slobodan tag, popunjen odjeljak evidencije promjena i otvoreni issue izdanja; svako pokretanje provjerava paritet ključeva, rezerviranih mjesta i CDATA datoteka prijevoda (resolves #283)
 
 Potpune napomene (na engleskom): RELEASE_NOTES.md
