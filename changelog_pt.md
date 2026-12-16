@@ -2,6 +2,12 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.15.0
+
+* Mudança: a tela de bibliotecas usadas é baseada no AboutLibraries 15.3.0 com uma interface Compose moderna (modo escuro e busca integrada) (resolves #153)
+* Correção: a lista de predefinições de agente do usuário não exibe mais várias vezes entradas visualmente idênticas (resolves #269)
+* Mudança: a página Sobre indica que a tela de bibliotecas usadas está disponível apenas em inglês (resolves #239)
+
 ## Version 1.14.1
 
 * Correção: o diálogo de novidades é exibido novamente após uma atualização; o limite obsoleto do código de versão nunca era ativado com códigos sequenciais (resolves #235)

@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## Version 1.15.0
+
+* Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search) (resolves #153)
+* Fix: the user agent preset list no longer shows visually identical entries multiple times (resolves #269)
+* Change: the About page notes that the used-libraries screen is available in English only (resolves #239)
+
+**Deutsch**
+
+* Änderung: Die Bibliothekenübersicht basiert auf AboutLibraries 15.3.0 mit einer modernen Compose-Oberfläche (dunkles Design und integrierte Suche) (resolves #153)
+* Fix: Die User-Agent-Auswahl zeigt sichtbar identische Einträge nicht mehr mehrfach an (resolves #269)
+* Änderung: Die Info-Seite weist darauf hin, dass die Bibliothekenübersicht nur auf Englisch verfügbar ist (resolves #239)
+
 ## Version 1.14.1
 
 * Fix: the news dialog is shown again after an update; the obsolete versionCode threshold never fired with sequential version codes (resolves #235)

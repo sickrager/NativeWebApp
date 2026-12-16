@@ -2,6 +2,12 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.15.0
+
+* Modifica: la schermata delle librerie utilizzate si basa su AboutLibraries 15.3.0 con un'interfaccia Compose moderna (tema scuro e ricerca integrata) (resolves #153)
+* Correzione: l'elenco dei preset dell'agente utente non mostra più più volte voci visivamente identiche (resolves #269)
+* Modifica: la pagina Informazioni indica che la schermata delle librerie utilizzate è disponibile solo in inglese (resolves #239)
+
 ## Version 1.14.1
 
 * Correzione: la finestra delle novità viene mostrata di nuovo dopo un aggiornamento; la soglia obsoleta del codice versione non si attivava mai con codici sequenziali (resolves #235)

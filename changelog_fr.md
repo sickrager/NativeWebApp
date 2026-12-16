@@ -2,6 +2,12 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.15.0
+
+* Changement: l'écran des bibliothèques utilisées repose sur AboutLibraries 15.3.0 avec une interface Compose moderne (mode sombre et recherche intégrée) (resolves #153)
+* Correction: la liste des préréglages d'agent utilisateur n'affiche plus plusieurs fois des entrées visuellement identiques (resolves #269)
+* Changement: la page À propos indique que l'écran des bibliothèques utilisées n'est disponible qu'en anglais (resolves #239)
+
 ## Version 1.14.1
 
 * Correction : la boîte de dialogue des nouveautés s’affiche de nouveau après une mise à jour ; le seuil obsolète du code de version ne se déclenchait jamais avec des codes séquentiels (resolves #235)

@@ -2,6 +2,12 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.15.0
+
+* Promjena: zaslon korištenih biblioteka temelji se na AboutLibraries 15.3.0 sa modernim Compose sučeljem (tamni način rada i ugrađena pretraga) (resolves #153)
+* Ispravak: popis korisničkih agenata više ne prikazuje vizualno identične unose više puta (resolves #269)
+* Promjena: stranica O aplikaciji napominje da je zaslon korištenih biblioteka dostupan samo na engleskom jeziku (resolves #239)
+
 ## Version 1.14.1
 
 * Popravak: dijalog s novostima ponovno se prikazuje nakon ažuriranja; zastarjeli prag koda verzije nikad se nije aktivirao uz uzastopne kodove (resolves #235)
