@@ -213,4 +213,6 @@
     <string name="update_available">New version available: %1$s</string>
     <string name="app_language">App language</string>
     <string name="app_language_system">System default</string>
+    <string name="download_saved">File saved to Downloads.</string>
+    <string name="blob_download_requires_js">This download requires JavaScript to be enabled for this web app.</string>
 </resources>

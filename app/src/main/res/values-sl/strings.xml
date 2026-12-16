@@ -206,4 +206,6 @@
     <string name="update_available">Na voljo je nova različica: %1$s</string>
     <string name="app_language">Jezik aplikacije</string>
     <string name="app_language_system">Privzeto sistemsko</string>
+    <string name="download_saved">Datoteka je shranjena v mapo Prenosi.</string>
+    <string name="blob_download_requires_js">Za ta prenos mora biti za to spletno aplikacijo omogočen JavaScript.</string>
 </resources>
