@@ -1,0 +1,24 @@
+name: Cleanup mislanded #226 files
+
+on:
+  push:
+    branches: [fix/231-226-pfade]
+    paths: ['.github/workflows/cleanup_226.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+      - name: Remove mislanded root files and this workflow
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git rm --ignore-unmatch LocaleUtils.kt latestUpdate_es.html latestUpdate_pt.html latestUpdate_hu.html latestUpdate_sl.html latestUpdate_hr.html latestUpdate_sk.html latestUpdate_cs.html latestUpdate_it.html latestUpdate_fr.html latestUpdate_uk.html
+          git rm .github/workflows/cleanup_226.yml
+          git commit -m "chore: remove mislanded #226 root files and this workflow (refs #231)"
+          git push
