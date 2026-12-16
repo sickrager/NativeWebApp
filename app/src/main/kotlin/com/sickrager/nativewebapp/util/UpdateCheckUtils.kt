@@ -5,7 +5,6 @@ import com.sickrager.nativewebapp.BuildConfig
 import java.io.BufferedReader
 import java.net.HttpURLConnection
 import java.net.URL
-import java.util.concurrent.TimeUnit
 
 /**
  * Discreet in-app update check (resolves #248).
@@ -22,7 +21,7 @@ object UpdateCheckUtils {
     private const val PREF_LAST_CHECK = "updateCheckLastRun"
     private const val PREF_LATEST_TAG = "updateCheckLatestTag"
     private const val PREF_ETAG = "updateCheckEtag"
-    private const val CHECK_INTERVAL_MS = TimeUnit.DAYS.toMillis(1)
+    private const val CHECK_INTERVAL_MS = 24L * 60 * 60 * 1000
 
     /**
      * True if the last successful check is older than one day (or never ran).
@@ -122,5 +121,3 @@ object UpdateCheckUtils {
     private fun prefs(context: Context) =
         context.getSharedPreferences("com.sickrager.nativewebapp.GENERAL_INFO", Context.MODE_PRIVATE)
 }
-
-// CI rerun after a transient build failure (rule 18).
