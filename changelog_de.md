@@ -2,6 +2,12 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.15.0
+
+* Änderung: Die Bibliothekenübersicht basiert auf AboutLibraries 15.3.0 mit einer modernen Compose-Oberfläche (dunkles Design und integrierte Suche) (resolves #153)
+* Fix: Die User-Agent-Auswahl zeigt sichtbar identische Einträge nicht mehr mehrfach an (resolves #269)
+* Änderung: Die Info-Seite weist darauf hin, dass die Bibliothekenübersicht nur auf Englisch verfügbar ist (resolves #239)
+
 ## Version 1.14.1
 
 * Fix: Der News-Dialog wird nach einem Update wieder angezeigt; die veraltete versionCode-Schwelle feuerte bei fortlaufenden Versionsnummern nie (resolves #235)

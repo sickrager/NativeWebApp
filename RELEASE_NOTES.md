@@ -1,9 +1,12 @@
-# NativeWebApp v1.14.1
+# NativeWebApp v1.15.0
 
 NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since Native Alpha v1.5.2
 
+- Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search) (resolves #153)
+- Fix: the user agent preset list no longer shows visually identical entries multiple times (resolves #269)
+- Change: the About page notes that the used-libraries screen is available in English only (resolves #239)
 - Fix: the news dialog is shown again after an update; the obsolete versionCode threshold never fired with sequential version codes (issue #235)
 - Fix: in-app changelog in the app language; current release section translated, older history in English (issue #236)
 - Fix: the privacy policy entry on the About page opens the localized file for the app language (issue #237)

@@ -2,6 +2,12 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.15.0
+
+* Změna: obrazovka použitých knihoven je postavena na AboutLibraries 15.3.0 s moderním rozhraním Compose (tmavý režim a vestavěné hledání) (resolves #153)
+* Oprava: seznam předvoleb uživatelského agenta už nezobrazuje vícekrát vizuálně identické položky (resolves #269)
+* Změna: stránka O aplikaci upozorňuje, že obrazovka použitých knihoven je dostupná pouze v angličtině (resolves #239)
+
 ## Version 1.14.1
 
 * Oprava: dialog s novinkami se po aktualizaci znovu zobrazí; zastaralý práh kódu verze se při sekvenčních kódech nikdy nespustil (resolves #235)

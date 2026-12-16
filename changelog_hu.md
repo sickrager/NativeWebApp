@@ -2,6 +2,12 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.15.0
+
+* Változás: a használt könyvtárak képernyője az AboutLibraries 15.3.0-ra épül, modern Compose felülettel (sötét mód és beépített keresés) (resolves #153)
+* Javítás: a felhasználói ügynök előbeállítások listája többé nem jelenít meg többször vizuálisan azonos bejegyzéseket (resolves #269)
+* Változás: a Névjegy oldal jelzi, hogy a használt könyvtárak képernyője csak angolul érhető el (resolves #239)
+
 ## Version 1.14.1
 
 * Javítás: a hírek párbeszédablaka frissítés után újra megjelenik; az elavult verziókód-küszöb szekvenciális kódoknál sosem lépett életbe (resolves #235)
