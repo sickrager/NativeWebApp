@@ -43,14 +43,32 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
         adapter = WebAppListAdapter(DataManager.getInstance().displayedWebsites, requiredActivity())
 
         list = view.findViewById(R.id.web_app_list)
-        // App-drawer-style grid: at least two columns, more on wide screens.
-        val columnWidthDp = 110f
-        val columns = (resources.displayMetrics.widthPixels / resources.displayMetrics.density / columnWidthDp).toInt().coerceAtLeast(2)
-        list.layoutManager = GridLayoutManager(requiredActivity(), columns)
+        // App-drawer-style grid: at least two columns, more on wide surfaces.
+        // The column count follows the list's own width instead of the window
+        // width: in two-pane mode the list pane is narrower than the screen
+        // and its width is applied after this fragment's view is created
+        // (refs #260, regression found in the v1.15.3 device check).
+        list.layoutManager = GridLayoutManager(requiredActivity(), computeColumnCount(0, resources.displayMetrics.density))
         list.adapter = adapter
+        applyColumnCount()
+        list.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> applyColumnCount() }
         list.orientation = DragDropSwipeRecyclerView.ListOrientation.VERTICAL_LIST_WITH_VERTICAL_DRAGGING
         list.dragListener = onItemDragListener
         list.swipeListener = onItemSwipeListener
+    }
+
+    /**
+     * Recomputes the grid span count from the list's current pixel width.
+     * Called once after view creation and again whenever the list is laid
+     * out with a different size, e.g. when the two-pane mode narrows or
+     * widens the list pane.
+     */
+    private fun applyColumnCount() {
+        val columns = computeColumnCount(list.width, resources.displayMetrics.density)
+        val layoutManager = list.layoutManager
+        if (layoutManager is GridLayoutManager && layoutManager.spanCount != columns) {
+            layoutManager.spanCount = columns
+        }
     }
 
     fun updateWebAppList() {
@@ -137,6 +155,16 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
         DataManager.getInstance().saveWebAppData()
     }
     companion object {
+        private const val COLUMN_WIDTH_DP = 110f
+
         fun newInstance() = WebAppListFragment()
+
+        /**
+         * App-drawer-style grid: at least two columns, more on wide surfaces.
+         * Width is the list's own width in pixels, so a narrow two-pane list
+         * pane gets fewer columns than a full-width phone list (refs #260).
+         */
+        internal fun computeColumnCount(widthPx: Int, density: Float): Int =
+            (widthPx / density / COLUMN_WIDTH_DP).toInt().coerceAtLeast(2)
     }
 }
