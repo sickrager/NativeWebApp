@@ -8,6 +8,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.content.ContentValues
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -16,6 +17,7 @@ import android.net.Uri
 import android.net.http.SslError
 import android.os.Bundle
 import android.os.Environment
+import android.provider.MediaStore
 import android.os.Handler
 import android.text.Editable
 import android.text.SpannableString
@@ -45,6 +47,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebSettings
+import android.webkit.JavascriptInterface
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageButton
@@ -75,6 +78,7 @@ import com.sickrager.nativewebapp.model.SandboxManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DateUtils
+import com.sickrager.nativewebapp.util.BlobDownloadBridge
 import com.sickrager.nativewebapp.util.EntryPointUtils
 import com.sickrager.nativewebapp.util.LocaleUtils
 import com.sickrager.nativewebapp.util.SessionRestore
@@ -90,6 +94,7 @@ import java.net.URLDecoder
 import java.net.URLEncoder
 import java.util.Calendar
 import java.util.Collections
+import org.json.JSONObject
 
 class WebViewActivity : AppCompatActivity() {
 
@@ -98,6 +103,24 @@ class WebViewActivity : AppCompatActivity() {
         private const val NONE = 0
         private const val SWIPE = 1
         private const val TRESHOLD = 100
+
+        // Reads a blob: URL inside the page and delivers the payload as a base64
+        // data URL through the NativeWebAppBlob JS bridge (resolves #265). The
+        // placeholders are filled by downloadBlob(); replace() with function
+        // replacements is used on purpose (rule 42).
+        private const val BLOB_FETCH_SCRIPT = """(function() {
+  var t = '__TOKEN__', m = __MAX_BYTES__, u = __URL__;
+  var fail = function() { NativeWebAppBlob.deliver(t, '', -1); };
+  try {
+    fetch(u, { credentials: 'include' }).then(function(r) { return r.blob(); }).then(function(b) {
+      if (b.size > m) { NativeWebAppBlob.deliver(t, '', b.size); return; }
+      var fr = new FileReader();
+      fr.onload = function() { NativeWebAppBlob.deliver(t, fr.result, b.size); };
+      fr.onerror = fail;
+      fr.readAsDataURL(b);
+    }).catch(fail);
+  } catch (e) { fail(); }
+})();"""
     }
 
     var webappID = -1
@@ -116,6 +139,33 @@ class WebViewActivity : AppCompatActivity() {
     private var fallbackToDefaultLongClickBehaviour = false
     private var lastInstanceState: Bundle? = null
     private var mPopupMenu: PopupMenu? = null
+
+    // Coordinates blob: downloads that the DownloadManager cannot fetch
+    // (resolves #265); the page delivers the payload via BlobDownloadJavascriptInterface.
+    private val blobDownloadBridge = BlobDownloadBridge(
+        object : BlobDownloadBridge.Listener {
+            override fun onBlobReady(fileName: String, mimeType: String, data: ByteArray) {
+                runOnUiThread { if (!isFinishing) saveBlobToDownloads(fileName, mimeType, data) }
+            }
+
+            override fun onBlobFailed(reason: BlobDownloadBridge.Failure) {
+                runOnUiThread {
+                    if (!isFinishing) NotificationUtils.showInfoSnackbar(
+                        this@WebViewActivity, getString(R.string.file_download_failed), Snackbar.LENGTH_SHORT
+                    )
+                }
+            }
+        }
+    )
+
+    private class BlobDownloadJavascriptInterface(private val bridge: BlobDownloadBridge) {
+        // Exposed to page JS under the name NativeWebAppBlob; only this method
+        // is visible (targetSdk >= 17 restricts interfaces to @JavascriptInterface).
+        @JavascriptInterface
+        fun deliver(token: String?, dataUrl: String?, size: Long) {
+            bridge.deliver(token, dataUrl, size)
+        }
+    }
 
     private var adFilter: AdFilter? = null
 
@@ -323,6 +373,8 @@ class WebViewActivity : AppCompatActivity() {
         wv!!.setDownloadListener { dl_url, userAgent, contentDisposition, mimeType, _ ->
             startDownload(dl_url, userAgent, contentDisposition, mimeType)
         }
+        // JS bridge for blob: downloads (resolves #265)
+        wv!!.addJavascriptInterface(BlobDownloadJavascriptInterface(blobDownloadBridge), "NativeWebAppBlob")
         wv!!.setOnTouchListener(object : View.OnTouchListener {
             private var mode = NONE
             private var startX = 0f
@@ -536,12 +588,16 @@ class WebViewActivity : AppCompatActivity() {
             if (dl_url != null && dl_url != "") {
                 var dl_url = dl_url
                 if (dl_url.startsWith("blob:")) {
-                    dl_url = dl_url.replace("blob:", "")
-                    try {
-                        dl_url = URLDecoder.decode(dl_url, "UTF-8")
-                    } catch (ex: UnsupportedEncodingException) {
-                        ex.printStackTrace()
+                    // blob: URLs are browser-internal and cannot be fetched over
+                    // HTTP; the old prefix-stripping produced silent dead-end
+                    // downloads (resolves #265). The blob is read inside the page
+                    // via fetch()/FileReader and saved through MediaStore.
+                    if (!webapp!!.isAllowJs) {
+                        NotificationUtils.showInfoSnackbar(this, getString(R.string.blob_download_requires_js), Snackbar.LENGTH_SHORT)
+                        return
                     }
+                    downloadBlob(dl_url, contentDisposition, mimeType)
+                    return
                 }
                 var request: DownloadManager.Request? = null
                 try {
@@ -571,6 +627,38 @@ class WebViewActivity : AppCompatActivity() {
                     NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT)
                 }
             }
+        }
+    }
+
+    private fun downloadBlob(blobUrl: String, contentDisposition: String?, mimeType: String?) {
+        val fileName = Utility.getFileNameFromDownload(blobUrl, contentDisposition, mimeType) ?: "download"
+        val mime = if (mimeType.isNullOrEmpty()) "application/octet-stream" else mimeType
+        val token = blobDownloadBridge.begin(fileName, mime)
+        val script = BLOB_FETCH_SCRIPT
+            .replace("__TOKEN__") { _ -> token }
+            .replace("__MAX_BYTES__") { _ -> BlobDownloadBridge.DEFAULT_MAX_BLOB_BYTES.toString() }
+            .replace("__URL__") { _ -> JSONObject.quote(blobUrl) }
+        wv?.evaluateJavascript(script, null)
+    }
+
+    private fun saveBlobToDownloads(fileName: String, mimeType: String, data: ByteArray) {
+        try {
+            val resolver = contentResolver
+            val pending = ContentValues().apply {
+                put(MediaStore.Downloads.DISPLAY_NAME, fileName)
+                put(MediaStore.Downloads.MIME_TYPE, mimeType)
+                put(MediaStore.Downloads.IS_PENDING, 1)
+            }
+            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, pending)
+                ?: throw IllegalStateException("MediaStore insert returned null")
+            resolver.openOutputStream(uri)?.use { it.write(data) }
+                ?: throw IllegalStateException("openOutputStream returned null")
+            val done = ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }
+            resolver.update(uri, done, null, null)
+            NotificationUtils.showInfoSnackbar(this, getString(R.string.download_saved), Snackbar.LENGTH_SHORT)
+        } catch (e: Exception) {
+            Log.e("DOWNLOAD", "blob download failed", e)
+            NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download_failed), Snackbar.LENGTH_SHORT)
         }
     }
 
