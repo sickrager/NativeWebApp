@@ -72,8 +72,8 @@
     <string name="no_https_dialog_accept">HTTP engedélyezése ebben a Web Appban</string>
     <string name="no_https_dialog_msg">Ez az oldal titkosítatlan HTTP-kapcsolatot használ. Ne adjon meg érzékeny adatokat.</string>
     <string name="allow_http">HTTP engedélyezése</string>
-    <string name="webapp_section_security"><![CDATA[Biztonság és adatvédelem]]></string>
-    <string name="webapp_section_cookies"><![CDATA[Sütik és hirdetések]]></string>
+    <string name="webapp_section_security">Biztonság és adatvédelem</string>
+    <string name="webapp_section_cookies">Sütik és hirdetések</string>
     <string name="webapp_section_datasaving">Adattakarékosság</string>
     <string name="webapp_section_misc">Egyebek</string>
     <string name="webapp_section_restorepage">Oldal visszaállítása</string>

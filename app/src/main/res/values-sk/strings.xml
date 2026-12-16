@@ -72,8 +72,8 @@
     <string name="no_https_dialog_accept">Povoliť HTTP v tejto webovej aplikácii</string>
     <string name="no_https_dialog_msg">Táto stránka používa nešifrované pripojenie HTTP. Nezadávajte žiadne citlivé údaje.</string>
     <string name="allow_http">Povoliť HTTP</string>
-    <string name="webapp_section_security"><![CDATA[Bezpečnosť a súkromie]]></string>
-    <string name="webapp_section_cookies"><![CDATA[Súbory cookie a reklamy]]></string>
+    <string name="webapp_section_security">Bezpečnosť a súkromie</string>
+    <string name="webapp_section_cookies">Súbory cookie a reklamy</string>
     <string name="webapp_section_datasaving">Šetrenie dát</string>
     <string name="webapp_section_misc">Rôzne</string>
     <string name="webapp_section_restorepage">Obnovenie stránky</string>

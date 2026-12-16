@@ -74,8 +74,8 @@
     <string name="no_https_dialog_accept">Permitir HTTP neste Web App</string>
     <string name="no_https_dialog_msg">Esta página usa uma conexão HTTP não criptografada. Não insira nenhum dado sensível.</string>
     <string name="allow_http">Permitir HTTP</string>
-    <string name="webapp_section_security"><![CDATA[Segurança e privacidade]]></string>
-    <string name="webapp_section_cookies"><![CDATA[Cookies e anúncios]]></string>
+    <string name="webapp_section_security">Segurança e privacidade</string>
+    <string name="webapp_section_cookies">Cookies e anúncios</string>
     <string name="webapp_section_datasaving">Economia de dados</string>
     <string name="webapp_section_misc">Diversos</string>
     <string name="webapp_section_restorepage">Restaurar página</string>
