@@ -16,6 +16,7 @@ import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DiagnosticLog
+import com.sickrager.nativewebapp.util.FaviconUtils
 import com.ernestoyaquello.dragdropswiperecyclerview.DragDropSwipeRecyclerView
 import com.ernestoyaquello.dragdropswiperecyclerview.listener.OnItemDragListener
 import com.ernestoyaquello.dragdropswiperecyclerview.listener.OnItemSwipeListener
@@ -59,6 +60,8 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
             if(direction == OnItemSwipeListener.SwipeDirection.RIGHT_TO_LEFT) {
                 DiagnosticLog.i("WebAppList", "onItemSwiped RIGHT_TO_LEFT: id=" + item.ID + " title=" + item.title + " sortingMode=" + DataManager.getInstance().settings.sortingMode)
                 item.markInactive(requiredActivity())
+                // Remove the cached favicon of the deactivated web app (resolves #250).
+                FaviconUtils.deleteCache(requiredActivity(), item.ID)
                 // Persist the inactive state regardless of the sorting mode:
                 // saveCurrentDisplayedOrderOfWebAppsToDisk() returns early in
                 // computed sorting modes (resolves #147) and would drop the change.

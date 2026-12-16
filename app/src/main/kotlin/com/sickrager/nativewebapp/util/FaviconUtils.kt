@@ -36,6 +36,22 @@ object FaviconUtils {
     fun cacheFile(context: Context, id: Int): File =
         File(File(context.filesDir, "favicons"), "webapp_${id}.png")
 
+    /**
+     * A cached favicon older than this TTL is re-fetched in the background
+     * while the stale image keeps being shown (resolves #250).
+     */
+    internal const val CACHE_TTL_MS: Long = 7L * 24 * 60 * 60 * 1000
+
+    /** True when the cached file is older than the TTL (resolves #250). */
+    internal fun isStale(cache: File): Boolean =
+        System.currentTimeMillis() - cache.lastModified() > CACHE_TTL_MS
+
+    /** Removes the cached favicon of a deleted web app (resolves #250). */
+    fun deleteCache(context: Context, id: Int) {
+        val cache = cacheFile(context, id)
+        if (cache.exists()) cache.delete()
+    }
+
     /** Binds the favicon to the view, showing a letter avatar until one is cached. */
     fun load(webApp: WebApp, view: ImageView) {
         val context = view.context
@@ -44,6 +60,24 @@ object FaviconUtils {
         val cached = if (cache.exists()) BitmapFactory.decodeFile(cache.absolutePath) else null
         if (cached != null) {
             view.setImageDrawable(normalize(context, cached))
+            // Stale-while-revalidate: a cached icon older than the TTL is
+            // refreshed in the background; the stale image stays visible and
+            // is only replaced (or kept, on failure) by the fetch result
+            // (resolves #250).
+            if (isStale(cache) && id !in failed && pending.add(id)) {
+                executor.execute {
+                    val ok = fetch(webApp, cache)
+                    pending.remove(id)
+                    if (!ok) {
+                        failed.add(id)
+                    } else {
+                        view.post {
+                            val bmp = BitmapFactory.decodeFile(cache.absolutePath)
+                            if (bmp != null) view.setImageDrawable(normalize(view.context, bmp))
+                        }
+                    }
+                }
+            }
             return
         }
         if (cache.exists()) cache.delete()
@@ -66,13 +100,32 @@ object FaviconUtils {
         }
     }
 
-    /** Re-fetches the favicon: clears the disk cache and any failed marker, then loads again. */
+    /**
+     * Re-fetches the favicon: clears any failed marker and fetches again
+     * (resolves #250). The previous image stays visible and stays on disk as a
+     * fallback when the fetch fails; the disk cache is only ever replaced by a
+     * successful fetch.
+     */
     fun refresh(webApp: WebApp, view: ImageView) {
         val id = webApp.ID
-        val cache = cacheFile(view.context, id)
-        if (cache.exists()) cache.delete()
         failed.remove(id)
-        load(webApp, view)
+        if (!pending.add(id)) return
+        val cache = cacheFile(view.context, id)
+        executor.execute {
+            val ok = fetch(webApp, cache)
+            pending.remove(id)
+            if (ok) {
+                view.post {
+                    val bmp = BitmapFactory.decodeFile(cache.absolutePath)
+                    if (bmp != null) view.setImageDrawable(normalize(view.context, bmp)) else {
+                        DiagnosticLog.i("Favicon", "decode failed for id=" + id + " after successful download")
+                        failed.add(id)
+                    }
+                }
+            } else {
+                failed.add(id)
+            }
+        }
     }
 
     /**
@@ -97,6 +150,26 @@ object FaviconUtils {
     }
 
     private fun fetch(webApp: WebApp, cache: File): Boolean {
+        // Fetch into a temporary file and only replace the cache on success, so
+        // a failing refresh keeps the previously cached icon as fallback
+        // (resolves #250).
+        val temp = File(cache.parentFile, cache.nameWithoutExtension + ".tmp")
+        temp.delete()
+        val ok = fetchAllPaths(webApp, temp)
+        if (ok) {
+            cache.parentFile?.mkdirs()
+            if (cache.exists()) cache.delete()
+            if (!temp.renameTo(cache)) {
+                temp.copyTo(cache, overwrite = true)
+                temp.delete()
+            }
+        } else {
+            temp.delete()
+        }
+        return ok
+    }
+
+    private fun fetchAllPaths(webApp: WebApp, cache: File): Boolean {
         // Each fallback path is logged while the diagnostic log is enabled so
         // failing icon fetches can be diagnosed in the field (refs #196).
         val fromPage = fetchFromPage(webApp, cache)
