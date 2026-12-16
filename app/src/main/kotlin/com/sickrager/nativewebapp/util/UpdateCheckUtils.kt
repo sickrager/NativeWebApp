@@ -122,3 +122,5 @@ object UpdateCheckUtils {
     private fun prefs(context: Context) =
         context.getSharedPreferences("com.sickrager.nativewebapp.GENERAL_INFO", Context.MODE_PRIVATE)
 }
+
+// CI rerun after a transient build failure (rule 18).
