@@ -1,4 +1,4 @@
-name: Deploy store screenshots (#210)
+name: "Deploy store screenshots #210"
 
 on:
   push:
@@ -12,13 +12,15 @@ permissions:
 
 jobs:
   deploy:
-    # Läuft nur, solange die Base64-Quellen noch existieren (Selbstlöschung im ersten Lauf).
-    if: hashFiles('screenshots-b64/*.b64') != ''
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
       - name: Decode, distribute and clean up
         run: |
+          if [ ! -f screenshots-b64/1.b64 ]; then
+            echo "No base64 sources present; nothing to do."
+            exit 0
+          fi
           set -e
           LOCALES="en-US en-GB de-DE es-AR pt-BR hu-HU sl-SI hr-HR sk-SK cs-CZ it-IT fr-FR uk-UA"
           for i in 1 2 3 4 5 6 7 8; do
