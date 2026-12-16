@@ -3,7 +3,6 @@ package com.sickrager.nativewebapp
 import android.app.Activity
 import android.content.Intent
 import android.view.View
-import androidx.test.core.app.ApplicationProvider
 import com.sickrager.nativewebapp.fragments.webappsettings.WebAppSettingsFragment
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
@@ -15,6 +14,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 
 /**
  * Hermetic tests for the WebAppSettingsFragment extraction (two-pane stage 1,
@@ -30,8 +30,7 @@ class WebAppSettingsFragmentTest {
      * returns early and the test never touches the network.
      */
     private fun seedUserAgentPresetCache() {
-        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-        val prefs = context.getSharedPreferences("user_agent_presets", Activity.MODE_PRIVATE)
+        val prefs = RuntimeEnvironment.getApplication().getSharedPreferences("user_agent_presets", Activity.MODE_PRIVATE)
         prefs.edit()
             .putString("presets_json", "[]")
             .putLong("updated_at", System.currentTimeMillis())
@@ -50,7 +49,7 @@ class WebAppSettingsFragmentTest {
     fun regularWebAppLaunchesFragmentWithStandardTitle() {
         seedUserAgentPresetCache()
         val id = addWebApp("https://fragment-test-regular.example")
-        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val context = RuntimeEnvironment.getApplication()
         val intent = Intent(context, WebAppSettingsActivity::class.java)
             .putExtra(Const.INTENT_WEBAPPID, id)
         val controller = Robolectric.buildActivity(WebAppSettingsActivity::class.java, intent)
@@ -68,7 +67,7 @@ class WebAppSettingsFragmentTest {
     fun globalWebAppLaunchesFragmentWithGlobalTitleAndHiddenElements() {
         seedUserAgentPresetCache()
         val id = DataManager.getInstance().settings.globalWebApp.ID
-        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val context = RuntimeEnvironment.getApplication()
         val intent = Intent(context, WebAppSettingsActivity::class.java)
             .putExtra(Const.INTENT_WEBAPPID, id)
         val controller = Robolectric.buildActivity(WebAppSettingsActivity::class.java, intent)
