@@ -6,6 +6,9 @@ Nem gyűjtünk adatokat a felhasználókról és az alkalmazás használatáról
 ## A faviconok letöltése
 Webalkalmazás létrehozásakor vagy faviconjának frissítésekor az alkalmazás közvetlenül kapcsolatba lép az adott weboldallal, hogy letöltse annak ikonját. Ha így nem szerezhető be ikon, a webalkalmazás gazdagépneve eljut a DuckDuckGo ikonszolgáltatáshoz (icons.duckduckgo.com), és további tartalékként a Google faviconszolgáltatáshoz (www.google.com/s2/favicons), mivel néhány oldal blokkolja a közvetlen letöltést. Ezeket a kapcsolatokat az alkalmazás az Ön eszközén kezdeményezi; más adat nem kerül átvitelre, és általunk üzemeltetett kiszolgálón semmit nem tárolunk.
 
+## Frissítés-ellenőrzés
+Az információs oldal megnyitásakor az alkalmazás egyetlen kérést küldhet a nyilvános GitHub API-nak (api.github.com), hogy ellenőrizze, elérhető-e a NativeWebApp újabb verziója. Ez a kérés nem tartalmaz személyes adatokat; az eredmény kizárólag a verziójelzés megjelenítésére szolgál az információs oldalon. Ezt a kérést az információs oldal megnyitásának mellőzésével elkerülheti.
+
 ## Kérdése van?
 Írjon nekünk:
 

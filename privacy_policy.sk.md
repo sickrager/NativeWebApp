@@ -6,6 +6,9 @@ Nezhromažďujeme údaje o používateľoch ani o ich používaní tejto apliká
 ## Načítanie favikónov
 Pri vytváraní webovej aplikácie alebo obnovení jej favikónu aplikácia kontaktuje webovú lokalitu tej webovej aplikácie priamo, aby získala jej ikonu. Ak ikonu nemožno získať týmto spôsobom, názov hostiteľa webovej aplikácie sa odošle službe ikon DuckDuckGo (icons.duckduckgo.com) a ako ďalšia záloha službe favikónov Google (www.google.com/s2/favicons), pretože niektoré lokality blokujú priame načítanie. Tieto pripojenia nadväzuje aplikácia na vašom zariadení; žiadne ďalšie údaje sa neprenášajú a na serveroch, ktoré spravujeme my, sa nič neukladá.
 
+## Kontrola aktualizácií
+Pri otvorení stránky s informáciami môže aplikácia odoslať jednu žiadosť verejnému GitHub API (api.github.com), aby overila, či je k dispozícii novšia verzia NativeWebApp. Táto žiadosť neobsahuje žiadne osobné údaje; výsledok slúži výhradne na zobrazenie upozornenia na verziu na stránke s informáciami. Žiadosti sa vyhnete tým, že stránku s informáciami neotvoríte.
+
 ## Máte otázky?
 Kontaktujte nás:
 
