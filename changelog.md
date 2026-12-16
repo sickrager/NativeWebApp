@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## Version 1.15.3
+
+* - Change: the app no longer locks the screen orientation to portrait; it follows the device orientation on phones, tablets and foldables, and rotating keeps the web app session because orientation changes are handled without an activity restart (resolves #263)
+* - Fix: downloads from blob: URLs now complete; previously they silently failed because the system DownloadManager cannot fetch browser-internal blob URLs. The blob is read inside the page via JavaScript and saved to Downloads; files above 64 MB are rejected and a hint is shown when JavaScript is disabled for the web app (resolves #265)
+* - New: two-pane layout on expanded screens (840dp and wider, e.g. tablets and foldables in landscape): the tiles stay on the left, swiping a tile to the right opens its settings in the right pane, tapping a tile still opens the web app; on smaller screens the app keeps its single-pane layout with unchanged behaviour (resolves #260)
+
+**Deutsch**
+
+* - Änderung: Die App sperrt die Bildschirmausrichtung nicht mehr auf Hochformat; auf Handys, Tablets und Foldables folgt sie der Geräteorientierung, und eine Drehung erhält die Sitzung der Web-App, da Orientierungswechsel ohne Activity-Neustart verarbeitet werden (resolves #263)
+* - Fix: Downloads von blob:-URLs schließen jetzt ab; zuvor scheiterten sie stumm, weil der System-DownloadManager browser-interne blob-URLs nicht abrufen kann. Der Blob wird per JavaScript innerhalb der Seite gelesen und in Downloads gespeichert; Dateien über 64 MB werden abgelehnt, und bei für die Web-App deaktiviertem JavaScript erscheint ein Hinweis (resolves #265)
+* - Neu: Two-Pane-Layout auf erweiterten Bildschirmen (ab 840 dp, z. B. Tablets und Foldables im Querformat): Die Kacheln bleiben links, ein Wisch einer Kachel nach rechts öffnet ihre Einstellungen im rechten Pane, das Antippen öffnet weiterhin die Web-App; auf kleineren Bildschirmen bleibt das bisherige Layout mit unverändertem Verhalten (resolves #260)
+
 ## Version 1.15.2
 
 * New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored (resolves #264)
