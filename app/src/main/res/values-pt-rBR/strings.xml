@@ -210,4 +210,6 @@
     <string name="update_available">Nova versão disponível: %1$s</string>
     <string name="app_language">Idioma do aplicativo</string>
     <string name="app_language_system">Padrão do sistema</string>
+    <string name="download_saved">Arquivo salvo em Downloads.</string>
+    <string name="blob_download_requires_js">Este download exige que o JavaScript esteja ativado para este web app.</string>
 </resources>

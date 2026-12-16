@@ -206,4 +206,6 @@
     <string name="update_available">K dispozici je nová verze: %1$s</string>
     <string name="app_language">Jazyk aplikace</string>
     <string name="app_language_system">Výchozí nastavení systému</string>
+    <string name="download_saved">Soubor byl uložen do složky Stažené.</string>
+    <string name="blob_download_requires_js">Toto stahování vyžaduje povolený JavaScript pro tuto webovou aplikaci.</string>
 </resources>
