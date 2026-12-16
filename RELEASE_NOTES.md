@@ -76,3 +76,5 @@ NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL
 NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Garantie und ohne Gewährleistung bereitgestellt (GPL-3.0, "as is"). Die APK ist mit einem selbst erzeugten, nicht offiziellen Signaturzertifikat signiert.
 
 NativeWebApp is a hobby project. The software is provided "as is", without warranty of any kind. The APK is signed with a self-created, unofficial signing certificate.
+
+<!-- CI rerun after transient build failure (rule 18) -->
