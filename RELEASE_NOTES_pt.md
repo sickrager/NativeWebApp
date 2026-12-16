@@ -1,12 +1,10 @@
-# NativeWebApp v1.15.2 (Português (Brasil))
+# NativeWebApp v1.15.3 (Português (Brasil))
 
 O NativeWebApp é um fork mantido do Native Alpha (cylonid), publicado sob GPL-3.0. Existe apenas uma versão do aplicativo; os APKs pré-compilados estão disponíveis na página de versões do GitHub.
 
-## Notas da versão v1.15.2
-- Novo: quando o conteúdo principal de uma página não pode ser carregado (por exemplo, sem conexão), o aplicativo mostra uma página de erro localizada com um botão para tentar novamente em vez de uma página em branco; erros de sub-recursos são ignorados (resolves #264)
-- Novo: os favicons são armazenados em cache por sete dias; o ícone em cache aparece imediatamente, uma atualização com falha mantém o anterior e ao desativar um aplicativo web o cache dele é apagado (resolves #250)
-- Novo: a sessão de um aplicativo web é restaurada quando o Android encerrou o processo em segundo plano; a página continua de onde parou, um início a frio continua abrindo o endereço base (resolves #247)
-- Mudança: TalkBack: o botão de adicionar, a navegação para voltar e os blocos dos aplicativos web anunciam rótulos localizados, o bloco informa o nome do aplicativo web e os botões de busca na página atendem ao mínimo de 48dp (resolves #251)
-- Mudança: reforço de CI: uma publicação exige uma tag livre, uma seção de registro de alterações preenchida e uma issue de release aberta; cada execução verifica a paridade de chaves, marcadores e CDATA dos arquivos de tradução (resolves #283)
+## Notas da versão v1.15.3
+- Mudança: o aplicativo não bloqueia mais a orientação da tela em retrato; em celulares, tablets e dobráveis ele segue a orientação do dispositivo, e girar a tela preserva a sessão do web app porque as mudanças de orientação são tratadas sem reiniciar a activity (resolves #263)
+- Correção: downloads de URLs blob: agora são concluídos; antes falhavam silenciosamente porque o DownloadManager do sistema não consegue buscar URLs blob internas do navegador. O blob é lido dentro da página via JavaScript e salvo em Downloads; arquivos acima de 64 MB são rejeitados e um aviso é exibido quando o JavaScript está desativado para o web app (resolves #265)
+- Novo: layout de dois painéis em telas ampliadas (840dp ou mais, p. ex. tablets e dobráveis na horizontal): os blocos ficam à esquerda, deslizar um bloco para a direita abre as configurações dele no painel direito, e tocá-lo continua abrindo o web app; em telas menores o aplicativo mantém o layout de painel único sem alterações (resolves #260)
 
 Notas completas (inglês): RELEASE_NOTES.md
