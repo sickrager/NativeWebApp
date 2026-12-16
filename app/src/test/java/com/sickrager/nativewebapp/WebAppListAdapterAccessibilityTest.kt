@@ -30,7 +30,10 @@ class WebAppListAdapterAccessibilityTest {
         item.title = title
         val adapter = WebAppListAdapter(listOf(item), activity)
         val itemView = LayoutInflater.from(activity).inflate(R.layout.web_app_list_item, null, false)
-        return Pair(adapter, adapter.getViewHolder(itemView))
+        // getViewHolder ist in der Bibliotheksbasisklasse protected und damit
+        // aus dem Test nicht aufrufbar; der ViewHolder ist eine oeffentlich
+        // konstruierbare verschachtelte Klasse und wird direkt instanziiert.
+        return Pair(adapter, WebAppListAdapter.ViewHolder(itemView))
     }
 
     @Test
