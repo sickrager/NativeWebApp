@@ -1,0 +1,23 @@
+<h2 id="features">Funzionalità</h2>
+<ul>
+<li>Mostra qualsiasi sito web in una finestra a schermo intero e senza bordi usando la WebView di sistema di Android.</li>
+<li>Offre la creazione di scorciatoie sulla schermata home e recupera le icone nella risoluzione adeguata.</li>
+<li>Diverse impostazioni (JavaScript, cookie, blocco pubblicità, accesso a posizione/fotocamera/microfono) possono essere configurate singolarmente per ogni web app</li>
+<li>Navigazione con gesti multitocco durante la navigazione.</li>
+<li>Blocco pubblicità opzionale con elenchi di filtri selezionabili dall'utente.</li>
+<li>Impronta di memoria inferiore e nessuna autorizzazione invasiva della privacy rispetto alle app native</li>
+<li>Modalità scura per Android 10+</li>
+</ul>
+<h2 id="faq">Domande frequenti</h2>
+<p><em>D: Perché mi serve questa app se qualsiasi browser mobile può fare lo stesso?</em></p>
+<p>A: I browser mobile di solito riescono a creare scorciatoie con un'esperienza nativa, senza bordi e a schermo intero, solo se il sito web offre un manifest Progressive Web App (PWA). Purtroppo la maggior parte dei siti non lo offre ancora.</p>
+<p><em>D: Posso mantenere più sessioni di accesso allo stesso sito?</em></p>
+<p>A: Sì, è possibile usando la funzione sandbox di NativeWebApp.</p>
+<p><em>D: Perché la funzione sandbox non è attivata per impostazione predefinita?</em></p>
+<p>A: L'approccio sandbox è consigliato per usi specifici e non per l'uso generale, perché può limitare le prestazioni dell'applicazione e aumentare l'utilizzo del disco. Usalo per siti che invadono la privacy o siti su cui vuoi essere connesso due volte, ma non per qualsiasi sito solo perché è possibile.</p>
+<p><em>D: Perché non è possibile trovare un'icona per un determinato sito?</em></p>
+<p>A: Questo problema può avere diverse cause. Nella maggior parte dei casi il sito non offre un'icona in alta risoluzione. Se gestisci un sito e la tua icona non viene trovata, consulta <a href="https://realfavicongenerator.net">RealFaviconGenerator</a> per maggiori informazioni. Se ritieni che dovrebbe funzionare, pubblica pure l'URL e lo verificherò.</p>
+<p><em>D: Questa app è un browser dedicato con un proprio motore?</em></p>
+<p>A: No. Come indicato, questa app si affida alla WebView di Android integrata nel sistema per visualizzare il sito. Per motivi di privacy puoi scegliere WebView alternative come <a href="https://www.bromite.org/system_web_view">Bromite</a> su telefoni con root. Assicurati sempre di usare la versione più recente dell'implementazione della WebView che utilizzi!</p>
+<p><em>D: Al contrario della vostra promessa, questa app consuma molta memoria!</em></p>
+<p>A: Questo accade perché NativeWebApp usa la cache nello stesso modo in cui la usa il tuo browser, cioè salva i contenuti web localmente sul tuo dispositivo. In questo modo la pagina si carica più velocemente se la visiti di nuovo. Se l'ingombro di memoria ti preoccupa, puoi cancellare regolarmente la cache tu stesso oppure attivare l'impostazione &quot;Svuota la cache dopo l'uso&quot; nelle impostazioni globali. Tuttavia, i siti impiegheranno più tempo a caricarsi perché tutto dovrà essere scaricato dalla rete.</p>

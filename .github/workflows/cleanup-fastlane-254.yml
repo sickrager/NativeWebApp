@@ -1,0 +1,43 @@
+name: "Cleanup misplaced fastlane metadata #254"
+
+on:
+  push:
+    branches:
+      - fix/254-fastlane-pfade
+    paths:
+      - 'fastlane/metadata/android/**'
+      - 'cs-CZ/**'
+      - 'de-DE/**'
+      - 'en-GB/**'
+      - 'en-US/**'
+      - 'es-AR/**'
+      - 'fr-FR/**'
+      - 'hr-HR/**'
+      - 'hu-HU/**'
+      - 'it-IT/**'
+      - 'pt-BR/**'
+      - 'sk-SK/**'
+      - 'sl-SI/**'
+      - 'uk-UA/**'
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Remove misplaced root locale dirs and self
+        run: |
+          if [ ! -d de-DE ]; then
+            echo "Root locale dirs already removed; nothing to do."
+            exit 0
+          fi
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git rm -r -q --ignore-unmatch cs-CZ de-DE en-GB en-US es-AR fr-FR hr-HR hu-HU it-IT pt-BR sk-SK sl-SI uk-UA
+          git rm -q --ignore-unmatch .github/workflows/cleanup-fastlane-254.yml
+          git commit -m "Remove misplaced fastlane metadata from repo root (#254)" || echo "nothing to commit"
+          git push

@@ -1,0 +1,23 @@
+<h2 id="features">Funkcije</h2>
+<ul>
+<li>Prikaže katero koli spletno stran v celozaslonskem oknu brez okvirjev s sistemskim WebView-om Androida.</li>
+<li>Omogoča ustvarjanje bližnjic na domačem zaslonu in pridobi ikone v ustrezni ločljivosti.</li>
+<li>Različne nastavitve (JavaScript, piškotki, zaviralec oglasov, dostop do lokacije/kamere/mikrofona) je mogoče nastaviti za vsako spletno aplikacijo posebej</li>
+<li>Navigacija z večprstnimi gestami med brskanjem.</li>
+<li>Neobvezen zaviralcev oglasov s seznamom filtrov po izbiri uporabnika.</li>
+<li>Manjši odtis pomnilnika in brez zasebnost kršijočih dovoljenj aplikacije v primerjavi z izvornimi aplikacijami</li>
+<li>Temni način za Android 10+</li>
+</ul>
+<h2 id="faq">Pogosta vprašanja</h2>
+<p><em>V: Zakaj bi potreboval to aplikacijo, če lahko enako stori kateri koli mobilni brskalnik?</em></p>
+<p>O: Mobilni brskalniki lahko bližnjice z izvorno, celozaslonsko izkušnjo brez okvirjev običajno ustvarijo le, če spletna stran ponuja manifest Progressive Web App (PWA). Žal ga večina spletnih strani še ne ponuja.</p>
+<p><em>V: Ali lahko ohranim več prijav v isto spletno stran?</em></p>
+<p>O: Da, to je mogoče s funkcijo peska (sandbox) aplikacije NativeWebApp.</p>
+<p><em>V: Zakaj funkcija peska ni privzeto vklopljena?</em></p>
+<p>O: Pristop peska je priporočljiv za posebne primere uporabe in ne za splošno uporabo, ker lahko omeji zmogljivost aplikacije in poveča porabo diska. Uporabljajte ga za strani, ki vdirajo v zasebnost, ali strani, kjer želite biti prijavljeni dvakrat, ne pa za katero koli stran le zato, ker je mogoče.</p>
+<p><em>V: Zakaj za določeno spletno stran ni mogoče najti ikone?</em></p>
+<p>O: Težava se lahko pojavi iz več razlogov. V večini primerov stran ne ponuja ikone visoke ločljivosti. Če spletno stran vzdržujete in vaše ikone ni mogoče najti, si oglejte <a href="https://realfavicongenerator.net">RealFaviconGenerator</a> za več informacij. Če menite, da bi moralo delovati, objavite URL in ga bom pregledal.</p>
+<p><em>V: Je ta aplikacija samostojni brskalnik z lastnim pogonom?</em></p>
+<p>O: Ne. Kot je navedeno, se ta aplikacija za prikaz spletne strani zanaša na v sistem vgrajeni WebView Androida. Zaradi zasebnosti se lahko odločite za alternativne WebViewe, kot je <a href="https://www.bromite.org/system_web_view">Bromite</a>, na rootanih telefonih. Vedno uporabljajte najnovejšo različico implementacije WebView, ki jo uporabljate!</p>
+<p><em>V: V nasprotju z obljubo ta aplikacija porabi veliko pomnilnika!</em></p>
+<p>O: To je zato, ker NativeWebApp predpomnilnik uporablja enako kot vaš brskalnik, torej spletno vsebino shranjuje lokalno na vaši napravi. Tako se stran naloži hitreje, če jo znova obiščete. Če vas odtis pomnilnika skrbi, lahko predpomnilnik redno izbrišete sami ali v globalnih nastavitvah vklopite nastavitev &quot;Po uporabi izprazni predpomnilnik&quot; Strani se bodo nalagale dlje, ker se bo vse moralo prenesti z omrežja.</p>

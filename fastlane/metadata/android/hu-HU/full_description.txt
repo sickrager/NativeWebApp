@@ -1,0 +1,23 @@
+<h2 id="features">Funkciók</h2>
+<ul>
+<li>Bármilyen weboldalt megjelenít egy keret nélküli, teljes képernyős ablakban az Android rendszer WebView-ja segítségével.</li>
+<li>Lehetővé teszi kezdőképernyős parancsikonok létrehozását, és a megfelelő felbontású ikonokat tölti le.</li>
+<li>Különböző beállítások (JavaScript, sütik, reklámblokkolás, hely-/kamera-/ mikrofonhozzáférés) webalkalmazásonként külön állíthatók</li>
+<li>Navigáció többujjas gesztusokkal böngészés közben.</li>
+<li>Opcionális reklámblokkoló felhasználó által választott szűrőlistákkal.</li>
+<li>Kisebb memóriaigény és az adatvédelmet sértő alkalmazásengedélyek hiánya a natív alkalmazásokhoz képest</li>
+<li>Sötét mód Android 10+-on</li>
+</ul>
+<h2 id="faq">Gyakori kérdések</h2>
+<p><em>K: Miért van szükségem erre az alkalmazásra, ha bármely mobil böngésző ugyanezt tudja?</em></p>
+<p>V: A mobil böngészők általában csak akkor tudnak natív, keret nélküli, teljes képernyős élményt nyújtó parancsikont létrehozni, ha a weboldal Progressive Web App (PWA) manifesztet kínál. Sajnos a legtöbb weboldal ezt még nem kínálja.</p>
+<p><em>K: Tarthatom ugyanannak a weboldalnak több párhuzamos bejelentkezését?</em></p>
+<p>V: Igen, a NativeWebApp sandbox funkciójával ez lehetséges.</p>
+<p><em>K: Miért nem alapértelmezetten bekapcsolt a sandbox funkció?</em></p>
+<p>V: A sandbox megközelítés konkrét használati esetekre javasolt, mert korlátozhatja az alkalmazás teljesítményét és növelheti a lemezhasználatot. Használja adatvédelmet sértő oldalakhoz vagy olyan oldalakhoz, ahol kétszer szeretne bejelentkezni, de ne bármely oldalhoz csak azért, mert lehetséges.</p>
+<p><em>K: Miért nem található ikon egy adott weboldalhoz?</em></p>
+<p>V: Ennek több oka is lehet. A legtöbb esetben a weboldal nem kínál nagy felbontású ikont. Ha weboldalt üzemeltet, és az ikonja nem található, további információért nézze meg a <a href="https://realfavicongenerator.net">RealFaviconGeneratort</a>. Ha úgy gondolja, hogy működnie kellene, tegye közzé az URL-t, és megvizsgálom.</p>
+<p><em>K: Ez az alkalmazás saját böngészőmotorral rendelkező böngésző?</em></p>
+<p>V: Nem. Ahogy említettük, ez az alkalmazás a rendszerbe épített Android WebView-ra támaszkodik a weboldal megjelenítéséhez. Adatvédelmi okból dönthet úgy, hogy rootolt telefonokon alternatív WebViewokat használ, például a <a href="https://www.bromite.org/system_web_view">Bromitét</a>. Mindig a lehető legfrissebb verziójú WebView implementációt használja!</p>
+<p><em>K: Az ígérettel ellentétben ez az alkalmazás sok memóriát használ!</em></p>
+<p>V: Ennek az az oka, hogy a NativeWebApp ugyanúgy használja a gyorsítótárat, mint a böngészője, azaz a webtartalmat helyben menti az eszközére. Így gyorsabban betölthető, ha újra meglátogatja ugyanazt az oldalt. Ha a memóriahasználat aggasztja, rendszeresen maga is törölheti a gyorsítótárat, vagy bekapcsolhatja a &quot;Gyorsítótár törlése használat után&quot; beállítást a globális beállításokban. Az oldalak azonban tovább fognak betöltődni, mert mindent a hálózatról kell letölteni.</p>
