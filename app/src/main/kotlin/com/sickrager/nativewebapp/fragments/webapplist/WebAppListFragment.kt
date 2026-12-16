@@ -48,7 +48,15 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
         // width: in two-pane mode the list pane is narrower than the screen
         // and its width is applied after this fragment's view is created
         // (refs #260, regression found in the v1.15.3 device check).
-        list.layoutManager = GridLayoutManager(requiredActivity(), computeColumnCount(0, resources.displayMetrics.density))
+        // The provisional estimate starts from the window width so the grid
+        // never begins in the two-column fallback while the list width is
+        // still unknown (renewed device check of the v1.15.4 raster fix:
+        // the raster visibly jumped because a zero width collapsed the span
+        // count to the fallback before the first layout pass).
+        list.layoutManager = GridLayoutManager(
+            requiredActivity(),
+            computeColumnCount(resources.displayMetrics.widthPixels, resources.displayMetrics.density)
+        )
         list.adapter = adapter
         applyColumnCount()
         list.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> applyColumnCount() }
@@ -61,12 +69,23 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
      * Recomputes the grid span count from the list's current pixel width.
      * Called once after view creation and again whenever the list is laid
      * out with a different size, e.g. when the two-pane mode narrows or
-     * widens the list pane.
+     * widens the list pane. Unsettled widths (zero or negative, e.g. before
+     * the first layout pass or during transient window resizes) are ignored
+     * so the grid never collapses to the fallback column count and back
+     * (renewed device check of the v1.15.4 raster fix).
      */
     private fun applyColumnCount() {
+        if (list.width <= 0) return
         val columns = computeColumnCount(list.width, resources.displayMetrics.density)
         val layoutManager = list.layoutManager
         if (layoutManager is GridLayoutManager && layoutManager.spanCount != columns) {
+            // Diagnostic trail for device checks: every real span change is
+            // logged with the list width that caused it.
+            DiagnosticLog.i(
+                "WebAppList",
+                "spanCount " + layoutManager.spanCount + " -> " + columns +
+                    " (list.width=" + list.width + "px)"
+            )
             layoutManager.spanCount = columns
         }
     }
