@@ -25,16 +25,21 @@
     <main>
       <article id="update">
         <h1>Novice</h1>
-        <h3>Version: v1.15.1</h3>
+        <h3>Version: v1.15.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Novo: URL, deljen iz druge aplikacije prek Androidovega menija za deljenje, odpre pogovorno okno za dodajanje spletnega mesta z vnaprej izpolnjenim URL-jem</li>
-<li>Novo: diskretno preverjanje posodobitev na strani z informacijami; enkrat na dan aplikacija pošlje poizvedbo javnemu API-ju GitHub in prikaže obvestilo, ko je na voljo novejša različica</li>
-<li>Popravek: odpiranje datoteke PDF brez nameščenega pregledovalnika PDF ne povzroči več sesutja; sporočilo opozori na manjkajoči pregledovalnik</li>
-<li>Sprememba: diagnostični dnevnik ne beleži več pomena brez vrednosti maxID</li>
+<li>Novo: ko se glavna vsebina strani ne naloži (na primer brez povezave), aplikacija namesto prazne strani prikaže lokalizirano stran z napako in gumbom za ponovni poskus; napake posameznih pod-virov se ne upoštevajo</li>
+<li>Novo: favikone se shranjujejo v predpomnilnik za sedem dni; predpomnjen ikon se prikaže takoj, neuspešna osvežitev obdrži prejšnjega, ob izklopu spletne aplikacije pa se njen predpomnilnik izbriše</li>
+<li>Novo: seja spletne aplikacije se obnovi, ko je Android proces v ozadju končal; stran se nadaljuje tam, kjer je končala, hladen zagon pa še vedno odpre osnovni naslov</li>
+<li>Sprememba: TalkBack: gumb za dodajanje, navigacija nazaj in ploščice spletnih aplikacij naznanijo lokalizirane oznake, ploščica izgovori ime spletne aplikacije, gumbi za iskanje na strani pa izpolnjujejo najmanjšo mero 48dp</li>
+<li>Sprememba: okrepitev CI: objava zahteva prost tag, izpolnjen razdelek dnevnika sprememb in odprto izdajo-issue; vsak zagon preveri pariteto ključev, oznak mest in CDATA prevodnih datotek</li>
           </ul>
 <h3>Prejšnje novice (v angleščini)</h3>
 <ul>
+<li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
+<li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
+<li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>
+<li>Change: the diagnostic log no longer records the meaningless legacy value maxID</li>
 <li>Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search)</li>
 <li>Fix: the user agent preset list no longer shows visually identical entries multiple times</li>
 <li>Change: the About page notes that the used-libraries screen is available in English only</li>

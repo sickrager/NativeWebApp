@@ -25,16 +25,21 @@
     <main>
       <article id="update">
         <h1>Hírek</h1>
-        <h3>Version: v1.15.1</h3>
+        <h3>Version: v1.15.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Új: egy másik alkalmazásból az Android megosztási menüjében megosztott URL megnyitja a webhely hozzáadása párbeszédablakot előre kitöltött URL-lel</li>
-<li>Új: diszkrét frissítés-ellenőrzés az információs oldalon; naponta egyszer az alkalmazás lekérdezi a nyilvános GitHub API-t, és figyelmeztetést jelenít meg, ha újabb verzió érhető el</li>
-<li>Javítás: PDF megnyitása telepített PDF-megjelenítő nélkül többé nem okoz összeomlást; egy üzenet jelzi a hiányzó megjelenítőt</li>
-<li>Változás: a diagnosztikai napló többé nem rögzíti a jelentés nélküli örökölt maxID értéket</li>
+<li>Új: ha egy oldal fő tartalma nem tölthető be (például kapcsolat nélkül), az alkalmazás üres oldal helyett honosított hibaoldalt jelenít meg újrapróbálkozás gombbal; a részerőforrások hibái figyelmen kívül maradnak</li>
+<li>Új: a faviconok hét napig gyorsítótárazódnak; a gyorsítótárazott ikon azonnal megjelenik, a sikertelen frissítés megtartja az előzőt, és egy webalkalmazás kikapcsolásakor a gyorsítótára törlődik</li>
+<li>Új: a webalkalmazás munkamenete visszaáll, ha az Android a háttérben leállította a folyamatot; az oldal ott folytatódik, ahol abbamaradt, a hideg indítás továbbra is az alapcímet nyitja</li>
+<li>Változás: TalkBack: a hozzáadás gomb, a vissza navigáció és a webalkalmazás-csempék honosított feliratokat jelentenek be, a csempe a webalkalmazás nevét mondja ki, és az oldalon keresés gombjai megfelelnek az 48dp-es minimumnak</li>
+<li>Változás: CI-megerősítés: a kiadáshoz szabad tag, kitöltött változásnapló-szakasz és nyitott kiadási issue szükséges; minden futás ellenőrzi a fordítási fájlok kulcs-, helyőrző- és CDATA-paritását</li>
           </ul>
 <h3>Korábbi hírek (angolul)</h3>
 <ul>
+<li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
+<li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
+<li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>
+<li>Change: the diagnostic log no longer records the meaningless legacy value maxID</li>
 <li>Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search)</li>
 <li>Fix: the user agent preset list no longer shows visually identical entries multiple times</li>
 <li>Change: the About page notes that the used-libraries screen is available in English only</li>
