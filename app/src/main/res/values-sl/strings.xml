@@ -50,7 +50,7 @@
     <string name="shortcut_title">Naslov bližnjice</string>
     <string name="eula_title">Licenčna pogodba za končnega uporabnika</string>
     <string name="eula_content">Programska oprema se zagotavlja »kot je«, brez kakršnih koli zagotovil, izrecnih ali implicitnih, vključno z, a ne omejeno na, garancijami prodajljivosti, primernosti za določen namen in nekršitve pravic. Avtorji ali imetniki avtorskih pravic v nobenem primeru niso odgovorni za kakršne koli zahtevke, škodo ali druge obveznosti, ne glede na to, ali gre za tožbo iz pogodbe, škodnega dejanja ali drugače, ki izhajajo iz programske opreme ali njene uporabe ali drugih poslov z njo.</string>
-    <string name="open_source_libs">Pokaži uporabljene knjižnice</string>
+    <string name="open_source_libs">Pokaži uporabljene knjižnice (na voljo samo v angleščini)</string>
     <string name="changelog">Dnevnik sprememb</string>
     <string name="changelog_unavailable">Dnevnik sprememb ni na voljo.</string>
     <string name="gnu_license">Ta programska oprema je izdana pod Splošno javno licenco GNU - različica 3.\nhttps://www.gnu.org/licenses/gpl-3.0.txt</string>

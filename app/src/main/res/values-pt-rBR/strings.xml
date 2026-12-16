@@ -52,7 +52,7 @@
 
     <string name="eula_title">Contrato de licença de usuário final</string>
     <string name="eula_content">O software é fornecido "como está", sem garantia de qualquer tipo, expressa ou implícita, incluindo, mas não se limitando, às garantias de comercialização, adequação a um propósito específico e não violação. Em nenhuma hipótese os autores ou detentores de direitos autorais serão responsáveis por qualquer reivindicação, danos ou outras obrigações, seja em ação de contrato, ato ilícito ou de outra forma, decorrentes de, ou em conexão com o software ou seu uso ou outras negociações com o software.</string>
-    <string name="open_source_libs">Mostrar bibliotecas usadas</string>
+    <string name="open_source_libs">Mostrar bibliotecas usadas (disponível apenas em inglês)</string>
     <string name="changelog">Histórico de alterações</string>
     <string name="changelog_unavailable">O histórico de alterações não está disponível.</string>
     <string name="gnu_license">Este software é distribuído sob a Licença Pública Geral GNU - Versão 3.\nhttps://www.gnu.org/licenses/gpl-3.0.txt</string>

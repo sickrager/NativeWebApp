@@ -50,7 +50,7 @@
     <string name="shortcut_title">Parancsikon címe</string>
     <string name="eula_title">Végfelhasználói licencszerződés</string>
     <string name="eula_content">A szoftvert „adott állapotában”, mindenféle garancia nélkül, beleértve de nem korlátozva a forgalmazhatóság, egy adott célra való megfelelőség és a jogsértéstől való mentesség garanciáit, biztosítjuk. A szerzők vagy szerzői jogi jogosultak semmilyen körülmények között nem felelősek semmilyen követelésért, kárért vagy más kötelezettségért, akár szerződéses, akár károkozási vagy más jellegű perben, amely a szoftverből vagy a szoftver használatából vagy a szoftverrel kapcsolatos más ügyletből ered.</string>
-    <string name="open_source_libs">Használt könyvtárak megjelenítése</string>
+    <string name="open_source_libs">Használt könyvtárak megjelenítése (csak angolul érhető el)</string>
     <string name="changelog">Változásnapló</string>
     <string name="changelog_unavailable">A változásnapló nem érhető el.</string>
     <string name="gnu_license">Ez a szoftver a GNU General Public License - 3. verzió alatt kerül kiadásra.\nhttps://www.gnu.org/licenses/gpl-3.0.txt</string>

@@ -46,7 +46,7 @@
     <string name="shortcut_icon">Symbol</string>
     <string name="shortcut_title">Beschriftung</string>
     <string name="eula_title">Endbenutzer-Lizenzvereinbarung</string>
-    <string name="open_source_libs">Verwendete Programm-Bibliotheken anzeigen</string>
+    <string name="open_source_libs">Verwendete Programm-Bibliotheken anzeigen (nur auf Englisch verfügbar)</string>
     <string name="changelog">Änderungsprotokoll</string>
     <string name="changelog_unavailable">Das Änderungsprotokoll ist nicht verfügbar.</string>
     <string name="app_info">Über die App</string>
