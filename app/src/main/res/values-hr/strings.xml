@@ -72,8 +72,8 @@
     <string name="no_https_dialog_accept">Dopusti HTTP unutar ove web aplikacije</string>
     <string name="no_https_dialog_msg">Ova stranica koristi nešifriranu HTTP vezu. Ne unosite nikakve osjetljive podatke.</string>
     <string name="allow_http">Dopusti HTTP</string>
-    <string name="webapp_section_security"><![CDATA[Sigurnost i privatnost]]></string>
-    <string name="webapp_section_cookies"><![CDATA[Kolačići i oglasi]]></string>
+    <string name="webapp_section_security">Sigurnost i privatnost</string>
+    <string name="webapp_section_cookies">Kolačići i oglasi</string>
     <string name="webapp_section_datasaving">Štednja podataka</string>
     <string name="webapp_section_misc">Razno</string>
     <string name="webapp_section_restorepage">Vrati stranicu</string>
