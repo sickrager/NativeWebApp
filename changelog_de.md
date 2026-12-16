@@ -16,7 +16,7 @@ Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollstän
 * Neu: Der News-Dialog ist in zehn weiteren Sprachen verfügbar; die aktuelle Release-Sektion erscheint übersetzt, ältere Neuigkeiten bleiben englisch (refs #172)
 * Neu: Die Store-Beschreibungen (Titel, Kurz- und Volltext) liegen in dreizehn Sprachen vor (resolves #211)
 * Neu: README und Datenschutzerklärung sind auf GitHub in zwölf Sprachen verfügbar (refs #213)
-* Aenderung: Alle Branding-Bilder werden aus einer einzigen neuen Logo-Quelle generiert; die alten native_alpha-Assets und -Namen sind vollständig entfernt (refs #210)
+* Änderung: Alle Branding-Bilder werden aus einer einzigen neuen Logo-Quelle generiert; die alten native_alpha-Assets und -Namen sind vollständig entfernt (refs #210)
 * Fix: Die Einleitungsabsätze der englischen Basis-README sind wieder englisch (refs #227)
 
 ## Version 1.13.0

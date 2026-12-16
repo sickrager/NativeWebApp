@@ -28,21 +28,21 @@
 <li>Neu: Der News-Dialog ist in zehn weiteren Sprachen verfügbar; die aktuelle Release-Sektion erscheint übersetzt, ältere Neuigkeiten bleiben englisch</li>
 <li>Neu: Die Store-Beschreibungen (Titel, Kurz- und Volltext) liegen in dreizehn Sprachen vor</li>
 <li>Neu: README und Datenschutzerklärung sind auf GitHub in zwölf Sprachen verfügbar</li>
-<li>Aenderung: Alle Branding-Bilder werden aus einer einzigen neuen Logo-Quelle generiert; die alten native_alpha-Assets und -Namen sind vollständig entfernt</li>
+<li>Änderung: Alle Branding-Bilder werden aus einer einzigen neuen Logo-Quelle generiert; die alten native_alpha-Assets und -Namen sind vollständig entfernt</li>
 <li>Neu: Die Programmoberfläche ist vollständig in zwölf Sprachen übersetzt (Deutsch, Englisch, Spanisch, Italienisch, Portugiesisch (Brasilien), Ungarisch, Slowenisch, Kroatisch, Slowakisch, Tschechisch, Französisch, Ukrainisch); fehlende Übersetzungen fallen auf die Basissprache zurück</li>
-<li>Aenderung: Die Datenschutzerklärung nennt als Kontakt nur noch E-Mail-Adresse und GitHub-Repository und dokumentiert beide Icon-Dienste (DuckDuckGo und Google), an die Hostnamen übermittelt werden</li>
+<li>Änderung: Die Datenschutzerklärung nennt als Kontakt nur noch E-Mail-Adresse und GitHub-Repository und dokumentiert beide Icon-Dienste (DuckDuckGo und Google), an die Hostnamen übermittelt werden</li>
 
-<li>Fix: Favicons laden nun auch fuer Sites, bei denen bisher alle Abrufpfade scheiterten (kein DuckDuckGo-Eintrag, /favicon.ico nicht erreichbar, Bot-Schutz); ein vierter Abrufpfad holt das groesste verfuegbare Icon als PNG ueber den Google-Icon-Dienst</li>
-<li>Aenderung: Fehlgeschlagene Favicon-Abrufe protokollieren ihre Ursache (Ausnahmeklasse und Meldung je Abrufpfad) im Diagnose-Protokoll</li>
+<li>Fix: Favicons laden nun auch für Sites, bei denen bisher alle Abrufpfade scheiterten (kein DuckDuckGo-Eintrag, /favicon.ico nicht erreichbar, Bot-Schutz); ein vierter Abrufpfad holt das größte verfügbare Icon als PNG über den Google-Icon-Dienst</li>
+<li>Änderung: Fehlgeschlagene Favicon-Abrufe protokollieren ihre Ursache (Ausnahmeklasse und Meldung je Abrufpfad) im Diagnose-Protokoll</li>
 <li>Fix: Absturz beim Wischen-Löschen behoben (Regression aus v1.12.0); das Löschen der letzten Kachel führt nicht mehr zum Absturz und mittlere Kacheln entfernen den richtigen Eintrag</li>
 <li>Fix: Favicons im ICO-Format werden unterstützt; das größte eingebettete PNG wird extrahiert, sodass der DuckDuckGo-Fallback und viele /favicon.ico-Dateien nun laden</li>
 <li>Neu: Optionales Diagnose-Protokoll auf der Info-Seite (standardmäßig aus); protokolliert Anlegen, Löschen, Speichern/Laden der Web-App-Daten und Favicon-Abrufe mit Zeitstempel und lässt sich wie das Fehlerprotokoll teilen</li>
 <li>Fix: Favicons hinter Bot-Schutz werden nun über die Fallback-Kette geladen; nicht dekodierbare Downloads blockieren die weiteren Abrufpfade nicht mehr</li>
 <li>Fix: Web-Apps lassen sich wieder per Wischgeste löschen, sofort und in jedem Sortiermodus; nach einem Neustart bleiben sie gelöscht</li>
-<li>Neu: Changelog direkt in der App ueber die About-Seite</li>
-<li>Aenderung: Abhaengigkeitsbereinigung (Hasher, easypermissions durch Eigenloesungen ersetzt)</li>
-<li>Aenderung: process-phoenix 3.0.0 und androidx.biometric 1.4.0</li>
-<li>Fix: Doppelte Eintraege auf der Bibliothekenseite werden zu einer einzigen Karte verschmolzen</li>
+<li>Neu: Changelog direkt in der App über die About-Seite</li>
+<li>Änderung: Abhängigkeitsbereinigung (Hasher, easypermissions durch Eigenlösungen ersetzt)</li>
+<li>Änderung: process-phoenix 3.0.0 und androidx.biometric 1.4.0</li>
+<li>Fix: Doppelte Einträge auf der Bibliothekenseite werden zu einer einzigen Karte verschmolzen</li>
 <li>Fix: Die Bibliothekenliste ist kürzer und ohne Dubletten (nur Release-Laufzeitabhängigkeiten)</li>
 <li>Fix: Web-App-Titel im App-Drawer werden nicht mehr abgeschnitten</li>
 <li>Fix: Der Bibliotheken-Screen listet die gebündelten Bibliotheken wieder auf (generierte AboutLibraries-Definitionen im Build wiederhergestellt)</li>
