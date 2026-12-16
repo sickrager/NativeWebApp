@@ -1,7 +1,10 @@
 name: Cleanup branches (one-shot)
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths:
+      - ".github/workflows/cleanup-branches.yml"
 
 permissions:
   contents: write
@@ -10,9 +13,6 @@ jobs:
   delete-branches:
     runs-on: ubuntu-latest
     steps:
-      - name: Never run on dev itself
-        if: github.ref == 'refs/heads/dev'
-        run: exit 1
       - name: Delete obsolete branches
         run: |
           set -eu
