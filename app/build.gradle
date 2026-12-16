@@ -10,26 +10,24 @@ apply plugin: 'com.mikepenz.aboutlibraries.plugin'
 apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 
 aboutLibraries {
-    export {
-        // 15.x DSL: excludeFields moved into the export block; the output
-        // path replaces the removed -PaboutLibraries.outputFile property
-        outputFile = file("src/main/res/raw/aboutlibraries.json")
-        excludeFields = ["generated"]
-    }
-    collect {
-        // Only collect the release runtime dependencies: test and build-only
-        // libraries (e.g. Mockito, Espresso, Robolectric) stay out of the
-        // used-libraries screen (refs #175)
-        filterVariants = ["release"]
-        includePlatform = false
-    }
-    library {
-        // Merge duplicate entries so every library is listed exactly once. // retry after transient Maven Central 429
-        // LINK only cross-references duplicates; the View UI still renders one
-        // card per artifact, so duplicates remained visible (refs #175).
-        duplicationMode = com.mikepenz.aboutlibraries.plugin.DuplicateMode.MERGE
-        duplicationRule = com.mikepenz.aboutlibraries.plugin.DuplicateRule.SIMPLE
-    }
+    // 15.x DSL, Groovy caveat: `collect { }` style closures get coerced to
+    // Action<T> and their delegate stays this extension, so nested properties
+    // fail with "unknown property" (CI run 1 of PR #245). Configure the
+    // nested config objects property-style instead.
+    // Output path replaces the removed -PaboutLibraries.outputFile property.
+    export.outputFile = file("src/main/res/raw/aboutlibraries.json")
+    // 15.x DSL: excludeFields lives on the export config now
+    export.excludeFields = ["generated"]
+    // Only collect the release runtime dependencies: test and build-only
+    // libraries (e.g. Mockito, Espresso, Robolectric) stay out of the
+    // used-libraries screen (refs #175)
+    collect.filterVariants = ["release"]
+    collect.includePlatform = false
+    // Merge duplicate entries so every library is listed exactly once.
+    // LINK only cross-references duplicates; the View UI still renders one
+    // card per artifact, so duplicates remained visible (refs #175).
+    library.duplicationMode = com.mikepenz.aboutlibraries.plugin.DuplicateMode.MERGE
+    library.duplicationRule = com.mikepenz.aboutlibraries.plugin.DuplicateRule.SIMPLE
 }
 
 //https://gist.github.com/shakalaca/6422811
