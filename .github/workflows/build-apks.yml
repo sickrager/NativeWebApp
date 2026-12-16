@@ -89,7 +89,7 @@ jobs:
         run: |
           RESOLVED=$(./gradlew -q :app:dependencies --configuration releaseRuntimeClasspath \
             | grep -oE 'com.google.android.material:material:[0-9][0-9.]+( -> [0-9][0-9.]+)?' \
-            | sed 's/.*-> //' | sort -u)
+            | sed -e 's/.*-> //' -e 's/^com.google.android.material:material://' | sort -u)
           echo "Resolved Material: ${RESOLVED:-<none>}"
           if [ "$RESOLVED" != "1.12.0" ]; then
             echo "::error::Unexpected resolved Material version"
