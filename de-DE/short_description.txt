@@ -1,1 +1,0 @@
-NativeWebApp: Web-Apps im Vollbild mit Verknüpfungen und eigenen Einstellungen

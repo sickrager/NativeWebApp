@@ -1,1 +1,0 @@
-NativeWebApp: spletne aplikacije na cel zaslon z bližnjicami in nastavitvami

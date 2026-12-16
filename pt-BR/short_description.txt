@@ -1,1 +1,0 @@
-NativeWebApp: web apps em tela cheia com atalhos e configurações próprias

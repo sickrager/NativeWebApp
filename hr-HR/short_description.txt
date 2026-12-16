@@ -1,1 +1,0 @@
-NativeWebApp: web-aplikacije preko cijelog zaslona s prečacima i postavkama
