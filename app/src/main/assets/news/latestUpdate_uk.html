@@ -25,16 +25,17 @@
     <main>
       <article id="update">
         <h1>Новини</h1>
-        <h3>Version: v1.15.3</h3>
+        <h3>Version: v1.15.4</h3>
         <div class="list-wrapper">
           <ul>
-<li>Зміна: застосунок більше не блокує орієнтацію екрана у портретному режимі; на телефонах, планшетах і складаних пристроях він слідує орієнтації пристрою, а обертання екрана зберігає сеанс веб-програми, оскільки зміни орієнтації обробляються без перезапуску активності</li>
-<li>Виправлення: завантаження з blob: URL-адрес тепер завершуються; раніше вони безшумно зазнавали невдачі, оскільки системний DownloadManager не може отримати blob-URL-адреси, внутрішні для браузера. Blob зчитується безпосередньо на сторінці за допомогою JavaScript і зберігається в папку «Завантаження»; файли понад 64 МБ відхиляються, а коли для веб-програми вимкнено JavaScript, показується підказка</li>
-<li>Новинка: двопанельний макет на розширених екранах (840dp і більше, напр. планшети та складані пристрої в альбомній орієнтації): плитки залишаються ліворуч, проведення плитки праворуч відкриває її налаштування в правій панелі, а торкання, як і раніше, відкриває веб-програму; на менших екранах застосунок зберігає попередній однопанельний макет</li>
+<li>Виправлення: на розширених екранах (від 840 dp, напр. планшети та складані пристрої в альбомній орієнтації) сітка плиток у панелі списку двопанельного режиму тепер обчислює кількість стовпців із власної ширини панелі замість повної ширини екрана; раніше плитки стискалися в занадто багато вузьких стовпців, тож іконки більше не було розпізнати, а заголовки були обрізані</li>
           </ul>
 <h3>Попередні новини (англійською)</h3>
 <ul>
-<li>New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored</li>
+
+<li>Change: the app no longer locks the screen orientation to portrait; it follows the device orientation on phones, tablets and foldables, and rotating keeps the web app session because orientation changes are handled without an activity restart</li>
+<li>Fix: downloads from blob: URLs now complete; previously they silently failed because the system DownloadManager cannot fetch browser-internal blob URLs. The blob is read inside the page via JavaScript and saved to Downloads; files above 64 MB are rejected and a hint is shown when JavaScript is disabled for the web app</li>
+<li>New: two-pane layout on expanded screens (840dp and wider, e.g. tablets and foldables in landscape): the tiles stay on the left, swiping a tile to the right opens its settings in the right pane, tapping a tile still opens the web app; on smaller screens the app keeps its single-pane layout with unchanged behaviour</li><li>New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored</li>
 <li>New: favicons are cached for seven days; the cached icon shows instantly, a failed refresh keeps the previous icon, and deactivating a web app clears its cache</li>
 <li>New: the web app session is restored when Android killed the app process in the background; the page continues where it left off, a cold start still opens the base address</li>
 <li>Change: TalkBack accessibility: the add button, the back navigation and the web app tiles announce localized labels, the tile announces the web app name, and the find-in-page buttons meet the 48dp touch target minimum</li>
