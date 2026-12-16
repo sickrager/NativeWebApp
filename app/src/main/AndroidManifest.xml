@@ -95,7 +95,11 @@
             android:theme="@style/AppTheme">
         </activity>
 
-        <activity android:name="com.mikepenz.aboutlibraries.ui.LibsActivity"
+        <activity android:name="com.sickrager.nativewebapp.activities.LibsComposeActivity"
+            android:parentActivityName="com.sickrager.nativewebapp.AboutActivity"
+            android:label="@string/os_libraries_title"
+            android:icon="@mipmap/nativewebapp"
+            android:roundIcon="@mipmap/nativewebapp"
             android:theme="@style/AppTheme">
         </activity>
 
