@@ -215,4 +215,9 @@
     <string name="backup_password_mismatch">Lozinke se ne podudaraju.</string>
     <string name="backup_password_too_short">Lozinka mora imati najmanje 4 znaka.</string>
     <string name="backup_import_wrong_password">Pogrešna lozinka ili oštećena sigurnosna kopija.</string>
+    <string name="backup_reminder">Podsjetnici za sigurnosne kopije</string>
+    <string name="backup_reminder_title">Stvori sigurnosnu kopiju</string>
+    <string name="backup_reminder_text">Vaše se web aplikacije pohranjuju samo na ovom uređaju. S vremena na vrijeme stvorite šifriranu sigurnosnu kopiju kako ne biste ništa izgubili.</string>
+    <string name="backup_reminder_now">Spremi sigurnosnu kopiju sada</string>
+    <string name="backup_reminder_disable">Ne podsjećaj me više</string>
 </resources>

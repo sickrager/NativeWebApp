@@ -220,4 +220,9 @@
     <string name="backup_password_mismatch">Паролі не збігаються.</string>
     <string name="backup_password_too_short">Пароль має містити щонайменше 4 символи.</string>
     <string name="backup_import_wrong_password">Неправильний пароль або пошкоджена резервна копія.</string>
+    <string name="backup_reminder">Нагадування про резервні копії</string>
+    <string name="backup_reminder_title">Створити резервну копію</string>
+    <string name="backup_reminder_text">Ваші вебзастосунки зберігаються лише на цьому пристрої. Час від часу створюйте зашифровану резервну копію, щоб нічого не втратити.</string>
+    <string name="backup_reminder_now">Створити копію зараз</string>
+    <string name="backup_reminder_disable">Більше не нагадувати</string>
 </resources>
