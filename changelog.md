@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## Version 1.16.0
+
+* New: encrypted full backup: all web apps, including their per-app settings and order, plus the global settings can be exported into one password-protected file and imported on the same or another device; key derivation uses Argon2id, the file is encrypted with AES-256-GCM, imported web apps always become new entries and keep their original base URL (resolves #273)
+* New: backup reminders: when the last full backup export is more than 30 days old, the app shows a discreet hint to create a new encrypted backup; the reminder can be turned off permanently in the settings, and no data ever leaves the device (resolves #262)
+
+**Deutsch**
+
+* Neu: verschlüsselter Voll-Backup: alle Web-Apps inklusive ihrer je-App-Einstellungen und Reihenfolge sowie die globalen Einstellungen lassen sich in eine passwortgeschützte Datei exportieren und auf demselben oder einem anderen Gerät importieren; die Schlüsselableitung erfolgt mit Argon2id, die Datei wird mit AES-256-GCM verschlüsselt, importierte Web-Apps werden immer als neue Einträge angelegt und behalten ihre ursprüngliche Adresse (resolves #273)
+* Neu: Backup-Erinnerung: liegt der letzte Voll-Backup-Export länger als 30 Tage zurück, zeigt die App einen dezenten Hinweis, einen neuen verschlüsselten Backup zu erstellen; die Erinnerung lässt sich in den Einstellungen dauerhaft abschalten, und es verlassen niemals Daten das Gerät (resolves #262)
+
 ## Version 1.15.6
 
 * Change: internal restructuring of the WebView screen: download handling, the SSL warning dialog and the WebView callbacks now live in separate modules; behavior and interface are unchanged (refs #268)
