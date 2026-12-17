@@ -76,7 +76,7 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
      */
     private fun applyColumnCount() {
         if (list.width <= 0) return
-        val columns = computeColumnCount(list.width, resources.displayMetrics.density)
+        val columns = computeColumnCount(list.width, resources.displayMetrics.density, currentTileTargetDp())
         val layoutManager = list.layoutManager
         if (layoutManager is GridLayoutManager && layoutManager.spanCount != columns) {
             // Diagnostic trail for device checks: every real span change is
@@ -89,6 +89,16 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
             layoutManager.spanCount = columns
         }
     }
+
+    /**
+     * Tile target width in dp: 110dp on compact surfaces. When the list is
+     * clearly narrower than the window (two-pane master pane, refs #302) the
+     * tiles are enlarged to a 160dp target so favicons and titles get more
+     * room instead of the pane gaining ever more narrow columns.
+     */
+    private fun currentTileTargetDp(): Float =
+        if (list.width < resources.displayMetrics.widthPixels * PANE_NARROW_FRACTION) TWO_PANE_TILE_WIDTH_DP
+        else COLUMN_WIDTH_DP
 
     fun updateWebAppList() {
         adapter.updateWebAppList()
@@ -176,14 +186,27 @@ class WebAppListFragment : Fragment(R.layout.fragment_web_app_list) {
     companion object {
         private const val COLUMN_WIDTH_DP = 110f
 
+        /** Tile target width in the narrowed two-pane master pane (refs #302). */
+        private const val TWO_PANE_TILE_WIDTH_DP = 160f
+
+        /**
+         * A list narrower than this share of the window is a two-pane master
+         * pane (the pane is at most ~40% of the window after #302); a
+         * full-width compact list is at ~95%+ (refs #302).
+         */
+        private const val PANE_NARROW_FRACTION = 0.6f
+
         fun newInstance() = WebAppListFragment()
 
         /**
          * App-drawer-style grid: at least two columns, more on wide surfaces.
          * Width is the list's own width in pixels, so a narrow two-pane list
          * pane gets fewer columns than a full-width phone list (refs #260).
+         * targetTileWidthDp widens the tiles in the two-pane master pane so
+         * a wider pane produces bigger tiles instead of more narrow columns
+         * (refs #302).
          */
-        internal fun computeColumnCount(widthPx: Int, density: Float): Int =
-            (widthPx / density / COLUMN_WIDTH_DP).toInt().coerceAtLeast(2)
+        internal fun computeColumnCount(widthPx: Int, density: Float, targetTileWidthDp: Float = COLUMN_WIDTH_DP): Int =
+            (widthPx / density / targetTileWidthDp).toInt().coerceAtLeast(2)
     }
 }

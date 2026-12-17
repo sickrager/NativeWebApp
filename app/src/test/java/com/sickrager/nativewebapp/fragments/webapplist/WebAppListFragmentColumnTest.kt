@@ -38,4 +38,25 @@ class WebAppListFragmentColumnTest {
     fun tinyWidthNeverGoesBelowTwoColumns() {
         assertEquals(2, WebAppListFragment.computeColumnCount(100, 2.0f))
     }
+
+    // Enlarged two-pane tiles (refs #302): a 160dp tile target in the
+    // narrowed master pane produces bigger tiles instead of more columns.
+
+    @Test
+    fun narrowPaneWithTwoPaneTargetGetsTwoColumns() {
+        // 340dp two-pane pane at 3.0 density = 1020px -> floor(340/160) = 2
+        assertEquals(2, WebAppListFragment.computeColumnCount(1020, 3.0f, 160f))
+    }
+
+    @Test
+    fun widePaneWithTwoPaneTargetGetsThreeColumns() {
+        // 560dp two-pane pane at 2.0 density = 1120px -> floor(560/160) = 3
+        assertEquals(3, WebAppListFragment.computeColumnCount(1120, 2.0f, 160f))
+    }
+
+    @Test
+    fun compactTargetStillDefault() {
+        // default parameter keeps the compact 110dp behaviour (refs #260)
+        assertEquals(3, WebAppListFragment.computeColumnCount(1020, 3.0f))
+    }
 }

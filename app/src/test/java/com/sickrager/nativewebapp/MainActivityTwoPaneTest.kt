@@ -1,5 +1,6 @@
 package com.sickrager.nativewebapp
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -42,5 +43,32 @@ class MainActivityTwoPaneTest {
     @Test
     fun invalidDensityIsNotExpanded() {
         assertFalse(MainActivity.isExpandedWidth(2560f, 0f))
+    }
+
+    // Relative master pane width (refs #302): 35% of the window, bounded to
+    // [340dp, 560dp].
+
+    @Test
+    fun smallExpandedWindowKeepsLowerBound() {
+        // 840dp window at 3.0 density = 2520px; 35% = 882px = 294dp -> 340dp lower bound
+        assertEquals(1020, MainActivity.computeTwoPaneListWidthPx(2520, 3.0f))
+    }
+
+    @Test
+    fun midWindowUsesRelativeShare() {
+        // 987dp window at 3.0 density = 2960px; 35% = 1036px = 345dp, within bounds
+        assertEquals(1036, MainActivity.computeTwoPaneListWidthPx(2960, 3.0f))
+    }
+
+    @Test
+    fun hugeWindowKeepsUpperBound() {
+        // 2000dp window at 2.0 density = 4000px; 35% = 1400px = 700dp -> 560dp upper bound
+        assertEquals(1120, MainActivity.computeTwoPaneListWidthPx(4000, 2.0f))
+    }
+
+    @Test
+    fun invalidPaneInputsFallBackToMinimum() {
+        assertEquals(680, MainActivity.computeTwoPaneListWidthPx(0, 2.0f))
+        assertEquals(0, MainActivity.computeTwoPaneListWidthPx(2960, 0f))
     }
 }

@@ -181,8 +181,13 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
     private fun setUpPanes() {
         val listPane = findViewById<View>(R.id.list_pane) ?: return
         val detailPane = findViewById<View>(R.id.detail_pane_container) ?: return
-        if (isExpandedWidth(windowManager.currentWindowMetrics.bounds.width().toFloat(), resources.displayMetrics.density)) {
-            val listWidth = resources.getDimensionPixelSize(R.dimen.two_pane_list_width)
+        val windowWidthPx = windowManager.currentWindowMetrics.bounds.width()
+        if (isExpandedWidth(windowWidthPx.toFloat(), resources.displayMetrics.density)) {
+            // The master pane takes a relative share of the window instead of
+            // a fixed 340dp, so it grows with the screen and the tiles get
+            // more room on large tablets (refs #302). Bounded so the detail
+            // pane never collapses or dominates.
+            val listWidth = computeTwoPaneListWidthPx(windowWidthPx, resources.displayMetrics.density)
             listPane.layoutParams = LinearLayout.LayoutParams(listWidth, ViewGroup.LayoutParams.MATCH_PARENT)
             detailPane.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
             detailPane.visibility = View.VISIBLE
@@ -341,6 +346,29 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
     companion object {
         /** Material 3 WindowWidthSizeClass threshold: Expanded at >= 840dp. */
         internal const val EXPANDED_WIDTH_DP = 840f
+
+        /** Master pane share of the window width in two-pane mode (refs #302). */
+        internal const val TWO_PANE_LIST_WIDTH_FRACTION = 0.35f
+
+        /** Bounds of the master pane width in two-pane mode (refs #302). */
+        internal const val TWO_PANE_LIST_MIN_DP = 340f
+        internal const val TWO_PANE_LIST_MAX_DP = 560f
+
+        /**
+         * Width of the master pane in pixels: 35% of the window width,
+         * bounded to [340dp, 560dp]. The lower bound preserves the former
+         * fixed 340dp behaviour, the upper bound keeps the detail pane usable
+         * on very wide screens. Pure helper for hermetic tests (refs #302).
+         */
+        @VisibleForTesting
+        internal fun computeTwoPaneListWidthPx(windowWidthPx: Int, density: Float): Int {
+            if (density <= 0f) return 0
+            val minPx = (TWO_PANE_LIST_MIN_DP * density).toInt()
+            val maxPx = (TWO_PANE_LIST_MAX_DP * density).toInt()
+            if (windowWidthPx <= 0) return minPx
+            val relative = (windowWidthPx * TWO_PANE_LIST_WIDTH_FRACTION).toInt()
+            return relative.coerceIn(minPx, maxPx)
+        }
 
         /**
          * Pure helper of the two-pane switch so the threshold is hermetically
