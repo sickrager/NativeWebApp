@@ -208,4 +208,11 @@
     <string name="download_saved">Soubor byl uložen do složky Stažené.</string>
     <string name="blob_download_requires_js">Toto stahování vyžaduje povolený JavaScript pro tuto webovou aplikaci.</string>
     <string name="two_pane_settings_hint">Potáhněte dlaždici doprava a otevřete zde její nastavení.</string>
+    <string name="backup_export_full">Exportovat všechny webové aplikace (šifrovaně)</string>
+    <string name="backup_import_full">Importovat webové aplikace (šifrovaně)</string>
+    <string name="backup_password">Heslo</string>
+    <string name="backup_password_confirm">Potvrdit heslo</string>
+    <string name="backup_password_mismatch">Hesla se neshodují.</string>
+    <string name="backup_password_too_short">Heslo musí mít alespoň 4 znaky.</string>
+    <string name="backup_import_wrong_password">Nesprávné heslo nebo poškozená záloha.</string>
 </resources>
