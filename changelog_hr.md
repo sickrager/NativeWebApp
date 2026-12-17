@@ -234,7 +234,7 @@ Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engle
 ## Version 1.6.4
 
 * Material You: wallpaper-based dynamic color on Android 12+ with the existing palette as fallback; the open-source libraries screen now uses the app's Material 3 theme; the status bar color follows the active theme instead of a fixed signature color (resolves #31)
-* Rebranding cleanup: the update-news dialog and the error pages now show the new app logo instead of the outdated cylonid logo; news dialog version heading corrected and extended (resolves #68)
+* Rebranding cleanup: the update-news dialog and the error pages now show the new app logo instead of the outdated logo of the original project; news dialog version heading corrected and extended (resolves #68)
 
 ## Version 1.6.3
 
