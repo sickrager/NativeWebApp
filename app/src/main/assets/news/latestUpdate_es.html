@@ -25,11 +25,12 @@
     <main>
       <article id="update">
         <h1>Novedades</h1>
-        <h3>Version: v1.15.5</h3>
+        <h3>Version: v1.15.6</h3>
         <div class="list-wrapper">
           <ul>
-<li>Corrección: la cuadrícula de mosaicos ya no salta de forma visible entre distintos números de columnas al desplazarse ni durante las capturas de desplazamiento del sistema; el número provisional de columnas ahora se estima a partir del ancho de la ventana en lugar de partir de cero, se ignoran los anchos de lista no establecidos y cada cambio real de columnas se registra en el protocolo de diagnóstico</li>
-          
+<li>Cambio: reestructuración interna de la pantalla WebView: la gestión de descargas, el diálogo de aviso SSL y las retrollamadas del WebView están ahora en módulos separados; el comportamiento y la interfaz no cambian</li>
+<li>Cambio: se eliminaron las referencias restantes al nombre del proyecto original de las noticias de la aplicación, los archivos README, los changelogs y el título de compartir de los ajustes</li>
+<li>Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log</li>
 </ul>
 <h3>Novedades anteriores (inglés)</h3>
 <ul>
