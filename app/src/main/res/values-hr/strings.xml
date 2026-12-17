@@ -72,8 +72,8 @@
     <string name="no_https_dialog_accept">Dopusti HTTP unutar ove web aplikacije</string>
     <string name="no_https_dialog_msg">Ova stranica koristi nešifriranu HTTP vezu. Ne unosite nikakve osjetljive podatke.</string>
     <string name="allow_http">Dopusti HTTP</string>
-    <string name="webapp_section_security"><![CDATA[Sigurnost i privatnost]]></string>
-    <string name="webapp_section_cookies"><![CDATA[Kolačići i oglasi]]></string>
+    <string name="webapp_section_security">Sigurnost i privatnost</string>
+    <string name="webapp_section_cookies">Kolačići i oglasi</string>
     <string name="webapp_section_datasaving">Štednja podataka</string>
     <string name="webapp_section_misc">Razno</string>
     <string name="webapp_section_restorepage">Vrati stranicu</string>
@@ -98,6 +98,7 @@
     <string name="permission_location_rationale">Ako želite da web aplikacije mogu dohvatiti vašu lokaciju, morate aplikaciji NativeWebApp odobriti dozvolu za pristup lokaciji. Dozvolu možete odlučiti za svaku web aplikaciju posebno.</string>
     <string name="permission_storage_rationale">Ako želite da web aplikacije NativeWebApp mogu preuzimati datoteke, morate prihvatiti zahtjev za dozvolu za pohranu.</string>
     <string name="file_download">Datoteka se preuzima…</string>
+    <string name="no_pdf_viewer">Nije instaliran preglednik PDF-a</string>
     <string name="file_download_failed">Preuzimanje datoteke nije uspjelo.</string>
     <string name="custom_icon">Odaberi prilagođenu ikonu</string>
     <string name="show_progress_bar_during_page_load">Prikaži traku napretka tijekom učitavanja stranice</string>
@@ -188,7 +189,6 @@
     <string name="password">Lozinka</string>
     <string name="enter_http_auth_credentials">Unesite vjerodajnice za %1$s na %2$s:</string>
     <string name="entry_already_exists">Ovaj unos već postoji.</string>
-    <string name="support_liberapay">Podržite me na Liberapayu</string>
     <string name="adblock_warning_text">Vaše trenutne postavke blokatora oglasa mogu uzrokovati probleme ili rušenja. Nažalost, ne rade sve liste filtara na svakom uređaju.\n\nPreporučuje se očistiti liste filtara i ponovno ih popuniti kao test.</string>
     <string name="save_image">Spremi sliku</string>
     <string name="safe_browsing">Sigurno pregledavanje</string>
@@ -202,6 +202,22 @@
     <string name="about_description">NativeWebApp\nautor sickrager ©\ntemelji na Native Alpha autora cylonid %1$s\n\nNativeWebApp pretvara bilo koje web-mjesto u web-aplikaciju preko cijelog zaslona, bez okvira, pomoću Android sustavskog WebView-a. Svaka web-aplikacija zadržava svoje postavke (JavaScript, kolačići, blokiranje reklama, sandbox, korisnički agent, tamni način i više) i pokreće se iz prečaca na početnom zaslonu.\n\nPostoji samo jedna verzija NativeWebAppa; sve su značajke uključene. Unaprijed izgrađene APK datoteke objavljuju se na GitHub stranici izdanja.</string>
     <string name="about_version">Verzija %1$s</string>
     <string name="about_apk_download">Preuzimanje APK-a (GitHub izdanja)</string>
+    <string name="update_available">Dostupna je nova verzija: %1$s</string>
     <string name="app_language">Jezik aplikacije</string>
     <string name="app_language_system">Zadano sustavom</string>
+    <string name="download_saved">Datoteka je spremljena u mapu Preuzimanja.</string>
+    <string name="blob_download_requires_js">Za ovo preuzimanje JavaScript mora biti omogućen za ovu web-aplikaciju.</string>
+    <string name="two_pane_settings_hint">Prijeđite prstom preko pločice udesno da ovdje otvorite njene postavke.</string>
+    <string name="backup_export_full">Izvezi sve web aplikacije (šifrirano)</string>
+    <string name="backup_import_full">Uvezi web aplikacije (šifrirano)</string>
+    <string name="backup_password">Lozinka</string>
+    <string name="backup_password_confirm">Potvrdi lozinku</string>
+    <string name="backup_password_mismatch">Lozinke se ne podudaraju.</string>
+    <string name="backup_password_too_short">Lozinka mora imati najmanje 4 znaka.</string>
+    <string name="backup_import_wrong_password">Pogrešna lozinka ili oštećena sigurnosna kopija.</string>
+    <string name="backup_reminder">Podsjetnici za sigurnosne kopije</string>
+    <string name="backup_reminder_title">Stvori sigurnosnu kopiju</string>
+    <string name="backup_reminder_text">Vaše se web aplikacije pohranjuju samo na ovom uređaju. S vremena na vrijeme stvorite šifriranu sigurnosnu kopiju kako ne biste ništa izgubili.</string>
+    <string name="backup_reminder_now">Spremi sigurnosnu kopiju sada</string>
+    <string name="backup_reminder_disable">Ne podsjećaj me više</string>
 </resources>

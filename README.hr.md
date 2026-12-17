@@ -7,7 +7,7 @@
 
 NativeWebApp pretvara bilo koje web-mjesto u web-aplikaciju preko cijelog zaslona, bez okvira, pomoću Android sustavskog WebView-a. Svaka web-aplikacija zadržava vlastite postavke i može se pokrenuti iz prečaca na početnom zaslonu, baš kao izvorna aplikacija.
 
-Ovaj projekt je održavani fork programa [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) autora cylonid, preimenovan u NativeWebApp. Sav izvorni kod licenciran je pod GNU General Public License v3.0; ovaj fork u cijelosti zadržava licencu i izvorne napomene o autorskim pravima. Izmjene su dokumentirane u [dnevniku izmjena](changelog.md).
+Ovaj projekt je nezavisno i kontinuirano održavani razvitak ranije otvorene kodne baze, distribuiran kao NativeWebApp. Sav izvorni kod licenciran je pod GNU General Public License v3.0; ovaj projekt u potpunosti zadržava licencu i izvorne napomene o autorskim pravima. Promjene su dokumentirane u [dnevniku izmjena](changelog.md).
 
 ## Jezici
 
@@ -47,7 +47,7 @@ Postoji točno jedna verzija NativeWebAppa, i to ona izgrađena iz ovog repozito
 
 ## Preuzimanje
 
-Unaprijed izgrađene APK-ove objavljuju se za svako izdanje na [stranici GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Aktualna je verzija uvijek dostupna kao [najnovije izdanje](https://github.com/sickrager/NativeWebApp/releases/latest). Preuzmite njezin APK, prenesite ga na uređaj i instalirajte (uz dopuštenje instaliranja iz nepoznatih izvora). ID aplikacije je `com.sickrager.nativewebapp`, pa se aplikacija može instalirati uz izvorni Native Alpha.
+Unaprijed izgrađene APK-ove objavljuju se za svako izdanje na [stranici GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Aktualna je verzija uvijek dostupna kao [najnovije izdanje](https://github.com/sickrager/NativeWebApp/releases/latest). Preuzmite njezin APK, prenesite ga na uređaj i instalirajte (uz dopuštenje instaliranja iz nepoznatih izvora). ID aplikacije je `com.sickrager.nativewebapp`, pa se aplikacija može instalirati uz aplikaciju izvornog projekta.
 
 Alternativno, izgradite je sami pomoću Android Studija ili uključenog tijeka rada GitHub Actions (artefakti se pojavljuju pod karticom "Actions").
 
@@ -98,7 +98,7 @@ Na stranici GitHub Releases ovog repozitorija ili vlastitom izgradnjom. Pogledaj
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) za testiranje
 
 ## Licenca
-NativeWebApp je slobodan softver: možete ga koristiti, proučavati, dijeliti i poboljšavati po volji. Licenciran je pod [GNU General Public License v3.0](LICENSE), kako je objavljuje Free Software Foundation. NativeWebApp se temelji na programu [Native Alpha for Android](https://github.com/cylonid/NativeAlphaForAndroid) autora cylonid; izmjene su dokumentirane u [dnevniku izmjena](changelog.md). Uključeni modul `adblock-client` sadrži dijelove DuckDuckGoovog modula za blokiranje reklama, licenciranog pod Apache License 2.0, sa sačuvanim napomenama o autorskim pravima.
+NativeWebApp je slobodan softver: možete ga koristiti, proučavati, dijeliti i poboljšavati po volji. Licenciran je pod [GNU General Public License v3.0](LICENSE), kako ju objavljuje Free Software Foundation. Projekt se temelji na ranijoj otvorenoj kodnoj bazi pod istom licencom, uz očuvane izvorne napomene o autorskim pravima; izmjene su dokumentirane u [dnevniku izmjena](changelog.md). Uključeni modul `adblock-client` sadrži dijelove DuckDuckGoovog modula za blokiranje reklama, licenciranog pod Apache License 2.0, sa sačuvanim napomenama o autorskim pravima.
 
 ## Ugovor o licenci za krajnjeg korisnika
 THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

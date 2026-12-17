@@ -2,6 +2,46 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.15.6
+
+* Változás: a WebView képernyő belső átszervezése: a letöltések kezelése, az SSL figyelmeztető párbeszédablak és a WebView visszahívások most külön modulokban vannak; a viselkedés és a felület változatlan (refs #268)
+* Változás: az eredeti projekt nevére mutató maradék hivatkozások el lettek távolítva az alkalmazáson belüli hírekből, a README fájlokból, a changelogokból és a beállítások megosztási címéből (resolves #308)
+
+## Version 1.15.5
+
+* Javítás: a csemperács már nem ugrik láthatóan eltérő oszlopszámok között görgetés közben vagy a rendszer görgetéses rögzítései során; a rendszeres oszlopszám mostantól az ablak szélességéből becsülődik nulláról indulás helyett, a nem rögzített listaszélességek figyelmen kívül maradnak, és minden tényleges oszlopváltozás bekerül a diagnosztikai naplóba (javítja a v1.15.4 rácsjavítás eszköztesztjében talált hibát, refs #260)
+
+## Version 1.15.4
+
+* Javítás: kibővített képernyőkön (840 dp-től, pl. táblagépek és hajlítható eszközök fekvő módban) a kétpaneles mód listapaneljének csemperácsa mostantól a panel saját szélességéből számolja ki az oszlopok számát a teljes képernyőszélesség helyett; korábban a csempék túl sok szűk oszlopba voltak összepréselve, így a favikonok már nem voltak felismerhetők, a címek pedig csonkoltak voltak (javítja a v1.15.3 eszköztesztje során talált regressziót, refs #260)
+
+## Version 1.15.3
+
+* Változás: az alkalmazás többé nem rögzíti a képernyő tájolását álló módban; telefonokon, táblagépeken és hajlítható eszközökön követi az eszköz tájolását, és a képernyő elforgatása megőrzi a webalkalmazás munkamenetét, mert a tájolásváltás aktivitás-újraindítás nélkül kerül kezelésre (resolves #263)
+* Javítás: a blob: URL-ek letöltései most befejeződnek; korábban csendben meghiúsultak, mert a rendszer DownloadManagere nem tudja lekérni a böngészőn belüli blob URL-eket. A blob a JavaScript segítségével az oldalon belül kerül kiolvasásra és a Letöltések mappába mentésre; a 64 MB feletti fájlokat elutasítja, és ha a webalkalmazásnál a JavaScript le van tiltva, egy üzenet jelenik meg (resolves #265)
+* Újítás: két paneles elrendezés kiterjesztett képernyőkön (840dp és szélesebb, pl. táblagépek és hajlítható eszközök fekvő módban): a csempék bal oldalon maradnak, egy csempét jobbra húzva a beállításai a jobb panelen nyílnak meg, megérintése pedig továbbra is megnyitja a webalkalmazást; kisebb képernyőkön az alkalmazás megtartja a korábbi egypaneles elrendezést (resolves #260)
+
+## Version 1.15.2
+
+* Új: ha egy oldal fő tartalma nem tölthető be (például kapcsolat nélkül), az alkalmazás üres oldal helyett honosított hibaoldalt jelenít meg újrapróbálkozás gombbal; a részerőforrások hibái figyelmen kívül maradnak (resolves #264)
+* Új: a faviconok hét napig gyorsítótárazódnak; a gyorsítótárazott ikon azonnal megjelenik, a sikertelen frissítés megtartja az előzőt, és egy webalkalmazás kikapcsolásakor a gyorsítótára törlődik (resolves #250)
+* Új: a webalkalmazás munkamenete visszaáll, ha az Android a háttérben leállította a folyamatot; az oldal ott folytatódik, ahol abbamaradt, a hideg indítás továbbra is az alapcímet nyitja (resolves #247)
+* Változás: TalkBack: a hozzáadás gomb, a vissza navigáció és a webalkalmazás-csempék honosított feliratokat jelentenek be, a csempe a webalkalmazás nevét mondja ki, és az oldalon keresés gombjai megfelelnek az 48dp-es minimumnak (resolves #251)
+* Változás: CI-megerősítés: a kiadáshoz szabad tag, kitöltött változásnapló-szakasz és nyitott kiadási issue szükséges; minden futás ellenőrzi a fordítási fájlok kulcs-, helyőrző- és CDATA-paritását (resolves #283)
+
+## Version 1.15.1
+
+* Új: egy másik alkalmazásból az Android megosztási menüjében megosztott URL megnyitja a webhely hozzáadása párbeszédablakot előre kitöltött URL-lel (resolves #266)
+* Új: diszkrét frissítés-ellenőrzés az információs oldalon; naponta egyszer az alkalmazás lekérdezi a nyilvános GitHub API-t, és figyelmeztetést jelenít meg, ha újabb verzió érhető el (resolves #248)
+* Javítás: PDF megnyitása telepített PDF-megjelenítő nélkül többé nem okoz összeomlást; egy üzenet jelzi a hiányzó megjelenítőt (resolves #267)
+* Változás: a diagnosztikai napló többé nem rögzíti a jelentés nélküli örökölt maxID értéket (resolves #259)
+
+## Version 1.15.0
+
+* Változás: a használt könyvtárak képernyője az AboutLibraries 15.3.0-ra épül, modern Compose felülettel (sötét mód és beépített keresés) (resolves #153)
+* Javítás: a felhasználói ügynök előbeállítások listája többé nem jelenít meg többször vizuálisan azonos bejegyzéseket (resolves #269)
+* Változás: a Névjegy oldal jelzi, hogy a használt könyvtárak képernyője csak angolul érhető el (resolves #239)
+
 ## Version 1.14.1
 
 * Javítás: a hírek párbeszédablaka frissítés után újra megjelenik; az elavult verziókód-küszöb szekvenciális kódoknál sosem lépett életbe (resolves #235)
@@ -91,7 +131,7 @@ Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes 
 
 ## Version 1.8.1
 
-* Namespace cleanup: the code namespace is now com.sickrager.nativewebapp instead of the original project's com.cylonid.nativealpha; all sources, tests, the manifest and the sandbox generator were moved accordingly. The applicationId, the sandbox process names and the stored preferences are unchanged, so existing installations update in place with all web apps, sandboxes and settings preserved. Copyright and license notices of the original project remain untouched (resolves #141)
+* Namespace cleanup: the code namespace is now com.sickrager.nativewebapp instead of the original code namespace; all sources, tests, the manifest and the sandbox generator were moved accordingly. The applicationId, the sandbox process names and the stored preferences are unchanged, so existing installations update in place with all web apps, sandboxes and settings preserved. Copyright and license notices of the original project remain untouched (resolves #141)
 
 ## Version 1.8.0
 
@@ -199,7 +239,7 @@ Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes 
 ## Version 1.6.4
 
 * Material You: wallpaper-based dynamic color on Android 12+ with the existing palette as fallback; the open-source libraries screen now uses the app's Material 3 theme; the status bar color follows the active theme instead of a fixed signature color (resolves #31)
-* Rebranding cleanup: the update-news dialog and the error pages now show the new app logo instead of the outdated cylonid logo; news dialog version heading corrected and extended (resolves #68)
+* Rebranding cleanup: the update-news dialog and the error pages now show the new app logo instead of the outdated logo of the original project; news dialog version heading corrected and extended (resolves #68)
 
 ## Version 1.6.3
 
@@ -216,7 +256,7 @@ Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes 
 * App accent color changed from red to violet (#8E24AA): the complete Material 3 palette (light and dark theme, medium and high contrast variants), the status bar color and the shortcut backgrounds were recolored; error, swipe-action and neutral greys are unchanged (resolves #29)
 
 ## Version 1.6.0
-First stable release of NativeWebApp, summarizing all changes since Native Alpha v1.5.2:
+First stable release of NativeWebApp, summarizing all changes since v1.5.2 of the original project:
 
 * Project renamed to NativeWebApp (new application ID com.sickrager.nativewebapp, installable alongside the original); About screen, launcher and news pages now reflect the fork
 * Vendored adblock-client module with 16 KB page-size alignment (NDK 28): installation on modern 16 KB devices
@@ -233,7 +273,7 @@ Wichtiger Hinweis: NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Gar
 
 
 ## Version 1.5.17
-* Passkeys (WebAuthn) are now enabled in the WebView through the native androidx.webkit Credential Manager integration, in browser mode so requests are made for the loaded websites (resolves #8, upstream cylonid/NativeAlphaForAndroid#204)
+* Passkeys (WebAuthn) are now enabled in the WebView through the native androidx.webkit Credential Manager integration, in browser mode so requests are made for the loaded websites (resolves #8, upstream issue #204)
 * Both WebViews now explicitly participate in autofill, improving URL-based suggestions from password managers such as Bitwarden (resolves #8, upstream #121)
 * androidx.webkit updated from 1.13.0 to 1.14.0
 
@@ -241,13 +281,13 @@ Wichtiger Hinweis: NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Gar
 * Fixed the build failure of 1.5.15: the new find-in-page vector drawables contained only the path data instead of the complete vector XML
 
 ## Version 1.5.15
-* New "Find in page" feature: the web view context menu offers a search bar with match navigation (previous/next), live match counting and highlighting via the WebView find API (resolves #7, upstream cylonid/NativeAlphaForAndroid#155)
+* New "Find in page" feature: the web view context menu offers a search bar with match navigation (previous/next), live match counting and highlighting via the WebView find API (resolves #7, upstream issue #155)
 
 ## Version 1.5.14
-* Updated jsoup from 1.14.1 (2021) to 1.24.1, pulling in several years of security and robustness fixes for favicon and metadata retrieval; jsoup is used for icon/title fetching and PWA manifest parsing (resolves #6, upstream cylonid/NativeAlphaForAndroid#161)
+* Updated jsoup from 1.14.1 (2021) to 1.24.1, pulling in several years of security and robustness fixes for favicon and metadata retrieval; jsoup is used for icon/title fetching and PWA manifest parsing (resolves #6, upstream issue #161)
 
 ## Version 1.5.13
-* Safe Browsing is no longer globally disabled: it is enabled by default and can be switched per web app in the expert settings (resolves #5, upstream cylonid/NativeAlphaForAndroid#229)
+* Safe Browsing is no longer globally disabled: it is enabled by default and can be switched per web app in the expert settings (resolves #5, upstream issue #229)
 * The SSL error dialog now names the affected page explicitly, so the warning is no longer mistaken for a certificate problem of the app itself (resolves #5, upstream #37/#43)
 
 ## Version 1.5.12
@@ -264,15 +304,15 @@ Wichtiger Hinweis: NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Gar
 * Cookie header is only added to download requests when cookies exist for the URL
 
 ## Version 1.5.9
-* Fixed crashes when saving images and downloads: aborting the download when the URL cannot be parsed instead of crashing on a null request, plus a null-safe MIME type check (resolves #3, upstream cylonid/NativeAlphaForAndroid#109)
-* Fixed crashes when long-pressing: the context menu now resolves menu items by ID with null checks instead of fixed index positions, and guards against a missing anchor view (resolves #3, upstream cylonid/NativeAlphaForAndroid#115)
-* Fixed crashes on the settings save screen: null-safe handling of app tasks and running app processes when closing web apps and killing sandbox processes (resolves #3, upstream cylonid/NativeAlphaForAndroid#105)
+* Fixed crashes when saving images and downloads: aborting the download when the URL cannot be parsed instead of crashing on a null request, plus a null-safe MIME type check (resolves #3, upstream issue #109)
+* Fixed crashes when long-pressing: the context menu now resolves menu items by ID with null checks instead of fixed index positions, and guards against a missing anchor view (resolves #3, upstream issue #115)
+* Fixed crashes on the settings save screen: null-safe handling of app tasks and running app processes when closing web apps and killing sandbox processes (resolves #3, upstream issue #105)
 
 ## Version 1.5.8
 * Fixed a compilation error in the biometric switch refactoring of 1.5.7 (self-referencing listener variable)
 
 ## Version 1.5.7
-* Reimplemented the biometric access restriction toggle in the activity layer: the switch no longer races between data-binding listener and BiometricPrompt callback, fixing the crash when toggling it (resolves #1, upstream cylonid/NativeAlphaForAndroid#230)
+* Reimplemented the biometric access restriction toggle in the activity layer: the switch no longer races between data-binding listener and BiometricPrompt callback, fixing the crash when toggling it (resolves #1, upstream issue #230)
 
 ## Version 1.5.6
 * Adblock diagnostics in the web view context menu now show the last filter list update time instead of the misleading "has downloaded" flag
@@ -281,10 +321,10 @@ Wichtiger Hinweis: NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Gar
 * Updated in-app news pages (de/en) to reflect the NativeWebApp fork, new application ID, 16 KB page-size support and robust adblock initialization
 
 ## Version 1.5.4
-* Robust adblock engine initialization: a failing or missing adblock engine no longer crashes the app at launch or when opening web apps; the app falls back to the plain WebView (resolves #2, upstream cylonid/NativeAlphaForAndroid#180)
+* Robust adblock engine initialization: a failing or missing adblock engine no longer crashes the app at launch or when opening web apps; the app falls back to the plain WebView (resolves #2, upstream issue #180)
 
 ## Version 1.5.3
-* Project renamed to NativeWebApp; About screen, privacy policy link and GitHub references now point to sickrager/NativeAlphaForAndroid
+* Project renamed to NativeWebApp; About screen, privacy policy link and GitHub references now point to sickrager/NativeWebApp
 * Vendored adblock-client module with 16 KB page-size alignment (NDK 28), fixing installation on 16 KB devices (resolves #4)
 * Continuous APK builds via GitHub Actions
 

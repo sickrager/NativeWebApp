@@ -74,8 +74,8 @@
     <string name="no_https_dialog_accept">Permitir HTTP neste Web App</string>
     <string name="no_https_dialog_msg">Esta página usa uma conexão HTTP não criptografada. Não insira nenhum dado sensível.</string>
     <string name="allow_http">Permitir HTTP</string>
-    <string name="webapp_section_security"><![CDATA[Segurança e privacidade]]></string>
-    <string name="webapp_section_cookies"><![CDATA[Cookies e anúncios]]></string>
+    <string name="webapp_section_security">Segurança e privacidade</string>
+    <string name="webapp_section_cookies">Cookies e anúncios</string>
     <string name="webapp_section_datasaving">Economia de dados</string>
     <string name="webapp_section_misc">Diversos</string>
     <string name="webapp_section_restorepage">Restaurar página</string>
@@ -100,6 +100,7 @@
     <string name="permission_location_rationale">Se quiser que os Web Apps possam obter sua localização, conceda ao NativeWebApp a permissão de acesso à localização. Você pode decidir conceder a permissão para cada Web App individualmente.</string>
     <string name="permission_storage_rationale">Se quiser que os Web Apps do NativeWebApp possam baixar arquivos, aceite a solicitação de permissão de armazenamento.</string>
     <string name="file_download">O arquivo está sendo baixado…</string>
+    <string name="no_pdf_viewer">Nenhum visualizador de PDF instalado</string>
     <string name="file_download_failed">Não foi possível baixar o arquivo.</string>
     <string name="custom_icon">Selecionar ícone personalizado</string>
     <string name="show_progress_bar_during_page_load">Mostrar barra de progresso durante o carregamento da página</string>
@@ -191,7 +192,6 @@
     <string name="password">Senha</string>
     <string name="enter_http_auth_credentials">Insira as credenciais de %1$s em %2$s:</string>
     <string name="entry_already_exists">Esta entrada já existe.</string>
-    <string name="support_liberapay">Apoie-me no Liberapay</string>
     <string name="adblock_warning_text">Suas configurações atuais do bloqueador de anúncios podem causar problemas ou falhas. Infelizmente, nem todas as listas de filtros funcionam em todos os dispositivos.\n\nRecomenda-se limpar as listas de filtros e repovoá-las como teste.</string>
     <string name="save_image">Salvar imagem</string>
     <string name="safe_browsing">Navegação segura</string>
@@ -206,6 +206,22 @@
     <string name="about_description">NativeWebApp\npor sickrager ©\nbaseado no Native Alpha de cylonid %1$s\n\nO NativeWebApp transforma qualquer site em um web app de tela cheia e sem bordas usando o WebView do sistema Android. Cada web app mantém suas próprias configurações (JavaScript, cookies, adblock, sandbox, user agent, modo escuro e mais) e pode ser iniciado por um atalho na tela inicial.\n\nExiste apenas uma versão do NativeWebApp; todos os recursos estão incluídos. As APKs pré-compiladas são publicadas na página de versões do GitHub.</string>
     <string name="about_version">Versão %1$s</string>
     <string name="about_apk_download">Download do APK (versões do GitHub)</string>
+    <string name="update_available">Nova versão disponível: %1$s</string>
     <string name="app_language">Idioma do aplicativo</string>
     <string name="app_language_system">Padrão do sistema</string>
+    <string name="download_saved">Arquivo salvo em Downloads.</string>
+    <string name="blob_download_requires_js">Este download exige que o JavaScript esteja ativado para este web app.</string>
+    <string name="two_pane_settings_hint">Deslize um bloco para a direita para abrir as configurações dele aqui.</string>
+    <string name="backup_export_full">Exportar todos os web apps (criptografado)</string>
+    <string name="backup_import_full">Importar web apps (criptografado)</string>
+    <string name="backup_password">Senha</string>
+    <string name="backup_password_confirm">Confirmar senha</string>
+    <string name="backup_password_mismatch">As senhas não coincidem.</string>
+    <string name="backup_password_too_short">A senha deve ter pelo menos 4 caracteres.</string>
+    <string name="backup_import_wrong_password">Senha incorreta ou backup danificado.</string>
+    <string name="backup_reminder">Lembretes de backup</string>
+    <string name="backup_reminder_title">Criar um backup</string>
+    <string name="backup_reminder_text">Seus web apps ficam armazenados apenas neste dispositivo. Crie de vez em quando um backup criptografado para não perder nada.</string>
+    <string name="backup_reminder_now">Fazer backup agora</string>
+    <string name="backup_reminder_disable">Não me lembrar novamente</string>
 </resources>

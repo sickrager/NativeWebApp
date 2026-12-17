@@ -10,8 +10,19 @@
   <main>
     <img class="logo" src="../logo.svg">
     <h3>Seite konnte nicht geladen werden</h3>
-    <p>Bitte überprüfen Sie, ob eine gültige Adresse eingegeben wurde.</p>
+    <p>Bitte prüfen Sie, ob Sie eine gültige Adresse eingegeben haben.</p>
+    <button id="retry" class="retry" hidden>Erneut versuchen</button>
   </main>
+  <script>
+    var target = new URLSearchParams(window.location.search).get('retry');
+    var button = document.getElementById('retry');
+    if (target) {
+      button.addEventListener('click', function () {
+        window.location.href = target;
+      });
+      button.hidden = false;
+    }
+  </script>
 </body>
 
 </html>

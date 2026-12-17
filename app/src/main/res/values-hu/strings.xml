@@ -72,8 +72,8 @@
     <string name="no_https_dialog_accept">HTTP engedélyezése ebben a Web Appban</string>
     <string name="no_https_dialog_msg">Ez az oldal titkosítatlan HTTP-kapcsolatot használ. Ne adjon meg érzékeny adatokat.</string>
     <string name="allow_http">HTTP engedélyezése</string>
-    <string name="webapp_section_security"><![CDATA[Biztonság és adatvédelem]]></string>
-    <string name="webapp_section_cookies"><![CDATA[Sütik és hirdetések]]></string>
+    <string name="webapp_section_security">Biztonság és adatvédelem</string>
+    <string name="webapp_section_cookies">Sütik és hirdetések</string>
     <string name="webapp_section_datasaving">Adattakarékosság</string>
     <string name="webapp_section_misc">Egyebek</string>
     <string name="webapp_section_restorepage">Oldal visszaállítása</string>
@@ -98,6 +98,7 @@
     <string name="permission_location_rationale">Ha azt szeretné, hogy a Web Appok lekérhessék a tartózkodási helyét, engedélyezze a NativeWebApp számára a helyzethozzáférést. Az engedélyt minden Web Appnál egyedileg eldöntheti.</string>
     <string name="permission_storage_rationale">Ha azt szeretné, hogy a NativeWebApp Web Appok fájlokat tölthessenek le, el kell fogadnia a tárolási engedély kérését.</string>
     <string name="file_download">A fájl letöltése folyamatban…</string>
+    <string name="no_pdf_viewer">Nincs telepített PDF-megjelenítő</string>
     <string name="file_download_failed">A fájl nem tölthető le.</string>
     <string name="custom_icon">Egyéni ikon kiválasztása</string>
     <string name="show_progress_bar_during_page_load">Folyamatjelző megjelenítése az oldal betöltése közben</string>
@@ -188,7 +189,6 @@
     <string name="password">Jelszó</string>
     <string name="enter_http_auth_credentials">Adja meg %1$s hitelesítő adatait: %2$s:</string>
     <string name="entry_already_exists">Ez a bejegyzés már létezik.</string>
-    <string name="support_liberapay">Támogasson a Liberapay oldalon</string>
     <string name="adblock_warning_text">A jelenlegi reklámblokkoló-beállítások problémákat vagy összeomlást okozhatnak. Sajnos nem minden szűrőlista működik minden eszközön.\n\nJavasolt a szűrőlisták törlése és tesztként újratöltése.</string>
     <string name="save_image">Kép mentése</string>
     <string name="safe_browsing">Biztonságos böngészés</string>
@@ -202,6 +202,22 @@
     <string name="about_description">NativeWebApp\nkészítette sickrager ©\na cylonid Native Alpha projektjén alapul %1$s\n\nA NativeWebApp bármilyen weboldalt teljes képernyős, keret nélküli webalkalmazássá alakít az Android rendszer WebView-jával. Minden webalkalmazás megtartja saját beállításait (JavaScript, sütik, hirdetésblokkoló, sandbox, felhasználói ügynök, sötét mód és egyebek), és a kezdőképernyő parancsikonjából indítható.\n\nA NativeWebAppnak csak egy verziója létezik; minden funkciót tartalmaz. Az előre elkészített APK-k a GitHub kiadási oldalán jelennek meg.</string>
     <string name="about_version">Verzió %1$s</string>
     <string name="about_apk_download">APK letöltése (GitHub kiadások)</string>
+    <string name="update_available">Új verzió érhető el: %1$s</string>
     <string name="app_language">Alkalmazásnyelv</string>
     <string name="app_language_system">Rendszer alapértelmezés</string>
+    <string name="download_saved">A fájl a Letöltések mappába került.</string>
+    <string name="blob_download_requires_js">Ehhez a letöltéshez engedélyezni kell a JavaScriptet ehhez a webalkalmazáshoz.</string>
+    <string name="two_pane_settings_hint">Húzz egy csempét jobbra a beállításainak itt való megnyitásához.</string>
+    <string name="backup_export_full">Összes webalkalmazás exportálása (titkosítva)</string>
+    <string name="backup_import_full">Webalkalmazások importálása (titkosítva)</string>
+    <string name="backup_password">Jelszó</string>
+    <string name="backup_password_confirm">Jelszó megerősítése</string>
+    <string name="backup_password_mismatch">A jelszavak nem egyeznek.</string>
+    <string name="backup_password_too_short">A jelszónak legalább 4 karakter hosszúnak kell lennie.</string>
+    <string name="backup_import_wrong_password">Hibás jelszó vagy sérült biztonsági mentés.</string>
+    <string name="backup_reminder">Biztonsági mentési emlékeztetők</string>
+    <string name="backup_reminder_title">Biztonsági mentés létrehozása</string>
+    <string name="backup_reminder_text">Webalkalmazásai csak ezen az eszközön tárolódnak. Készítsen időnként titkosított biztonsági mentést, hogy semmi ne vesszen el.</string>
+    <string name="backup_reminder_now">Mentés most</string>
+    <string name="backup_reminder_disable">Ne emlékeztessen többé</string>
 </resources>

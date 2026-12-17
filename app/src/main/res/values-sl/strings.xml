@@ -72,8 +72,8 @@
     <string name="no_https_dialog_accept">Dovoli HTTP v tej spletni aplikaciji</string>
     <string name="no_https_dialog_msg">Ta stran uporablja nešifrirano povezavo HTTP. Ne vnašajte občutljivih podatkov.</string>
     <string name="allow_http">Dovoli HTTP</string>
-    <string name="webapp_section_security"><![CDATA[Varnost in zasebnost]]></string>
-    <string name="webapp_section_cookies"><![CDATA[Piškotki in oglasi]]></string>
+    <string name="webapp_section_security">Varnost in zasebnost</string>
+    <string name="webapp_section_cookies">Piškotki in oglasi</string>
     <string name="webapp_section_datasaving">Varčevanje s podatki</string>
     <string name="webapp_section_misc">Razno</string>
     <string name="webapp_section_restorepage">Obnovi stran</string>
@@ -98,6 +98,7 @@
     <string name="permission_location_rationale">Če želite, da lahko spletne aplikacije pridobijo vašo lokacijo, morate aplikaciji NativeWebApp odobriti dovoljenje za dostop do lokacije. Dovoljenje lahko odločite posamično za vsako spletno aplikacijo.</string>
     <string name="permission_storage_rationale">Če želite, da lahko spletne aplikacije NativeWebApp prenašajo datoteke, morate sprejeti zahtevek za dovoljenje za shrambo.</string>
     <string name="file_download">Datoteka se prenaša…</string>
+    <string name="no_pdf_viewer">Nameščen ni noben pregledovalnik PDF</string>
     <string name="file_download_failed">Datoteke ni bilo mogoče prenesti.</string>
     <string name="custom_icon">Izberi ikono po meri</string>
     <string name="show_progress_bar_during_page_load">Pokaži vrstico napredka med nalaganjem strani</string>
@@ -188,7 +189,6 @@
     <string name="password">Geslo</string>
     <string name="enter_http_auth_credentials">Vnesite poverilnice za %1$s na %2$s:</string>
     <string name="entry_already_exists">Ta vnos že obstaja.</string>
-    <string name="support_liberapay">Podprite me na Liberapayu</string>
     <string name="adblock_warning_text">Vaše trenutne nastavitve blokatorja oglasov lahko povzročijo težave ali sesutja. Na žalost ne delujejo vse sezname filtrov na vsaki napravi.\n\nPriporočamo, da sezname filtrov počistite in jih kot test znova napolnite.</string>
     <string name="save_image">Shrani sliko</string>
     <string name="safe_browsing">Varno brskanje</string>
@@ -202,6 +202,22 @@
     <string name="about_description">NativeWebApp\navtor sickrager ©\ntemelji na Native Alpha avtorja cylonid %1$s\n\nNativeWebApp spremeni katero koli spletno stran v celozaslonsko spletno aplikacijo brez okvirjev s pomočjo sistemskega WebView-a Android. Vsaka spletna aplikacija ohrani svoje nastavitve (JavaScript, piškotki, blokiranje oglasov, peskovnik, uporabniški agent, temni način in več) in jo je mogoče zagnati iz bližnjice na domačem zaslonu.\n\nObstaja samo ena različica NativeWebApp; vse funkcije so vključene. Vnaprej izdelane datoteke APK so objavljene na strani izdaj GitHub.</string>
     <string name="about_version">Različica %1$s</string>
     <string name="about_apk_download">Prenos APK (izdaje GitHub)</string>
+    <string name="update_available">Na voljo je nova različica: %1$s</string>
     <string name="app_language">Jezik aplikacije</string>
     <string name="app_language_system">Privzeto sistemsko</string>
+    <string name="download_saved">Datoteka je shranjena v mapo Prenosi.</string>
+    <string name="blob_download_requires_js">Za ta prenos mora biti za to spletno aplikacijo omogočen JavaScript.</string>
+    <string name="two_pane_settings_hint">Povlecite ploščico desno, da tukaj odprete njene nastavitve.</string>
+    <string name="backup_export_full">Izvozi vse spletne aplikacije (šifrirano)</string>
+    <string name="backup_import_full">Uvozi spletne aplikacije (šifrirano)</string>
+    <string name="backup_password">Geslo</string>
+    <string name="backup_password_confirm">Potrdi geslo</string>
+    <string name="backup_password_mismatch">Gesli se ne ujemata.</string>
+    <string name="backup_password_too_short">Geslo mora imeti vsaj 4 znake.</string>
+    <string name="backup_import_wrong_password">Napačno geslo ali pokvarjena varnostna kopija.</string>
+    <string name="backup_reminder">Opomniki za varnostne kopije</string>
+    <string name="backup_reminder_title">Ustvari varnostno kopijo</string>
+    <string name="backup_reminder_text">Vaše spletne aplikacije so shranjene samo na tej napravi. Občasno ustvarite šifrirano varnostno kopijo, da ne izgubite ničesar.</string>
+    <string name="backup_reminder_now">Varnostno kopiraj zdaj</string>
+    <string name="backup_reminder_disable">Ne opominjaj več</string>
 </resources>

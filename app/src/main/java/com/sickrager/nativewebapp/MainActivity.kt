@@ -7,16 +7,24 @@ import android.text.Editable
 import android.text.Html
 import android.text.TextWatcher
 import android.view.Menu
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
 import android.view.MenuItem
 import androidx.annotation.StringRes
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AlertDialog
+import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.activity.addCallback
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.sickrager.nativewebapp.backup.BackupReminder
 import com.sickrager.nativewebapp.databinding.AddWebsiteDialogueBinding
 import com.sickrager.nativewebapp.fragments.webapplist.WebAppListFragment
+import com.sickrager.nativewebapp.fragments.webappsettings.WebAppSettingsFragment
 import com.sickrager.nativewebapp.helper.AdblockLifecycleHelper
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
@@ -27,7 +35,7 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import io.github.edsuns.adfilter.AdFilter
 
 
-class MainActivity : AppCompatActivity() {
+class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListener, WebAppSettingsFragment.Host {
     private lateinit var webAppListFragment: WebAppListFragment
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,9 +55,12 @@ class MainActivity : AppCompatActivity() {
         webAppListFragment =
             supportFragmentManager.findFragmentById(R.id.fragment_container_view) as WebAppListFragment
         entryPointReached(this)
+        setUpPanes()
 
         if (DataManager.getInstance().websites.size == 0) {
             buildAddWebsiteDialog(getString(R.string.welcome_msg))
+        } else {
+            handleSharedText(intent)
         }
 
         val fab = findViewById<FloatingActionButton>(R.id.fab)
@@ -63,6 +74,9 @@ class MainActivity : AppCompatActivity() {
         } catch (t: Throwable) {
             t.printStackTrace()
         }
+
+        maybeShowBackupReminder()
+
 
     }
 
@@ -85,6 +99,7 @@ class MainActivity : AppCompatActivity() {
             updateWebAppList()
             intent.putExtra(Const.INTENT_WEBAPP_CHANGED, false)
         }
+        handleSharedText(intent)
     }
 
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
@@ -97,6 +112,36 @@ class MainActivity : AppCompatActivity() {
         @StringRes val appName = R.string.app_name
         toolbar.setTitle(appName)
         setSupportActionBar(toolbar)
+    }
+
+    /**
+     * Dezent reminder to create an encrypted full backup (refs #262). Shows
+     * only when web apps exist, the last export is overdue and the user has
+     * not been reminded within the minimum pause; no automatic upload.
+     */
+    private fun maybeShowBackupReminder() {
+        if (!DataManager.getInstance().settings.isBackupReminderEnabled) return
+        val data = DataManager.getInstance()
+        if (!BackupReminder.shouldShow(
+                activeWebApps = data.activeWebsitesCount,
+                lastBackupExportTime = data.lastBackupExportTime,
+                lastReminderShownTime = data.lastBackupReminderShown,
+                now = System.currentTimeMillis()
+        )) return
+        data.lastBackupReminderShown = System.currentTimeMillis()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.backup_reminder_title)
+            .setMessage(R.string.backup_reminder_text)
+            .setPositiveButton(R.string.backup_reminder_now) { _, _ ->
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            }
+            .setNegativeButton(R.string.backup_reminder_disable) { _, _ ->
+                val settings = DataManager.getInstance().settings
+                settings.isBackupReminderEnabled = false
+                DataManager.getInstance().settings = settings
+            }
+            .show()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -151,6 +196,90 @@ class MainActivity : AppCompatActivity() {
         return super.onOptionsItemSelected(item)
     }
 
+    // ------------------------------------------------------------------
+    // Two-pane support on expanded screens (refs #260)
+    // ------------------------------------------------------------------
+
+    private val closeDetailPaneCallback = onBackPressedDispatcher.addCallback(this, false) {
+        closeDetailPane()
+    }
+
+    /**
+     * Switches the content layout between the single-pane phone form (list
+     * full width, detail pane hidden) and the two-pane form on expanded
+     * screens (list at a fixed width, detail pane taking the remaining
+     * space). Runs before the first layout pass in onCreate; the activity
+     * recreates on configuration changes, so the panes re-evaluate on every
+     * rotation or fold.
+     */
+    private fun setUpPanes() {
+        val listPane = findViewById<View>(R.id.list_pane) ?: return
+        val detailPane = findViewById<View>(R.id.detail_pane_container) ?: return
+        val windowWidthPx = windowManager.currentWindowMetrics.bounds.width()
+        if (isExpandedWidth(windowWidthPx.toFloat(), resources.displayMetrics.density)) {
+            // The master pane takes a relative share of the window instead of
+            // a fixed 340dp, so it grows with the screen and the tiles get
+            // more room on large tablets (refs #302). Bounded so the detail
+            // pane never collapses or dominates.
+            val listWidth = computeTwoPaneListWidthPx(windowWidthPx, resources.displayMetrics.density)
+            listPane.layoutParams = LinearLayout.LayoutParams(listWidth, ViewGroup.LayoutParams.MATCH_PARENT)
+            detailPane.layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f)
+            detailPane.visibility = View.VISIBLE
+            // Keep the FAB over the list pane so it never covers the detail
+            // pane's save/cancel buttons
+            val fab = findViewById<FloatingActionButton>(R.id.fab)
+            (fab.layoutParams as? CoordinatorLayout.LayoutParams)?.gravity = Gravity.BOTTOM or Gravity.START
+        } else {
+            listPane.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            detailPane.visibility = View.GONE
+        }
+    }
+
+    /**
+     * Called by WebAppListFragment when a tile is swiped to the right.
+     * On expanded screens the settings screen opens in the detail pane;
+     * on compact screens this returns false and the fragment launches the
+     * WebAppSettingsActivity exactly as before (refs #260).
+     */
+    override fun openWebAppSettings(webappID: Int): Boolean {
+        val detailPane = findViewById<View>(R.id.detail_pane_container) ?: return false
+        if (detailPane.visibility != View.VISIBLE) return false
+        findViewById<View>(R.id.detail_pane_hint)?.visibility = View.GONE
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.detail_pane_container, WebAppSettingsFragment.newInstance(webappID))
+            .commit()
+        closeDetailPaneCallback.isEnabled = true
+        return true
+    }
+
+    private fun closeDetailPane() {
+        val detailPane = findViewById<View>(R.id.detail_pane_container) ?: return
+        supportFragmentManager.findFragmentById(R.id.detail_pane_container)?.let {
+            supportFragmentManager.beginTransaction().remove(it).commit()
+        }
+        findViewById<View>(R.id.detail_pane_hint)?.visibility = View.VISIBLE
+        findViewById<Toolbar>(R.id.toolbar).setTitle(R.string.app_name)
+        closeDetailPaneCallback.isEnabled = false
+    }
+
+    // WebAppSettingsFragment.Host
+
+    override fun updateToolbarTitle(title: String) {
+        findViewById<Toolbar>(R.id.toolbar).title = title
+    }
+
+    override fun finishAndRelaunchMain() {
+        // Saving from the detail pane: refresh the tiles and close the pane.
+        // No activity relaunch is needed because we are already on the main
+        // screen (compact-screen flow still relaunches via the activity host).
+        closeDetailPane()
+        updateWebAppList()
+    }
+
+    override fun finishHost() {
+        closeDetailPane()
+    }
+
     private fun buildImportSuccessDialog() {
         val message = """
             ${getString(R.string.import_success_dialog_txt2)}
@@ -190,7 +319,21 @@ class MainActivity : AppCompatActivity() {
             .create().show()
     }
 
-    private fun buildAddWebsiteDialog(title: String) {
+    /**
+     * Pre-fills the add dialog with a URL received via ACTION_SEND (resolves
+     * #266). Uses the first URL contained in the shared text; non-URL shares
+     * are ignored silently.
+     */
+    private fun handleSharedText(intent: Intent?) {
+        if (intent == null || intent.action != Intent.ACTION_SEND) return
+        if (intent.type != null && intent.type != "text/plain") return
+        val sharedText = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
+        val url = extractFirstUrl(sharedText) ?: return
+        intent.putExtra(Intent.EXTRA_TEXT, (null as String?))
+        buildAddWebsiteDialog(getString(R.string.add_webapp), url)
+    }
+
+    private fun buildAddWebsiteDialog(title: String, prefillUrl: String? = null) {
         val localBinding = AddWebsiteDialogueBinding.inflate(layoutInflater)
         val dialog = AlertDialog.Builder(this@MainActivity)
             .setView(localBinding.root)
@@ -219,7 +362,10 @@ class MainActivity : AppCompatActivity() {
 
         dialog.show()
         val okButton = dialog.getButton(AlertDialog.BUTTON_POSITIVE)
-        okButton.isEnabled = false
+        if (prefillUrl != null) {
+            localBinding.websiteUrl.setText(prefillUrl)
+        }
+        okButton.isEnabled = !localBinding.websiteUrl.text.isNullOrBlank()
         localBinding.websiteUrl.addTextChangedListener(object : TextWatcher {
             override fun afterTextChanged(s: Editable?) {
                 okButton.isEnabled = !s.isNullOrBlank()
@@ -230,6 +376,54 @@ class MainActivity : AppCompatActivity() {
         })
 
     }
+
+    companion object {
+        /** Material 3 WindowWidthSizeClass threshold: Expanded at >= 840dp. */
+        internal const val EXPANDED_WIDTH_DP = 840f
+
+        /** Master pane share of the window width in two-pane mode (refs #302). */
+        internal const val TWO_PANE_LIST_WIDTH_FRACTION = 0.35f
+
+        /** Bounds of the master pane width in two-pane mode (refs #302). */
+        internal const val TWO_PANE_LIST_MIN_DP = 340f
+        internal const val TWO_PANE_LIST_MAX_DP = 560f
+
+        /**
+         * Width of the master pane in pixels: 35% of the window width,
+         * bounded to [340dp, 560dp]. The lower bound preserves the former
+         * fixed 340dp behaviour, the upper bound keeps the detail pane usable
+         * on very wide screens. Pure helper for hermetic tests (refs #302).
+         */
+        @VisibleForTesting
+        internal fun computeTwoPaneListWidthPx(windowWidthPx: Int, density: Float): Int {
+            if (density <= 0f) return 0
+            val minPx = (TWO_PANE_LIST_MIN_DP * density).toInt()
+            val maxPx = (TWO_PANE_LIST_MAX_DP * density).toInt()
+            if (windowWidthPx <= 0) return minPx
+            val relative = (windowWidthPx * TWO_PANE_LIST_WIDTH_FRACTION).toInt()
+            return relative.coerceIn(minPx, maxPx)
+        }
+
+        /**
+         * Pure helper of the two-pane switch so the threshold is hermetically
+         * testable (MainActivityTwoPaneTest); density guarded against
+         * division by zero (refs #260).
+         */
+        @VisibleForTesting
+        internal fun isExpandedWidth(widthPx: Float, density: Float): Boolean {
+            if (density <= 0f) return false
+            return widthPx / density >= EXPANDED_WIDTH_DP
+        }
+
+        private val URL_PATTERN = Regex("""\bhttps?://\S+""")
+
+        /**
+         * Returns the first URL contained in shared text, trimmed of common
+         * trailing punctuation (resolves #266). Returns null when the text
+         * contains no URL.
+         */
+        @JvmStatic
+        fun extractFirstUrl(text: String): String? =
+            URL_PATTERN.find(text)?.value?.trimEnd('.', ',', ';', ')', ']', '>')
+    }
 }
-
-

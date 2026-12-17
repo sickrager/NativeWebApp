@@ -13,7 +13,8 @@ data class GlobalSettings(
     var globalWebApp: WebApp = WebApp("about:blank", Int.MAX_VALUE, Const.getDefaultAdBlockConfig()),
     var alwaysShowSoftwareButtons: Boolean = false,
     var clear_cookies: Boolean = false,
-    var sortingMode: Int = Const.SORTING_MANUAL
+    var sortingMode: Int = Const.SORTING_MANUAL,
+    var isBackupReminderEnabled: Boolean = true
 ) {
 
     fun setClearCookies(clear_cookies: Boolean) {

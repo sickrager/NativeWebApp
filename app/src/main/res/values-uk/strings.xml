@@ -100,6 +100,7 @@
     <string name="permission_location_rationale">Щоб вебзастосунки могли визначати ваше розташування, надайте NativeWebApp відповідний дозвіл. Дозвіл можна надавати для кожного вебзастосунку окремо.</string>
     <string name="permission_storage_rationale">Щоб вебзастосунки NativeWebApp могли завантажувати файли, необхідно прийняти запит на дозвіл доступу до сховища.</string>
     <string name="file_download">Файл завантажується…</string>
+    <string name="no_pdf_viewer">Не встановлено переглядач PDF</string>
     <string name="file_download_failed">Не вдалося завантажити файл.</string>
     <string name="custom_icon">Вибрати власний значок</string>
     <string name="show_progress_bar_during_page_load">Показувати індикатор прогресу під час завантаження сторінки</string>
@@ -191,7 +192,6 @@
     <string name="password">Пароль</string>
     <string name="enter_http_auth_credentials">Введіть облікові дані для %1$s на %2$s:</string>
     <string name="entry_already_exists">Такий запис уже існує.</string>
-    <string name="support_liberapay">Підтримати мене на Liberapay</string>
     <string name="adblock_warning_text">Поточні налаштування блокувальника реклами можуть спричиняти проблеми або збої. На жаль, не всі списки фільтрів працюють на кожному пристрої.\n\nРекомендується очистити списки фільтрів і знову заповнити їх для перевірки.</string>
     <string name="save_image">Зберегти зображення</string>
     <string name="safe_browsing">Safe Browsing</string>
@@ -207,6 +207,22 @@
     <string name="about_description">NativeWebApp\nвід sickrager ©\nстворено на основі Native Alpha від cylonid %1$s\n\nNativeWebApp перетворює будь-який вебсайт на вебзастосунок у повноекранному режимі без рамок за допомогою системної WebView Android. Кожний вебзастосунок зберігає власні налаштування (JavaScript, файли cookie, блокування реклами, пісочниця, агент користувача, темний режим тощо) і запускається з ярлика на головному екрані.\n\nІснує лише одна версія NativeWebApp; усі функції включені. Заздалегідь зібрані APK публікуються на сторінці випусків GitHub.</string>
     <string name="about_version">Версія %1$s</string>
     <string name="about_apk_download">Завантаження APK (випуски GitHub)</string>
+    <string name="update_available">Доступна нова версія: %1$s</string>
     <string name="app_language">Мова застосунку</string>
     <string name="app_language_system">Системна стандартна</string>
+    <string name="download_saved">Файл збережено в папці «Завантаження».</string>
+    <string name="blob_download_requires_js">Для цього завантаження необхідно увімкнути JavaScript для цієї веб-програми.</string>
+    <string name="two_pane_settings_hint">Проведіть плитку праворуч, щоб відкрити тут її налаштування.</string>
+    <string name="backup_export_full">Експортувати всі вебзастосунки (зашифровано)</string>
+    <string name="backup_import_full">Імпортувати вебзастосунки (зашифровано)</string>
+    <string name="backup_password">Пароль</string>
+    <string name="backup_password_confirm">Підтвердити пароль</string>
+    <string name="backup_password_mismatch">Паролі не збігаються.</string>
+    <string name="backup_password_too_short">Пароль має містити щонайменше 4 символи.</string>
+    <string name="backup_import_wrong_password">Неправильний пароль або пошкоджена резервна копія.</string>
+    <string name="backup_reminder">Нагадування про резервні копії</string>
+    <string name="backup_reminder_title">Створити резервну копію</string>
+    <string name="backup_reminder_text">Ваші вебзастосунки зберігаються лише на цьому пристрої. Час від часу створюйте зашифровану резервну копію, щоб нічого не втратити.</string>
+    <string name="backup_reminder_now">Створити копію зараз</string>
+    <string name="backup_reminder_disable">Більше не нагадувати</string>
 </resources>

@@ -7,7 +7,7 @@
 
 NativeWebApp mění libovolný web na webovou aplikaci přes celou obrazovku bez rámců pomocí systémového WebView Androidu. Každá webová aplikace si zachovává vlastní nastavení a lze ji spustit ze zástupce na domovské obrazovce, přesně jako nativní aplikaci.
 
-Tento projekt je udržovaný fork projektu [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) od autora cylonid, přejmenovaný na NativeWebApp. Celý původní kód je licencován pod GNU General Public License v3.0; tento fork si v plném rozsahu zachovává licenci a původní poznámky o autorských právech. Změny jsou dokumentovány v [seznamu změn](changelog.md).
+Tento projekt je nezávisle a průběžně udržovaným vývojem dřívější open-source kódové základny, distribuovaný jako NativeWebApp. Veškerý původní kód je licencován pod GNU General Public License v3.0; tento projekt plně zachovává licenci a původní autorskoprávní poznámky. Změny jsou dokumentovány v [Changelogu](changelog.md).
 
 ## Jazyky
 
@@ -47,7 +47,7 @@ Existuje přesně jedna verze NativeWebApp, a to ta postavená z tohoto repozit�
 
 ## Stažení
 
-Předpřipravené APK se publikují pro každé vydání na [stránce GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Aktuální verze je vždy k dispozici jako [nejnovější vydání](https://github.com/sickrager/NativeWebApp/releases/latest). Stáhněte jeho APK, přeneste jej na zařízení a nainstalujte (s povolením instalace z neznámých zdrojů). ID aplikace je `com.sickrager.nativewebapp`, takže aplikaci lze nainstalovat vedle původního Native Alpha.
+Předpřipravené APK se publikují pro každé vydání na [stránce GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Aktuální verze je vždy k dispozici jako [nejnovější vydání](https://github.com/sickrager/NativeWebApp/releases/latest). Stáhněte jeho APK, přeneste jej na zařízení a nainstalujte (s povolením instalace z neznámých zdrojů). ID aplikace je `com.sickrager.nativewebapp`, takže aplikaci lze nainstalovat vedle aplikace původního projektu.
 
 Případně si ji sestavte sami v Android Studio nebo přes zabudovaný pracovní postup GitHub Actions (artefakty se objeví na kartě "Actions").
 
@@ -98,7 +98,7 @@ Na stránce GitHub Releases tohoto repozitáře, nebo si ho sestavíte sami. Viz
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) pro testování
 
 ## Licence
-NativeWebApp je svobodný software: můžete ho používat, zkoumat, sdílet a vylepšovat dle libosti. Je licencován pod [GNU General Public License v3.0](LICENSE), jak ji publikuje Free Software Foundation. NativeWebApp je založen na [Native Alpha for Android](https://github.com/cylonid/NativeAlphaForAndroid) od autora cylonid; změny jsou dokumentovány v [seznamu změn](changelog.md). Zabalený modul `adblock-client` obsahuje části blokovacího enginu reklam DuckDuckGo, licencovaného pod Apache License 2.0, se zachovanými poznámkami o autorských právech.
+NativeWebApp je svobodný software: můžete ho používat, studovat, sdílet a vylepšovat dle libosti. Je licencován pod [GNU General Public License v3.0](LICENSE), jak ji publikovala Free Software Foundation. Projekt staví na dřívější open-source kódové základně pod stejnou licencí, se zachovanými původními autorskoprávními poznámkami; změny jsou dokumentovány v [changelogu](changelog.md). Vestavěný modul `adblock-client` obsahuje části DuckDuckGo ad-block enginu, licencovaného pod Apache License 2.0, se zachovanými autorskoprávními poznámkami.
 
 ## Licenční smlouva s koncovým uživatelem
 THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

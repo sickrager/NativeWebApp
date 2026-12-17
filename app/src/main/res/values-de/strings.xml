@@ -94,6 +94,7 @@
     <string name="permission_location_rationale">Wenn Sie möchten, dass Web-Apps auf Ihren Standort zugreifen können, können Sie NativeWebApp die Erlaubnis dazu erteilen. Sie können dies für jede Web-App einzeln entscheiden.</string>
     <string name="permission_storage_rationale">Wenn Sie über NativeWebApp Dateien herunterladen möchten, müssen Sie dem Zugriff auf den Speicher zustimmen.</string>
     <string name="file_download">Datei wird heruntergeladen…</string>
+    <string name="no_pdf_viewer">Kein PDF-Betrachter installiert</string>
     <string name="custom_icon">Eigenes Symbol verwenden</string>
     <string name="show_progress_bar_during_page_load">Ladebalken anzeigen</string>
     <string name="user_agent">User Agent</string>
@@ -184,7 +185,6 @@
     <string name="password">Passwort</string>
     <string name="enter_http_auth_credentials">Geben Sie die Zugangsdaten für %1$s bei %2$s ein:</string>
     <string name="entry_already_exists">Dieser Eintrag existiert bereits.</string>
-    <string name="support_liberapay">Unterstütze mich auf Liberapay</string>
     <string name="adblock_warning_text">Ihre aktuellen Adblocker-Einstellungen führen möglicherweise zu Problemen oder Abstürzen. Leider funktionieren nicht alle Filterlisten auf allen Geräten.\n\nEs wird empfohlen, die Filterlisten zu leeren und testweise neu zu befüllen.</string>
     <string name="save_image">Bild speichern</string>
     <string name="safe_browsing">Safe Browsing (Schutz vor gefährlichen Websites)</string>
@@ -205,6 +205,22 @@
     <string name="about_description">NativeWebApp\nvon sickrager ©\nbasiert auf Native Alpha von cylonid %1$s\n\nNativeWebApp verwandelt jede Website mit der Android-System-WebView in eine rahmenlose Vollbild-Web-App. Jede Web-App behält ihre eigenen Einstellungen (JavaScript, Cookies, Adblock, Sandbox, User-Agent, Dunkelmodus und mehr) und lässt sich über eine Verknüpfung auf dem Startbildschirm starten.\n\nEs gibt genau eine Version von NativeWebApp; jedes Feature ist enthalten. Fertige APKs werden auf der GitHub-Releases-Seite veröffentlicht.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_apk_download">APK-Download (GitHub-Releases)</string>
+    <string name="update_available">Neue Version verfügbar: %1$s</string>
     <string name="app_language">App-Sprache</string>
     <string name="app_language_system">Systemstandard</string>
+    <string name="download_saved">Datei wurde in Downloads gespeichert.</string>
+    <string name="blob_download_requires_js">Für diesen Download muss JavaScript für diese Web-App aktiviert sein.</string>
+    <string name="two_pane_settings_hint">Wische eine Kachel nach rechts, um ihre Einstellungen hier zu öffnen.</string>
+    <string name="backup_export_full">Alle Web-Apps exportieren (verschlüsselt)</string>
+    <string name="backup_import_full">Web-Apps importieren (verschlüsselt)</string>
+    <string name="backup_password">Passwort</string>
+    <string name="backup_password_confirm">Passwort bestätigen</string>
+    <string name="backup_password_mismatch">Die Passwörter stimmen nicht überein.</string>
+    <string name="backup_password_too_short">Das Passwort muss mindestens 4 Zeichen lang sein.</string>
+    <string name="backup_import_wrong_password">Falsches Passwort oder beschädigtes Backup.</string>
+    <string name="backup_reminder">Backup-Erinnerungen</string>
+    <string name="backup_reminder_title">Backup erstellen</string>
+    <string name="backup_reminder_text">Ihre Web-Apps liegen ausschließlich auf diesem Gerät. Erstellen Sie von Zeit zu Zeit ein verschlüsseltes Backup, damit nichts verloren geht.</string>
+    <string name="backup_reminder_now">Jetzt sichern</string>
+    <string name="backup_reminder_disable">Nicht mehr erinnern</string>
 </resources>

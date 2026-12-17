@@ -7,7 +7,7 @@
 
 NativeWebApp перетворює будь-який вебсайт на вебзастосунок у повноекранному режимі та без рамок за допомогою системної WebView Android. Кожен вебзастосунок зберігає власні налаштування, і його можна запустити з ярлика на головному екрані, точно як нативний застосунок.
 
-Цей проєкт є підтримуваним форком [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) від cylonid, перейменованим на NativeWebApp. Весь початковий код ліцензовано під GNU General Public License v3.0; цей форк повністю зберігає ліцензію та початкові примітки про авторські права. Зміни задокументовано у [журналі змін](changelog.md).
+Цей проєкт є незалежною та постійно підтримуваною розробкою на основі попередньої кодової бази з відкритим кодом, що розповсюджується як NativeWebApp. Весь оригінальний код ліцензований під GNU General Public License v3.0; цей проєкт повністю зберігає ліцензію та оригінальні повідомлення про авторські права. Зміни задокументовані в [Changelog](changelog.md).
 
 ## Мови
 
@@ -47,7 +47,7 @@ NativeWebApp показує один вебсайт на вебзастосун�
 
 ## Завантаження
 
-Попередньо зібрані APK публікуються для кожного випуску на [сторінці GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Поточна версія завжди доступна як [останній випуск](https://github.com/sickrager/NativeWebApp/releases/latest). Завантажте APK, перенесіть його на пристрій та встановіть (дозволивши встановлення з невідомих джерел). Ідентифікатор застосунку: `com.sickrager.nativewebapp`, тож застосунок можна встановити поруч з оригінальним Native Alpha.
+Попередньо зібрані APK публікуються для кожного випуску на [сторінці GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Поточна версія завжди доступна як [останній випуск](https://github.com/sickrager/NativeWebApp/releases/latest). Завантажте APK, перенесіть його на пристрій та встановіть (дозволивши встановлення з невідомих джерел). Ідентифікатор застосунку: `com.sickrager.nativewebapp`, тож застосунок можна встановити поруч із застосунком оригінального проєкту.
 
 Альтернативно зберіть його самі за допомогою Android Studio або через включений робочий процес GitHub Actions (артефакти з'являються на вкладці "Actions").
 
@@ -98,7 +98,7 @@ NativeWebApp показує один вебсайт на вебзастосун�
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) для тестування
 
 ## Ліцензія
-NativeWebApp це вільне програмне забезпечення: ви можете використовувати, вивчати, поширювати та покращувати його за бажанням. Воно ліцензовано під [GNU General Public License v3.0](LICENSE), опублікованою Free Software Foundation. NativeWebApp базується на [Native Alpha for Android](https://github.com/cylonid/NativeAlphaForAndroid) від cylonid; зміни задокументовані у [журналі змін](changelog.md). Вбудований модуль `adblock-client` містить частини рушія блокування реклами DuckDuckGo, ліцензованого під Apache License 2.0, зі збереженими примітками про авторські права.
+NativeWebApp — це вільне програмне забезпечення: ви можете використовувати, вивчати, поширювати та покращувати його на свій розсуд. Воно ліцензоване під [GNU General Public License v3.0](LICENSE), опублікованою Free Software Foundation. Проєкт базується на попередній кодовій базі з відкритим кодом під тією ж ліцензією зі збереженням оригінальних повідомлень про авторські права; зміни задокументовані в [changelog](changelog.md). Вбудований модуль `adblock-client` містить частини рекламоблокувального рушія DuckDuckGo, ліцензованого під Apache License 2.0, зі збереженими повідомленнями про авторські права.
 
 ## Ліцензійна угода з кінцевим користувачем
 THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

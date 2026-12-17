@@ -100,6 +100,7 @@
     <string name="permission_location_rationale">Si vous souhaitez que les Web Apps puissent déterminer votre position, vous devez accorder à NativeWebApp l’autorisation d’y accéder. Vous pouvez décider d’accorder l’autorisation pour chaque Web App individuellement.</string>
     <string name="permission_storage_rationale">Si vous souhaitez que les Web Apps de NativeWebApp puissent télécharger des fichiers, vous devez accepter la demande d’autorisation de stockage.</string>
     <string name="file_download">Téléchargement du fichier en cours…</string>
+    <string name="no_pdf_viewer">Aucun lecteur PDF installé</string>
     <string name="file_download_failed">Impossible de télécharger le fichier.</string>
     <string name="custom_icon">Sélectionner une icône personnalisée</string>
     <string name="show_progress_bar_during_page_load">Afficher la barre de progression pendant le chargement de la page</string>
@@ -191,7 +192,6 @@
     <string name="password">Mot de passe</string>
     <string name="enter_http_auth_credentials">Saisissez les identifiants pour %1$s sur %2$s :</string>
     <string name="entry_already_exists">Cette entrée existe déjà.</string>
-    <string name="support_liberapay">Me soutenir sur Liberapay</string>
     <string name="adblock_warning_text">Vos paramètres actuels du bloqueur de publicités peuvent entraîner des problèmes ou des plantages. Malheureusement, toutes les listes de filtres ne fonctionnent pas sur chaque appareil.\n\nIl est recommandé de vider les listes de filtres puis de les remplir à nouveau à titre de test.</string>
     <string name="save_image">Enregistrer l’image</string>
     <string name="safe_browsing">Safe Browsing</string>
@@ -207,6 +207,22 @@
     <string name="about_description">NativeWebApp\npar sickrager ©\nbasé sur Native Alpha de cylonid %1$s\n\nNativeWebApp transforme n’importe quel site web en application web plein écran et sans bordures grâce à la WebView système d’Android. Chaque application web conserve ses propres réglages (JavaScript, cookies, adblock, sandbox, agent utilisateur, mode sombre et plus) et peut être lancée depuis un raccourci sur l’écran d’accueil.\n\nIl n’existe qu’une seule version de NativeWebApp ; toutes les fonctions sont incluses. Les APK précompilées sont publiées sur la page des versions GitHub.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_apk_download">Téléchargement de l’APK (versions GitHub)</string>
+    <string name="update_available">Nouvelle version disponible : %1$s</string>
     <string name="app_language">Langue de l’application</string>
     <string name="app_language_system">Par défaut du système</string>
+    <string name="download_saved">Fichier enregistré dans Téléchargements.</string>
+    <string name="blob_download_requires_js">Ce téléchargement nécessite que JavaScript soit activé pour cette application web.</string>
+    <string name="two_pane_settings_hint">Balayez une tuile vers la droite pour ouvrir ses paramètres ici.</string>
+    <string name="backup_export_full">Exporter toutes les applications web (chiffré)</string>
+    <string name="backup_import_full">Importer des applications web (chiffré)</string>
+    <string name="backup_password">Mot de passe</string>
+    <string name="backup_password_confirm">Confirmer le mot de passe</string>
+    <string name="backup_password_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="backup_password_too_short">Le mot de passe doit contenir au moins 4 caractères.</string>
+    <string name="backup_import_wrong_password">Mot de passe incorrect ou sauvegarde endommagée.</string>
+    <string name="backup_reminder">Rappels de sauvegarde</string>
+    <string name="backup_reminder_title">Créer une sauvegarde</string>
+    <string name="backup_reminder_text">Vos applications web sont stockées uniquement sur cet appareil. Créez de temps en temps une sauvegarde chiffrée pour ne rien perdre.</string>
+    <string name="backup_reminder_now">Sauvegarder maintenant</string>
+    <string name="backup_reminder_disable">Ne plus me le rappeler</string>
 </resources>

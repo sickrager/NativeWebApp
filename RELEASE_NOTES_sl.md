@@ -1,12 +1,9 @@
-# NativeWebApp v1.14.1 (Slovenščina)
+# NativeWebApp v1.15.6 (Slovenščina)
 
-NativeWebApp je vzdrževani cep (fork) projekta Native Alpha (cylonid), objavljen pod GPL-3.0. Obstaja samo ena različica aplikacije; vnaprej izdelane datoteke APK so na voljo na strani izdaj GitHub.
+NativeWebApp je neodvisen odprtokodni projekt, objavljen pod GPL-3.0. Obstaja samo ena različica aplikacije; vnaprej izdelane datoteke APK so na voljo na strani izdaj GitHub.
 
-## Opombe o izdaji v1.14.1
-
-- Popravek: pogovorno okno z novostmi se po posodobitvi znova prikaže; zastarelo pragovno število različice se pri zaporednih kodah nikoli ni sprožilo (resolves #235)
-- Popravek: dnevnik sprememb v aplikaciji je prikazan v jeziku aplikacije; trenutna izdaja je prevedena, zgodovina ostaja v angleščini (resolves #236)
-- Popravek: vnos pravilnika o zasebnosti na strani O aplikaciji odpre lokalizirano datoteko za jezik aplikacije (resolves #237)
-- Popravek: orodna vrstica glavnega zaslona namesto običajne bele različice prikazuje barvno ikono aplikacije (resolves #238)
+## Opombe o izdaji v1.15.6
+- Sprememba: notranja preureditev zaslona WebView: obrtava prenosov, pogovorno okno SSL opozorila in povratni klici WebView so zdaj v ločenih modulih; vedenje in vmesnik sta nespremenjena (refs #268)
+- Sprememba: preostali sklici na ime izvornega projekta so bili odstranjeni iz novic v aplikaciji, datotek README, changelogov in naslova deljenja v nastavitvah (resolves #308)
 
 Popolne opombe (angleško): RELEASE_NOTES.md

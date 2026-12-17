@@ -17,7 +17,6 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/nativewebapp"
         android:supportsRtl="true"
-        android:screenOrientation="portrait"
         android:enableOnBackInvokedCallback="true"
         android:networkSecurityConfig="@xml/network_security_config"
         android:resizeableActivity="true"
@@ -31,6 +30,12 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Receive shared plain text to quickly add a web app from a URL (resolves #266) -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity>
 
@@ -95,7 +100,11 @@
             android:theme="@style/AppTheme">
         </activity>
 
-        <activity android:name="com.mikepenz.aboutlibraries.ui.LibsActivity"
+        <activity android:name="com.sickrager.nativewebapp.activities.LibsComposeActivity"
+            android:parentActivityName="com.sickrager.nativewebapp.AboutActivity"
+            android:label="@string/os_libraries_title"
+            android:icon="@mipmap/nativewebapp"
+            android:roundIcon="@mipmap/nativewebapp"
             android:theme="@style/AppTheme">
         </activity>
 

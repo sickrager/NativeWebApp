@@ -48,6 +48,18 @@ class DataManager private constructor() {
             generalInfo.edit().putInt(LAST_SHOWN_UPDATE, newValue).apply()
         }
 
+    var lastBackupExportTime: Long
+        get() = generalInfo.getLong(LAST_BACKUP_EXPORT, 0L)
+        set(newValue) {
+            generalInfo.edit().putLong(LAST_BACKUP_EXPORT, newValue).apply()
+        }
+
+    var lastBackupReminderShown: Long
+        get() = generalInfo.getLong(LAST_BACKUP_REMINDER_SHOWN, 0L)
+        set(newValue) {
+            generalInfo.edit().putLong(LAST_BACKUP_REMINDER_SHOWN, newValue).apply()
+        }
+
     private var _settings = GlobalSettings()
     var settings: GlobalSettings
         get() = _settings
@@ -57,7 +69,6 @@ class DataManager private constructor() {
         }
 
     private var _websites = ArrayList<WebApp>()
-    private var maxAssignedID = -1
     private var appdata: SharedPreferences? = null
 
     val websites: ArrayList<WebApp>
@@ -82,10 +93,9 @@ class DataManager private constructor() {
         val editor = appdata!!.edit()
         val json = Gson().toJson(_websites)
         editor.putString(shared_pref_webappdata, json)
-        editor.putInt(shared_pref_max_id, maxAssignedID)
         SandboxManager.getInstance()?.let { editor.putInt(shared_pref_next_container, it.nextContainer) }
         editor.apply()
-        DiagnosticLog.i("DataManager", "saveWebAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active), maxID=" + maxAssignedID)
+        DiagnosticLog.i("DataManager", "saveWebAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active)")
     }
 
     fun loadAppData() {
@@ -114,7 +124,6 @@ class DataManager private constructor() {
         }
         DiagnosticLog.i("DataManager", "loadAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active)")
 
-        maxAssignedID = appdata!!.getInt(shared_pref_max_id, maxAssignedID)
         SandboxManager.getInstance()?.let { it.nextContainer = appdata!!.getInt(shared_pref_next_container, 0) }
 
         if (appdata!!.getBoolean(shared_pref_global_settings_json, false)) {
@@ -345,10 +354,11 @@ class DataManager private constructor() {
 
         const val ADBLOCK_CRASH = "adblockCrash"
         const val LAST_SHOWN_UPDATE = "lastShownUpdate"
+        const val LAST_BACKUP_EXPORT = "lastBackupExportTime"
+        const val LAST_BACKUP_REMINDER_SHOWN = "lastBackupReminderShown"
         const val DATA_FORMAT = "dataFormat"
 
         private const val SHARED_PREF_LEGACY_KEY = "GLOBALSETTINGS"
-        private const val shared_pref_max_id = "MAX_ID"
         private const val shared_pref_next_container = "NEXT_CONTAINER"
 
         private const val shared_pref_webappdata = "WEBSITEDATA"

@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="horizontal"
     app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+    <!-- Master pane (web app tiles). Width is switched at runtime:
+         match_parent on compact screens, a fixed width next to the detail
+         pane on expanded screens (two-pane, refs #260). -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/list_pane"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
         <androidx.fragment.app.FragmentContainerView
             android:id="@+id/fragment_container_view"
@@ -12,5 +21,24 @@
             android:layout_height="wrap_content"
             android:name="com.sickrager.nativewebapp.fragments.webapplist.WebAppListFragment" />
 
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <!-- Detail pane (web app settings). Hidden on compact screens; populated
+         by MainActivity with WebAppSettingsFragment when a tile is swiped
+         to the right on expanded screens (refs #260). -->
+    <FrameLayout
+        android:id="@+id/detail_pane_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:id="@+id/detail_pane_hint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:padding="@dimen/margin_activity"
+            android:text="@string/two_pane_settings_hint" />
+
+    </FrameLayout>
+
+</LinearLayout>

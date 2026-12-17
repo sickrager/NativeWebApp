@@ -7,7 +7,7 @@
 
 O NativeWebApp transforma qualquer site em um web app de tela cheia e sem bordas usando o WebView do sistema Android. Cada web app mantém suas próprias configurações e pode ser iniciado por um atalho na tela inicial, exatamente como um app nativo.
 
-Este projeto é um fork mantido do [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) de cylonid, renomeado para NativeWebApp. Todo o código original está licenciado sob a GNU General Public License v3.0; este fork mantém a licença e os avisos de direitos autorais originais na íntegra. As modificações estão documentadas no [changelog](changelog.md).
+Este projeto é um desenvolvimento independente e mantido de uma base de código aberto anterior, distribuído como NativeWebApp. Todo o código original está licenciado sob a GNU General Public License v3.0; este projeto retém integralmente a licença e os avisos de copyright originais. As alterações estão documentadas no [Changelog](changelog.md).
 
 ## Idiomas
 
@@ -47,7 +47,7 @@ Existe exatamente uma versão do NativeWebApp, e é a compilada deste repositór
 
 ## Download
 
-APKs pré-compiladas são publicadas para cada release na [página de Releases do GitHub](https://github.com/sickrager/NativeWebApp/releases). A versão atual está sempre disponível como o [último release](https://github.com/sickrager/NativeWebApp/releases/latest). Baixe o APK, transfira-o para o seu dispositivo e instale-o (permitindo a instalação de fontes desconhecidas). O ID do aplicativo é `com.sickrager.nativewebapp`, portanto o app pode ser instalado junto ao Native Alpha original.
+APKs pré-compiladas são publicadas para cada release na [página de Releases do GitHub](https://github.com/sickrager/NativeWebApp/releases). A versão atual está sempre disponível como o [último release](https://github.com/sickrager/NativeWebApp/releases/latest). Baixe o APK, transfira-o para o seu dispositivo e instale-o (permitindo a instalação de fontes desconhecidas). O ID do aplicativo é `com.sickrager.nativewebapp`, portanto o app pode ser instalado junto à aplicação do projeto original.
 
 Alternativamente, compile-o você mesmo com o Android Studio ou pelo fluxo de trabalho do GitHub Actions incluído (os artefatos aparecem na aba "Actions").
 
@@ -98,7 +98,7 @@ Na página de Releases do GitHub deste repositório, ou compilando você mesmo. 
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) para testes
 
 ## Licença
-O NativeWebApp é Software Livre: você pode usá-lo, estudá-lo, compartilhá-lo e melhorá-lo à vontade. Ele está licenciado sob a [GNU General Public License v3.0](LICENSE), publicada pela Free Software Foundation. O NativeWebApp é baseado no [Native Alpha for Android](https://github.com/cylonid/NativeAlphaForAndroid) de cylonid; as modificações estão documentadas no [changelog](changelog.md). O módulo incluído `adblock-client` contém partes do motor de bloqueio de anúncios do DuckDuckGo, licenciado sob a Apache License 2.0, com os avisos de direitos autorais preservados.
+O NativeWebApp é Software Livre: pode usá-lo, estudá-lo, compartilhá-lo e melhorá-lo à vontade. Está licenciado sob a [GNU General Public License v3.0](LICENSE), publicada pela Free Software Foundation. O projeto baseia-se numa base de código aberto anterior sob a mesma licença, com os avisos de copyright originais preservados; as modificações estão documentadas no [changelog](changelog.md). O módulo vendored `adblock-client` contém partes do motor de bloqueio de anúncios do DuckDuckGo, licenciado sob a Apache License 2.0, com os avisos de copyright preservados.
 
 ## Contrato de Licença de Usuário Final
 THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

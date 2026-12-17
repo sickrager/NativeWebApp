@@ -72,8 +72,8 @@
     <string name="no_https_dialog_accept">Povoliť HTTP v tejto webovej aplikácii</string>
     <string name="no_https_dialog_msg">Táto stránka používa nešifrované pripojenie HTTP. Nezadávajte žiadne citlivé údaje.</string>
     <string name="allow_http">Povoliť HTTP</string>
-    <string name="webapp_section_security"><![CDATA[Bezpečnosť a súkromie]]></string>
-    <string name="webapp_section_cookies"><![CDATA[Súbory cookie a reklamy]]></string>
+    <string name="webapp_section_security">Bezpečnosť a súkromie</string>
+    <string name="webapp_section_cookies">Súbory cookie a reklamy</string>
     <string name="webapp_section_datasaving">Šetrenie dát</string>
     <string name="webapp_section_misc">Rôzne</string>
     <string name="webapp_section_restorepage">Obnovenie stránky</string>
@@ -98,6 +98,7 @@
     <string name="permission_location_rationale">Ak chcete, aby webové aplikácie mohli zisťovať vašu polohu, musíte aplikácii NativeWebApp udeliť povolenie na prístup k polohe. Povolenie môžete rozhodnúť pre každú webovú aplikáciu samostatne.</string>
     <string name="permission_storage_rationale">Ak chcete, aby webové aplikácie NativeWebApp mohli sťahovať súbory, musíte prijať žiadosť o povolenie na prístup k ukladaniu.</string>
     <string name="file_download">Súbor sa sťahuje…</string>
+    <string name="no_pdf_viewer">Nie je nainštalovaný žiadny prehliadač PDF</string>
     <string name="file_download_failed">Súbor sa nepodarilo stiahnuť.</string>
     <string name="custom_icon">Vybrať vlastnú ikonu</string>
     <string name="show_progress_bar_during_page_load">Zobraziť ukazovateľ priebehu počas načítania stránky</string>
@@ -188,7 +189,6 @@
     <string name="password">Heslo</string>
     <string name="enter_http_auth_credentials">Zadajte prihlasovacie údaje pre %1$s na %2$s:</string>
     <string name="entry_already_exists">Táto položka už existuje.</string>
-    <string name="support_liberapay">Podporiť ma na Liberapay</string>
     <string name="adblock_warning_text">Vaše aktuálne nastavenia blokovania reklám môžu spôsobovať problémy alebo pády. Nie všetky zoznamy filtrov fungujú na každom zariadení.\n\nOdporúča sa vymazať zoznamy filtrov a znova ich naplniť ako test.</string>
     <string name="save_image">Uložiť obrázok</string>
     <string name="safe_browsing">Bezpečné prehliadanie</string>
@@ -202,6 +202,22 @@
     <string name="about_description">NativeWebApp\nautor sickrager ©\nzaložené na Native Alpha od autora cylonid %1$s\n\nNativeWebApp mení akúkoľvek webovú stránku na webovú aplikáciu na celú obrazovku bez rámov pomocou systémového WebView Androidu. Každá webová aplikácia si zachováva vlastné nastavenia (JavaScript, cookies, blokovanie reklám, sandbox, user agent, tmavý režim a ďalšie) a dá sa spustiť z odkazu na domovskej obrazovke.\n\nExistuje iba jedna verzia NativeWebApp; všetky funkcie sú súčasťou. Hotové APK sú zverejňované na stránke vydaní GitHub.</string>
     <string name="about_version">Verzia %1$s</string>
     <string name="about_apk_download">Prevzatie APK (vydania GitHub)</string>
+    <string name="update_available">K dispozícii je nová verzia: %1$s</string>
     <string name="app_language">Jazyk aplikácie</string>
     <string name="app_language_system">Predvolené systémom</string>
+    <string name="download_saved">Súbor bol uložený do priečinka Na stiahnutie.</string>
+    <string name="blob_download_requires_js">Toto stiahnutie vyžaduje povolený JavaScript pre túto webovú aplikáciu.</string>
+    <string name="two_pane_settings_hint">Potiahnite dlaždicu doprava a otvorte tu jej nastavenia.</string>
+    <string name="backup_export_full">Exportovať všetky webové aplikácie (šifrované)</string>
+    <string name="backup_import_full">Importovať webové aplikácie (šifrované)</string>
+    <string name="backup_password">Heslo</string>
+    <string name="backup_password_confirm">Potvrdiť heslo</string>
+    <string name="backup_password_mismatch">Heslá sa nezhodujú.</string>
+    <string name="backup_password_too_short">Heslo musí mať aspoň 4 znaky.</string>
+    <string name="backup_import_wrong_password">Nesprávne heslo alebo poškodená záloha.</string>
+    <string name="backup_reminder">Pripomienky zálohovania</string>
+    <string name="backup_reminder_title">Vytvoriť zálohu</string>
+    <string name="backup_reminder_text">Vaše webové aplikácie sú uložené iba v tomto zariadení. Vytvárajte čas od času šifrovanú zálohu, aby ste nič nestratili.</string>
+    <string name="backup_reminder_now">Zálohovať teraz</string>
+    <string name="backup_reminder_disable">Nepripomínať znova</string>
 </resources>

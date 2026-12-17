@@ -67,7 +67,6 @@
     <string name="webapp_section_cookies">Cookies &amp; Anuncios</string>
     <string name="webapp_section_datasaving">Ahorro de datos</string>
     <string name="webapp_section_misc">Varios</string>
-    <string name="paypal" translatable="false">" ☕ Cómprame un café en PayPal"</string>
     <string name="webapp_section_restorepage">Restaurar la página</string>
     <string name="import_failed">La copia de seguridad no se ha podido restaurar.</string>
     <string name="import_success">Copia de seguridad con %1$d aplicación(es) web ha sido restaurada con éxito.</string>
@@ -90,6 +89,7 @@
     <string name="permission_location_rationale">Si desea que las aplicaciones web puedan recuperar su ubicación, puede conceder a NativeWebApp el permiso para acceder a la ubicación. Puedes decidir conceder el permiso para cada Aplicación Web individualmente.</string>
     <string name="permission_storage_rationale">Si quieres que las Aplicaciones Web de NativeWebApp sean capaces de descargar archivos, tienes que aceptar la solicitud de permiso de almacenamiento.</string>
     <string name="file_download">El archivo se está descargando...</string>
+    <string name="no_pdf_viewer">No hay ningún visor de PDF instalado</string>
     <string name="file_download_failed">Descarga fallida.</string>
     <string name="custom_icon">Seleccione un icono personalizado</string>
     <string name="show_progress_bar_during_page_load">Mostrar la barra de progreso durante la carga de la página</string>
@@ -180,7 +180,6 @@
     <string name="password">Contraseña</string>
     <string name="enter_http_auth_credentials">Introduce las credenciales para %1$s en %2$s:</string>
     <string name="entry_already_exists">Esta entrada ya existe.</string>
-    <string name="support_liberapay">Apóyame en Liberapay</string>
     <string name="adblock_warning_text">La configuración actual del bloqueador de anuncios puede causar problemas o fallos. Lamentablemente, no todas las listas de filtros funcionan en todos los dispositivos.\n\nSe recomienda vaciar las listas de filtros y volver a llenarlas como prueba.</string>
     <string name="save_image">Guardar imagen</string>
     <string name="safe_browsing">Navegación segura</string>
@@ -208,6 +207,22 @@
     <string name="about_description">NativeWebApp\npor sickrager ©\nbasado en Native Alpha de cylonid %1$s\n\nNativeWebApp convierte cualquier sitio web en una aplicación web a pantalla completa y sin bordes mediante el WebView del sistema Android. Cada aplicación web conserva su propia configuración (JavaScript, cookies, adblock, sandbox, agente de usuario, modo oscuro y más) y se puede iniciar desde un acceso directo en la pantalla de inicio.\n\nSolo existe una versión de NativeWebApp; incluye todas las funciones. Las APK precompiladas se publican en la página de versiones de GitHub.</string>
     <string name="about_version">Versión %1$s</string>
     <string name="about_apk_download">Descarga de APK (versiones de GitHub)</string>
+    <string name="update_available">Nueva versión disponible: %1$s</string>
     <string name="app_language">Idioma de la aplicación</string>
     <string name="app_language_system">Predeterminado del sistema</string>
+    <string name="download_saved">Archivo guardado en Descargas.</string>
+    <string name="blob_download_requires_js">Esta descarga requiere que JavaScript esté activado para esta aplicación web.</string>
+    <string name="two_pane_settings_hint">Desliza un mosaico hacia la derecha para abrir aquí sus ajustes.</string>
+    <string name="backup_export_full">Exportar todas las aplicaciones web (cifrado)</string>
+    <string name="backup_import_full">Importar aplicaciones web (cifrado)</string>
+    <string name="backup_password">Contraseña</string>
+    <string name="backup_password_confirm">Confirmar contraseña</string>
+    <string name="backup_password_mismatch">Las contraseñas no coinciden.</string>
+    <string name="backup_password_too_short">La contraseña debe tener al menos 4 caracteres.</string>
+    <string name="backup_import_wrong_password">Contraseña incorrecta o copia de seguridad dañada.</string>
+    <string name="backup_reminder">Recordatorios de copia de seguridad</string>
+    <string name="backup_reminder_title">Crear una copia de seguridad</string>
+    <string name="backup_reminder_text">Sus aplicaciones web se almacenan solo en este dispositivo. Cree de vez en cuando una copia de seguridad cifrada para no perder nada.</string>
+    <string name="backup_reminder_now">Hacer copia ahora</string>
+    <string name="backup_reminder_disable">No volver a recordar</string>
 </resources>

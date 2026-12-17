@@ -2,6 +2,46 @@
 
 Цей документ містить новини поточного випуску українською. Повна історія (англійською): changelog.md
 
+## Version 1.15.6
+
+* Зміна: внутрішня реструктуризація екрана WebView: обробка завантажень, діалог SSL-попередження та зворотні виклики WebView тепер знаходяться в окремих модулях; поведінка та інтерфейс не змінюються (refs #268)
+* Зміна: залишкові згадки про назву початкового проєкту було видалено з новин застосунку, файлів README, changelog'ів та заголовка поширення в налаштуваннях (resolves #308)
+
+## Version 1.15.5
+
+* Виправлення: сітка плиток більше не перестрибує помітно між різними кількостями стовпців під час прокручування або під час системних знімків прокручування; попередня кількість стовпців тепер оцінюється за шириною вікна замість нуля, невизначені ширини списку ігноруються, а кожна реальна зміна кількості стовпців записується до протоколу діагностики (виправляє знахідку повторної перевірки на пристрої виправлення сітки v1.15.4, refs #260)
+
+## Version 1.15.4
+
+* Виправлення: на розширених екранах (від 840 dp, напр. планшети та складані пристрої в альбомній орієнтації) сітка плиток у панелі списку двопанельного режиму тепер обчислює кількість стовпців із власної ширини панелі замість повної ширини екрана; раніше плитки стискалися в занадто багато вузьких стовпців, тож іконки більше не було розпізнати, а заголовки були обрізані (виправляє регресію, виявлену під час перевірки на пристрої версії v1.15.3, refs #260)
+
+## Version 1.15.3
+
+* Зміна: застосунок більше не блокує орієнтацію екрана у портретному режимі; на телефонах, планшетах і складаних пристроях він слідує орієнтації пристрою, а обертання екрана зберігає сеанс веб-програми, оскільки зміни орієнтації обробляються без перезапуску активності (resolves #263)
+* Виправлення: завантаження з blob: URL-адрес тепер завершуються; раніше вони безшумно зазнавали невдачі, оскільки системний DownloadManager не може отримати blob-URL-адреси, внутрішні для браузера. Blob зчитується безпосередньо на сторінці за допомогою JavaScript і зберігається в папку «Завантаження»; файли понад 64 МБ відхиляються, а коли для веб-програми вимкнено JavaScript, показується підказка (resolves #265)
+* Новинка: двопанельний макет на розширених екранах (840dp і більше, напр. планшети та складані пристрої в альбомній орієнтації): плитки залишаються ліворуч, проведення плитки праворуч відкриває її налаштування в правій панелі, а торкання, як і раніше, відкриває веб-програму; на менших екранах застосунок зберігає попередній однопанельний макет (resolves #260)
+
+## Version 1.15.2
+
+* Нове: коли основний вміст сторінки не вдається завантажити (наприклад, без інтернету), застосунок замість порожньої сторінки показує локалізовану сторінку помилки з кнопкою «Спробувати ще раз»; помилки окремих підресурсів ігноруються (resolves #264)
+* Нове: значки сайтів зберігаються в кеші сім днів; значок із кешу з’являється миттєво, невдале оновлення зберігає попередній, а під час вимкнення вебзастосунку його кеш очищається (resolves #250)
+* Нове: сеанс вебзастосунку відновлюється, коли Android завершив процес у фоні; сторінка продовжується з того місця, де зупинилася, холодний запуск, як і раніше, відкриває базову адресу (resolves #247)
+* Зміна: TalkBack: кнопка додавання, навігація назад і плитки вебзастосунків оголошують локалізовані підписи, плитка вимовляє назву вебзастосунку, а кнопки пошуку на сторінці відповідають мінімуму 48dp (resolves #251)
+* Зміна: зміцнення CI: публікація потребує вільного тега, заповненого розділу журналу змін і відкритого issue випуску; кожен запуск перевіряє паритет ключів, заповнювачів і CDATA файлів перекладу (resolves #283)
+
+## Version 1.15.1
+
+* Нове: URL-адреса, поділена з іншого застоску через меню поділу Android, відкриває діалог додавання вебзастоску з попередньо заповненою URL-адресою (resolves #266)
+* Нове: стримана перевірка оновлень на сторінці інформації; раз на день застосунок надсилає запит до публічного GitHub API і показує повідомлення, коли доступна новіша версія (resolves #248)
+* Виправлення: відкриття PDF без встановленого PDF-переглядача більше не призводить до збою; повідомлення вказує на відсутній переглядач (resolves #267)
+* Зміна: діагностичний журнал більше не записує беззмістовну застарілу величину maxID (resolves #259)
+
+## Version 1.15.0
+
+* Зміна: екран використаних бібліотек побудовано на AboutLibraries 15.3.0 із сучасним інтерфейсом Compose (темний режим і вбудований пошук) (resolves #153)
+* Виправлення: список пресетів user agent більше не показує візуально однакові записи кілька разів (resolves #269)
+* Зміна: сторінка «Про застосунок» повідомляє, що екран використаних бібліотек доступний лише англійською (resolves #239)
+
 ## Version 1.14.1
 
 * Виправлення: діалог новин знову показується після оновлення; застарілий поріг коду версії ніколи не спрацьовував із послідовними кодами (resolves #235)
@@ -91,7 +131,7 @@
 
 ## Version 1.8.1
 
-* Namespace cleanup: the code namespace is now com.sickrager.nativewebapp instead of the original project's com.cylonid.nativealpha; all sources, tests, the manifest and the sandbox generator were moved accordingly. The applicationId, the sandbox process names and the stored preferences are unchanged, so existing installations update in place with all web apps, sandboxes and settings preserved. Copyright and license notices of the original project remain untouched (resolves #141)
+* Namespace cleanup: the code namespace is now com.sickrager.nativewebapp instead of the original code namespace; all sources, tests, the manifest and the sandbox generator were moved accordingly. The applicationId, the sandbox process names and the stored preferences are unchanged, so existing installations update in place with all web apps, sandboxes and settings preserved. Copyright and license notices of the original project remain untouched (resolves #141)
 
 ## Version 1.8.0
 
@@ -199,7 +239,7 @@
 ## Version 1.6.4
 
 * Material You: wallpaper-based dynamic color on Android 12+ with the existing palette as fallback; the open-source libraries screen now uses the app's Material 3 theme; the status bar color follows the active theme instead of a fixed signature color (resolves #31)
-* Rebranding cleanup: the update-news dialog and the error pages now show the new app logo instead of the outdated cylonid logo; news dialog version heading corrected and extended (resolves #68)
+* Rebranding cleanup: the update-news dialog and the error pages now show the new app logo instead of the outdated logo of the original project; news dialog version heading corrected and extended (resolves #68)
 
 ## Version 1.6.3
 
@@ -216,7 +256,7 @@
 * App accent color changed from red to violet (#8E24AA): the complete Material 3 palette (light and dark theme, medium and high contrast variants), the status bar color and the shortcut backgrounds were recolored; error, swipe-action and neutral greys are unchanged (resolves #29)
 
 ## Version 1.6.0
-First stable release of NativeWebApp, summarizing all changes since Native Alpha v1.5.2:
+First stable release of NativeWebApp, summarizing all changes since v1.5.2 of the original project:
 
 * Project renamed to NativeWebApp (new application ID com.sickrager.nativewebapp, installable alongside the original); About screen, launcher and news pages now reflect the fork
 * Vendored adblock-client module with 16 KB page-size alignment (NDK 28): installation on modern 16 KB devices
@@ -233,7 +273,7 @@ Wichtiger Hinweis: NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Gar
 
 
 ## Version 1.5.17
-* Passkeys (WebAuthn) are now enabled in the WebView through the native androidx.webkit Credential Manager integration, in browser mode so requests are made for the loaded websites (resolves #8, upstream cylonid/NativeAlphaForAndroid#204)
+* Passkeys (WebAuthn) are now enabled in the WebView through the native androidx.webkit Credential Manager integration, in browser mode so requests are made for the loaded websites (resolves #8, upstream issue #204)
 * Both WebViews now explicitly participate in autofill, improving URL-based suggestions from password managers such as Bitwarden (resolves #8, upstream #121)
 * androidx.webkit updated from 1.13.0 to 1.14.0
 
@@ -241,13 +281,13 @@ Wichtiger Hinweis: NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Gar
 * Fixed the build failure of 1.5.15: the new find-in-page vector drawables contained only the path data instead of the complete vector XML
 
 ## Version 1.5.15
-* New "Find in page" feature: the web view context menu offers a search bar with match navigation (previous/next), live match counting and highlighting via the WebView find API (resolves #7, upstream cylonid/NativeAlphaForAndroid#155)
+* New "Find in page" feature: the web view context menu offers a search bar with match navigation (previous/next), live match counting and highlighting via the WebView find API (resolves #7, upstream issue #155)
 
 ## Version 1.5.14
-* Updated jsoup from 1.14.1 (2021) to 1.24.1, pulling in several years of security and robustness fixes for favicon and metadata retrieval; jsoup is used for icon/title fetching and PWA manifest parsing (resolves #6, upstream cylonid/NativeAlphaForAndroid#161)
+* Updated jsoup from 1.14.1 (2021) to 1.24.1, pulling in several years of security and robustness fixes for favicon and metadata retrieval; jsoup is used for icon/title fetching and PWA manifest parsing (resolves #6, upstream issue #161)
 
 ## Version 1.5.13
-* Safe Browsing is no longer globally disabled: it is enabled by default and can be switched per web app in the expert settings (resolves #5, upstream cylonid/NativeAlphaForAndroid#229)
+* Safe Browsing is no longer globally disabled: it is enabled by default and can be switched per web app in the expert settings (resolves #5, upstream issue #229)
 * The SSL error dialog now names the affected page explicitly, so the warning is no longer mistaken for a certificate problem of the app itself (resolves #5, upstream #37/#43)
 
 ## Version 1.5.12
@@ -264,15 +304,15 @@ Wichtiger Hinweis: NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Gar
 * Cookie header is only added to download requests when cookies exist for the URL
 
 ## Version 1.5.9
-* Fixed crashes when saving images and downloads: aborting the download when the URL cannot be parsed instead of crashing on a null request, plus a null-safe MIME type check (resolves #3, upstream cylonid/NativeAlphaForAndroid#109)
-* Fixed crashes when long-pressing: the context menu now resolves menu items by ID with null checks instead of fixed index positions, and guards against a missing anchor view (resolves #3, upstream cylonid/NativeAlphaForAndroid#115)
-* Fixed crashes on the settings save screen: null-safe handling of app tasks and running app processes when closing web apps and killing sandbox processes (resolves #3, upstream cylonid/NativeAlphaForAndroid#105)
+* Fixed crashes when saving images and downloads: aborting the download when the URL cannot be parsed instead of crashing on a null request, plus a null-safe MIME type check (resolves #3, upstream issue #109)
+* Fixed crashes when long-pressing: the context menu now resolves menu items by ID with null checks instead of fixed index positions, and guards against a missing anchor view (resolves #3, upstream issue #115)
+* Fixed crashes on the settings save screen: null-safe handling of app tasks and running app processes when closing web apps and killing sandbox processes (resolves #3, upstream issue #105)
 
 ## Version 1.5.8
 * Fixed a compilation error in the biometric switch refactoring of 1.5.7 (self-referencing listener variable)
 
 ## Version 1.5.7
-* Reimplemented the biometric access restriction toggle in the activity layer: the switch no longer races between data-binding listener and BiometricPrompt callback, fixing the crash when toggling it (resolves #1, upstream cylonid/NativeAlphaForAndroid#230)
+* Reimplemented the biometric access restriction toggle in the activity layer: the switch no longer races between data-binding listener and BiometricPrompt callback, fixing the crash when toggling it (resolves #1, upstream issue #230)
 
 ## Version 1.5.6
 * Adblock diagnostics in the web view context menu now show the last filter list update time instead of the misleading "has downloaded" flag
@@ -281,10 +321,10 @@ Wichtiger Hinweis: NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Gar
 * Updated in-app news pages (de/en) to reflect the NativeWebApp fork, new application ID, 16 KB page-size support and robust adblock initialization
 
 ## Version 1.5.4
-* Robust adblock engine initialization: a failing or missing adblock engine no longer crashes the app at launch or when opening web apps; the app falls back to the plain WebView (resolves #2, upstream cylonid/NativeAlphaForAndroid#180)
+* Robust adblock engine initialization: a failing or missing adblock engine no longer crashes the app at launch or when opening web apps; the app falls back to the plain WebView (resolves #2, upstream issue #180)
 
 ## Version 1.5.3
-* Project renamed to NativeWebApp; About screen, privacy policy link and GitHub references now point to sickrager/NativeAlphaForAndroid
+* Project renamed to NativeWebApp; About screen, privacy policy link and GitHub references now point to sickrager/NativeWebApp
 * Vendored adblock-client module with 16 KB page-size alignment (NDK 28), fixing installation on 16 KB devices (resolves #4)
 * Continuous APK builds via GitHub Actions
 

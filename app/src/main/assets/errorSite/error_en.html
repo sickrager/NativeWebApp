@@ -11,7 +11,18 @@
     <img class="logo" src="../logo.svg">
     <h3>Page could not be loaded</h3>
     <p>Please check if you entered a valid address.</p>
+    <button id="retry" class="retry" hidden>Try again</button>
   </main>
+  <script>
+    var target = new URLSearchParams(window.location.search).get('retry');
+    var button = document.getElementById('retry');
+    if (target) {
+      button.addEventListener('click', function () {
+        window.location.href = target;
+      });
+      button.hidden = false;
+    }
+  </script>
 </body>
 
 </html>

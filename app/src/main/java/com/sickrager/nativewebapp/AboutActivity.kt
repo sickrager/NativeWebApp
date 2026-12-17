@@ -13,21 +13,28 @@ import com.sickrager.nativewebapp.activities.ChangelogActivity
 import com.sickrager.nativewebapp.util.App
 import com.sickrager.nativewebapp.util.DiagnosticLog
 import com.sickrager.nativewebapp.util.LocaleUtils
+import com.sickrager.nativewebapp.util.UpdateCheckUtils
 import com.sickrager.nativewebapp.util.ColorUtils.getColorResFromThemeAttr
 import java.io.File
-import com.mikepenz.aboutlibraries.LibsBuilder
+import com.sickrager.nativewebapp.activities.LibsComposeActivity
 import mehdi.sakout.aboutpage.AboutPage
 import mehdi.sakout.aboutpage.Element
 import java.time.Year
 
 class AboutActivity : AppCompatActivity() {
+
+    /** Latest release detected by the update check (refs #248); shown on the About page. */
+    private var newerVersion: String? = null
+    private lateinit var baseBinding: ActivityToolbarBaseBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val baseBinding = ActivityToolbarBaseBinding.inflate(layoutInflater)
+        baseBinding = ActivityToolbarBaseBinding.inflate(layoutInflater)
         setContentView(baseBinding.root)
 
         baseBinding.activityContent.addView(generateAboutPageView())
+        maybeCheckForUpdate()
 
         val toolbar = baseBinding.toolbar.topAppBar
         setSupportActionBar(toolbar)
@@ -52,6 +59,7 @@ class AboutActivity : AppCompatActivity() {
             addItem(showChangelog())
             addItem(addGitHubCustom("sickrager", "GitHub"))
             addItem(addReleasesElement())
+            if (newerVersion != null) addItem(addUpdateAvailableElement())
             // Link to the privacy policy in the app language (refs #237);
             // the base file covers English.
             val privacySuffix = if (LocaleUtils.fileEnding == "en") "" else "." + LocaleUtils.fileEnding
@@ -182,6 +190,35 @@ class AboutActivity : AppCompatActivity() {
         return element
     }
 
+    /**
+     * Discreet update check (refs #248): at most once per day, a single GET
+     * request to the public GitHub releases endpoint. If a newer version
+     * exists, the About page is rebuilt with a hint entry; all failure and
+     * offline cases stay silent.
+     */
+    private fun maybeCheckForUpdate() {
+        if (!UpdateCheckUtils.shouldCheck(this)) return
+        UpdateCheckUtils.checkForUpdateAsync(this) { latestTag ->
+            if (latestTag != null) {
+                newerVersion = latestTag
+                baseBinding.activityContent.removeAllViews()
+                baseBinding.activityContent.addView(generateAboutPageView())
+            }
+        }
+    }
+
+    /** Element linking to the releases page when a newer version exists (refs #248). */
+    private fun addUpdateAvailableElement(): Element {
+        val element = Element()
+        element.setTitle(getString(R.string.update_available, newerVersion ?: ""))
+        element.setOnClickListener {
+            val i = Intent(Intent.ACTION_VIEW)
+            i.setData(Uri.parse("https://github.com/sickrager/NativeWebApp/releases"))
+            startActivity(i)
+        }
+        return element
+    }
+
     fun showChangelog(): Element {
         val cl = Element()
         cl.setTitle(getString(R.string.changelog))
@@ -195,14 +232,9 @@ class AboutActivity : AppCompatActivity() {
         val os = Element()
         os.setTitle(getString(R.string.open_source_libs))
         os.setOnClickListener {
-            Log.i("NativeWebApp", "Opening the AboutLibraries screen (aboutlibraries 12.2.4)")
+            Log.i("NativeWebApp", "Opening the AboutLibraries screen (aboutlibraries 15.3.0, Compose)")
             try {
-                startActivity(
-                    LibsBuilder()
-                        .withEdgeToEdge(true)
-                        .withSearchEnabled(true)
-                        .intent(this)
-                )
+                startActivity(Intent(this, LibsComposeActivity::class.java))
             } catch (e: Exception) {
                 Log.e("NativeWebApp", "Failed to open the AboutLibraries screen", e)
                 throw e
