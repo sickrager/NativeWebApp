@@ -2,6 +2,11 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.15.6
+
+* Promjena: interna reorganizacija WebView zaslona: obrada preuzimanja, dijalog SSL upozorenja i WebView povratni pozivi sada su u odvojenim modulima; ponašanje i sučelje su nepromijenjeni (refs #268)
+* Promjena: preostale reference na naziv izvornog projekta uklonjene su iz novosti u aplikaciji, README datoteka, changelogova i naslova dijeljenja u postavkama (resolves #308)
+
 ## Version 1.15.5
 
 * Ispravak: mreža pločica više ne skakuće vidljivo između različitih brojeva stupaca tijekom pomicanja ni tijekom sustavnih snimaka pomicanja; privremeni broj stupaca sada se procjenjuje iz širine prozora umjesto od nule, neutvrđene širine popisa zanemaruju se, a svaka stvarna promjena stupaca bilježi se u dijagnostičkom zapisniku (ispravlja nalaz nove provjere na uređaju ispravka mreže v1.15.4, refs #260)

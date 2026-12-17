@@ -2,6 +2,11 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.15.6
+
+* Zmena: interná reštrukturalizácia obrazovky WebView: spracovanie sťahovania, dialóg SSL upozornenia a spätné volania WebView sú teraz v samostatných moduloch; správanie a rozhranie sú nezmenené (refs #268)
+* Zmena: zostávajúce odkazy na názov pôvodného projektu boli odstránené z noviniek v aplikácii, súborov README, changelogov a titulku zdieľania v nastaveniach (resolves #308)
+
 ## Version 1.15.5
 
 * Oprava: mriežka dlaždíc už pri posúvaní ani pri systémových snímkach posúvania viditeľne neprepína medzi rôznymi počtami stĺpcov; predbežný počet stĺpcov sa teraz odhaduje zo šírky okna namiesto z nuly, nezistené šírky zoznamu sa ignorujú a každá skutočná zmena počtu stĺpcov sa zapíše do diagnostického záznamu (opravuje zistenie z novej skúšky na zariadení opravy mriežky v1.15.4, refs #260)

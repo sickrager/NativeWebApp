@@ -2,6 +2,11 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.15.6
+
+* Változás: a WebView képernyő belső átszervezése: a letöltések kezelése, az SSL figyelmeztető párbeszédablak és a WebView visszahívások most külön modulokban vannak; a viselkedés és a felület változatlan (refs #268)
+* Változás: az eredeti projekt nevére mutató maradék hivatkozások el lettek távolítva az alkalmazáson belüli hírekből, a README fájlokból, a changelogokból és a beállítások megosztási címéből (resolves #308)
+
 ## Version 1.15.5
 
 * Javítás: a csemperács már nem ugrik láthatóan eltérő oszlopszámok között görgetés közben vagy a rendszer görgetéses rögzítései során; a rendszeres oszlopszám mostantól az ablak szélességéből becsülődik nulláról indulás helyett, a nem rögzített listaszélességek figyelmen kívül maradnak, és minden tényleges oszlopváltozás bekerül a diagnosztikai naplóba (javítja a v1.15.4 rácsjavítás eszköztesztjében talált hibát, refs #260)
