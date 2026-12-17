@@ -4,7 +4,7 @@ on:
   push:
     branches: [dev, DEV-WebViewProfile]
   pull_request:
-    branches: [dev]
+    branches: [dev, DEV-WebViewProfile]
   workflow_dispatch:
     inputs:
       buildType:
