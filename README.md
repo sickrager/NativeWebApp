@@ -7,7 +7,7 @@
 
 NativeWebApp turns any website into a borderless, full-screen web app using the Android System WebView. Each web app keeps its own settings and can be launched from a shortcut on the home screen, just like a native app.
 
-This project is a maintained fork of [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) by cylonid, renamed to NativeWebApp. All original code is licensed under the GNU General Public License v3.0; this fork fully retains the licence and the original copyright notices. Changes are documented in the [Changelog](changelog.md).
+This project is an independent, continuously maintained development of an earlier open-source code base, distributed as NativeWebApp. All original code is licensed under the GNU General Public License v3.0; this project fully retains the licence and the original copyright notices. Changes are documented in the [Changelog](changelog.md).
 
 ## Languages
 
@@ -47,7 +47,7 @@ There is exactly one version of NativeWebApp, and it is the one built from this 
 
 ## Download
 
-Prebuilt APKs are published for every release on the [GitHub Releases page](https://github.com/sickrager/NativeWebApp/releases). The current version is always available as the [latest release](https://github.com/sickrager/NativeWebApp/releases/latest). Download its APK, transfer it to your device and install it (allowing installation from unknown sources). The application ID is `com.sickrager.nativewebapp`, so the app can be installed alongside the original Native Alpha.
+Prebuilt APKs are published for every release on the [GitHub Releases page](https://github.com/sickrager/NativeWebApp/releases). The current version is always available as the [latest release](https://github.com/sickrager/NativeWebApp/releases/latest). Download its APK, transfer it to your device and install it (allowing installation from unknown sources). The application ID is `com.sickrager.nativewebapp`, so the app can be installed alongside the original project's app.
 
 Alternatively, build it yourself with Android Studio or via the included GitHub Actions workflow (artifacts appear under the "Actions" tab).
 
@@ -98,7 +98,7 @@ From the GitHub Releases page of this repository, or by building it yourself. Se
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) for testing
 
 ## License
-NativeWebApp is Free Software: you can use, study, share and improve it at will. It is licensed under the [GNU General Public License v3.0](LICENSE), as published by the Free Software Foundation. NativeWebApp is based on [Native Alpha for Android](https://github.com/cylonid/NativeAlphaForAndroid) by cylonid; modifications are documented in the [changelog](changelog.md). The vendored `adblock-client` module contains portions of DuckDuckGo's ad-block engine, licensed under the Apache License 2.0, with copyright notices preserved.
+NativeWebApp is Free Software: you can use, study, share and improve it at will. It is licensed under the [GNU General Public License v3.0](LICENSE), as published by the Free Software Foundation. The project builds on an earlier open-source code base under the same licence, with the original copyright notices preserved; modifications are documented in the [changelog](changelog.md). The vendored `adblock-client` module contains portions of DuckDuckGo's ad-block engine, licensed under the Apache License 2.0, with copyright notices preserved.
 
 ## End User License Agreement
 THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

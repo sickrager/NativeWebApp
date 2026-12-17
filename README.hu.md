@@ -7,7 +7,7 @@
 
 A NativeWebApp bármilyen weboldalt teljes képernyős, keret nélküli webalkalmazássá alakít az Android rendszer WebView-jának segítségével. Minden webalkalmazás megtartja a saját beállításait, és a kezdőképernyőn elérhető parancsikonról indítható, pontosan úgy, mint egy natív alkalmazás.
 
-Ez a projekt a cylonid által készített [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) karbantartott forkja, NativeWebApp névre átnevezve. A teljes eredeti kód a GNU General Public License v3.0 alatt áll; ez a fork teljes egészében megtartja a licencet és az eredeti szerzői jogi megjegyzéseket. A módosítások a [changelog](changelog.md) fájlban vannak dokumentálva.
+Ez a projekt egy korábbi nyílt forráskódú kódbázis független, folyamatosan karbantartott továbbfejlesztése, NativeWebApp néven terjesztve. A teljes eredeti kód a GNU General Public License v3.0 alatt áll; ez a projekt teljes mértékben megtartja a licencet és az eredeti szerzői jogi megjegyzéseket. A módosítások a [Changelogban](changelog.md) vannak dokumentálva.
 
 ## Nyelvek
 
@@ -47,7 +47,7 @@ Pontosan egy NativeWebApp-verzió létezik, mégpedig az, amelyik ebből a táro
 
 ## Letöltés
 
-Előre elkészített APK-k minden kiadáshoz elérhetők a [GitHub Releases oldalon](https://github.com/sickrager/NativeWebApp/releases). Az aktuális verzió mindig a [legutolsó kiadásként](https://github.com/sickrager/NativeWebApp/releases/latest) érhető el. Töltse le az APK-t, vigye át az eszközére, és telepítse (az ismeretlen forrásból történő telepítés engedélyezésével). Az alkalmazásazonosító `com.sickrager.nativewebapp`, így az alkalmazás az eredeti Native Alpha mellett telepíthető.
+Előre elkészített APK-k minden kiadáshoz elérhetők a [GitHub Releases oldalon](https://github.com/sickrager/NativeWebApp/releases). Az aktuális verzió mindig a [legutolsó kiadásként](https://github.com/sickrager/NativeWebApp/releases/latest) érhető el. Töltse le az APK-t, vigye át az eszközére, és telepítse (az ismeretlen forrásból történő telepítés engedélyezésével). Az alkalmazásazonosító `com.sickrager.nativewebapp`, így az alkalmazás az eredeti projekt alkalmazása mellett telepíthető.
 
 Alternatívaként építse meg maga Android Studióval vagy a mellékelt GitHub Actions-munkafolyamattal (az artifactok az "Actions" fül alatt jelennek meg).
 
@@ -98,7 +98,7 @@ A tároló GitHub Releases oldaláról, vagy maga építve meg. Lásd fent a Let
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) teszteléshez
 
 ## Licenc
-A NativeWebApp szabad szoftver: szabadon használhatja, tanulmányozhatja, megoszthatja és fejlesztheti. A [GNU General Public License v3.0](LICENSE) alatt áll, a Free Software Foundation által közzétéve. A NativeWebApp a cylonid által készített [Native Alpha for Android](https://github.com/cylonid/NativeAlphaForAndroid) programon alapul; a módosítások a [changelog](changelog.md) fájlban dokumentáltak. A beépített `adblock-client` modul a DuckDuckGo reklámblokkoló motorjának részeit tartalmazza, Apache License 2.0 alatt, a szerzői jogi megjegyzések megőrzésével.
+A NativeWebApp szabad szoftver: szabadon használhatja, tanulmányozhatja, megoszthatja és továbbfejlesztheti. A [GNU General Public License v3.0](LICENSE) alatt áll, amelyet a Free Software Foundation tett közzé. A projekt egy korábbi, azonos licenc alatt álló nyílt forráskódú kódbázisra épül, az eredeti szerzői jogi megjegyzések megőrzésével; a módosítások a [Changelogban](changelog.md) vannak dokumentálva. A beépített `adblock-client` modul a DuckDuckGo hirdetésblokkoló motorjának részeit tartalmazza, Apache License 2.0 alatt, a szerzői jogi megjegyzések megőrzésével.
 
 ## Végfelhasználói licencszerződés
 THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

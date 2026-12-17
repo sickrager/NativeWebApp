@@ -7,7 +7,7 @@
 
 NativeWebApp convierte cualquier sitio web en una aplicación web a pantalla completa y sin bordes mediante el WebView del sistema Android. Cada aplicación web conserva sus propios ajustes y se puede iniciar desde un acceso directo en la pantalla de inicio, igual que una aplicación nativa.
 
-Este proyecto es un fork mantenido de [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) de cylonid, renombrado a NativeWebApp. Todo el código original está bajo la GNU General Public License v3.0; este fork conserva la licencia y los avisos de copyright originales en su totalidad. Las modificaciones están documentadas en el [changelog](changelog.md).
+Este proyecto es un desarrollo independiente y mantenido de una base de código abierto anterior, distribuido como NativeWebApp. Todo el código original está licenciado bajo la GNU General Public License v3.0; este proyecto conserva íntegramente la licencia y los avisos de copyright originales. Los cambios están documentados en el [Changelog](changelog.md).
 
 ## Idiomas
 
@@ -47,7 +47,7 @@ Existe exactamente una versión de NativeWebApp, y es la que se compila desde es
 
 ## Descarga
 
-Se publican APKs precompiladas para cada versión en la [página de releases de GitHub](https://github.com/sickrager/NativeWebApp/releases). La versión actual siempre está disponible como el [último release](https://github.com/sickrager/NativeWebApp/releases/latest). Descargue su APK, transfiérala a su dispositivo e instálela (permitiendo la instalación desde orígenes desconocidos). El ID de aplicación es `com.sickrager.nativewebapp`, por lo que la app se puede instalar junto al Native Alpha original.
+Se publican APKs precompiladas para cada versión en la [página de releases de GitHub](https://github.com/sickrager/NativeWebApp/releases). La versión actual siempre está disponible como el [último release](https://github.com/sickrager/NativeWebApp/releases/latest). Descargue su APK, transfiérala a su dispositivo e instálela (permitiendo la instalación desde orígenes desconocidos). El ID de aplicación es `com.sickrager.nativewebapp`, por lo que la app se puede instalar junto a la app del proyecto original.
 
 Alternativamente, compílela usted mismo con Android Studio o mediante el flujo de trabajo de GitHub Actions incluido (los artefactos aparecen en la pestaña "Actions").
 
@@ -98,7 +98,7 @@ En la página de Releases de GitHub de este repositorio, o compilándola usted m
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) para pruebas
 
 ## Licencia
-NativeWebApp es software libre: puede usarlo, estudiarlo, compartirlo y mejorarlo a voluntad. Está bajo la [GNU General Public License v3.0](LICENSE), publicada por la Free Software Foundation. NativeWebApp se basa en [Native Alpha for Android](https://github.com/cylonid/NativeAlphaForAndroid) de cylonid; las modificaciones están documentadas en el [changelog](changelog.md). El módulo incluido `adblock-client` contiene partes del motor de bloqueo de publicidad de DuckDuckGo, bajo la Apache License 2.0, con los avisos de copyright conservados.
+NativeWebApp es Software Libre: puede usarlo, estudiarlo, compartirlo y mejorarlo a voluntad. Está licenciado bajo la [GNU General Public License v3.0](LICENSE), publicada por la Free Software Foundation. El proyecto se basa en una base de código abierto anterior bajo la misma licencia, con los avisos de copyright originales conservados; las modificaciones están documentadas en el [changelog](changelog.md). El módulo incluido `adblock-client` contiene partes del motor de bloqueo de publicidad de DuckDuckGo, bajo la Apache License 2.0, con los avisos de copyright conservados.
 
 ## Acuerdo de licencia de usuario final
 THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

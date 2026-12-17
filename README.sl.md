@@ -7,7 +7,7 @@
 
 NativeWebApp spremeni katero koli spletno stran v celozaslonsko spletno aplikacijo brez okvirjev s pomočjo sistemskega WebView-a Androida. Vsaka spletna aplikacija obdrži svoje nastavitve in jo je mogoče zagnati z bližnjico na domačem zaslonu, tako kot izvorno aplikacijo.
 
-Ta projekt je vzdrževani cep (fork) projekta [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) avtorja cylonid, preimenovan v NativeWebApp. Vsa izvorna koda je licencirana pod GNU General Public License v3.0; ta cep licenco in izvorne navedbe avtorskih pravic ohranja v celoti. Spremembe so dokumentirane v [dnevniku sprememb](changelog.md).
+Ta projekt je neodvisno in stalno vzdrževan razvoj zgodnejše odprtokodne kodne baze, distribuiran kot NativeWebApp. Vsa izvorna koda je licencirana pod GNU General Public License v3.0; ta projekt v celoti ohranja licenco in prvotne avtorske opombe. Spremembe so dokumentirane v [Changelogu](changelog.md).
 
 ## Jeziki
 
@@ -47,7 +47,7 @@ Obstaja natanko ena različica NativeWebApp, in to je tista, zgrajena iz tega re
 
 ## Prenos
 
-Vnaprej zgrajene datoteke APK so objavljene za vsako izdajo na [strani GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Trenutna različica je vedno na voljo kot [zadnja izdaja](https://github.com/sickrager/NativeWebApp/releases/latest). Prenesite njeno datoteko APK, jo prenesite na napravo in namestite (z dovoljenjem namestitve iz neznanih virov). ID aplikacije je `com.sickrager.nativewebapp`, zato jo je mogoče namestiti poleg izvornega Native Alpha.
+Vnaprej zgrajene datoteke APK so objavljene za vsako izdajo na [strani GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Trenutna različica je vedno na voljo kot [zadnja izdaja](https://github.com/sickrager/NativeWebApp/releases/latest). Prenesite njeno datoteko APK, jo prenesite na napravo in namestite (z dovoljenjem namestitve iz neznanih virov). ID aplikacije je `com.sickrager.nativewebapp`, zato jo je mogoče namestiti poleg aplikacije izvornega projekta.
 
 Lahko pa jo zgradite sami z Android Studiom ali prek vključenega poteka dela GitHub Actions (artefakti se prikažejo pod zavihkom "Actions").
 
@@ -98,7 +98,7 @@ Na strani GitHub Releases tega repozitorija ali z lastno gradnjo. Glejte zgornji
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) za testiranje
 
 ## Licenca
-NativeWebApp je prosto programje: lahko ga uporabljate, preučujete, delite in izboljšujete po želji. Licenciran je pod [GNU General Public License v3.0](LICENSE), kot jo objavlja Free Software Foundation. NativeWebApp temelji na projektu [Native Alpha for Android](https://github.com/cylonid/NativeAlphaForAndroid) avtorja cylonid; spremembe so dokumentirane v [dnevniku sprememb](changelog.md). Vključeni modul `adblock-client` vsebuje dele zaviralca oglasov DuckDuckGo, licenciranega pod Apache License 2.0, z ohranjenimi navedbami avtorskih pravic.
+NativeWebApp je prosto programje: lahko ga uporabljate, preučujete, delite in izboljšujete po volji. Licenciran je pod [GNU General Public License v3.0](LICENSE), kot jo je objavila Free Software Foundation. Projekt temelji na zgodnejši odprtokodni kodni bazi pod isto licenco, z ohranjenimi prvotnimi avtorskimi opombami; spremembe so dokumentirane v [changelogu](changelog.md). Vključeni modul `adblock-client` vsebuje dele DuckDuckGo-jevega motorja za blokiranje oglasov, licenciranega pod Apache License 2.0, z ohranjenimi avtorskimi opombami.
 
 ## Licenčna pogodba za končnega uporabnika
 THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
