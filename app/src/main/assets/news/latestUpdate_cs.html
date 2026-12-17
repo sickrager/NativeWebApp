@@ -25,17 +25,16 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.15.6</h3>
+        <h3>Version: v1.16.0</h3>
         <div class="list-wrapper">
           <ul>
-<li>Změna: interní restrukturalizace obrazovky WebView: zpracování stahování, dialog SSL varování a zpětná volání WebView jsou nyní v samostatných modulech; chování i rozhraní se nemění</li>
-<li>Změna: zbývající odkazy na název původního projektu byly odstraněny z novinek v aplikaci, souborů README, changelogů a titulku sdílení v nastavení</li>
-<li>Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log</li>
+<li>Nové: šifrovaná úplná záloha: všechny webové aplikace včetně jejich nastavení a pořadí plus globální nastavení lze exportovat do jednoho souboru chráněného heslem a importovat na stejném nebo jiném zařízení; klíč je odvozen pomocí Argon2id, soubor je šifrován AES-256-GCM</li>
+<li>Nové: připomínky záloh: pokud poslední export úplné zálohy proběhl před více než 30 dny, aplikace zobrazí diskrétní upozornění k vytvoření nové šifrované zálohy; připomínku lze v nastavení trvale vypnout a data nikdy neopustí zařízení</li>
+<li>Change: internal restructuring of the WebView screen: download handling, the SSL warning dialog and the WebView callbacks now live in separate modules; behavior and interface are unchanged</li>
 </ul>
 <h3>Starší novinky (anglicky)</h3>
 <ul>
-
-<li>Fix: on expanded screens (840dp and wider, e.g. tablets and foldables in landscape) the tile grid in the two-pane list pane now derives its column count from the pane's own width instead of the full screen width; previously the tiles were squeezed into too many narrow columns, so the favicons were no longer recognizable and the titles were clipped</li>
+<li>Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
