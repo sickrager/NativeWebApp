@@ -61,6 +61,7 @@ import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
 import com.sickrager.nativewebapp.helper.PermissionGrantedCallback
 import com.sickrager.nativewebapp.helper.SslErrorDialogHelper
 import com.sickrager.nativewebapp.helper.WebViewClientsHost
+import com.sickrager.nativewebapp.helper.WebViewProfileHelper
 import com.sickrager.nativewebapp.helper.WebViewDownloadHelper
 import com.sickrager.nativewebapp.model.AdblockConfig
 import com.sickrager.nativewebapp.model.DataManager
@@ -256,6 +257,12 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             }
         }
 
+        // One androidx.webkit profile per web app isolates cookies, web storage,
+        // geolocation permissions, service workers and the HTTP cache (refs #246).
+        // The assignment must happen before the first load; on providers without
+        // MULTI_PROFILE the view stays on the default profile (logged fallback).
+        WebViewProfileHelper.assignProfile(wv!!, webapp)
+
         val fieldName = WebViewActivity::class.java.declaredFields.first { it.type == WebView::class.java }.name
         val uaString = wv!!.settings.userAgentString.replace("; " + fieldName, "")
         wv!!.settings.userAgentString = uaString
@@ -294,8 +301,11 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
         wv!!.settings.setJavaScriptEnabled(webapp.isAllowJs)
 
-        CookieManager.getInstance().setAcceptCookie(webapp.isAllowCookies)
-        CookieManager.getInstance().setAcceptThirdPartyCookies(wv, webapp.isAllowThirdPartyCookies)
+        // Cookie acceptance is configured on the web app's own profile-local cookie
+        // manager so the setting cannot leak into other web apps (refs #246).
+        val cookieManager = WebViewProfileHelper.cookieManagerFor(webapp)
+        cookieManager.setAcceptCookie(webapp.isAllowCookies)
+        cookieManager.setAcceptThirdPartyCookies(wv, webapp.isAllowThirdPartyCookies)
 
         if (webapp.isBlockImages)
             wv!!.settings.setBlockNetworkImage(true)
