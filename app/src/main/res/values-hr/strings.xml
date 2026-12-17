@@ -189,7 +189,6 @@
     <string name="password">Lozinka</string>
     <string name="enter_http_auth_credentials">Unesite vjerodajnice za %1$s na %2$s:</string>
     <string name="entry_already_exists">Ovaj unos već postoji.</string>
-    <string name="support_liberapay">Podržite me na Liberapayu</string>
     <string name="adblock_warning_text">Vaše trenutne postavke blokatora oglasa mogu uzrokovati probleme ili rušenja. Nažalost, ne rade sve liste filtara na svakom uređaju.\n\nPreporučuje se očistiti liste filtara i ponovno ih popuniti kao test.</string>
     <string name="save_image">Spremi sliku</string>
     <string name="safe_browsing">Sigurno pregledavanje</string>

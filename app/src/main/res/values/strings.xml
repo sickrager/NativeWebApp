@@ -79,7 +79,6 @@
     <string name="webapp_section_cookies">Cookies &amp; Ads</string>
     <string name="webapp_section_datasaving">Data saving</string>
     <string name="webapp_section_misc">Miscellaneous</string>
-    <string name="paypal" translatable="false">" ☕ Buy me a coffee on PayPal"</string>
     <string name="webapp_section_restorepage">Restore page</string>
     <string name="import_failed">The backup could not restored.</string>
     <string name="import_success">Backup with %1$d Web App(s) was restored successfully.</string>
@@ -194,7 +193,6 @@
     <string name="password">Password</string>
     <string name="enter_http_auth_credentials">Enter credentials for %1$s at %2$s:</string>
     <string name="entry_already_exists">This entry already exists.</string>
-    <string name="support_liberapay">Support me on Liberapay</string>
     <string name="adblock_warning_text">Your current ad blocker settings may cause problems or crashes. Unfortunately, not all filter lists work on every device.\n\nIt is recommended to clear the filter lists and repopulate them as a test.</string>
     <string name="save_image">Save image</string>
     <string name="safe_browsing">Safe Browsing</string>

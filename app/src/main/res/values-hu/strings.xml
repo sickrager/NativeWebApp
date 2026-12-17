@@ -189,7 +189,6 @@
     <string name="password">Jelszó</string>
     <string name="enter_http_auth_credentials">Adja meg %1$s hitelesítő adatait: %2$s:</string>
     <string name="entry_already_exists">Ez a bejegyzés már létezik.</string>
-    <string name="support_liberapay">Támogasson a Liberapay oldalon</string>
     <string name="adblock_warning_text">A jelenlegi reklámblokkoló-beállítások problémákat vagy összeomlást okozhatnak. Sajnos nem minden szűrőlista működik minden eszközön.\n\nJavasolt a szűrőlisták törlése és tesztként újratöltése.</string>
     <string name="save_image">Kép mentése</string>
     <string name="safe_browsing">Biztonságos böngészés</string>

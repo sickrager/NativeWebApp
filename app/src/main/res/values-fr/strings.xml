@@ -192,7 +192,6 @@
     <string name="password">Mot de passe</string>
     <string name="enter_http_auth_credentials">Saisissez les identifiants pour %1$s sur %2$s :</string>
     <string name="entry_already_exists">Cette entrée existe déjà.</string>
-    <string name="support_liberapay">Me soutenir sur Liberapay</string>
     <string name="adblock_warning_text">Vos paramètres actuels du bloqueur de publicités peuvent entraîner des problèmes ou des plantages. Malheureusement, toutes les listes de filtres ne fonctionnent pas sur chaque appareil.\n\nIl est recommandé de vider les listes de filtres puis de les remplir à nouveau à titre de test.</string>
     <string name="save_image">Enregistrer l’image</string>
     <string name="safe_browsing">Safe Browsing</string>
