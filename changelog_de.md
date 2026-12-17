@@ -2,6 +2,11 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.15.6
+
+* Änderung: interne Neustrukturierung des WebView-Bildschirms: die Download-Verarbeitung, der SSL-Warndialog und die WebView-Rückrufe liegen jetzt in eigenen Modulen; Verhalten und Oberfläche sind unverändert (refs #268)
+* Änderung: die verbleibenden Verweise auf den Namen des ursprünglichen Projekts wurden aus der In-App-News, den README-Dateien, den Changelogs und dem Teilen-Titel der Einstellungen entfernt (resolves #308)
+
 ## Version 1.15.5
 
 * Fix: Das Kachelraster springt beim Scrollen und bei Langbild-Aufnahmen des Systems nicht mehr sichtbar zwischen Spaltenzahlen um; die vorläufige Spaltenzahl wird aus der Fensterbreite geschätzt statt aus null, ungesettelte Listenbreiten werden ignoriert, und jede reale Spaltenänderung wird ins Diagnoseprotokoll geschrieben (behebt den Befund der erneuten Geräteprüfung des v1.15.4-Raster-Fixes, refs #260)

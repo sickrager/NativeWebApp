@@ -25,11 +25,12 @@
     <main>
       <article id="update">
         <h1>Novosti</h1>
-        <h3>Version: v1.15.5</h3>
+        <h3>Version: v1.15.6</h3>
         <div class="list-wrapper">
           <ul>
-<li>Ispravak: mreža pločica više ne skakuće vidljivo između različitih brojeva stupaca tijekom pomicanja ni tijekom sustavnih snimaka pomicanja; privremeni broj stupaca sada se procjenjuje iz širine prozora umjesto od nule, neutvrđene širine popisa zanemaruju se, a svaka stvarna promjena stupaca bilježi se u dijagnostičkom zapisniku</li>
-          
+<li>Promjena: interna reorganizacija WebView zaslona: obrada preuzimanja, dijalog SSL upozorenja i WebView povratni pozivi sada su u odvojenim modulima; ponašanje i sučelje su nepromijenjeni</li>
+<li>Promjena: preostale reference na naziv izvornog projekta uklonjene su iz novosti u aplikaciji, README datoteka, changelogova i naslova dijeljenja u postavkama</li>
+<li>Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log</li>
 </ul>
 <h3>Starije novosti (na engleskom)</h3>
 <ul>

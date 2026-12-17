@@ -25,11 +25,12 @@
     <main>
       <article id="update">
         <h1>Hírek</h1>
-        <h3>Version: v1.15.5</h3>
+        <h3>Version: v1.15.6</h3>
         <div class="list-wrapper">
           <ul>
-<li>Javítás: a csemperács már nem ugrik láthatóan eltérő oszlopszámok között görgetés közben vagy a rendszer görgetéses rögzítései során; a rendszeres oszlopszám mostantól az ablak szélességéből becsülődik nulláról indulás helyett, a nem rögzített listaszélességek figyelmen kívül maradnak, és minden tényleges oszlopváltozás bekerül a diagnosztikai naplóba</li>
-          
+<li>Változás: a WebView képernyő belső átszervezése: a letöltések kezelése, az SSL figyelmeztető párbeszédablak és a WebView visszahívások most külön modulokban vannak; a viselkedés és a felület változatlan</li>
+<li>Változás: az eredeti projekt nevére mutató maradék hivatkozások el lettek távolítva az alkalmazáson belüli hírekből, a README fájlokból, a changelogokból és a beállítások megosztási címéből</li>
+<li>Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log</li>
 </ul>
 <h3>Korábbi hírek (angolul)</h3>
 <ul>

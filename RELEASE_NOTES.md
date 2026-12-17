@@ -1,9 +1,11 @@
-# NativeWebApp v1.15.5
+# NativeWebApp v1.15.6
 
-NativeWebApp is a maintained fork of Native Alpha (cylonid), published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
+NativeWebApp is an independent open-source project, published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
-## Highlights since Native Alpha v1.5.2
+## Highlights since v1.5.2 of the original project
 
+- Change: internal restructuring of the WebView screen: download handling, the SSL warning dialog and the WebView callbacks now live in separate modules; behavior and interface are unchanged (refs #268)
+- Change: the remaining references to the original project name were removed from the app news, the README files, the changelogs and the share title of the settings (resolves #308)
 - Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log (fixes the renewed device check finding of the v1.15.4 raster fix, refs #260)
 - Fix: on expanded screens (840dp and wider, e.g. tablets and foldables in landscape) the tile grid in the two-pane list pane now derives its column count from the pane's own width instead of the full screen width; previously the tiles were squeezed into too many narrow columns, so the favicons were no longer recognizable and the titles were clipped (fixes the regression from the v1.15.3 device check, refs #260)
 - Change: the app no longer locks the screen orientation to portrait; it follows the device orientation on phones, tablets and foldables, and rotating keeps the web app session because orientation changes are handled without an activity restart (resolves #263)

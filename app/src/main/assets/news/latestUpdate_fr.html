@@ -25,11 +25,12 @@
     <main>
       <article id="update">
         <h1>Nouveautés</h1>
-        <h3>Version: v1.15.5</h3>
+        <h3>Version: v1.15.6</h3>
         <div class="list-wrapper">
           <ul>
-<li>Correction : la grille de tuiles ne bascule plus de façon visible entre différents nombres de colonnes pendant le défilement ni pendant les captures de défilement du système ; le nombre provisoire de colonnes est désormais estimé à partir de la largeur de la fenêtre au lieu de zéro, les largeurs de liste non établies sont ignorées et chaque changement réel de colonnes est consigné dans le journal de diagnostic</li>
-          
+<li>Changement : restructuration interne de l'écran WebView : la gestion des téléchargements, le dialogue d'avertissement SSL et les rappels du WebView sont désormais dans des modules séparés ; le comportement et l'interface restent inchangés</li>
+<li>Changement : les références restantes au nom du projet d'origine ont été supprimées des actualités de l'application, des fichiers README, des changelogs et du titre de partage des réglages</li>
+<li>Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log</li>
 </ul>
 <h3>Nouveautés précédentes (en anglais)</h3>
 <ul>

@@ -25,11 +25,12 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.15.5</h3>
+        <h3>Version: v1.15.6</h3>
         <div class="list-wrapper">
           <ul>
-<li>Oprava: mřížka dlaždic už při posouvání ani při systémových zachyceních posouvání viditelně nepřepíná mezi různými počty sloupců; předběžný počet sloupců se nyní odhaduje ze šířky okna místo z nuly, neustálené šířky seznamu se ignorují a každá skutečná změna počtu sloupců se zapíše do diagnostického protokolu</li>
-          
+<li>Změna: interní restrukturalizace obrazovky WebView: zpracování stahování, dialog SSL varování a zpětná volání WebView jsou nyní v samostatných modulech; chování i rozhraní se nemění</li>
+<li>Změna: zbývající odkazy na název původního projektu byly odstraněny z novinek v aplikaci, souborů README, changelogů a titulku sdílení v nastavení</li>
+<li>Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log</li>
 </ul>
 <h3>Starší novinky (anglicky)</h3>
 <ul>

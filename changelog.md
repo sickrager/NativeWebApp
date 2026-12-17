@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## Version 1.15.6
+
+* Change: internal restructuring of the WebView screen: download handling, the SSL warning dialog and the WebView callbacks now live in separate modules; behavior and interface are unchanged (refs #268)
+* Change: the remaining references to the original project name were removed from the app news, the README files, the changelogs and the share title of the settings (resolves #308)
+
+**Deutsch**
+
+* Änderung: interne Neustrukturierung des WebView-Bildschirms: die Download-Verarbeitung, der SSL-Warndialog und die WebView-Rückrufe liegen jetzt in eigenen Modulen; Verhalten und Oberfläche sind unverändert (refs #268)
+* Änderung: die verbleibenden Verweise auf den Namen des ursprünglichen Projekts wurden aus der In-App-News, den README-Dateien, den Changelogs und dem Teilen-Titel der Einstellungen entfernt (resolves #308)
+
 ## Version 1.15.5
 
 * Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log (fixes the renewed device check finding of the v1.15.4 raster fix, refs #260)
