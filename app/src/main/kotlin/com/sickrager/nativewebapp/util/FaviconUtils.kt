@@ -133,20 +133,26 @@ object FaviconUtils {
      * tiny icons (e.g. 16x16 or 32x32 pixel) fill the view like larger ones. The aspect
      * ratio is preserved; the result is center-cropped to a square of the target size.
      */
-    private fun normalize(context: Context, bmp: Bitmap): BitmapDrawable {
+    /**
+     * Normalizes a favicon to a square target without distorting it: the
+     * bitmap is scaled preserving its aspect ratio and PADDED to the square
+     * (contain), so wide logos keep their edges instead of being center
+     * cropped (refs #302, "favicons wirken verzerrt").
+     */
+    internal fun normalize(context: Context, bmp: Bitmap): BitmapDrawable {
         val density = context.resources.displayMetrics.density
         val target = (ICON_PX * density).toInt().coerceAtLeast(1)
-        if (bmp.width >= target && bmp.height >= target) return BitmapDrawable(context.resources, bmp)
+        if (bmp.width >= target && bmp.height >= target && bmp.width == bmp.height) {
+            return BitmapDrawable(context.resources, bmp)
+        }
         val scale = target.toFloat() / maxOf(bmp.width, bmp.height)
         val w = (bmp.width * scale).toInt().coerceAtLeast(1)
         val h = (bmp.height * scale).toInt().coerceAtLeast(1)
         val scaled = Bitmap.createScaledBitmap(bmp, w, h, true)
-        val x = ((w - target) / 2).coerceAtLeast(0)
-        val y = ((h - target) / 2).coerceAtLeast(0)
-        val outW = minOf(w, target)
-        val outH = minOf(h, target)
-        val square = Bitmap.createBitmap(scaled, x, y, outW, outH)
-        return BitmapDrawable(context.resources, square)
+        val out = Bitmap.createBitmap(target, target, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+        canvas.drawBitmap(scaled, (target - w) / 2f, (target - h) / 2f, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))
+        return BitmapDrawable(context.resources, out)
     }
 
     private fun fetch(webApp: WebApp, cache: File): Boolean {
