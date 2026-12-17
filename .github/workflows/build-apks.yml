@@ -2,9 +2,9 @@ name: Build APK
 
 on:
   push:
-    branches: [dev]
+    branches: [dev, DEV-WebViewProfile]
   pull_request:
-    branches: [dev]
+    branches: [dev, DEV-WebViewProfile]
   workflow_dispatch:
     inputs:
       buildType:
@@ -143,7 +143,7 @@ jobs:
       # Unfallklasse v1.11.0).
       - name: Publish-Guard (Tag, Changelog-Sektion, Release-Issue)
         id: publish-guard
-        if: ${{ github.event_name == 'push' }}
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/dev' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -184,7 +184,7 @@ jobs:
       # On pushes to dev, publish the release APK to the GitHub Releases page once per
       # version. Runs a second, separate Gradle invocation (only one variant per invocation).
       - name: Publish release APK to GitHub Releases
-        if: ${{ github.event_name == 'push' && steps.publish-guard.outputs.publish == 'true' }}
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/dev' && steps.publish-guard.outputs.publish == 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
