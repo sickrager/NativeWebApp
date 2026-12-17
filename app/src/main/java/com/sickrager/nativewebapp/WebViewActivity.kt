@@ -125,7 +125,7 @@ class WebViewActivity : AppCompatActivity() {
         { webapp?.isAllowJs == true }
     )
 
-    private var adFilter: AdFilter? = null    private var adFilter: AdFilter? = null
+    private var adFilter: AdFilter? = null
 
     private lateinit var adblockProviderApiHelper: AdblockProviderApiHelper
     private lateinit var adblockLifecycleHelper: AdblockLifecycleHelper
@@ -530,7 +530,7 @@ class WebViewActivity : AppCompatActivity() {
         }
     }
 
-    private fun showWebViewPopupMenu() {    private fun showWebViewPopupMenu() {
+    private fun showWebViewPopupMenu() {
         val center = findViewById<View>(R.id.anchorCenterScreen)
         if (center == null) return
         mPopupMenu = IconPopupMenuHelper.getMenu(center, R.menu.wv_context_menu, this)
