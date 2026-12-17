@@ -3,12 +3,9 @@ package com.sickrager.nativewebapp
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Application
-import android.app.DownloadManager
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.content.ContentValues
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -16,8 +13,6 @@ import android.graphics.Color
 import android.net.Uri
 import android.net.http.SslError
 import android.os.Bundle
-import android.os.Environment
-import android.provider.MediaStore
 import android.os.Handler
 import android.text.Editable
 import android.text.SpannableString
@@ -47,7 +42,6 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebSettings
-import android.webkit.JavascriptInterface
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.ImageButton
@@ -72,18 +66,17 @@ import com.sickrager.nativewebapp.helper.AdblockLifecycleHelper
 import com.sickrager.nativewebapp.helper.AdblockProviderApiHelper
 import com.sickrager.nativewebapp.helper.BiometricPromptHelper
 import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
+import com.sickrager.nativewebapp.helper.WebViewDownloadHelper
 import com.sickrager.nativewebapp.model.AdblockConfig
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.SandboxManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DateUtils
-import com.sickrager.nativewebapp.util.BlobDownloadBridge
 import com.sickrager.nativewebapp.util.EntryPointUtils
 import com.sickrager.nativewebapp.util.LocaleUtils
 import com.sickrager.nativewebapp.util.SessionRestore
 import com.sickrager.nativewebapp.util.NotificationUtils
-import com.sickrager.nativewebapp.util.Utility
 import com.sickrager.nativewebapp.util.WebViewLauncher
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.snackbar.Snackbar
@@ -94,7 +87,6 @@ import java.net.URLDecoder
 import java.net.URLEncoder
 import java.util.Calendar
 import java.util.Collections
-import org.json.JSONObject
 
 class WebViewActivity : AppCompatActivity() {
 
@@ -103,23 +95,6 @@ class WebViewActivity : AppCompatActivity() {
         private const val NONE = 0
         private const val SWIPE = 1
         private const val TRESHOLD = 100
-
-        // Reads a blob: URL inside the page and delivers the payload as a base64
-        // data URL through the NativeWebAppBlob JS bridge (resolves #265). The
-        // placeholders are filled by downloadBlob(); replace() with function
-        // replacements is used on purpose (rule 42).
-        private const val BLOB_FETCH_SCRIPT = """(function() {
-  var t = '__TOKEN__', m = __MAX_BYTES__, u = __URL__;
-  var fail = function() { NativeWebAppBlob.deliver(t, '', -1); };
-  try {
-    fetch(u, { credentials: 'include' }).then(function(r) { return r.blob(); }).then(function(b) {
-      if (b.size > m) { NativeWebAppBlob.deliver(t, '', b.size); return; }
-      var fr = new FileReader();
-      fr.onload = function() { NativeWebAppBlob.deliver(t, fr.result, b.size); };
-      fr.onerror = fail;
-      fr.readAsDataURL(b);
-    }).catch(fail);
-  } catch (e) { fail(); }
 })();"""
     }
 
@@ -140,34 +115,17 @@ class WebViewActivity : AppCompatActivity() {
     private var lastInstanceState: Bundle? = null
     private var mPopupMenu: PopupMenu? = null
 
-    // Coordinates blob: downloads that the DownloadManager cannot fetch
-    // (resolves #265); the page delivers the payload via BlobDownloadJavascriptInterface.
-    private val blobDownloadBridge = BlobDownloadBridge(
-        object : BlobDownloadBridge.Listener {
-            override fun onBlobReady(fileName: String, mimeType: String, data: ByteArray) {
-                runOnUiThread { if (!isFinishing) saveBlobToDownloads(fileName, mimeType, data) }
-            }
-
-            override fun onBlobFailed(reason: BlobDownloadBridge.Failure) {
-                runOnUiThread {
-                    if (!isFinishing) NotificationUtils.showInfoSnackbar(
-                        this@WebViewActivity, getString(R.string.file_download_failed), Snackbar.LENGTH_SHORT
-                    )
-                }
-            }
-        }
+    // All download logic lives in WebViewDownloadHelper (refs #268, step 1):
+    // DownloadManager requests, PDF viewer intents, MediaStore persistence of
+    // blob: downloads and the NativeWebAppBlob JS bridge. The JS check is a
+    // lambda so the helper reads the live web app state at download time.
+    private val downloadHelper = WebViewDownloadHelper(
+        this,
+        { wv },
+        { webapp?.isAllowJs == true }
     )
 
-    private class BlobDownloadJavascriptInterface(private val bridge: BlobDownloadBridge) {
-        // Exposed to page JS under the name NativeWebAppBlob; only this method
-        // is visible (targetSdk >= 17 restricts interfaces to @JavascriptInterface).
-        @JavascriptInterface
-        fun deliver(token: String?, dataUrl: String?, size: Long) {
-            bridge.deliver(token, dataUrl, size)
-        }
-    }
-
-    private var adFilter: AdFilter? = null
+    private var adFilter: AdFilter? = null    private var adFilter: AdFilter? = null
 
     private lateinit var adblockProviderApiHelper: AdblockProviderApiHelper
     private lateinit var adblockLifecycleHelper: AdblockLifecycleHelper
@@ -371,10 +329,10 @@ class WebViewActivity : AppCompatActivity() {
         }
 
         wv!!.setDownloadListener { dl_url, userAgent, contentDisposition, mimeType, _ ->
-            startDownload(dl_url, userAgent, contentDisposition, mimeType)
+            downloadHelper.startDownload(dl_url, userAgent, contentDisposition, mimeType)
         }
         // JS bridge for blob: downloads (resolves #265)
-        wv!!.addJavascriptInterface(BlobDownloadJavascriptInterface(blobDownloadBridge), "NativeWebAppBlob")
+        wv!!.addJavascriptInterface(downloadHelper.createJavascriptInterface(), "NativeWebAppBlob")
         wv!!.setOnTouchListener(object : View.OnTouchListener {
             private var mode = NONE
             private var startX = 0f
@@ -572,97 +530,7 @@ class WebViewActivity : AppCompatActivity() {
         }
     }
 
-    private fun startDownload(dl_url: String?, userAgent: String?, contentDisposition: String?, mimeType: String?) {
-        // Extracted from the DownloadListener so that the context menu can reuse it (resolves #19)
-        if ("application/pdf" == mimeType) {
-            val i = Intent(Intent.ACTION_VIEW)
-            i.data = Uri.parse(dl_url)
-            // Without an installed PDF viewer the intent throws an
-            // ActivityNotFoundException and crashes the app (resolves #267).
-            try {
-                startActivity(i)
-            } catch (e: ActivityNotFoundException) {
-                NotificationUtils.showInfoSnackbar(this, getString(R.string.no_pdf_viewer), Snackbar.LENGTH_SHORT)
-            }
-        } else {
-            if (dl_url != null && dl_url != "") {
-                var dl_url = dl_url
-                if (dl_url.startsWith("blob:")) {
-                    // blob: URLs are browser-internal and cannot be fetched over
-                    // HTTP; the old prefix-stripping produced silent dead-end
-                    // downloads (resolves #265). The blob is read inside the page
-                    // via fetch()/FileReader and saved through MediaStore.
-                    if (!webapp!!.isAllowJs) {
-                        NotificationUtils.showInfoSnackbar(this, getString(R.string.blob_download_requires_js), Snackbar.LENGTH_SHORT)
-                        return
-                    }
-                    downloadBlob(dl_url, contentDisposition, mimeType)
-                    return
-                }
-                var request: DownloadManager.Request? = null
-                try {
-                    request = DownloadManager.Request(Uri.parse(dl_url))
-                } catch (ex: Exception) {
-                    NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT)
-                }
-                // Uri.parse failed (malformed or unsupported scheme); abort instead of crashing (resolves #3)
-                if (request == null) {
-                    return
-                }
-                val file_name = Utility.getFileNameFromDownload(dl_url, contentDisposition, mimeType)
-                request.setMimeType(mimeType)
-                val cookie = CookieManager.getInstance().getCookie(dl_url)
-                if (cookie != null) {
-                    request.addRequestHeader("cookie", cookie)
-                }
-                request.addRequestHeader("User-Agent", userAgent)
-                request.setTitle(file_name)
-                request.allowScanningByMediaScanner()
-                request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, file_name)
-                val dm = getSystemService(DOWNLOAD_SERVICE) as DownloadManager?
-                // No storage permission needed since Android 10 (minSdk 37, resolves #30)
-                if (dm != null) {
-                    dm.enqueue(request)
-                    NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download), Snackbar.LENGTH_SHORT)
-                }
-            }
-        }
-    }
-
-    private fun downloadBlob(blobUrl: String, contentDisposition: String?, mimeType: String?) {
-        val fileName = Utility.getFileNameFromDownload(blobUrl, contentDisposition, mimeType) ?: "download"
-        val mime = if (mimeType.isNullOrEmpty()) "application/octet-stream" else mimeType
-        val token = blobDownloadBridge.begin(fileName, mime)
-        val script = BLOB_FETCH_SCRIPT
-            .replace("__TOKEN__", token)
-            .replace("__MAX_BYTES__", BlobDownloadBridge.DEFAULT_MAX_BLOB_BYTES.toString())
-            .replace("__URL__", JSONObject.quote(blobUrl))
-        wv?.evaluateJavascript(script, null)
-    }
-
-    private fun saveBlobToDownloads(fileName: String, mimeType: String, data: ByteArray) {
-        try {
-            val resolver = contentResolver
-            val pending = ContentValues().apply {
-                put(MediaStore.Downloads.DISPLAY_NAME, fileName)
-                put(MediaStore.Downloads.MIME_TYPE, mimeType)
-                put(MediaStore.Downloads.IS_PENDING, 1)
-            }
-            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, pending)
-                ?: throw IllegalStateException("MediaStore insert returned null")
-            resolver.openOutputStream(uri)?.use { it.write(data) }
-                ?: throw IllegalStateException("openOutputStream returned null")
-            val done = ContentValues().apply { put(MediaStore.Downloads.IS_PENDING, 0) }
-            resolver.update(uri, done, null, null)
-            NotificationUtils.showInfoSnackbar(this, getString(R.string.download_saved), Snackbar.LENGTH_SHORT)
-        } catch (e: Exception) {
-            Log.e("DOWNLOAD", "blob download failed", e)
-            NotificationUtils.showInfoSnackbar(this, getString(R.string.file_download_failed), Snackbar.LENGTH_SHORT)
-        }
-    }
-
-    private fun showWebViewPopupMenu() {
+    private fun showWebViewPopupMenu() {    private fun showWebViewPopupMenu() {
         val center = findViewById<View>(R.id.anchorCenterScreen)
         if (center == null) return
         mPopupMenu = IconPopupMenuHelper.getMenu(center, R.menu.wv_context_menu, this)
@@ -734,7 +602,7 @@ class WebViewActivity : AppCompatActivity() {
                 true
             } else if (itemId == R.id.cmItemSaveImage) {
                 if (imageUrl != null) {
-                    startDownload(imageUrl, wv!!.settings.userAgentString, null, null)
+                    downloadHelper.startDownload(imageUrl, wv!!.settings.userAgentString, null, null)
                 }
                 true
             } else if (itemId == R.id.cmItemFindInPage) {
