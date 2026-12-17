@@ -1,8 +1,9 @@
-# NativeWebApp v1.15.5 (Italiano)
+# NativeWebApp v1.15.6 (Italiano)
 
-NativeWebApp è un fork mantenuto di Native Alpha (cylonid), pubblicato sotto GPL-3.0. Esiste una sola versione dell’app; le APK precompilate sono disponibili sulla pagina delle release di GitHub.
+NativeWebApp è un progetto open source indipendente, pubblicato sotto GPL-3.0. Esiste una sola versione dell’app; le APK precompilate sono disponibili sulla pagina delle release di GitHub.
 
-## Note di rilascio v1.15.5
-- Correzione: la griglia di riquadri non salta più in modo visibile tra numeri di colonne diversi durante lo scorrimento o durante le acquisizioni a scorrimento del sistema; il numero provvisorio di colonne ora viene stimato dalla larghezza della finestra invece che da zero, le larghezze di elenco non stabilite vengono ignorate e ogni reale cambiamento di colonne viene scritto nel registro diagnostico (corregge la constatazione del nuovo test su dispositivo della correzione della griglia di v1.15.4, refs #260)
+## Note di rilascio v1.15.6
+- Modifica: ristrutturazione interna della schermata WebView: gestione dei download, finestra di avviso SSL e callback della WebView sono ora in moduli separati; comportamento e interfaccia restano invariati (refs #268)
+- Modifica: i rimanenti riferimenti al nome del progetto originale sono stati rimossi dalle notizie in-app, dai file README, dai changelog e dal titolo di condivisione delle impostazioni (resolves #308)
 
 Note complete (inglese): RELEASE_NOTES.md
