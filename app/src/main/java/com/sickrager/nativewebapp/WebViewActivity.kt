@@ -34,7 +34,6 @@ import android.webkit.HttpAuthHandler
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebView
-import android.webkit.WebViewClient
 import android.webkit.WebSettings
 import android.widget.EditText
 import android.widget.ImageButton
@@ -125,7 +124,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
     )
 
     // The SSL error warning dialog lives in SslErrorDialogHelper (refs #268,
-    // step 2); behavior-neutral extraction from the WebViewClient callback.
+    // step 2); behavior-neutral extraction from the former browser callbacks.
     override val sslErrorDialogHelper = SslErrorDialogHelper(this)
 
     private var adFilter: AdFilter? = null
