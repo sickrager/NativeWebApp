@@ -2,16 +2,15 @@ package com.sickrager.nativewebapp
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Bitmap
-import android.graphics.Canvas
 import android.graphics.Color
 import android.net.Uri
-import android.net.http.SslError
 import android.os.Bundle
 import android.os.Handler
 import android.text.Editable
@@ -32,18 +31,11 @@ import android.view.inputmethod.InputMethodManager
 import android.webkit.CookieManager
 import android.webkit.GeolocationPermissions
 import android.webkit.HttpAuthHandler
-import android.webkit.PermissionRequest
-import android.webkit.SslErrorHandler
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
-import android.webkit.WebResourceError
-import android.webkit.WebResourceRequest
-import android.webkit.WebResourceResponse
 import android.webkit.WebView
-import android.webkit.WebViewClient
 import android.webkit.WebSettings
 import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.ImageButton
 import android.widget.PopupMenu
 import android.widget.ProgressBar
@@ -52,10 +44,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.app.ActivityCompat
 import android.content.pm.PackageManager
 import androidx.core.app.ShareCompat
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebSettingsCompat
@@ -65,8 +55,12 @@ import com.sickrager.nativewebapp.databinding.DialogHttpAuthBinding
 import com.sickrager.nativewebapp.helper.AdblockLifecycleHelper
 import com.sickrager.nativewebapp.helper.AdblockProviderApiHelper
 import com.sickrager.nativewebapp.helper.BiometricPromptHelper
+import com.sickrager.nativewebapp.helper.CustomBrowser
+import com.sickrager.nativewebapp.helper.CustomWebChromeClient
 import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
+import com.sickrager.nativewebapp.helper.PermissionGrantedCallback
 import com.sickrager.nativewebapp.helper.SslErrorDialogHelper
+import com.sickrager.nativewebapp.helper.WebViewClientsHost
 import com.sickrager.nativewebapp.helper.WebViewDownloadHelper
 import com.sickrager.nativewebapp.model.AdblockConfig
 import com.sickrager.nativewebapp.model.DataManager
@@ -89,7 +83,7 @@ import java.net.URLEncoder
 import java.util.Calendar
 import java.util.Collections
 
-class WebViewActivity : AppCompatActivity() {
+class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
     companion object {
         // Constants for touchlistener
@@ -98,19 +92,23 @@ class WebViewActivity : AppCompatActivity() {
         private const val TRESHOLD = 100
     }
 
-    var webappID = -1
-    private var wv: WebView? = null
-    private var progressBar: ProgressBar? = null
-    private var currently_reloading = true
-    private var mGeoPermissionRequestCallback: GeolocationPermissions.Callback? = null
-    private var mGeoPermissionRequestOrigin: String? = null
+    // Host contract for the extracted WebView clients (refs #268, step 3):
+    // these members are the shared state the clients read and write.
+    override val hostActivity: Activity
+        get() = this
+    override var webappID = -1
+    override var wv: WebView? = null
+    override var progressBar: ProgressBar? = null
+    override var currently_reloading = true
+    override var mGeoPermissionRequestCallback: GeolocationPermissions.Callback? = null
+    override var mGeoPermissionRequestOrigin: String? = null
     private var CUSTOM_HEADERS: Map<String, String>? = null
-    protected var filePathCallback: ValueCallback<Array<Uri>>? = null
+    override var filePathCallback: ValueCallback<Array<Uri>>? = null
 
     private var quitOnNextBackpress = false
     private var reload_handler: Handler? = null
-    private var webapp: WebApp? = null
-    private var urlOnFirstPageload = ""
+    override var webapp: WebApp? = null
+    override var urlOnFirstPageload = ""
     private var fallbackToDefaultLongClickBehaviour = false
     private var lastInstanceState: Bundle? = null
     private var mPopupMenu: PopupMenu? = null
@@ -126,8 +124,8 @@ class WebViewActivity : AppCompatActivity() {
     )
 
     // The SSL error warning dialog lives in SslErrorDialogHelper (refs #268,
-    // step 2); behavior-neutral extraction from the WebViewClient callback.
-    private val sslErrorDialogHelper = SslErrorDialogHelper(this)
+    // step 2); behavior-neutral extraction from the former browser callbacks.
+    override val sslErrorDialogHelper = SslErrorDialogHelper(this)
 
     private var adFilter: AdFilter? = null
 
@@ -277,7 +275,7 @@ class WebViewActivity : AppCompatActivity() {
             this.applyWindowInsets(true)
             this.showSystemBars()
         }
-        wv!!.setWebViewClient(CustomBrowser())
+        wv!!.setWebViewClient(CustomBrowser(this))
         // Safe Browsing is enabled by default and can be disabled per web app (resolves #5)
         wv!!.settings.setSafeBrowsingEnabled(webapp.isSafeBrowsing)
         wv!!.settings.setDomStorageEnabled(true)
@@ -321,7 +319,7 @@ class WebViewActivity : AppCompatActivity() {
 
         CUSTOM_HEADERS = initCustomHeaders(webapp.isSendSavedataRequest)
         loadURL(wv!!, url)
-        wv!!.setWebChromeClient(CustomWebChromeClient())
+        wv!!.setWebChromeClient(CustomWebChromeClient(this))
         wv!!.setOnLongClickListener {
             if (webapp.alwaysUseFallbackContextMenu) return@setOnLongClickListener false
             if (fallbackToDefaultLongClickBehaviour) {
@@ -409,7 +407,7 @@ class WebViewActivity : AppCompatActivity() {
     }
 
     @SuppressLint("RequiresFeature")
-    private fun setDarkModeIfNeeded() {
+    override fun setDarkModeIfNeeded() {
         val webapp = this.webapp!!
 
         val needsForcedDarkMode = webapp.isUseTimespanDarkMode &&
@@ -734,7 +732,7 @@ class WebViewActivity : AppCompatActivity() {
         return Collections.unmodifiableMap(extraHeaders)
     }
 
-    private fun loadURL(view: WebView, url: String) {
+    override fun loadURL(view: WebView, url: String) {
         val webApp = DataManager.getInstance().getWebApp(webappID)!!
         if (url.contains("http://") && !webApp.isAllowHttp) {
             val builder = AlertDialog.Builder(this)
@@ -775,7 +773,7 @@ class WebViewActivity : AppCompatActivity() {
         }
     }
 
-    private fun hideSystemBars() {
+    override fun hideSystemBars() {
         window.setDecorFitsSystemWindows(false)
         val controller = window.insetsController
         if (controller != null) {
@@ -784,7 +782,7 @@ class WebViewActivity : AppCompatActivity() {
         }
     }
 
-    private fun showSystemBars() {
+    override fun showSystemBars() {
         if (webapp!!.isShowFullscreen) return
 
         window.setDecorFitsSystemWindows(true)
@@ -808,11 +806,7 @@ class WebViewActivity : AppCompatActivity() {
         }
     }
 
-    fun interface PermissionGrantedCallback {
-        fun execute()
-    }
-
-    private fun enablePermissionBoolOnWebApp(successCallback: PermissionGrantedCallback) {
+    override fun enablePermissionBoolOnWebApp(successCallback: PermissionGrantedCallback) {
         webapp!!.isOverrideGlobalSettings = true
         successCallback.execute()
         DataManager.getInstance().replaceWebApp(webapp!!)
@@ -835,7 +829,7 @@ class WebViewActivity : AppCompatActivity() {
         }
     }
 
-    private fun handleGeoPermissionCallback(allow: Boolean) {
+    override fun handleGeoPermissionCallback(allow: Boolean) {
         if (mGeoPermissionRequestCallback != null) {
             mGeoPermissionRequestCallback!!.invoke(mGeoPermissionRequestOrigin, allow, false)
             mGeoPermissionRequestCallback = null
@@ -853,144 +847,7 @@ class WebViewActivity : AppCompatActivity() {
         }
     }
 
-    private inner class CustomWebChromeClient : WebChromeClient() {
-        private var mCustomView: View? = null
-        private var mCustomViewCallback: WebChromeClient.CustomViewCallback? = null
-        private var mOriginalOrientation = 0
-
-        private fun hasPermissions(permissions: Array<String>): Boolean {
-            return permissions.all {
-                ContextCompat.checkSelfPermission(this@WebViewActivity, it) == PackageManager.PERMISSION_GRANTED
-            }
-        }
-
-        private fun handlePermissionRequest(
-            resId: String,
-            currentState: Boolean,
-            androidPermissions: Array<String>,
-            requestCode: Int,
-            permissionsToGrant: MutableList<String>,
-            webkitPermission: Array<String>,
-            successCallback: PermissionGrantedCallback
-        ) {
-            val androidPermissionsMissing = !hasPermissions(androidPermissions)
-            if (currentState && androidPermissionsMissing) {
-                ActivityCompat.requestPermissions(this@WebViewActivity, androidPermissions, requestCode)
-                return
-            }
-            if (currentState && !androidPermissionsMissing) {
-                permissionsToGrant.addAll(webkitPermission)
-                handleGeoPermissionCallback(true)
-                return
-            }
-
-            AlertDialog.Builder(this@WebViewActivity)
-                .setTitle(getPermissionRequestStringResource("dialog_permission_", resId, "_title"))
-                .setMessage(getPermissionRequestStringResource("dialog_permission_", resId, "_txt"))
-                .setPositiveButton(android.R.string.yes) { _, _ ->
-                    enablePermissionBoolOnWebApp(successCallback)
-                    handleGeoPermissionCallback(true)
-                    permissionsToGrant.addAll(webkitPermission)
-                    if (androidPermissionsMissing) {
-                        ActivityCompat.requestPermissions(this@WebViewActivity, androidPermissions, requestCode)
-                    }
-                }
-                .setNegativeButton(android.R.string.no) { _, _ -> handleGeoPermissionCallback(false) }
-                .create().show()
-        }
-
-        private fun getPermissionRequestStringResource(prefix: String, variable: String, suffix: String): String {
-            return getString(this@WebViewActivity.resources.getIdentifier(prefix + variable + suffix, "string", this@WebViewActivity.packageName))
-        }
-
-        override fun onShowFileChooser(
-            webView: WebView,
-            pFilePathCallback: ValueCallback<Array<Uri>>,
-            fileChooserParams: WebChromeClient.FileChooserParams
-        ): Boolean {
-            filePathCallback = pFilePathCallback
-            try {
-                val intent = fileChooserParams.createIntent()
-                startActivityForResult(intent, Const.CODE_OPEN_FILE)
-            } catch (e: Exception) {
-                NotificationUtils.showInfoSnackbar(this@WebViewActivity, getString(R.string.no_filemanager), Snackbar.LENGTH_LONG)
-                e.printStackTrace()
-            }
-            return true
-        }
-
-        override fun getDefaultVideoPoster(): Bitmap {
-            val bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888)
-            val canvas = Canvas(bitmap)
-            canvas.drawARGB(0, 0, 0, 0)
-            return bitmap
-        }
-
-        override fun onHideCustomView() {
-            (window.decorView as FrameLayout).removeView(this.mCustomView)
-            this.mCustomView = null
-            this@WebViewActivity.requestedOrientation = this.mOriginalOrientation
-            this.mCustomViewCallback!!.onCustomViewHidden()
-            this.mCustomViewCallback = null
-            showSystemBars()
-        }
-
-        override fun onShowCustomView(pView: View, pViewCallback: WebChromeClient.CustomViewCallback) {
-            if (this.mCustomView != null) {
-                onHideCustomView()
-                return
-            }
-            this.mCustomView = pView
-            this.mOriginalOrientation = this@WebViewActivity.requestedOrientation
-            this.mCustomViewCallback = pViewCallback
-            (window.decorView as FrameLayout).addView(this.mCustomView, FrameLayout.LayoutParams(-1, -1))
-            hideSystemBars()
-        }
-
-        override fun onPermissionRequest(request: PermissionRequest) {
-            val permissionsToGrant = ArrayList<String>()
-
-            val containsDrmRequest = request.resources.contains(PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID)
-            val containsCameraRequest = request.resources.contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)
-            val containsMicrophoneRequest = request.resources.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)
-
-            if (containsDrmRequest) {
-                this.handlePermissionRequest("drm", webapp!!.isDrmAllowed, arrayOf(), -1, permissionsToGrant, arrayOf(PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID)) { webapp!!.isDrmAllowed = true }
-            }
-            if (containsCameraRequest) {
-                this.handlePermissionRequest("camera", webapp!!.isCameraPermission, arrayOf(Manifest.permission.CAMERA), Const.PERMISSION_CAMERA, permissionsToGrant, arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) { webapp!!.isCameraPermission = true }
-            }
-
-            if (containsMicrophoneRequest) {
-                this.handlePermissionRequest("microphone", webapp!!.isMicrophonePermission, arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS), Const.PERMISSION_AUDIO, permissionsToGrant, arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) { webapp!!.isMicrophonePermission = true }
-            }
-
-            request.grant(permissionsToGrant.toTypedArray())
-        }
-
-        override fun onProgressChanged(view: WebView, progress: Int) {
-            if (DataManager.getInstance().settings.isShowProgressbar || currently_reloading) {
-                if (progressBar!!.visibility == ProgressBar.GONE && progress < 100) {
-                    progressBar!!.visibility = ProgressBar.VISIBLE
-                }
-
-                progressBar!!.progress = progress
-
-                if (progress == 100) {
-                    progressBar!!.visibility = ProgressBar.GONE
-                    currently_reloading = false
-                }
-            }
-        }
-
-        override fun onGeolocationPermissionsShowPrompt(origin: String, callback: GeolocationPermissions.Callback) {
-            mGeoPermissionRequestCallback = callback
-            mGeoPermissionRequestOrigin = origin
-            this.handlePermissionRequest("location", webapp!!.isAllowLocationAccess, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION), Const.PERMISSION_RC_LOCATION, ArrayList(), arrayOf()) { webapp!!.isAllowLocationAccess = true }
-        }
-    }
-
-    private fun showHttpAuthDialog(handler: HttpAuthHandler, host: String, realm: String) {
+    override fun showHttpAuthDialog(handler: HttpAuthHandler, host: String, realm: String) {
         val localBinding = DialogHttpAuthBinding.inflate(LayoutInflater.from(this))
         AlertDialog.Builder(this)
             .setView(localBinding.root)
@@ -1008,135 +865,10 @@ class WebViewActivity : AppCompatActivity() {
 
     // Serves bundled error pages over an https-style origin instead of file:// URLs, so
     // file access in the WebView can remain disabled (audit finding #113/2).
-    private val assetLoader by lazy {
+    override val assetLoader by lazy {
         WebViewAssetLoader.Builder()
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
             .build()
     }
 
-    private inner class CustomBrowser : WebViewClient() {
-
-        private var adblockClient: AdFilter? = null
-
-        private fun getAdFilter(): AdFilter? {
-            if (adblockClient == null) {
-                adblockClient = AdFilter.Companion.get()
-            }
-            return adblockClient
-        }
-
-        override fun onReceivedHttpAuthRequest(view: WebView, handler: HttpAuthHandler, host: String, realm: String) {
-            showHttpAuthDialog(handler, host, realm)
-        }
-
-        override fun onPageFinished(view: WebView, url: String) {
-            if (url == "about:blank") {
-                val langExtension = LocaleUtils.fileEnding
-                wv!!.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html")
-            }
-            wv!!.evaluateJavascript("document.addEventListener(\"visibilitychange\",function (event) {event.stopImmediatePropagation();},true);", null)
-            super.onPageFinished(view, url)
-        }
-
-        override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
-            val scriptFilter = getAdFilter()
-            if (scriptFilter != null) scriptFilter.performScript(view, url)
-            super.onPageStarted(view, url, favicon)
-        }
-
-        /**
-         * Loads the localized in-app error page for main frame failures (resolves
-         * #264). Failures of sub resources must not replace the page, so they are
-         * ignored. The error page shows a "try again" button that reloads the
-         * web app URL passed via the retry query parameter; on a successful reload
-         * the regular page replaces the error view automatically.
-         */
-        override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
-            super.onReceivedError(view, request, error)
-            if (!request.isForMainFrame) return
-            val langExtension = LocaleUtils.fileEnding
-            val retryTarget = URLEncoder.encode(webapp!!.baseUrl, "UTF-8")
-            view.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html?retry=" + retryTarget)
-        }
-
-        override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? {
-            if (urlOnFirstPageload == "") urlOnFirstPageload = request.url.toString()
-
-            if (request.url.host == WebViewAssetLoader.DEFAULT_DOMAIN) {
-                return assetLoader.shouldInterceptRequest(request.url)
-            }
-
-            if (webapp!!.isUseAdblock) {
-                val interceptFilter = getAdFilter()
-                if (interceptFilter != null) {
-                    return interceptFilter.shouldIntercept(view, request).resourceResponse
-                }
-                return super.shouldInterceptRequest(view, request)
-            }
-            if (webapp!!.isBlockThirdPartyRequests) {
-                val uri = request.url
-                val webapp_uri = Uri.parse(webapp!!.baseUrl)
-
-                val host = uri.host
-                if (host != null) {
-                    if (!host.endsWith(webapp_uri.host!!)) {
-                        return WebResourceResponse("text/plain", "utf-8", null)
-                    }
-                }
-            }
-            return super.shouldInterceptRequest(view, request)
-        }
-
-        override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {
-            // The warning dialog lives in SslErrorDialogHelper (refs #268,
-            // step 2); the expert setting still short-circuits it there.
-            sslErrorDialogHelper.showSslErrorDialog(view, handler, error, webapp!!.isIgnoreSslErrors)
-        }
-
-        override fun onLoadResource(view: WebView, url: String) {
-            super.onLoadResource(view, url)
-
-            if (DataManager.getInstance().getWebApp(webappID)!!.isRequestDesktop)
-                view.evaluateJavascript(
-                    """
-                        var needsForcedWidth = document.documentElement.clientWidth < 1200;
-                        if(needsForcedWidth) {
-                          document.querySelector('meta[name=\"viewport\"]').setAttribute('content', 'width=1200px, initial-scale=' + (document.documentElement.clientWidth / 1200));
-                        }
-                    """, null)
-            view.evaluateJavascript("document.addEventListener(    \"visibilitychange\"    , (event) => {         event.stopImmediatePropagation();    }  );", null)
-        }
-
-        override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-            runOnUiThread { setDarkModeIfNeeded() }
-            val url = request.url.toString()
-            val webapp = DataManager.getInstance().getWebApp(webappID)!!
-
-            if (url.startsWith("tel:")) {
-                val intent = Intent(Intent.ACTION_DIAL, Uri.parse(url))
-                startActivity(intent)
-                return true
-            }
-            if (url.startsWith("mailto:")) {
-                val intent = Intent(Intent.ACTION_SENDTO, Uri.parse(url))
-                startActivity(intent)
-                return true
-            }
-
-            if (webapp.isOpenUrlExternal) {
-                // Exact host comparison (equal or subdomain) instead of a substring check,
-                // so e.g. "https://example.com.attacker.tld/" opens externally (audit finding #113/4).
-                val baseHost = Uri.parse(webapp.baseUrl).host
-                val targetHost = Uri.parse(url).host
-                val staysInternal = baseHost != null && targetHost != null &&
-                    (targetHost == baseHost || targetHost.endsWith("." + baseHost))
-                if (!staysInternal) {
-                    view.context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-                    return true
-                }
-            }
-            loadURL(view, url)
-            return true
-        }
-    }
 }
