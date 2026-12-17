@@ -19,6 +19,8 @@ object Const {
 
     const val CODE_OPEN_FILE = 512
     const val CODE_WRITE_FILE = 4096
+    const val CODE_OPEN_BACKUP = 8192
+    const val CODE_WRITE_BACKUP = 16384
 
     const val FAVICON_MIN_WIDTH = 96
 

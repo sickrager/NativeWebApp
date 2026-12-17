@@ -208,4 +208,11 @@
     <string name="download_saved">Datoteka je spremljena u mapu Preuzimanja.</string>
     <string name="blob_download_requires_js">Za ovo preuzimanje JavaScript mora biti omogućen za ovu web-aplikaciju.</string>
     <string name="two_pane_settings_hint">Prijeđite prstom preko pločice udesno da ovdje otvorite njene postavke.</string>
+    <string name="backup_export_full">Izvezi sve web aplikacije (šifrirano)</string>
+    <string name="backup_import_full">Uvezi web aplikacije (šifrirano)</string>
+    <string name="backup_password">Lozinka</string>
+    <string name="backup_password_confirm">Potvrdi lozinku</string>
+    <string name="backup_password_mismatch">Lozinke se ne podudaraju.</string>
+    <string name="backup_password_too_short">Lozinka mora imati najmanje 4 znaka.</string>
+    <string name="backup_import_wrong_password">Pogrešna lozinka ili oštećena sigurnosna kopija.</string>
 </resources>

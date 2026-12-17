@@ -208,4 +208,11 @@
     <string name="download_saved">Datoteka je shranjena v mapo Prenosi.</string>
     <string name="blob_download_requires_js">Za ta prenos mora biti za to spletno aplikacijo omogočen JavaScript.</string>
     <string name="two_pane_settings_hint">Povlecite ploščico desno, da tukaj odprete njene nastavitve.</string>
+    <string name="backup_export_full">Izvozi vse spletne aplikacije (šifrirano)</string>
+    <string name="backup_import_full">Uvozi spletne aplikacije (šifrirano)</string>
+    <string name="backup_password">Geslo</string>
+    <string name="backup_password_confirm">Potrdi geslo</string>
+    <string name="backup_password_mismatch">Gesli se ne ujemata.</string>
+    <string name="backup_password_too_short">Geslo mora imeti vsaj 4 znake.</string>
+    <string name="backup_import_wrong_password">Napačno geslo ali pokvarjena varnostna kopija.</string>
 </resources>
