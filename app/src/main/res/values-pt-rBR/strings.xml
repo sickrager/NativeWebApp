@@ -212,4 +212,11 @@
     <string name="download_saved">Arquivo salvo em Downloads.</string>
     <string name="blob_download_requires_js">Este download exige que o JavaScript esteja ativado para este web app.</string>
     <string name="two_pane_settings_hint">Deslize um bloco para a direita para abrir as configurações dele aqui.</string>
+    <string name="backup_export_full">Exportar todos os web apps (criptografado)</string>
+    <string name="backup_import_full">Importar web apps (criptografado)</string>
+    <string name="backup_password">Senha</string>
+    <string name="backup_password_confirm">Confirmar senha</string>
+    <string name="backup_password_mismatch">As senhas não coincidem.</string>
+    <string name="backup_password_too_short">A senha deve ter pelo menos 4 caracteres.</string>
+    <string name="backup_import_wrong_password">Senha incorreta ou backup danificado.</string>
 </resources>

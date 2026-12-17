@@ -214,4 +214,11 @@
     <string name="download_saved">File saved to Downloads.</string>
     <string name="blob_download_requires_js">This download requires JavaScript to be enabled for this web app.</string>
     <string name="two_pane_settings_hint">Swipe a tile to the right to open its settings here.</string>
+    <string name="backup_export_full">Export all web apps (encrypted)</string>
+    <string name="backup_import_full">Import web apps (encrypted)</string>
+    <string name="backup_password">Password</string>
+    <string name="backup_password_confirm">Confirm password</string>
+    <string name="backup_password_mismatch">The passwords do not match.</string>
+    <string name="backup_password_too_short">The password must have at least 4 characters.</string>
+    <string name="backup_import_wrong_password">Wrong password or corrupted backup.</string>
 </resources>

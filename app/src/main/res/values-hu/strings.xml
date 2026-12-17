@@ -208,4 +208,11 @@
     <string name="download_saved">A fájl a Letöltések mappába került.</string>
     <string name="blob_download_requires_js">Ehhez a letöltéshez engedélyezni kell a JavaScriptet ehhez a webalkalmazáshoz.</string>
     <string name="two_pane_settings_hint">Húzz egy csempét jobbra a beállításainak itt való megnyitásához.</string>
+    <string name="backup_export_full">Összes webalkalmazás exportálása (titkosítva)</string>
+    <string name="backup_import_full">Webalkalmazások importálása (titkosítva)</string>
+    <string name="backup_password">Jelszó</string>
+    <string name="backup_password_confirm">Jelszó megerősítése</string>
+    <string name="backup_password_mismatch">A jelszavak nem egyeznek.</string>
+    <string name="backup_password_too_short">A jelszónak legalább 4 karakter hosszúnak kell lennie.</string>
+    <string name="backup_import_wrong_password">Hibás jelszó vagy sérült biztonsági mentés.</string>
 </resources>

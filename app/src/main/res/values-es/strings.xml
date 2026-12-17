@@ -213,4 +213,11 @@
     <string name="download_saved">Archivo guardado en Descargas.</string>
     <string name="blob_download_requires_js">Esta descarga requiere que JavaScript esté activado para esta aplicación web.</string>
     <string name="two_pane_settings_hint">Desliza un mosaico hacia la derecha para abrir aquí sus ajustes.</string>
+    <string name="backup_export_full">Exportar todas las aplicaciones web (cifrado)</string>
+    <string name="backup_import_full">Importar aplicaciones web (cifrado)</string>
+    <string name="backup_password">Contraseña</string>
+    <string name="backup_password_confirm">Confirmar contraseña</string>
+    <string name="backup_password_mismatch">Las contraseñas no coinciden.</string>
+    <string name="backup_password_too_short">La contraseña debe tener al menos 4 caracteres.</string>
+    <string name="backup_import_wrong_password">Contraseña incorrecta o copia de seguridad dañada.</string>
 </resources>
