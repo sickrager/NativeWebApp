@@ -35,6 +35,7 @@ class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activit
     override fun getViewHolder(itemView: View) = ViewHolder(itemView)
     override fun onBindViewHolder(item: WebApp, viewHolder: ViewHolder, position: Int) {
         viewHolder.titleView.text = item.title
+        applyIconSize(viewHolder)
         // TalkBack: das klickbare Kachel-Icon muss den Namen der Web-App
         // ankündigen, kein unbeschrifteter Button (resolves #251).
         viewHolder.iconView.contentDescription = item.title
@@ -56,6 +57,27 @@ class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activit
         }
     }
 
+    /**
+     * Scales the favicon with the tile: at least the former 48dp, growing to
+     * 42% of the tile width on the enlarged two-pane tiles (refs #302).
+     */
+    private fun applyIconSize(viewHolder: ViewHolder) {
+        val apply = {
+            val size = computeIconSizePx(viewHolder.itemView.width, viewHolder.itemView.resources.displayMetrics.density)
+            val lp = viewHolder.iconView.layoutParams
+            if (lp.width != size || lp.height != size) {
+                lp.width = size
+                lp.height = size
+                viewHolder.iconView.layoutParams = lp
+            }
+        }
+        if (viewHolder.itemView.width > 0) {
+            apply()
+        } else {
+            viewHolder.iconView.post(apply)
+        }
+    }
+
     fun updateWebAppList() {
         dataSet = DataManager.getInstance().displayedWebsites
     }
@@ -68,4 +90,19 @@ class WebAppListAdapter(dataSet: List<WebApp> = emptyList(), private val activit
 
     override fun getViewToTouchToStartDraggingItem(item: WebApp, viewHolder: ViewHolder, position: Int) = viewHolder.dragAnchor
 
+    companion object {
+        private const val ICON_MIN_DP = 48f
+        private const val ICON_TILE_FRACTION = 0.42f
+
+        /**
+         * Favicon size in px: 42% of the tile width, but never smaller than
+         * the former fixed 48dp. Pure helper for hermetic tests (refs #302).
+         */
+        internal fun computeIconSizePx(tileWidthPx: Int, density: Float): Int {
+            if (density <= 0f) return 0
+            val minPx = (ICON_MIN_DP * density).toInt()
+            if (tileWidthPx <= 0) return minPx
+            return (tileWidthPx * ICON_TILE_FRACTION).toInt().coerceAtLeast(minPx)
+        }
+    }
 }
