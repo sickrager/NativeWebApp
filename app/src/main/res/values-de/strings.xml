@@ -218,4 +218,9 @@
     <string name="backup_password_mismatch">Die Passwörter stimmen nicht überein.</string>
     <string name="backup_password_too_short">Das Passwort muss mindestens 4 Zeichen lang sein.</string>
     <string name="backup_import_wrong_password">Falsches Passwort oder beschädigtes Backup.</string>
+    <string name="backup_reminder">Backup-Erinnerungen</string>
+    <string name="backup_reminder_title">Backup erstellen</string>
+    <string name="backup_reminder_text">Ihre Web-Apps liegen ausschließlich auf diesem Gerät. Erstellen Sie von Zeit zu Zeit ein verschlüsseltes Backup, damit nichts verloren geht.</string>
+    <string name="backup_reminder_now">Jetzt sichern</string>
+    <string name="backup_reminder_disable">Nicht mehr erinnern</string>
 </resources>

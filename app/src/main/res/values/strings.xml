@@ -221,4 +221,9 @@
     <string name="backup_password_mismatch">The passwords do not match.</string>
     <string name="backup_password_too_short">The password must have at least 4 characters.</string>
     <string name="backup_import_wrong_password">Wrong password or corrupted backup.</string>
+    <string name="backup_reminder">Backup reminders</string>
+    <string name="backup_reminder_title">Create a backup</string>
+    <string name="backup_reminder_text">Your web apps are stored only on this device. Create an encrypted backup from time to time so nothing gets lost.</string>
+    <string name="backup_reminder_now">Back up now</string>
+    <string name="backup_reminder_disable">Do not remind me again</string>
 </resources>
