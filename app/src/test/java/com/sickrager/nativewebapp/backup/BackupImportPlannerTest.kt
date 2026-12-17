@@ -13,7 +13,7 @@ import org.junit.Test
  */
 class BackupImportPlannerTest {
 
-    private fun candidate(url: String, title: String) = ImportCandidate(url, title, 0)
+    private fun candidate(url: String, title: String, order: Int = 0) = ImportCandidate(url, title, order)
 
     @Test
     fun newBaseUrlKeepsOriginalTitle() {
