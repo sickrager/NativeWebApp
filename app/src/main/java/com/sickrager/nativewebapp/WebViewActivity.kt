@@ -66,6 +66,7 @@ import com.sickrager.nativewebapp.helper.AdblockLifecycleHelper
 import com.sickrager.nativewebapp.helper.AdblockProviderApiHelper
 import com.sickrager.nativewebapp.helper.BiometricPromptHelper
 import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
+import com.sickrager.nativewebapp.helper.SslErrorDialogHelper
 import com.sickrager.nativewebapp.helper.WebViewDownloadHelper
 import com.sickrager.nativewebapp.model.AdblockConfig
 import com.sickrager.nativewebapp.model.DataManager
@@ -123,6 +124,10 @@ class WebViewActivity : AppCompatActivity() {
         { wv },
         { webapp?.isAllowJs == true }
     )
+
+    // The SSL error warning dialog lives in SslErrorDialogHelper (refs #268,
+    // step 2); behavior-neutral extraction from the WebViewClient callback.
+    private val sslErrorDialogHelper = SslErrorDialogHelper(this)
 
     private var adFilter: AdFilter? = null
 
@@ -1083,35 +1088,9 @@ class WebViewActivity : AppCompatActivity() {
         }
 
         override fun onReceivedSslError(view: WebView, handler: SslErrorHandler, error: SslError) {
-            // This option is hidden in "expert settings"
-            if (webapp!!.isIgnoreSslErrors) {
-                handler.proceed()
-                return
-            }
-
-            val builder = AlertDialog.Builder(this@WebViewActivity)
-
-            var message = getString(R.string.ssl_error_msg_line1) + " "
-            when (error.primaryError) {
-                SslError.SSL_UNTRUSTED -> message += getString(R.string.ssl_error_unknown_authority) + "\n"
-                SslError.SSL_EXPIRED -> message += getString(R.string.ssl_error_expired) + "\n"
-                SslError.SSL_IDMISMATCH -> message += getString(R.string.ssl_error_id_mismatch) + "\n"
-                SslError.SSL_NOTYETVALID -> message += getString(R.string.ssl_error_notyetvalid) + "\n"
-            }
-            // Name the affected page explicitly; users repeatedly mistook this warning for a
-            // certificate problem of the app itself (resolves #5, upstream #37/#43)
-            message += getString(R.string.ssl_error_affected_page) + " " + (view.url ?: "") + "\n"
-            message += getString(R.string.ssl_error_msg_line2) + "\n"
-
-            builder.setTitle(getString(R.string.ssl_error_title))
-            builder.setMessage(message)
-            builder.setIcon(android.R.drawable.ic_dialog_alert)
-            builder.setPositiveButton(getString(android.R.string.cancel)) { _, _ -> handler.cancel() }
-            builder.setNegativeButton(getString(R.string.load_anyway)) { _, _ -> handler.proceed() }
-            val dialog = builder.create()
-            dialog.show()
-            dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(ContextCompat.getColor(this@WebViewActivity, android.R.color.holo_red_dark))
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(ContextCompat.getColor(this@WebViewActivity, android.R.color.holo_green_dark))
+            // The warning dialog lives in SslErrorDialogHelper (refs #268,
+            // step 2); the expert setting still short-circuits it there.
+            sslErrorDialogHelper.showSslErrorDialog(view, handler, error, webapp!!.isIgnoreSslErrors)
         }
 
         override fun onLoadResource(view: WebView, url: String) {
