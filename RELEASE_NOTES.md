@@ -1,9 +1,10 @@
-# NativeWebApp v1.15.6
+# NativeWebApp v1.16.0
 
 NativeWebApp is an independent open-source project, published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since v1.5.2 of the original project
-
+- New: encrypted full backup: all web apps, including their per-app settings and order, plus the global settings can be exported into one password-protected file and imported on the same or another device; key derivation uses Argon2id, the file is encrypted with AES-256-GCM, imported web apps always become new entries and keep their original base URL (resolves #273)
+- New: backup reminders: when the last full backup export is more than 30 days old, the app shows a discreet hint to create a new encrypted backup; the reminder can be turned off permanently in the settings, and no data ever leaves the device (resolves #262)
 - Change: internal restructuring of the WebView screen: download handling, the SSL warning dialog and the WebView callbacks now live in separate modules; behavior and interface are unchanged (refs #268)
 - Change: the remaining references to the original project name were removed from the app news, the README files, the changelogs and the share title of the settings (resolves #308)
 - Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log (fixes the renewed device check finding of the v1.15.4 raster fix, refs #260)
