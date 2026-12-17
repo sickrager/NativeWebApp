@@ -7,7 +7,7 @@
 
 NativeWebApp mení akúkoľvek webovú stránku na webovú aplikáciu na celú obrazovku bez rámov pomocou systémového WebView Androidu. Každá webová aplikácia si zachováva vlastné nastavenia a dá sa spustiť z odkazu na domovskej obrazovke, presne ako natívna aplikácia.
 
-Tento projekt je udržiavaný fork projektu [Native Alpha](https://github.com/cylonid/NativeAlphaForAndroid) od autora cylonid, premenovaný na NativeWebApp. Celý pôvodný kód je licencovaný pod GNU General Public License v3.0; tento fork si v plnom rozsahu zachováva licenciu a pôvodné poznámky o autorských právach. Zmeny sú dokumentované v [zozname zmien](changelog.md).
+Tento projekt je nezávisle a priebežne udržiavaným vývojom skoršej open-source kódovej základne, distribuovaný ako NativeWebApp. Celý pôvodný kód je licencovaný pod GNU General Public License v3.0; tento projekt plne zachováva licenciu a pôvodné autorskoprávne poznámky. Zmeny sú dokumentované v [Changelogu](changelog.md).
 
 ## Jazyky
 
@@ -47,7 +47,7 @@ Existuje presne jedna verzia NativeWebApp, a to tá postavená z tohto repozitá
 
 ## Prevzatie
 
-Pripravené APK sa publikujú pre každé vydanie na [stránke GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Aktuálna verzia je vždy dostupná ako [najnovšie vydanie](https://github.com/sickrager/NativeWebApp/releases/latest). Prevezmite jeho APK, preneste ho na zariadenie a nainštalujte (s povolením inštalácie z neznámych zdrojov). ID aplikácie je `com.sickrager.nativewebapp`, takže aplikácia sa dá nainštalovať popri pôvodnom Native Alpha.
+Pripravené APK sa publikujú pre každé vydanie na [stránke GitHub Releases](https://github.com/sickrager/NativeWebApp/releases). Aktuálna verzia je vždy dostupná ako [najnovšie vydanie](https://github.com/sickrager/NativeWebApp/releases/latest). Prevezmite jeho APK, preneste ho na zariadenie a nainštalujte (s povolením inštalácie z neznámych zdrojov). ID aplikácie je `com.sickrager.nativewebapp`, takže aplikácia sa dá nainštalovať popri aplikácii pôvodného projektu.
 
 Prípadne si ju zostavte sami v Android Studio alebo cez zabudovaný pracovný postup GitHub Actions (artefakty sa objavia na karte "Actions").
 
@@ -98,7 +98,7 @@ Na stránke GitHub Releases tohto repozitára, alebo si ho zostavíte sami. Pozr
 * [Robolectric](https://github.com/robolectric/robolectric), [Espresso](https://developer.android.com/training/testing/espresso/) na testovanie
 
 ## Licencia
-NativeWebApp je slobodný softvér: môžete ho používať, skúmať, zdieľať a vylepšovať podľa vlastnej vôle. Je licencovaný pod [GNU General Public License v3.0](LICENSE), ako ju publikuje Free Software Foundation. NativeWebApp je založený na [Native Alpha for Android](https://github.com/cylonid/NativeAlphaForAndroid) od autora cylonid; zmeny sú dokumentované v [zozname zmien](changelog.md). Zabalený modul `adblock-client` obsahuje časti blokovacieho enginu reklám DuckDuckGo, licencovaného pod Apache License 2.0, so zachovanými poznámkami o autorských právach.
+NativeWebApp je slobodný softvér: môžete ho používať, študovať, zdieľať a vylepšovať podľa vôle. Je licencovaný pod [GNU General Public License v3.0](LICENSE), ako ju publikovala Free Software Foundation. Projekt stavia na skoršej open-source kódovej základni pod rovnakou licenciou, so zachovanými pôvodnými autorskoprávnymi poznámkami; zmeny sú dokumentované v [changelogu](changelog.md). Zahrnutý modul `adblock-client` obsahuje časti DuckDuckGo adblokovacieho enginu, licencovaného pod Apache License 2.0, so zachovanými autorskoprávnymi poznámkami.
 
 ## Licenčná zmluva s konečným používateľom
 THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
