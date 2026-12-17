@@ -215,4 +215,9 @@
     <string name="backup_password_mismatch">Heslá sa nezhodujú.</string>
     <string name="backup_password_too_short">Heslo musí mať aspoň 4 znaky.</string>
     <string name="backup_import_wrong_password">Nesprávne heslo alebo poškodená záloha.</string>
+    <string name="backup_reminder">Pripomienky zálohovania</string>
+    <string name="backup_reminder_title">Vytvoriť zálohu</string>
+    <string name="backup_reminder_text">Vaše webové aplikácie sú uložené iba v tomto zariadení. Vytvárajte čas od času šifrovanú zálohu, aby ste nič nestratili.</string>
+    <string name="backup_reminder_now">Zálohovať teraz</string>
+    <string name="backup_reminder_disable">Nepripomínať znova</string>
 </resources>

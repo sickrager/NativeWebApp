@@ -215,4 +215,9 @@
     <string name="backup_password_mismatch">Gesli se ne ujemata.</string>
     <string name="backup_password_too_short">Geslo mora imeti vsaj 4 znake.</string>
     <string name="backup_import_wrong_password">Napačno geslo ali pokvarjena varnostna kopija.</string>
+    <string name="backup_reminder">Opomniki za varnostne kopije</string>
+    <string name="backup_reminder_title">Ustvari varnostno kopijo</string>
+    <string name="backup_reminder_text">Vaše spletne aplikacije so shranjene samo na tej napravi. Občasno ustvarite šifrirano varnostno kopijo, da ne izgubite ničesar.</string>
+    <string name="backup_reminder_now">Varnostno kopiraj zdaj</string>
+    <string name="backup_reminder_disable">Ne opominjaj več</string>
 </resources>

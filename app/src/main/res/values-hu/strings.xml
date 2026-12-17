@@ -215,4 +215,9 @@
     <string name="backup_password_mismatch">A jelszavak nem egyeznek.</string>
     <string name="backup_password_too_short">A jelszónak legalább 4 karakter hosszúnak kell lennie.</string>
     <string name="backup_import_wrong_password">Hibás jelszó vagy sérült biztonsági mentés.</string>
+    <string name="backup_reminder">Biztonsági mentési emlékeztetők</string>
+    <string name="backup_reminder_title">Biztonsági mentés létrehozása</string>
+    <string name="backup_reminder_text">Webalkalmazásai csak ezen az eszközön tárolódnak. Készítsen időnként titkosított biztonsági mentést, hogy semmi ne vesszen el.</string>
+    <string name="backup_reminder_now">Mentés most</string>
+    <string name="backup_reminder_disable">Ne emlékeztessen többé</string>
 </resources>

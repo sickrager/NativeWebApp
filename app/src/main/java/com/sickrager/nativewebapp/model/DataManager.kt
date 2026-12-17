@@ -48,6 +48,18 @@ class DataManager private constructor() {
             generalInfo.edit().putInt(LAST_SHOWN_UPDATE, newValue).apply()
         }
 
+    var lastBackupExportTime: Long
+        get() = generalInfo.getLong(LAST_BACKUP_EXPORT, 0L)
+        set(newValue) {
+            generalInfo.edit().putLong(LAST_BACKUP_EXPORT, newValue).apply()
+        }
+
+    var lastBackupReminderShown: Long
+        get() = generalInfo.getLong(LAST_BACKUP_REMINDER_SHOWN, 0L)
+        set(newValue) {
+            generalInfo.edit().putLong(LAST_BACKUP_REMINDER_SHOWN, newValue).apply()
+        }
+
     private var _settings = GlobalSettings()
     var settings: GlobalSettings
         get() = _settings
@@ -342,6 +354,8 @@ class DataManager private constructor() {
 
         const val ADBLOCK_CRASH = "adblockCrash"
         const val LAST_SHOWN_UPDATE = "lastShownUpdate"
+        const val LAST_BACKUP_EXPORT = "lastBackupExportTime"
+        const val LAST_BACKUP_REMINDER_SHOWN = "lastBackupReminderShown"
         const val DATA_FORMAT = "dataFormat"
 
         private const val SHARED_PREF_LEGACY_KEY = "GLOBALSETTINGS"
