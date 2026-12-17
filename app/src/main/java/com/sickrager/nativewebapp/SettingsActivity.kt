@@ -311,6 +311,7 @@ class SettingsActivity : ToolbarBaseActivity<GlobalSettingsBinding>() {
                 false
             }
             if (ok) {
+                DataManager.getInstance().lastBackupExportTime = System.currentTimeMillis()
                 NotificationUtils.showInfoSnackbar(
                     this,
                     getString(R.string.export_success),

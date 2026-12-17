@@ -21,6 +21,7 @@ import androidx.activity.addCallback
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.sickrager.nativewebapp.backup.BackupReminder
 import com.sickrager.nativewebapp.databinding.AddWebsiteDialogueBinding
 import com.sickrager.nativewebapp.fragments.webapplist.WebAppListFragment
 import com.sickrager.nativewebapp.fragments.webappsettings.WebAppSettingsFragment
@@ -74,6 +75,9 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
             t.printStackTrace()
         }
 
+        maybeShowBackupReminder()
+
+
     }
 
     override fun onResume() {
@@ -108,6 +112,36 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
         @StringRes val appName = R.string.app_name
         toolbar.setTitle(appName)
         setSupportActionBar(toolbar)
+    }
+
+    /**
+     * Dezent reminder to create an encrypted full backup (refs #262). Shows
+     * only when web apps exist, the last export is overdue and the user has
+     * not been reminded within the minimum pause; no automatic upload.
+     */
+    private fun maybeShowBackupReminder() {
+        if (!DataManager.getInstance().settings.isBackupReminderEnabled) return
+        val data = DataManager.getInstance()
+        if (!BackupReminder.shouldShow(
+                activeWebApps = data.activeWebsitesCount,
+                lastBackupExportTime = data.lastBackupExportTime,
+                lastReminderShownTime = data.lastBackupReminderShown,
+                now = System.currentTimeMillis()
+        )) return
+        data.lastBackupReminderShown = System.currentTimeMillis()
+        AlertDialog.Builder(this)
+            .setTitle(R.string.backup_reminder_title)
+            .setMessage(R.string.backup_reminder_text)
+            .setPositiveButton(R.string.backup_reminder_now) { _, _ ->
+                val intent = Intent(this, SettingsActivity::class.java)
+                startActivity(intent)
+            }
+            .setNegativeButton(R.string.backup_reminder_disable) { _, _ ->
+                val settings = DataManager.getInstance().settings
+                settings.isBackupReminderEnabled = false
+                DataManager.getInstance().settings = settings
+            }
+            .show()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
