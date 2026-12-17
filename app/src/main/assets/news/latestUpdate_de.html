@@ -16,9 +16,10 @@
     <main>
       <article id="update">
         <h1>Aktuelle Neuerungen</h1>
-        <h3>Version: v1.15.4</h3>
+        <h3>Version: v1.15.5</h3>
         <div class="list-wrapper">
           <ul>
+<li>Fix: Das Kachelraster springt beim Scrollen und bei Langbild-Aufnahmen des Systems nicht mehr sichtbar zwischen Spaltenzahlen um; die vorläufige Spaltenzahl wird aus der Fensterbreite geschätzt statt aus null, ungesettelte Listenbreiten werden ignoriert, und jede reale Spaltenänderung wird ins Diagnoseprotokoll geschrieben</li>
 <li>Fix: Auf erweiterten Bildschirmen (ab 840 dp, z. B. Tablets und Foldables im Querformat) bemisst das Kachelraster im Listen-Pane des Two-Pane-Modus seine Spaltenzahl jetzt nach der eigenen Pane-Breite statt nach der vollen Bildschirmbreite; zuvor wurden die Kacheln in zu viele schmale Spalten gepresst, sodass die Favicons nicht mehr erkennbar waren und die Titel abgeschnitten wurden</li>
 <li>Änderung: Die App sperrt die Bildschirmausrichtung nicht mehr auf Hochformat; auf Handys, Tablets und Foldables folgt sie der Geräteorientierung, und eine Drehung erhält die Sitzung der Web-App, da Orientierungswechsel ohne Activity-Neustart verarbeitet werden</li>
 <li>Fix: Downloads von blob:-URLs schließen jetzt ab; zuvor scheiterten sie stumm, weil der System-DownloadManager browser-interne blob-URLs nicht abrufen kann. Der Blob wird per JavaScript innerhalb der Seite gelesen und in Downloads gespeichert; Dateien über 64 MB werden abgelehnt, und bei für die Web-App deaktiviertem JavaScript erscheint ein Hinweis</li>

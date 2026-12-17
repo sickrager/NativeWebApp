@@ -2,6 +2,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.15.5
+
+* Javítás: a csemperács már nem ugrik láthatóan eltérő oszlopszámok között görgetés közben vagy a rendszer görgetéses rögzítései során; a rendszeres oszlopszám mostantól az ablak szélességéből becsülődik nulláról indulás helyett, a nem rögzített listaszélességek figyelmen kívül maradnak, és minden tényleges oszlopváltozás bekerül a diagnosztikai naplóba (javítja a v1.15.4 rácsjavítás eszköztesztjében talált hibát, refs #260)
+
 ## Version 1.15.4
 
 * Javítás: kibővített képernyőkön (840 dp-től, pl. táblagépek és hajlítható eszközök fekvő módban) a kétpaneles mód listapaneljének csemperácsa mostantól a panel saját szélességéből számolja ki az oszlopok számát a teljes képernyőszélesség helyett; korábban a csempék túl sok szűk oszlopba voltak összepréselve, így a favikonok már nem voltak felismerhetők, a címek pedig csonkoltak voltak (javítja a v1.15.3 eszköztesztje során talált regressziót, refs #260)

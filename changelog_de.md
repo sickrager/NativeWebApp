@@ -2,6 +2,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.15.5
+
+* Fix: Das Kachelraster springt beim Scrollen und bei Langbild-Aufnahmen des Systems nicht mehr sichtbar zwischen Spaltenzahlen um; die vorläufige Spaltenzahl wird aus der Fensterbreite geschätzt statt aus null, ungesettelte Listenbreiten werden ignoriert, und jede reale Spaltenänderung wird ins Diagnoseprotokoll geschrieben (behebt den Befund der erneuten Geräteprüfung des v1.15.4-Raster-Fixes, refs #260)
+
 ## Version 1.15.4
 
 * Fix: Auf erweiterten Bildschirmen (ab 840 dp, z. B. Tablets und Foldables im Querformat) bemisst das Kachelraster im Listen-Pane des Two-Pane-Modus seine Spaltenzahl jetzt nach der eigenen Pane-Breite statt nach der vollen Bildschirmbreite; zuvor wurden die Kacheln in zu viele schmale Spalten gepresst, sodass die Favicons nicht mehr erkennbar waren und die Titel abgeschnitten wurden (behebt die Regression aus der Geräteprüfung von v1.15.3, refs #260)

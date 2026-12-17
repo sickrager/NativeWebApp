@@ -2,6 +2,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.15.5
+
+* Correction : la grille de tuiles ne bascule plus de façon visible entre différents nombres de colonnes pendant le défilement ni pendant les captures de défilement du système ; le nombre provisoire de colonnes est désormais estimé à partir de la largeur de la fenêtre au lieu de zéro, les largeurs de liste non établies sont ignorées et chaque changement réel de colonnes est consigné dans le journal de diagnostic (corrige la constatation du nouveau test sur appareil de la correction de grille de la v1.15.4, refs #260)
+
 ## Version 1.15.4
 
 * Correction : sur les écrans étendus (à partir de 840 dp, p. ex. tablettes et pliables en mode paysage), la grille de tuiles du panneau de liste du mode deux volets calcule désormais son nombre de colonnes d'après la largeur du panneau lui-même et non plus d'après la largeur totale de l'écran ; auparavant les tuiles étaient comprimées dans trop de colonnes étroites, si bien que les icônes n'étaient plus reconnaissables et que les titres étaient tronqués (corrige la régression constatée lors du test sur appareil de la v1.15.3, refs #260)
