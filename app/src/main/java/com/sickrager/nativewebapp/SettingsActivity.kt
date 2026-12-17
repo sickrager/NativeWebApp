@@ -70,7 +70,7 @@ class SettingsActivity : ToolbarBaseActivity<GlobalSettingsBinding>() {
             val sdf =
                 SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault())
             val currentDateTime = sdf.format(Date())
-            intent.putExtra(Intent.EXTRA_TITLE, "NativeAlpha_$currentDateTime")
+            intent.putExtra(Intent.EXTRA_TITLE, "NativeWebApp_$currentDateTime")
             try {
                 startActivityForResult(intent, Const.CODE_WRITE_FILE)
             } catch (e: ActivityNotFoundException) {
