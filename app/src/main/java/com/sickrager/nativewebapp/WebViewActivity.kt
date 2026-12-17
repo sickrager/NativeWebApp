@@ -95,7 +95,6 @@ class WebViewActivity : AppCompatActivity() {
         private const val NONE = 0
         private const val SWIPE = 1
         private const val TRESHOLD = 100
-})();"""
     }
 
     var webappID = -1
