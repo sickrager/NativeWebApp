@@ -189,7 +189,6 @@
     <string name="password">Geslo</string>
     <string name="enter_http_auth_credentials">Vnesite poverilnice za %1$s na %2$s:</string>
     <string name="entry_already_exists">Ta vnos že obstaja.</string>
-    <string name="support_liberapay">Podprite me na Liberapayu</string>
     <string name="adblock_warning_text">Vaše trenutne nastavitve blokatorja oglasov lahko povzročijo težave ali sesutja. Na žalost ne delujejo vse sezname filtrov na vsaki napravi.\n\nPriporočamo, da sezname filtrov počistite in jih kot test znova napolnite.</string>
     <string name="save_image">Shrani sliko</string>
     <string name="safe_browsing">Varno brskanje</string>

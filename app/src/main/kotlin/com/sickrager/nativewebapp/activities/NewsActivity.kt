@@ -58,7 +58,7 @@ class NewsActivity : AppCompatActivity(), View.OnTouchListener {
         // LiberaPay section stays visible (refs #142).
         binding.newsContent.webViewClient = NewsWebViewClient(
             hideEula = hideEula,
-            showLiberaPay = true
+            showForkNotice = true
         )
     }
 
@@ -68,12 +68,22 @@ class NewsActivity : AppCompatActivity(), View.OnTouchListener {
 
 }
 
-private class NewsWebViewClient(val hideEula: Boolean, val showLiberaPay: Boolean) :
+private class NewsWebViewClient(val hideEula: Boolean, val showForkNotice: Boolean) :
     WebViewClient() {
     override fun onPageFinished(view: WebView, url: String) {
-        if (hideEula) view.evaluateJavascript("hideById('eula')", null)
-        if (showLiberaPay) {
+        if (showForkNotice) {
             view.evaluateJavascript("showById('nonGp')", null)
+        }
+        if (hideEula) {
+            // The EULA is already accepted: the OK button moves up and sits
+            // directly below the news list instead of below the fork notice
+            // (#301). On the first run the button stays below the EULA so the
+            // consent flow is unchanged.
+            view.evaluateJavascript(
+                "(function(){var u=document.querySelector('#update');" +
+                    "var b=document.querySelector('.button-wrapper');" +
+                    "if(u&&b){u.after(b);}})();", null)
+            view.evaluateJavascript("hideById('eula')", null)
         }
     }
 

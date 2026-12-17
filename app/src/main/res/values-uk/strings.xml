@@ -192,7 +192,6 @@
     <string name="password">Пароль</string>
     <string name="enter_http_auth_credentials">Введіть облікові дані для %1$s на %2$s:</string>
     <string name="entry_already_exists">Такий запис уже існує.</string>
-    <string name="support_liberapay">Підтримати мене на Liberapay</string>
     <string name="adblock_warning_text">Поточні налаштування блокувальника реклами можуть спричиняти проблеми або збої. На жаль, не всі списки фільтрів працюють на кожному пристрої.\n\nРекомендується очистити списки фільтрів і знову заповнити їх для перевірки.</string>
     <string name="save_image">Зберегти зображення</string>
     <string name="safe_browsing">Safe Browsing</string>

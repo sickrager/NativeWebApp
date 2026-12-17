@@ -189,7 +189,6 @@
     <string name="password">Heslo</string>
     <string name="enter_http_auth_credentials">Zadajte prihlasovacie údaje pre %1$s na %2$s:</string>
     <string name="entry_already_exists">Táto položka už existuje.</string>
-    <string name="support_liberapay">Podporiť ma na Liberapay</string>
     <string name="adblock_warning_text">Vaše aktuálne nastavenia blokovania reklám môžu spôsobovať problémy alebo pády. Nie všetky zoznamy filtrov fungujú na každom zariadení.\n\nOdporúča sa vymazať zoznamy filtrov a znova ich naplniť ako test.</string>
     <string name="save_image">Uložiť obrázok</string>
     <string name="safe_browsing">Bezpečné prehliadanie</string>

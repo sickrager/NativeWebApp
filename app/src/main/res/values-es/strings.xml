@@ -67,7 +67,6 @@
     <string name="webapp_section_cookies">Cookies &amp; Anuncios</string>
     <string name="webapp_section_datasaving">Ahorro de datos</string>
     <string name="webapp_section_misc">Varios</string>
-    <string name="paypal" translatable="false">" ☕ Cómprame un café en PayPal"</string>
     <string name="webapp_section_restorepage">Restaurar la página</string>
     <string name="import_failed">La copia de seguridad no se ha podido restaurar.</string>
     <string name="import_success">Copia de seguridad con %1$d aplicación(es) web ha sido restaurada con éxito.</string>
@@ -181,7 +180,6 @@
     <string name="password">Contraseña</string>
     <string name="enter_http_auth_credentials">Introduce las credenciales para %1$s en %2$s:</string>
     <string name="entry_already_exists">Esta entrada ya existe.</string>
-    <string name="support_liberapay">Apóyame en Liberapay</string>
     <string name="adblock_warning_text">La configuración actual del bloqueador de anuncios puede causar problemas o fallos. Lamentablemente, no todas las listas de filtros funcionan en todos los dispositivos.\n\nSe recomienda vaciar las listas de filtros y volver a llenarlas como prueba.</string>
     <string name="save_image">Guardar imagen</string>
     <string name="safe_browsing">Navegación segura</string>

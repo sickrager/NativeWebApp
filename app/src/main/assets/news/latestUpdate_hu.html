@@ -33,86 +33,9 @@
 </ul>
 <h3>Korábbi hírek (angolul)</h3>
 <ul>
-<li>Fix: on expanded screens (840dp and wider, e.g. tablets and foldables in landscape) the tile grid in the two-pane list pane now derives its column count from the pane's own width instead of the full screen width; previously the tiles were squeezed into too many narrow columns, so the favicons were no longer recognizable and the titles were clipped</li>
 
-<li>Change: the app no longer locks the screen orientation to portrait; it follows the device orientation on phones, tablets and foldables, and rotating keeps the web app session because orientation changes are handled without an activity restart</li>
-<li>Fix: downloads from blob: URLs now complete; previously they silently failed because the system DownloadManager cannot fetch browser-internal blob URLs. The blob is read inside the page via JavaScript and saved to Downloads; files above 64 MB are rejected and a hint is shown when JavaScript is disabled for the web app</li>
-<li>New: two-pane layout on expanded screens (840dp and wider, e.g. tablets and foldables in landscape): the tiles stay on the left, swiping a tile to the right opens its settings in the right pane, tapping a tile still opens the web app; on smaller screens the app keeps its single-pane layout with unchanged behaviour</li><li>New: when the main frame of a page fails to load (for example offline), a localized in-app error page with a retry button is shown instead of a blank page; errors of sub-resources are ignored</li>
-<li>New: favicons are cached for seven days; the cached icon shows instantly, a failed refresh keeps the previous icon, and deactivating a web app clears its cache</li>
-<li>New: the web app session is restored when Android killed the app process in the background; the page continues where it left off, a cold start still opens the base address</li>
-<li>Change: TalkBack accessibility: the add button, the back navigation and the web app tiles announce localized labels, the tile announces the web app name, and the find-in-page buttons meet the 48dp touch target minimum</li>
-<li>Change: CI hardening: publishing requires a free tag, a filled changelog section and an open release issue; every run verifies the key, placeholder and CDATA parity of the translation files</li>
-<li>New: a URL shared from another app via the Android share menu opens the add-website dialog with the URL pre-filled</li>
-<li>New: discreet update check on the About page; once per day the app queries the public GitHub API and shows a hint when a newer release is available</li>
-<li>Fix: opening a PDF without a PDF viewer installed no longer crashes; a message points out the missing viewer</li>
-<li>Change: the diagnostic log no longer records the meaningless legacy value maxID</li>
-<li>Change: the used-libraries screen is built on AboutLibraries 15.3.0 with a modern Compose interface (dark mode and built-in search)</li>
-<li>Fix: the user agent preset list no longer shows visually identical entries multiple times</li>
-<li>Change: the About page notes that the used-libraries screen is available in English only</li>
-<li>Fix: the news dialog is shown again after an update; the obsolete versionCode threshold never fired with sequential version codes</li>
-<li>Fix: the in-app changelog is displayed in the app language; the current release section is translated, older history stays in English</li>
-<li>Fix: the privacy policy entry on the About page opens the localized file for the app language</li>
-<li>Fix: the toolbar of the main screen shows the colored app icon instead of the plain white variant</li>
-<li>New: the app language can now be selected in the settings ("App language"): twelve languages plus the system default, applied immediately</li>
-<li>New: the About page is displayed in the selected language</li>
-<li>New: the news dialog is available in ten more languages; the current release section appears translated, older news remain in English</li>
-<li>New: the store listings (title, short and full description) are available in thirteen languages</li>
-<li>New: the README and the privacy policy are available in twelve languages on GitHub</li>
-<li>Change: all branding images are generated from a single new logo; the old native_alpha assets and names are fully removed</li>
-<li>New: the app interface is fully translated into twelve languages (German, English, Spanish, Italian, Brazilian Portuguese, Hungarian, Slovenian, Croatian, Slovak, Czech, French, Ukrainian); missing translations fall back to the base language</li>
-<li>Change: the privacy policy now names only an email address and the GitHub repository as contact and documents both favicon services (DuckDuckGo and Google) the host name is sent to</li>
-<li>Fix: favicons now also load for sites where every previous fetch path fails (no DuckDuckGo icon entry, unreachable /favicon.ico, bot protection); a fourth fetch path retrieves the largest available icon as PNG via the Google favicon service</li>
-<li>Change: failed favicon fetches record their cause (exception class and message per fetch path) in the diagnostic log</li>
-<li>Fix: crash when swiping to delete a web app resolved (regression from v1.12.0); deleting the last tile no longer crashes and middle positions remove the correct entry</li>
-<li>Fix: favicons delivered as ICO containers now load; the largest embedded PNG is extracted, so the DuckDuckGo fallback and many /favicon.ico files succeed</li>
-<li>New: optional diagnostic log on the About page (off by default); logs adding, deleting, saving/loading web app data and favicon fetches with timestamps and can be shared like the crash log</li>
-<li>Fix: favicons behind bot protection now load via the fallback chain; undecodable downloads no longer block the remaining fetch paths</li>
-<li>Fix: web apps can be deleted via the swipe gesture again, immediately and in every sorting mode; deleted entries stay deleted after a restart</li>
-<li>New: in-app changelog on the About page</li>
-<li>Change: dependency cleanup (Hasher, easypermissions replaced by in-house code)</li>
-<li>Change: process-phoenix 3.0.0 and androidx.biometric 1.4.0</li>
-<li>Fix: duplicate entries on the used-libraries screen are merged into a single card</li>
-<li>Fix: the used-libraries list is shorter and deduplicated (release runtime dependencies only)</li>
-<li>Fix: web app titles in the app drawer are no longer clipped</li>
-<li>Fix: the used-libraries screen lists the bundled libraries again (generated AboutLibraries definitions restored in the build)</li>
-<li>Fix: the used-libraries screen opens again (Material Components pinned to 1.12.0 after a crash caused by an attribute removed in Material 1.14)</li>
-<li>New: user agent presets are refreshed automatically once a day directly in the app (whatismybrowser.com); grouped selection by browser and platform, more browsers (Brave, Opera, Yandex Browser), custom entry for manual input</li>
-<li>Refactor: the three product flavours are removed; the app is a single variant now and all settings sections are always visible</li>
-<li>Fix: meta-refresh redirects with quoted target URLs no longer fail</li>
-<li>Fix: crash when opening the used-libraries screen resolved (R class compatibility with AboutLibraries)</li>
-<li>New: crashes are recorded and can be shared from the About screen ("Send crash log") without adb</li>
-<li>Fix: crash when opening the used-libraries screen; AboutLibraries updated to 12.2.4, debug log added</li>
-<li>Dependencies updated to current stable versions (gson, Material, Navigation, WorkManager, Robolectric, Mockito)</li>
-<li>New: the web app list can be sorted from the app menu: manual order, name (A-Z/Z-A) or creation age (newest/oldest first)</li>
-<li>Namespace cleanup: the code namespace is now com.sickrager.nativewebapp; existing installations keep all web apps, sandboxes and settings</li>
-<li>Version bump to 1.8.0 concluding the Android 16 compatibility series; privacy policy contact data updated to the fork maintainer; releases are automatically marked as LATEST</li>
-<li>Cleanup: deprecated API leftovers removed (windowOptOutEdgeToEdgeEnforcement, statusBarColor, systemUiVisibility in the video fullscreen path); no behaviour change</li>
-<li>Fix: toolbars on the settings screens sit below the status bar again and the FAB sits above the navigation bar</li>
-<li>Fix: the back gesture now reaches the app back handling (enableOnBackInvokedCallback enabled in the manifest)</li>
-<li>Fix: the back swipe gesture navigates back in the page history again instead of closing the app</li>
-<li>Fix: with fullscreen disabled, the status and navigation bar insets are now applied as padding; the page is laid out inside the bars and the keyboard no longer covers inputs</li>
-<li>Fix: the fullscreen switch now works correctly; with fullscreen disabled, the status and navigation bars remain visible</li>
-<li>App drawer: a short tap on the favicon now opens the web app as well, not only the title</li>
-<li>Audit follow-ups: exact host check for external URL opening, mailto via ACTION_SENDTO, decoded and sanitised download file names, privacy policy documents favicon retrieval including the DuckDuckGo fallback</li>
-<li>The web app list is now an app drawer: responsive grid with at least two tiles per row (favicon and title); swipe actions and taps remain unchanged</li>
-<li>Security hardening: the web app list (URLs and settings) is excluded from ADB and cloud backups via explicit backup rules</li>
-<li>Security hardening: WebView file access disabled by default; error pages served via the WebViewAssetLoader instead of file:// URLs</li>
-<li>Security hardening: cleartext decision centralised in a network security config; mixed content blocked by default, relaxed only for web apps with explicit HTTP consent</li>
-<li>Browser user agent presets with readable labels including the browser version (e.g. Chrome 158 (Linux)) and a new Vivaldi 8.1 (Windows) preset</li>
-<li>Small favicons are scaled up proportionally and center-cropped, so they no longer appear tiny</li>
-<li>Documentation overhaul: there is only one version of the app (no Plus edition); APK download via the GitHub Releases page</li>
-<li>Favicon download with a fallback chain (direct /favicon.ico fetch and DuckDuckGo icon service) for sites without a directly reachable icon</li>
-<li>Re-download a web app favicon in the list via a long press on its title</li>
-<li>Newly created web apps now use the sandbox by default; existing web apps remain unchanged</li>
-<li>New in the web app settings: pick from current browser user agent strings (Chrome, Edge, Firefox, Safari; source: whatismybrowser.com)</li>
-<li>Kotlin migration complete: entire codebase in Kotlin, no visible changes</li>
-<li>Kotlin migration stage 4: WebViewActivity converted, no visible changes</li>
-<li>Kotlin migration stage 3: ShortcutDialogFragment converted, no visible changes</li>
-<li>Kotlin migration stage 2: DataManager converted, no visible changes</li>
-<li>Start of the Kotlin migration beta (1.7.0.1-beta): first classes converted, no visible changes</li>
-<li>Material You: app colors follow the system wallpaper colors on Android 12+ (dynamic color), with the familiar palette as fallback; the status bar follows the active theme</li>
-<li>Now requires Android 17 (API level 37); the storage access permissions have been removed</li>            <li>First stable release of <b>NativeWebApp</b> as an independent project based on Native Alpha by cylonid (GPL-3.0)</li>
-          </ul>
+<li>Fix: on expanded screens (840dp and wider, e.g. tablets and foldables in landscape) the tile grid in the two-pane list pane now derives its column count from the pane's own width instead of the full screen width; previously the tiles were squeezed into too many narrow columns, so the favicons were no longer recognizable and the titles were clipped</li>
+</ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
 
