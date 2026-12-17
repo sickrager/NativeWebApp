@@ -1,8 +1,8 @@
-# NativeWebApp v1.15.4 (Slovenščina)
+# NativeWebApp v1.15.5 (Slovenščina)
 
 NativeWebApp je vzdrževani cep (fork) projekta Native Alpha (cylonid), objavljen pod GPL-3.0. Obstaja samo ena različica aplikacije; vnaprej izdelane datoteke APK so na voljo na strani izdaj GitHub.
 
-## Opombe o izdaji v1.15.4
-- Popravek: na razširjenih zaslonih (od 840 dp, npr. tablični in zložljivi zasloni ležeče) mreža ploščic v seznamovnem podoknu dvopaneelnega načina zdaj število stolpcev izračuna iz lastne širine podokna namesto iz cele širine zaslona; prej so bile ploščice stisnjene v preveč ozkih stolpcev, tako da favikonov ni bilo več mogoče prepoznati, naslovi pa so bili odrezani (popravlja regresijo, ugotovljeno pri preizkusu naprave različice v1.15.3, refs #260)
+## Opombe o izdaji v1.15.5
+- Popravek: mreža ploščic se med pomikanjem in med sistemskimi posnetki pomikanja ne preklaplja več vidno med različnimi števili stolpcev; začasno število stolpcev se zdaj oceni iz širine okna namesto iz nič, neuresničenih širin seznama se ne upošteva, vsaka dejanska sprememba števila stolpcev pa se zapiše v diagnostični dnevnik (popravlja ugotovitev novega preizkusa na napravi popravka mreže v1.15.4, refs #260)
 
 Popolne opombe (angleško): RELEASE_NOTES.md
