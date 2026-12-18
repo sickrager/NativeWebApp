@@ -2,6 +2,11 @@
 
 Este documento contiene las novedades del release actual en español. Historia completa (inglés): changelog.md
 
+## Version 1.16.0
+
+* Nuevo: copia de seguridad completa cifrada: todas las aplicaciones web, incluidos sus ajustes y su orden, más los ajustes globales se pueden exportar a un único archivo protegido con contraseña e importar en el mismo u otro dispositivo; la clave se deriva con Argon2id, el archivo se cifra con AES-256-GCM, las aplicaciones web importadas siempre se crean como entradas nuevas y conservan su dirección original (resolves #273)
+* Nuevo: recordatorios de copia de seguridad: cuando la última exportación de la copia de seguridad completa tiene más de 30 días, la aplicación muestra un aviso discreto para crear una nueva copia cifrada; el recordatorio se puede desactivar permanentemente en los ajustes y los datos nunca salen del dispositivo (resolves #262)
+
 ## Version 1.15.6
 
 * Cambio: reestructuración interna de la pantalla WebView: la gestión de descargas, el diálogo de aviso SSL y las retrollamadas del WebView están ahora en módulos separados; el comportamiento y la interfaz no cambian (refs #268)

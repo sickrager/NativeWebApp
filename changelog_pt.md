@@ -2,6 +2,11 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.16.0
+
+* Novo: backup completo criptografado: todos os web apps, incluindo suas configurações e a ordem, além das configurações globais, podem ser exportados em um único arquivo protegido por senha e importados no mesmo ou em outro dispositivo; a chave é derivada com Argon2id, o arquivo é criptografado com AES-256-GCM, os web apps importados sempre são criados como novas entradas e mantêm seu endereço original (resolves #273)
+* Novo: lembretes de backup: quando a última exportação do backup completo tem mais de 30 dias, o app mostra um aviso discreto para criar um novo backup criptografado; o lembrete pode ser desativado permanentemente nas configurações e os dados nunca saem do dispositivo (resolves #262)
+
 ## Version 1.15.6
 
 * Alteração: reestruturação interna do ecrã WebView: o tratamento de downloads, o diálogo de aviso SSL e as chamadas de retorno do WebView passam a estar em módulos separados; o comportamento e a interface permanecem inalterados (refs #268)
