@@ -138,10 +138,23 @@ jobs:
         run: |
           if [ ! -f app/detekt-baseline.xml ]; then
             ./gradlew detektBaseline --stacktrace || true
+            if [ ! -f app/detekt-baseline.xml ]; then
+              echo "::error::app/detekt-baseline.xml wurde nicht erzeugt. Ursache steht im detektBaseline-Log oben."
+              exit 1
+            fi
           fi
           if [ ! -f app/lint-baseline.xml ]; then
+            # Lint bricht beim allerersten Erzeugen der Baseline absichtlich ab
+            # ("Aborting build since new baseline file was created"); der Datei-
+            # existenz-Check danach unterscheidet diesen erwarteten Fall von
+            # einem echten Fehler (refs #324, CI-Laeufe 2 und 3 von PR #325).
             ./gradlew :app:lintDebug --update-baseline --stacktrace || true
+            if [ ! -f app/lint-baseline.xml ]; then
+              echo "::error::app/lint-baseline.xml wurde nicht erzeugt. Ursache steht im lintDebug-Log oben."
+              exit 1
+            fi
           fi
+          ls -l app/detekt-baseline.xml app/lint-baseline.xml
           if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/dev" ] \
               && [ -n "$(git status --porcelain app/detekt-baseline.xml app/lint-baseline.xml)" ]; then
             git config user.name "github-actions[bot]"
@@ -153,6 +166,7 @@ jobs:
 
       - name: Static analysis (Detekt + Android Lint)
         run: |
+          ls -l app/detekt-baseline.xml app/lint-baseline.xml
           ./gradlew detekt --stacktrace
           ./gradlew :app:lintDebug --stacktrace
 
