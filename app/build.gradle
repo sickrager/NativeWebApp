@@ -8,6 +8,9 @@ apply plugin: 'com.mikepenz.aboutlibraries.plugin'
 // Compose compiler for the AboutLibraries 15.x Compose UI (refs #153);
 // aligns AGP's built-in Kotlin to 2.4.21 (built-in minimum is 2.2.10).
 apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+// Statische Kotlin-Analyse (refs #324); Default-Regelsatz, Funde des Bestands
+// sind in app/detekt-baseline.xml eingefroren, nur neue Funde schlagen an.
+apply plugin: "dev.detekt"
 
 aboutLibraries {
     // 15.x DSL, Groovy caveat: `collect { }` style closures get coerced to
@@ -28,6 +31,24 @@ aboutLibraries {
     // card per artifact, so duplicates remained visible (refs #175).
     library.duplicationMode = com.mikepenz.aboutlibraries.plugin.DuplicateMode.MERGE
     library.duplicationRule = com.mikepenz.aboutlibraries.plugin.DuplicateRule.SIMPLE
+}
+
+// Detekt-Konfiguration (refs #324): beide Source-Sets (java und kotlin) sind
+// Teil des Android-Moduls und werden vom detekt-Task analysiert. Nur
+// Error-Funde schlagen an; der Warnungsbestand liegt in der Baseline.
+detekt {
+    buildUponDefaultConfig = true
+    allRules = false
+    baseline = file("detekt-baseline.xml")
+}
+
+// Android Lint (refs #324): Fehler als rote Bedingung, Warnungen zunaechst nur
+// im Bericht; Bestand in lint-baseline.xml eingefroren. Release-Builds werden
+// nicht zusaetzlich gelintet, der Publish-Lauf bleibt unveraendert.
+lint {
+    abortOnError = true
+    checkReleaseBuilds = false
+    baseline = file("lint-baseline.xml")
 }
 
 //https://gist.github.com/shakalaca/6422811
