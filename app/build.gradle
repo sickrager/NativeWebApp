@@ -36,23 +36,33 @@ aboutLibraries {
 // Detekt-Konfiguration (refs #324): beide Source-Sets (java und kotlin) sind
 // Teil des Android-Moduls und werden vom detekt-Task analysiert. Nur
 // Error-Funde schlagen an; der Warnungsbestand liegt in der Baseline.
-detekt {
-    buildUponDefaultConfig = true
-    allRules = false
-    baseline = file("detekt-baseline.xml")
+def detektExtension = extensions.getByName('detekt')
+detektExtension.buildUponDefaultConfig.set(true)
+detektExtension.allRules.set(false)
+detektExtension.baseline.set(file('detekt-baseline.xml'))
+// Generierte Sandbox-Kopien (__WebViewActivity_*) sind Build-Artefakte und
+// werden von Analyse und Baseline ausgenommen (sonst haetten sie nach dem
+// Lint-Schritt neue, nicht baselined Funde).
+tasks.withType(dev.detekt.gradle.Detekt).configureEach {
+    excludes '**/__WebViewActivity_*'
 }
-
-// Android Lint (refs #324): Fehler als rote Bedingung, Warnungen zunaechst nur
-// im Bericht; Bestand in lint-baseline.xml eingefroren. Release-Builds werden
-// nicht zusaetzlich gelintet, der Publish-Lauf bleibt unveraendert.
-lint {
-    abortOnError = true
-    checkReleaseBuilds = false
-    baseline = file("lint-baseline.xml")
+tasks.withType(dev.detekt.gradle.DetektCreateBaselineTask).configureEach {
+    excludes '**/__WebViewActivity_*'
 }
 
 //https://gist.github.com/shakalaca/6422811
 android {
+
+    // Android Lint (refs #324): Fehler als rote Bedingung, Warnungen zunaechst
+    // nur im Bericht; Bestand in lint-baseline.xml eingefroren. Release-Builds
+    // werden nicht zusaetzlich gelintet, der Publish-Lauf bleibt unveraendert.
+    // Der Block gehoert in android { }: top-level wuerde Groovy den lint-Task
+    // statt der AGP-Extension konfigurieren (CI-Lauf 1 von PR #325).
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = false
+        baseline = file('lint-baseline.xml')
+    }
 
     dependenciesInfo {
         includeInApk = false
