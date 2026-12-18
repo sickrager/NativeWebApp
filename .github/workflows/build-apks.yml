@@ -129,6 +129,54 @@ jobs:
         # (Retry comment: previous run failed on a transient Maven Central 429.)
         run: ./gradlew testDebugUnitTest --stacktrace
 
+      # Betriebshinweis: Maven Central kann transient mit HTTP 429 (Too Many
+      # Requests) antworten; dann scheitert die Abhaengigkeitsaufloesung nach
+      # wenigen Sekunden. In diesem Fall den Job ueber Actions neu starten
+      # (CI-Lauf 4 von PR #325, refs #324).
+      # Statische Analyse (refs #324): Detekt (Default-Regelsatz, beide
+      # Source-Sets) und Android Lint. Der Bestand ist in den Baselines
+      # eingefroren, nur neue Funde schlagen an. Fehlende Baselines werden
+      # einmalig erzeugt; auf dev-Pushes committet der Bot sie (Muster wie beim
+      # Stable-Debug-Key). Baseline niemals still erweitern (refs #324).
+      - name: Ensure analysis baselines (Detekt + Android Lint)
+        run: |
+          if [ ! -f app/detekt-baseline.xml ]; then
+            ./gradlew detektBaseline --stacktrace || true
+            if [ ! -f app/detekt-baseline.xml ]; then
+              echo "::error::app/detekt-baseline.xml wurde nicht erzeugt. Ursache steht im detektBaseline-Log oben."
+              exit 1
+            fi
+          fi
+          if [ ! -f app/lint-baseline.xml ]; then
+            # AGP 9.5.3 kennt an :app:lintDebug keine Option --update-baseline
+            # (CI-Lauf 5 von PR #325). Lint legt eine fehlende, in der DSL
+            # konfigurierte Baseline beim ersten Lauf selbst an und bricht dann
+            # absichtlich ab ("Aborting build since new baseline file was
+            # created"); der folgende Analyse-Schritt nutzt sie. Der Datei-
+            # existenz-Check unterscheidet diesen erwarteten Fall von einem
+            # echten Fehler (refs #324).
+            ./gradlew :app:lintDebug --stacktrace || true
+            if [ ! -f app/lint-baseline.xml ]; then
+              echo "::error::app/lint-baseline.xml wurde nicht erzeugt. Ursache steht im lintDebug-Log oben."
+              exit 1
+            fi
+          fi
+          ls -l app/detekt-baseline.xml app/lint-baseline.xml
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/dev" ] \
+              && [ -n "$(git status --porcelain app/detekt-baseline.xml app/lint-baseline.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app/detekt-baseline.xml app/lint-baseline.xml
+            git commit -m "ci: analyse-baselines einfrieren (refs #324)"
+            git push
+          fi
+
+      - name: Static analysis (Detekt + Android Lint)
+        run: |
+          ls -l app/detekt-baseline.xml app/lint-baseline.xml
+          ./gradlew detekt --stacktrace
+          ./gradlew :app:lintDebug --stacktrace
+
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
