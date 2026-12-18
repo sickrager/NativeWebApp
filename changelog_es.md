@@ -2,6 +2,14 @@
 
 Este documento contiene las novedades del release actual en español. Historia completa (inglés): changelog.md
 
+## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
+
+* Nueva función: la API de perfiles de WebView sustituye al sandbox de procesos: cada web app se ejecuta en su propio perfil de WebView con cookies y datos de sitios separados (refs #246)
+* Nueva función: aviso único para instalaciones existentes: las cookies y los datos de los sitios deben reconstruirse una sola vez tras la actualización, por lo que puede ser necesario iniciar sesión de nuevo (refs #246)
+
+* Eliminado: los contenedores del sandbox y sus procesos separados; las web apps siguen funcionando de forma independiente mediante la API de perfiles (refs #246)
+* Nota: versión beta de la línea de la API de perfiles; todavía no forma parte de los releases de la línea principal
+
 ## Version 1.16.0
 
 * Nuevo: copia de seguridad completa cifrada: todas las aplicaciones web, incluidos sus ajustes y su orden, más los ajustes globales se pueden exportar a un único archivo protegido con contraseña e importar en el mismo u otro dispositivo; la clave se deriva con Argon2id, el archivo se cifra con AES-256-GCM, las aplicaciones web importadas siempre se crean como entradas nuevas y conservan su dirección original (resolves #273)
