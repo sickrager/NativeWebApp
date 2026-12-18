@@ -3,7 +3,6 @@ package com.sickrager.nativewebapp
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -65,7 +64,6 @@ import com.sickrager.nativewebapp.helper.WebViewProfileHelper
 import com.sickrager.nativewebapp.helper.WebViewDownloadHelper
 import com.sickrager.nativewebapp.model.AdblockConfig
 import com.sickrager.nativewebapp.model.DataManager
-import com.sickrager.nativewebapp.model.SandboxManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DateUtils
@@ -181,44 +179,9 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
     private fun setupWebView() {
         val webapp = this.webapp!!
 
-        val processName = Application.getProcessName()
-        val packageName = packageName
-
-        val hasSandboxing = SandboxManager.getInstance() != null
-        val hasValidContainer = webapp.containerId != Const.NO_CONTAINER
-        // Sandboxed Web App is openend in main process using an old shortcut
-        if (packageName == processName && webapp.isUseContainer && hasSandboxing) {
-            if (hasValidContainer) {
-                WebViewLauncher.startWebViewInNewProcess(webapp, this)
-            } else {
-                // Sandbox enabled without a valid container id (e.g. inherited from the global
-                // web app template): run in the main process instead of restarting endlessly (resolves #18)
-                Log.e("SBX", "Web app " + webapp.ID + " has sandbox enabled but no valid container id; running without sandbox")
-            }
-        }
-
-        if (packageName != processName && hasSandboxing) {
-            if (!hasValidContainer) {
-                // Corrupted sandbox state: continue in this process without sandbox registration
-                // instead of crashing on an invalid container id (resolves #18)
-                Log.e("SBX", "Web app " + webapp.ID + " started in a sandbox process without a valid container id; skipping sandbox registration")
-            } else {
-                val sandboxManager = SandboxManager.getInstance()
-                if (sandboxManager != null) {
-                    if (sandboxManager.isSandboxUsedByAnotherApp(webapp)) {
-                        sandboxManager.unregisterWebAppFromSandbox(webapp.containerId)
-                        WebViewLauncher.startWebViewInNewProcess(webapp, this)
-                    }
-                    try {
-                        sandboxManager.registerWebAppToSandbox(webapp)
-                        WebView.setDataDirectorySuffix(webapp.containerId.toString() + webapp.alphanumericBaseUrl + "_" + webapp.ID)
-                    } catch (e: IllegalStateException) {
-                        e.printStackTrace()
-                    }
-                }
-            }
-        }
-
+        // The former per-container process sandbox is gone since the profile
+        // migration: every web app runs in this single activity with its own
+        // androidx.webkit profile (refs #246).
         setContentView(R.layout.full_webview)
 
         // Enable passkeys (WebAuthn) through the native WebView Credential Manager
@@ -686,7 +649,13 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
         if (new_id != webappID) {
             val new_webapp = DataManager.getInstance().getWebApp(new_id)
-            WebViewLauncher.startWebViewInNewProcess(new_webapp!!, this)
+            if (new_webapp != null) {
+                // A different web app was launched into this existing document task:
+                // start it in a fresh instance of the single WebViewActivity
+                // (refs #246; formerly a process rebirth).
+                WebViewLauncher.startWebView(new_webapp, this)
+                finish()
+            }
         }
 
         wv!!.onResume()

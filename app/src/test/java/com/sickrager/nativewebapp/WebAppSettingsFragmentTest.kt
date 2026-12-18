@@ -76,8 +76,7 @@ class WebAppSettingsFragmentTest {
         val fragment = activity.supportFragmentManager.findFragmentById(R.id.webapp_settings_container)
         assertTrue(fragment is WebAppSettingsFragment)
         assertEquals(activity.getString(R.string.global_web_app_settings), activity.supportActionBar?.title)
-        // Global web app: shortcut and sandbox sections are hidden
+        // Global web app: the shortcut section is hidden
         assertEquals(View.GONE, activity.findViewById<View>(R.id.btnRecreateShortcut).visibility)
-        assertEquals(View.GONE, activity.findViewById<View>(R.id.sectionSandbox).visibility)
     }
 }
