@@ -2,6 +2,7 @@ package com.sickrager.nativewebapp.util
 
 import android.content.Context
 import android.content.Intent
+import com.sickrager.nativewebapp.WebViewActivity
 import android.net.Uri
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.snackbar.Snackbar
