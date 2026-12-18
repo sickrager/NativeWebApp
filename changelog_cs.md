@@ -2,6 +2,11 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.16.0
+
+* Nové: šifrovaná úplná záloha: všechny webové aplikace včetně jejich nastavení a pořadí plus globální nastavení lze exportovat do jednoho souboru chráněného heslem a importovat na stejném nebo jiném zařízení; klíč je odvozen pomocí Argon2id, soubor je šifrován AES-256-GCM, importované webové aplikace se vždy vytvoří jako nové položky a zachovají svou původní adresu (resolves #273)
+* Nové: připomínky záloh: pokud poslední export úplné zálohy proběhl před více než 30 dny, aplikace zobrazí diskrétní upozornění k vytvoření nové šifrované zálohy; připomínku lze v nastavení trvale vypnout a data nikdy neopustí zařízení (resolves #262)
+
 ## Version 1.15.6
 
 * Změna: interní restrukturalizace obrazovky WebView: zpracování stahování, dialog SSL varování a zpětná volání WebView jsou nyní v samostatných modulech; chování i rozhraní se nemění (refs #268)
