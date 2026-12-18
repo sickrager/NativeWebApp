@@ -60,6 +60,12 @@ class DataManager private constructor() {
             generalInfo.edit().putLong(LAST_BACKUP_REMINDER_SHOWN, newValue).apply()
         }
 
+    var profileMigrationNoticeShown: Boolean
+        get() = generalInfo.getBoolean(PROFILE_MIGRATION_NOTICE_SHOWN, false)
+        set(newValue) {
+            generalInfo.edit().putBoolean(PROFILE_MIGRATION_NOTICE_SHOWN, newValue).apply()
+        }
+
     private var _settings = GlobalSettings()
     var settings: GlobalSettings
         get() = _settings
@@ -351,6 +357,7 @@ class DataManager private constructor() {
         const val LAST_SHOWN_UPDATE = "lastShownUpdate"
         const val LAST_BACKUP_EXPORT = "lastBackupExportTime"
         const val LAST_BACKUP_REMINDER_SHOWN = "lastBackupReminderShown"
+        const val PROFILE_MIGRATION_NOTICE_SHOWN = "profileMigrationNoticeShown"
         const val DATA_FORMAT = "dataFormat"
 
         private const val SHARED_PREF_LEGACY_KEY = "GLOBALSETTINGS"

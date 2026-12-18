@@ -216,4 +216,6 @@
     <string name="backup_reminder_text">Vaše spletne aplikacije so shranjene samo na tej napravi. Občasno ustvarite šifrirano varnostno kopijo, da ne izgubite ničesar.</string>
     <string name="backup_reminder_now">Varnostno kopiraj zdaj</string>
     <string name="backup_reminder_disable">Ne opominjaj več</string>
+    <string name="profile_migration_title">Selitev profilov</string>
+    <string name="profile_migration_message">Spletne aplikacije zdaj delujejo v ločenih profilih WebView. Ker ta posodobitev zažene vsako spletno aplikacijo s svežim profilom, je piškotke in podatke spletišč treba enkrat znova zgraditi, zato se boste morda morali znova prijaviti. Nastavitve vaših spletnih aplikacij ostanejo nespremenjene.</string>
 </resources>

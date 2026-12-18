@@ -221,4 +221,6 @@
     <string name="backup_reminder_text">Ваші вебзастосунки зберігаються лише на цьому пристрої. Час від часу створюйте зашифровану резервну копію, щоб нічого не втратити.</string>
     <string name="backup_reminder_now">Створити копію зараз</string>
     <string name="backup_reminder_disable">Більше не нагадувати</string>
+    <string name="profile_migration_title">Міграція профілів</string>
+    <string name="profile_migration_message">Вебзастосунки тепер працюють в окремих профілях WebView. Оскільки це оновлення запускає кожен вебзастосунок із новим профілем, файли cookie та дані сайтів потрібно один раз відновити, тому можливо, доведеться увійти знову. Налаштування ваших вебзастосунків залишаються без змін.</string>
 </resources>

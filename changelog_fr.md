@@ -2,6 +2,14 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
+
+* Nouveauté: l’API de profils WebView remplace le bac à sable de processus : chaque web app s’exécute dans son propre profil WebView, avec des cookies et des données de sites distincts (refs #246)
+* Nouveauté: avis unique pour les installations existantes : les cookies et les données des sites doivent être reconstruits une seule fois après la mise à jour, une nouvelle connexion peut donc être nécessaire (refs #246)
+
+* Supprimé : les conteneurs du bac à sable et leurs processus distincts ; les web apps continuent de fonctionner indépendamment via l’API de profils (refs #246)
+* Remarque : version beta de la voie de l’API de profils ; ne fait pas encore partie des versions de la branche principale
+
 ## Version 1.16.0
 
 * Nouveauté : sauvegarde complète chiffrée : toutes les applications web, y compris leurs réglages et leur ordre, ainsi que les réglages globaux peuvent être exportées dans un unique fichier protégé par mot de passe et importées sur le même ou un autre appareil ; la clé est dérivée avec Argon2id, le fichier est chiffré avec AES-256-GCM, les applications web importées sont toujours créées comme nouvelles entrées et conservent leur adresse d'origine (resolves #273)

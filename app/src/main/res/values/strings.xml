@@ -222,4 +222,6 @@
     <string name="backup_reminder_text">Your web apps are stored only on this device. Create an encrypted backup from time to time so nothing gets lost.</string>
     <string name="backup_reminder_now">Back up now</string>
     <string name="backup_reminder_disable">Do not remind me again</string>
+    <string name="profile_migration_title">Profile migration</string>
+    <string name="profile_migration_message">Web apps now run in separate WebView profiles. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected.</string>
 </resources>

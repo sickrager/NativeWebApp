@@ -2,6 +2,14 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
+
+* Új: a WebView profil API felváltja a folyamatsandboxot: minden webalkalmazás saját WebView-profilban fut, külön sütikkel és oldaladatokkal (refs #246)
+* Új: egyszeri tájékoztatás meglévő telepítéseknek: a sütiket és az oldaladatokat a frissítés után egyszer újra kell építeni, ezért új bejelentkezésre lehet szükség (refs #246)
+* Eltávolítva: a sandbox-tárolók és külön folyamataik; a webalkalmazások a profil API-n keresztül továbbra is egymástól függetlenül működnek (refs #246)
+* Megjegyzés: a profil API ág bétaverziója; még nem része a fővonal kiadásainak
+
+
 ## Version 1.16.0
 
 * Új: titkosított teljes biztonsági mentés: az összes webalkalmazás a beállításaikkal és sorrendjükkel együtt, valamint a globális beállítások egy jelszóval védett fájlba exportálhatók, és ugyanazon vagy másik eszközön importálhatók; a kulcs Argon2id segítségével származik, a fájl AES-256-GCM titkosítással védett, az importált webalkalmazások mindig új bejegyzésként jönnek létre, és megtartják eredeti címüket (resolves #273)

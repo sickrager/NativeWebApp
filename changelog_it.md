@@ -2,6 +2,13 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
+
+* Novità: l’API dei profili WebView sostituisce il sandbox dei processi: ogni web app viene eseguita nel proprio profilo WebView con cookie e dati dei siti separati (refs #246)
+* Novità: avviso unico per le installazioni esistenti: i cookie e i dati dei siti devono essere ricostruiti una sola volta dopo l’aggiornamento, quindi potrebbe essere necessario effettuare di nuovo l’accesso (refs #246)
+* Rimosso: i contenitori del sandbox e i loro processi separati; le web app continuano a funzionare in modo indipendente tramite l’API dei profili (refs #246)
+* Nota: versione beta del ramo dell’API dei profili; non fa ancora parte dei rilasci della linea principale
+
 ## Version 1.16.0
 
 * Novità: backup completo cifrato: tutte le app web, incluse le loro impostazioni e il loro ordine, più le impostazioni globali possono essere esportate in un unico file protetto da password e importate sullo stesso o su un altro dispositivo; la chiave è derivata con Argon2id, il file è cifrato con AES-256-GCM, le app web importate vengono sempre create come nuove voci e mantengono il loro indirizzo originale (resolves #273)

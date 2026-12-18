@@ -216,4 +216,6 @@
     <string name="backup_reminder_text">Webalkalmazásai csak ezen az eszközön tárolódnak. Készítsen időnként titkosított biztonsági mentést, hogy semmi ne vesszen el.</string>
     <string name="backup_reminder_now">Mentés most</string>
     <string name="backup_reminder_disable">Ne emlékeztessen többé</string>
+    <string name="profile_migration_title">Profilmigráció</string>
+    <string name="profile_migration_message">A webalkalmazások mostantól külön WebView-profilokban futnak. Mivel ez a frissítés minden webalkalmazást új profillal indít, a sütiket és az oldaladatokat egyszer újra kell építeni, ezért előfordulhat, hogy újra be kell jelentkeznie. A webalkalmazásai beállításai megmaradnak.</string>
 </resources>
