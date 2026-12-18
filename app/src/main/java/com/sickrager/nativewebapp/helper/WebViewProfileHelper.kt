@@ -44,9 +44,12 @@ object WebViewProfileHelper {
             Log.w(TAG, "MULTI_PROFILE not supported by the WebView provider; " + webapp.title + " runs on the default profile")
             return null
         }
-        val profile = ProfileStore.getInstance().getOrCreateProfile(profileNameFor(webapp))
-        WebViewCompat.setProfile(webView, profile)
-        return profile
+        // WebViewCompat.setProfile takes the profile NAME (webkit 1.14.0); the
+        // profile object itself is created by ProfileStore.getOrCreateProfile.
+        val profileName = profileNameFor(webapp)
+        ProfileStore.getInstance().getOrCreateProfile(profileName)
+        WebViewCompat.setProfile(webView, profileName)
+        return ProfileStore.getInstance().getProfile(profileName)
     }
 
     /**
