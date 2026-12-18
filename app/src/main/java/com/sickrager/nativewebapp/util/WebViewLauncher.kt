@@ -1,14 +1,13 @@
 package com.sickrager.nativewebapp.util
 
-import android.app.Activity
 import android.content.Context
-import com.sickrager.nativewebapp.model.WebApp
-import androidx.appcompat.app.AppCompatActivity
-import com.sickrager.nativewebapp.R
-import com.google.android.material.snackbar.Snackbar
-import com.jakewharton.processphoenix.ProcessPhoenix
 import android.content.Intent
+import com.sickrager.nativewebapp.WebViewActivity
 import android.net.Uri
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.snackbar.Snackbar
+import com.sickrager.nativewebapp.R
+import com.sickrager.nativewebapp.model.WebApp
 import java.lang.NullPointerException
 
 object WebViewLauncher {
@@ -27,37 +26,11 @@ object WebViewLauncher {
     }
 
     @JvmStatic
-    fun startWebViewInNewProcess(webapp: WebApp, a: Activity) {
-        try {
-            ProcessPhoenix.triggerRebirth(a, createWebViewIntent(webapp, a))
-        } catch (e: NullPointerException) {
-            NotificationUtils.showInfoSnackbar(
-                a,
-                a.getString(R.string.webview_activity_launch_failed),
-                Snackbar.LENGTH_LONG
-            )
-            e.printStackTrace()
-        }
-    }
-
-    @JvmStatic
     fun createWebViewIntent(webapp: WebApp, c: Context?): Intent? {
-        // NOTE: this is the Java package of the activity classes, NOT the applicationId.
-        val packageName = "com.sickrager.nativewebapp"
-        var webview_class: Class<*>? = null
-        try {
-            webview_class = if (webapp.containerId != Const.NO_CONTAINER) {
-                Class.forName(packageName + ".__WebViewActivity_" + webapp.containerId)
-            } else {
-                Class.forName("$packageName.WebViewActivity")
-            }
-        } catch (e: ClassNotFoundException) {
-            e.printStackTrace()
-        }
-        if (webview_class == null) {
-            return null
-        }
-        val intent = Intent(c, webview_class)
+        // Since the profile migration every web app runs in the single
+        // WebViewActivity (refs #246); the former per-container sandbox
+        // activities and their process rebirth are gone.
+        val intent = Intent(c, WebViewActivity::class.java)
         if (webapp.isBiometricProtection) intent.flags = Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS
         intent.putExtra(Const.INTENT_WEBAPPID, webapp.ID)
         intent.data = Uri.parse(webapp.baseUrl + webapp.ID)

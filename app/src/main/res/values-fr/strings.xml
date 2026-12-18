@@ -134,10 +134,6 @@
     <string name="backup">Sauvegarde</string>
     <string name="use_google_safe_browsing">Utiliser Google Safe Browsing</string>
     <string name="block_all_third_party_requests">Bloquer les requêtes tierces</string>
-    <string name="sandbox">Sandbox</string>
-    <string name="no_sandbox">Ne pas utiliser de sandbox.</string>
-    <string name="all_sandboxes_used">Toutes les sandboxes sont actuellement utilisées.</string>
-    <string name="enable_sandbox">Activer la sandbox</string>
     <string name="show_fullscreen">Plein écran (mode immersif)</string>
     <string name="site_not_found">La page n’a pas pu être chargée.</string>
     <string name="icon_not_found">L’icône n’a pas pu être chargée.</string>
@@ -204,7 +200,7 @@
 
 
     <string name="favicon_refresh_started">Actualisation du favicon…</string>
-    <string name="about_description">NativeWebApp\npar sickrager ©\nbasé sur Native Alpha de cylonid %1$s\n\nNativeWebApp transforme n’importe quel site web en application web plein écran et sans bordures grâce à la WebView système d’Android. Chaque application web conserve ses propres réglages (JavaScript, cookies, adblock, sandbox, agent utilisateur, mode sombre et plus) et peut être lancée depuis un raccourci sur l’écran d’accueil.\n\nIl n’existe qu’une seule version de NativeWebApp ; toutes les fonctions sont incluses. Les APK précompilées sont publiées sur la page des versions GitHub.</string>
+    <string name="about_description">NativeWebApp\npar sickrager ©\nbasé sur Native Alpha de cylonid %1$s\n\nNativeWebApp transforme n’importe quel site web en application web plein écran et sans bordures grâce à la WebView système d’Android. Chaque application web conserve ses propres réglages (JavaScript, cookies, adblock, agent utilisateur, mode sombre et plus) et peut être lancée depuis un raccourci sur l’écran d’accueil.\n\nIl n’existe qu’une seule version de NativeWebApp ; toutes les fonctions sont incluses. Les APK précompilées sont publiées sur la page des versions GitHub.</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_apk_download">Téléchargement de l’APK (versions GitHub)</string>
     <string name="update_available">Nouvelle version disponible : %1$s</string>

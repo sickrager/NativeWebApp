@@ -138,23 +138,6 @@ tasks.withType(Test).configureEach {
     }
 }
 
-def cleanupGeneratedWebView = tasks.register('cleanupGeneratedWebView') {
-    doLast {
-        delete fileTree('src/main/java/com/sickrager/nativewebapp') {
-            include '**/__WebViewActivity_*.kt'
-        }
-        def generatedManifest = file('src/main/AndroidManifest.xml')
-        def originalManifest = file('src/main/AndroidManifest_original.xml')
-        if (generatedManifest.exists()) {
-            generatedManifest.delete()
-        }
-        if (originalManifest.exists()) {
-            ant.move(file: 'src/main/AndroidManifest_original.xml', tofile: 'src/main/AndroidManifest.xml')
-        }
-    }
-}
-tasks.matching { it.name.startsWith('assemble') }.configureEach { finalizedBy cleanupGeneratedWebView }
-
 androidComponents {
     onVariants(selector().all()) { variant ->
         variant.outputs.each { output ->
@@ -185,7 +168,6 @@ dependencies {
     implementation 'org.bouncycastle:bcprov-jdk18on:1.87'
     implementation 'io.github.medyo:android-about-page:2.0.0'
     implementation 'androidx.webkit:webkit:1.14.0'
-    implementation 'com.jakewharton:process-phoenix:3.0.0'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.18.1'
     testImplementation 'org.json:json:20250107'
@@ -236,62 +218,4 @@ dependencies {
     implementation 'com.google.android.material:material:1.12.0'
 
 
-}
-def renameManifest = tasks.register("renameManifest") {
-    ant.move(file: 'src/main/AndroidManifest.xml', tofile:'src/main/AndroidManifest_original.xml')
-}
-preBuild.dependsOn renameManifest
-
-int NUM_OF_CONTAINERS = 8
-
-def generateWebViewActivities = tasks.register( "extendAndroidManifest", Copy ) {
-    dependsOn(renameManifest)
-    from 'src/main/AndroidManifest_original.xml'
-    into 'src/main'
-
-    String placeholder = "<!--Placeholder-->"
-    String replacement = ""
-    for (int i = 0; i < NUM_OF_CONTAINERS; i++) {
-        replacement += "        <activity\n" +
-                "            android:name=\".__WebViewActivity_" + String.valueOf(i) + "\"\n" +
-                "            android:label=\"@string/app_name\"\n" +
-                "            android:parentActivityName=\".MainActivity\"\n" +
-                "            android:windowSoftInputMode=\"adjustResize\"\n" +
-                "            android:icon=\"@mipmap/nativewebapp\"\n" +
-                "            android:roundIcon=\"@mipmap/nativewebapp\"\n" +
-                "            android:theme=\"@style/AppTheme.WebView\"\n" +
-                "            android:configChanges=\"orientation|screenSize|smallestScreenSize|density|screenLayout|uiMode|keyboard|keyboardHidden|navigation\"\n" +
-                "            android:launchMode=\"standard\"\n" +
-                "            android:process=\":web_sandbox_" + String.valueOf(i) + "\"\n" +
-                "            android:documentLaunchMode=\"intoExisting\"\n" +
-                "         />\n"
-    }
-
-
-    filter {
-        String line -> line.replaceAll(placeholder, replacement)
-    }
-    rename { String fileName ->
-        fileName.replace("_original", "")
-    }
-}
-preBuild.dependsOn generateWebViewActivities
-
-(0..<NUM_OF_CONTAINERS).each { int i ->
-    TaskProvider<Copy> trTask = tasks.register("createWebViewclass${i}", Copy) {
-        from 'src/main/java/com/sickrager/nativewebapp/WebViewActivity.kt'
-        into "src/main/java/com/sickrager/nativewebapp/__WebViewActivity_${i}"
-        dependsOn(generateWebViewActivities)
-        mustRunAfter(i == 0 ? [] : tasks.getByName("createWebViewclass${i-1}"))
-
-        filter { String line ->
-            line.replaceAll("WebViewActivity", "__WebViewActivity_${i}")
-        }
-
-        rename { String fileName ->
-            fileName.replace("WebViewActivity.kt", "__WebViewActivity_${i}.kt")
-        }
-    }
-
-    preBuild.dependsOn(trTask)
 }

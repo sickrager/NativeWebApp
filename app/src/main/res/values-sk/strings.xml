@@ -131,10 +131,6 @@
     <string name="backup">Záloha</string>
     <string name="use_google_safe_browsing">Používať Google Safe Browsing</string>
     <string name="block_all_third_party_requests">Blokovať požiadavky tretích strán</string>
-    <string name="sandbox">Sandbox</string>
-    <string name="no_sandbox">Nepoužívať sandbox.</string>
-    <string name="all_sandboxes_used">Všetky sandboxy sú momentálne v použití.</string>
-    <string name="enable_sandbox">Povoliť sandbox</string>
     <string name="show_fullscreen">Celá obrazovka (immersívny režim)</string>
     <string name="site_not_found">Stránku nebolo možné načítať.</string>
     <string name="icon_not_found">Ikonu nebolo možné načítať.</string>
@@ -199,7 +195,7 @@
     <string name="close_search">Zavrieť vyhľadávanie</string>
     <string name="warning">Upozornenie</string>
     <string name="favicon_refresh_started">Obnovovanie favikony…</string>
-    <string name="about_description">NativeWebApp\nautor sickrager ©\nzaložené na Native Alpha od autora cylonid %1$s\n\nNativeWebApp mení akúkoľvek webovú stránku na webovú aplikáciu na celú obrazovku bez rámov pomocou systémového WebView Androidu. Každá webová aplikácia si zachováva vlastné nastavenia (JavaScript, cookies, blokovanie reklám, sandbox, user agent, tmavý režim a ďalšie) a dá sa spustiť z odkazu na domovskej obrazovke.\n\nExistuje iba jedna verzia NativeWebApp; všetky funkcie sú súčasťou. Hotové APK sú zverejňované na stránke vydaní GitHub.</string>
+    <string name="about_description">NativeWebApp\nautor sickrager ©\nzaložené na Native Alpha od autora cylonid %1$s\n\nNativeWebApp mení akúkoľvek webovú stránku na webovú aplikáciu na celú obrazovku bez rámov pomocou systémového WebView Androidu. Každá webová aplikácia si zachováva vlastné nastavenia (JavaScript, cookies, blokovanie reklám, user agent, tmavý režim a ďalšie) a dá sa spustiť z odkazu na domovskej obrazovke.\n\nExistuje iba jedna verzia NativeWebApp; všetky funkcie sú súčasťou. Hotové APK sú zverejňované na stránke vydaní GitHub.</string>
     <string name="about_version">Verzia %1$s</string>
     <string name="about_apk_download">Prevzatie APK (vydania GitHub)</string>
     <string name="update_available">K dispozícii je nová verzia: %1$s</string>

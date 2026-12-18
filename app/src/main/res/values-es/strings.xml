@@ -122,10 +122,6 @@
     <string name="backup">Copia de seguridad</string>
     <string name="use_google_safe_browsing">Utilizar la navegación segura de Google</string>
     <string name="block_all_third_party_requests">Bloquear solicitudes de terceros</string>
-    <string name="sandbox">Sandbox</string>
-    <string name="no_sandbox">No usar la sandbox.</string>
-    <string name="all_sandboxes_used">Todas las sandboxes están en uso actualmente.</string>
-    <string name="enable_sandbox">Habilitar Sandbox</string>
     <string name="show_fullscreen">Pantalla completa (modo inmersivo)</string>
     <string name="site_not_found">No se ha podido cargar la página.</string>
     <string name="icon_not_found">No se ha podido cargar el icono.</string>
@@ -204,7 +200,7 @@
     <string name="sort_oldest">Más antiguos primero</string>
     <string name="user_agent_preset_custom">Personalizado</string>
     <string name="favicon_refresh_started">Actualizando favicon…</string>
-    <string name="about_description">NativeWebApp\npor sickrager ©\nbasado en Native Alpha de cylonid %1$s\n\nNativeWebApp convierte cualquier sitio web en una aplicación web a pantalla completa y sin bordes mediante el WebView del sistema Android. Cada aplicación web conserva su propia configuración (JavaScript, cookies, adblock, sandbox, agente de usuario, modo oscuro y más) y se puede iniciar desde un acceso directo en la pantalla de inicio.\n\nSolo existe una versión de NativeWebApp; incluye todas las funciones. Las APK precompiladas se publican en la página de versiones de GitHub.</string>
+    <string name="about_description">NativeWebApp\npor sickrager ©\nbasado en Native Alpha de cylonid %1$s\n\nNativeWebApp convierte cualquier sitio web en una aplicación web a pantalla completa y sin bordes mediante el WebView del sistema Android. Cada aplicación web conserva su propia configuración (JavaScript, cookies, adblock, agente de usuario, modo oscuro y más) y se puede iniciar desde un acceso directo en la pantalla de inicio.\n\nSolo existe una versión de NativeWebApp; incluye todas las funciones. Las APK precompiladas se publican en la página de versiones de GitHub.</string>
     <string name="about_version">Versión %1$s</string>
     <string name="about_apk_download">Descarga de APK (versiones de GitHub)</string>
     <string name="update_available">Nueva versión disponible: %1$s</string>

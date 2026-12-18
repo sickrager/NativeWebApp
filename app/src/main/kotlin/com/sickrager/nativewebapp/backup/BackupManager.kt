@@ -1,9 +1,7 @@
 package com.sickrager.nativewebapp.backup
 
 import com.sickrager.nativewebapp.model.DataManager
-import com.sickrager.nativewebapp.model.SandboxManager
 import com.sickrager.nativewebapp.model.WebApp
-import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DiagnosticLog
 
 /**
@@ -63,10 +61,6 @@ object BackupManager {
             val newApp = WebApp(source.baseUrl, data.incrementedID)
             newApp.title = planned.finalTitle
             newApp.copySettings(source)
-            if (newApp.isUseContainer && newApp.containerId != Const.NO_CONTAINER) {
-                // Never share a sandbox container with an existing web app.
-                newApp.containerId = SandboxManager.getInstance()!!.calculateNextFreeContainerId()
-            }
             nextOrder += 1
             newApp.order = nextOrder
             data.addWebsite(newApp)

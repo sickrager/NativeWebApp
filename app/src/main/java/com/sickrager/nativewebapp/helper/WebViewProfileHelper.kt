@@ -71,4 +71,22 @@ object WebViewProfileHelper {
         } else {
             CookieManager.getInstance()
         }
+
+    /**
+     * Deletes the web app's profile data (cookies, web storage, cache).
+     * Silently ignored when profiles are unavailable or deletion fails; the
+     * profile must not be in use by a live WebView at that moment (refs #246).
+     */
+    @JvmStatic
+    fun deleteProfile(webapp: WebApp) {
+        if (!WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) return
+        try {
+            val name = profileNameFor(webapp)
+            if (ProfileStore.getInstance().getProfile(name) != null) {
+                ProfileStore.getInstance().deleteProfile(name)
+            }
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "Could not delete the profile of " + webapp.title, e)
+        }
+    }
 }

@@ -5,7 +5,6 @@ import android.app.Activity
 import android.app.ActivityManager
 import android.app.TimePickerDialog
 import android.os.Bundle
-import android.os.Process
 import android.text.Html
 import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
@@ -151,11 +150,6 @@ class WebAppSettingsFragment : Fragment() {
                     )
                     if (id == webappID) task.finishAndRemoveTask()
                 }
-                activityManager.runningAppProcesses?.forEach { processInfo ->
-                    if (processInfo.processName.contains("web_sandbox_" + modifiedWebapp.containerId)) {
-                        Process.killProcess(processInfo.pid)
-                    }
-                }
                 DataManager.getInstance().replaceWebApp(modifiedWebapp)
             }
 
@@ -290,7 +284,6 @@ class WebAppSettingsFragment : Fragment() {
         binding.txtWebAppName.visibility = View.GONE
         binding.switchOverrideGlobal.visibility = View.GONE
         binding.sectionSSL.visibility = View.GONE
-        binding.sectionSandbox.visibility = View.GONE
         binding.labelTitle.visibility = View.GONE
         binding.labelEditableBaseUrl.visibility = View.GONE
         binding.textBaseUrl.visibility = View.GONE
