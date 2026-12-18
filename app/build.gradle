@@ -44,10 +44,10 @@ detektExtension.baseline.set(file('detekt-baseline.xml'))
 // werden von Analyse und Baseline ausgenommen (sonst haetten sie nach dem
 // Lint-Schritt neue, nicht baselined Funde).
 tasks.withType(dev.detekt.gradle.Detekt).configureEach {
-    excludes '**/__WebViewActivity_*'
+    exclude '**/__WebViewActivity_*'
 }
 tasks.withType(dev.detekt.gradle.DetektCreateBaselineTask).configureEach {
-    excludes '**/__WebViewActivity_*'
+    exclude '**/__WebViewActivity_*'
 }
 
 //https://gist.github.com/shakalaca/6422811
