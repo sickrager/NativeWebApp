@@ -1,3 +1,4 @@
+
 package com.sickrager.nativewebapp
 
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper
@@ -15,7 +16,6 @@ import org.junit.Test
  */
 class MultitouchGestureHelperTest {
 
-    private val threshold = 50f
     private val twoFinger = Settings(
         isTwoFingerMultitouch = true,
         isThreeFingerMultitouch = false,
@@ -27,7 +27,7 @@ class MultitouchGestureHelperTest {
         isMultitouchReload = false
     )
 
-    private fun newHelper() = MultitouchGestureHelper(threshold)
+    private fun newHelper() = MultitouchGestureHelper(50f)
 
     @Test
     fun pointerDownConsumesEventWithoutAction() {

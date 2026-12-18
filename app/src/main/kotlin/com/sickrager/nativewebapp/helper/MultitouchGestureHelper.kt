@@ -1,3 +1,4 @@
+
 package com.sickrager.nativewebapp.helper
 
 import kotlin.math.abs
@@ -71,7 +72,7 @@ class MultitouchGestureHelper(private val threshold: Float = DEFAULT_THRESHOLD) 
         if (abs(startX - stopX) > threshold) {
             result = if (startX > stopX) {
                 when {
-                    pointerCount == 3 && settings.isThreeFingerMultitouch ->
+                    pointerCount == THREE_FINGER_POINTER_COUNT && settings.isThreeFingerMultitouch ->
                         Result(consumed = true, action = Action.OPEN_PREDECESSOR)
                     settings.isTwoFingerMultitouch ->
                         Result(consumed = true, action = Action.GO_FORWARD)
@@ -79,7 +80,7 @@ class MultitouchGestureHelper(private val threshold: Float = DEFAULT_THRESHOLD) 
                 }
             } else {
                 when {
-                    pointerCount == 3 && settings.isThreeFingerMultitouch ->
+                    pointerCount == THREE_FINGER_POINTER_COUNT && settings.isThreeFingerMultitouch ->
                         Result(consumed = true, action = Action.OPEN_SUCCESSOR)
                     settings.isTwoFingerMultitouch ->
                         Result(consumed = true, action = Action.BACK)
@@ -99,5 +100,7 @@ class MultitouchGestureHelper(private val threshold: Float = DEFAULT_THRESHOLD) 
     companion object {
         /** Entspricht dem frueheren TRESHOLD der Activity (100 px). */
         const val DEFAULT_THRESHOLD = 100f
+        /** Entspricht der Zeigerzahl drei des ursprünglichen Listeners. */
+        private const val THREE_FINGER_POINTER_COUNT = 3
     }
 }

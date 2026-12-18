@@ -1,4 +1,5 @@
 
+
 package com.sickrager.nativewebapp
 
 import android.Manifest
@@ -335,15 +336,14 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
             override fun onTouch(v: View, event: MotionEvent): Boolean {
                 val webapp = DataManager.getInstance().getWebApp(webappID)!!
-                if (webapp.isRequestDesktop)
-                    return false
+                if (webapp.isRequestDesktop) return false
 
+                var consumed = false
                 when (event.action and MotionEvent.ACTION_MASK) {
                     MotionEvent.ACTION_POINTER_DOWN -> {
                         // This happens when you touch the screen with two fingers
-                        return gestureHelper.onPointerDown(event.getX(0), event.getY(0)).consumed
+                        consumed = gestureHelper.onPointerDown(event.getX(0), event.getY(0)).consumed
                     }
-
                     MotionEvent.ACTION_POINTER_UP -> {
                         // This happens when you release the second finger
                         val settings = DataManager.getInstance().settings
@@ -355,34 +355,14 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
                                 isMultitouchReload = settings.isMultitouchReload
                             )
                         )
-                        when (result.action) {
-                            MultitouchGestureHelper.Action.OPEN_PREDECESSOR -> {
-                                WebViewLauncher.startWebView(DataManager.getInstance().getPredecessor(webappID), this@WebViewActivity)
-                                finish()
-                            }
-                            MultitouchGestureHelper.Action.OPEN_SUCCESSOR -> {
-                                WebViewLauncher.startWebView(DataManager.getInstance().getSuccessor(webappID), this@WebViewActivity)
-                                finish()
-                            }
-                            MultitouchGestureHelper.Action.GO_FORWARD -> {
-                                if (wv!!.canGoForward())
-                                    wv!!.goForward()
-                            }
-                            MultitouchGestureHelper.Action.BACK -> handleBackPress()
-                            MultitouchGestureHelper.Action.RELOAD -> {
-                                currently_reloading = true
-                                wv!!.reload()
-                            }
-                            MultitouchGestureHelper.Action.NONE -> Unit
-                        }
-                        return result.consumed
+                        executeGestureAction(result.action)
+                        consumed = result.consumed
                     }
-
                     MotionEvent.ACTION_MOVE -> {
-                        return gestureHelper.onMove(event.getX(0), event.getY(0)).consumed
+                        consumed = gestureHelper.onMove(event.getX(0), event.getY(0)).consumed
                     }
                 }
-                return false
+                return consumed
             }
         })
     }
@@ -624,6 +604,35 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         this.setDarkModeIfNeeded()
+    }
+
+    /** Führt die vom MultitouchGestureHelper entschiedene Geste aus (refs #249, Teil 2). */
+    private fun executeGestureAction(action: MultitouchGestureHelper.Action) {
+        when (action) {
+            MultitouchGestureHelper.Action.OPEN_PREDECESSOR -> {
+                WebViewLauncher.startWebView(
+                    DataManager.getInstance().getPredecessor(webappID),
+                    this@WebViewActivity
+                )
+                finish()
+            }
+            MultitouchGestureHelper.Action.OPEN_SUCCESSOR -> {
+                WebViewLauncher.startWebView(
+                    DataManager.getInstance().getSuccessor(webappID),
+                    this@WebViewActivity
+                )
+                finish()
+            }
+            MultitouchGestureHelper.Action.GO_FORWARD -> {
+                if (wv!!.canGoForward()) wv!!.goForward()
+            }
+            MultitouchGestureHelper.Action.BACK -> handleBackPress()
+            MultitouchGestureHelper.Action.RELOAD -> {
+                currently_reloading = true
+                wv!!.reload()
+            }
+            MultitouchGestureHelper.Action.NONE -> Unit
+        }
     }
 
     /**
