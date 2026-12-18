@@ -129,6 +129,10 @@ jobs:
         # (Retry comment: previous run failed on a transient Maven Central 429.)
         run: ./gradlew testDebugUnitTest --stacktrace
 
+      # Betriebshinweis: Maven Central kann transient mit HTTP 429 (Too Many
+      # Requests) antworten; dann scheitert die Abhaengigkeitsaufloesung nach
+      # wenigen Sekunden. In diesem Fall den Job ueber Actions neu starten
+      # (CI-Lauf 4 von PR #325, refs #324).
       # Statische Analyse (refs #324): Detekt (Default-Regelsatz, beide
       # Source-Sets) und Android Lint. Der Bestand ist in den Baselines
       # eingefroren, nur neue Funde schlagen an. Fehlende Baselines werden
