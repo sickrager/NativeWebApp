@@ -129,6 +129,33 @@ jobs:
         # (Retry comment: previous run failed on a transient Maven Central 429.)
         run: ./gradlew testDebugUnitTest --stacktrace
 
+      # Statische Analyse (refs #324): Detekt (Default-Regelsatz, beide
+      # Source-Sets) und Android Lint. Der Bestand ist in den Baselines
+      # eingefroren, nur neue Funde schlagen an. Fehlende Baselines werden
+      # einmalig erzeugt; auf dev-Pushes committet der Bot sie (Muster wie beim
+      # Stable-Debug-Key). Baseline niemals still erweitern (refs #324).
+      - name: Ensure analysis baselines (Detekt + Android Lint)
+        run: |
+          if [ ! -f app/detekt-baseline.xml ]; then
+            ./gradlew detektBaseline --stacktrace || true
+          fi
+          if [ ! -f app/lint-baseline.xml ]; then
+            ./gradlew :app:lintDebug --update-baseline --stacktrace || true
+          fi
+          if [ "${{ github.event_name }}" = "push" ] && [ "${{ github.ref }}" = "refs/heads/dev" ] \
+              && [ -n "$(git status --porcelain app/detekt-baseline.xml app/lint-baseline.xml)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app/detekt-baseline.xml app/lint-baseline.xml
+            git commit -m "ci: analyse-baselines einfrieren (refs #324)"
+            git push
+          fi
+
+      - name: Static analysis (Detekt + Android Lint)
+        run: |
+          ./gradlew detekt --stacktrace
+          ./gradlew :app:lintDebug --stacktrace
+
       - name: Upload APK
         uses: actions/upload-artifact@v6
         with:
