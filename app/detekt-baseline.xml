@@ -1,0 +1,259 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>ComplexCondition:MainActivity.kt:MainActivity$id == R.id.action_sort_manual || id == R.id.action_sort_name_az || id == R.id.action_sort_name_za || id == R.id.action_sort_newest || id == R.id.action_sort_oldest</ID>
+    <ID>ComplexCondition:Utility.kt:Utility$file_name == null || file_name.isEmpty() || file_name.contains("..") || file_name.contains("/") || file_name.contains("\\")</ID>
+    <ID>ConstructorParameterNaming:GlobalSettings.kt:GlobalSettings$var clear_cookies: Boolean = false</ID>
+    <ID>ConstructorParameterNaming:WebApp.kt:WebApp$ID: Int</ID>
+    <ID>ConstructorParameterNaming:WebApp.kt:WebApp$val ID: Int</ID>
+    <ID>CyclomaticComplexMethod:FaviconUtils.kt:FaviconUtils$internal fun extractPngFromIco: ByteArray?</ID>
+    <ID>CyclomaticComplexMethod:SettingsActivity.kt:SettingsActivity$override fun onActivityResult</ID>
+    <ID>CyclomaticComplexMethod:ShortcutDialogFragment.kt:ShortcutDialogFragment$fun fetchWebappData: Array&lt;String?&gt;</ID>
+    <ID>CyclomaticComplexMethod:WebViewActivity.kt:WebViewActivity$@SuppressLint("ClickableViewAccessibility") private fun setupWebView</ID>
+    <ID>CyclomaticComplexMethod:WebViewActivity.kt:WebViewActivity$private fun showWebViewPopupMenu</ID>
+    <ID>EmptyElseBlock:BiometricPromptHelper.kt:BiometricPromptHelper$if(!supported) return</ID>
+    <ID>EmptyFunctionBlock:AdblockConfigActivity.kt:AdblockConfigActivity.&lt;no name provided&gt;${}</ID>
+    <ID>EmptyFunctionBlock:MainActivity.kt:MainActivity.&lt;no name provided&gt;${}</ID>
+    <ID>EmptyFunctionBlock:ShortcutDialogFragment.kt:ShortcutDialogFragment.&lt;no name provided&gt;${}</ID>
+    <ID>EmptyFunctionBlock:WebAppListFragment.kt:WebAppListFragment.&lt;no name provided&gt;${ }</ID>
+    <ID>EmptyFunctionBlock:WebAppSettingsFragment.kt:WebAppSettingsFragment.&lt;no name provided&gt;${}</ID>
+    <ID>EmptyFunctionBlock:WebViewActivity.kt:WebViewActivity.&lt;no name provided&gt;${}</ID>
+    <ID>FunctionNaming:Utility.kt:Utility$@JvmStatic fun Assert</ID>
+    <ID>FunctionParameterNaming:GlobalSettings.kt:GlobalSettings$clear_cookies: Boolean</ID>
+    <ID>FunctionParameterNaming:Utility.kt:Utility$content_disposition: String?</ID>
+    <ID>FunctionParameterNaming:Utility.kt:Utility$mime_type: String?</ID>
+    <ID>FunctionParameterNaming:WebViewActivity.kt:WebViewActivity$save_data: Boolean</ID>
+    <ID>FunctionParameterNaming:WebViewDownloadHelper.kt:WebViewDownloadHelper$dl_url: String?</ID>
+    <ID>LongMethod:SettingsActivity.kt:SettingsActivity$override fun onActivityResult</ID>
+    <ID>LongMethod:SettingsActivity.kt:SettingsActivity$override fun onCreate</ID>
+    <ID>LongMethod:ShortcutDialogFragment.kt:ShortcutDialogFragment$fun fetchWebappData: Array&lt;String?&gt;</ID>
+    <ID>LongMethod:WebViewActivity.kt:WebViewActivity$@SuppressLint("ClickableViewAccessibility") private fun setupWebView</ID>
+    <ID>LongMethod:WebViewActivity.kt:WebViewActivity$private fun showWebViewPopupMenu</ID>
+    <ID>LoopWithTooManyJumpStatements:UserAgentPresetStore.kt:UserAgentPresetStore$for</ID>
+    <ID>MagicNumber:AdblockListFragment.kt:AdblockListFragment$8</ID>
+    <ID>MagicNumber:AdblockProviderApiHelper.kt:AdblockProviderApiHelper$10</ID>
+    <ID>MagicNumber:ChangelogActivity.kt:ChangelogActivity$14</ID>
+    <ID>MagicNumber:ChangelogActivity.kt:ChangelogActivity$15f</ID>
+    <ID>MagicNumber:ChangelogActivity.kt:ChangelogActivity$18f</ID>
+    <ID>MagicNumber:ChangelogActivity.kt:ChangelogActivity$4</ID>
+    <ID>MagicNumber:DataManager.kt:DataManager$100</ID>
+    <ID>MagicNumber:DateUtils.kt:DateUtils$1000</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$0x47</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$0x4E</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$0x50</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$0x89</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$0xFF</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$16</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$24</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$3</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$4</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$6</ID>
+    <ID>MagicNumber:FaviconUtils.kt:FaviconUtils$8</ID>
+    <ID>MagicNumber:NotificationUtils.kt:NotificationUtils$10</ID>
+    <ID>MagicNumber:NotificationUtils.kt:NotificationUtils$100</ID>
+    <ID>MagicNumber:ShortcutDialogFragment.kt:ShortcutDialogFragment$196</ID>
+    <ID>MagicNumber:ShortcutDialogFragment.kt:ShortcutDialogFragment$240</ID>
+    <ID>MagicNumber:ShortcutDialogFragment.kt:ShortcutDialogFragment$3</ID>
+    <ID>MagicNumber:ShortcutDialogFragment.kt:ShortcutDialogFragment$300</ID>
+    <ID>MagicNumber:ShortcutDialogFragment.kt:ShortcutDialogFragment.&lt;no name provided&gt;$5000</ID>
+    <ID>MagicNumber:UpdateCheckUtils.kt:UpdateCheckUtils$10_000</ID>
+    <ID>MagicNumber:Utility.kt:Utility$0.75f</ID>
+    <ID>MagicNumber:Utility.kt:Utility$0xFF</ID>
+    <ID>MagicNumber:WebAppDeserializer.kt:WebAppDeserializer$8</ID>
+    <ID>MagicNumber:WebViewActivity.kt:WebViewActivity$1000L</ID>
+    <ID>MagicNumber:WebViewActivity.kt:WebViewActivity$32</ID>
+    <ID>MagicNumber:WebViewActivity.kt:WebViewActivity.&lt;no name provided&gt;$3</ID>
+    <ID>MagicNumber:WebViewClients.kt:CustomWebChromeClient$100</ID>
+    <ID>MaxLineLength:AdblockConfigActivity.kt:AdblockConfigActivity$if (localBinding.addAdblockLabel.text.isNotEmpty()) localBinding.addAdblockLabel.text.toString() else url</ID>
+    <ID>MaxLineLength:AdblockConfigActivity.kt:AdblockConfigActivity$val urlAlreadyExists = DataManager.getInstance().settings.globalWebApp.adBlockSettings.any { it.value == formattedUrl}</ID>
+    <ID>MaxLineLength:AdblockListAdapter.kt:AdblockListAdapter$override fun getViewToTouchToStartDraggingItem</ID>
+    <ID>MaxLineLength:BackupCodecTest.kt:BackupCodecTest$val content = BackupContent(BackupCodec.CURRENT_FORMAT, listOf(webApp("https://example.org", 0, "Example")), null)</ID>
+    <ID>MaxLineLength:BackupCodecTest.kt:BackupCodecTest$val json = "{\"format\":1,\"webApps\":[{\"baseUrl\":\"https://example.org\",\"ID\":0,\"adBlockSettings\":null}],\"globalSettings\":null}"</ID>
+    <ID>MaxLineLength:BackupManager.kt:BackupManager$DiagnosticLog.i("BackupManager", "importFromContent: imported " + imported + " web apps (" + plan.count { it.isCollision } + " collisions)")</ID>
+    <ID>MaxLineLength:BiometricPromptHelper.kt:BiometricPromptHelper$.</ID>
+    <ID>MaxLineLength:BiometricPromptHelper.kt:BiometricPromptHelper$NotificationUtils.showInfoSnackbar(activity, activity.getString(R.string.no_biometric_devices), Snackbar.LENGTH_LONG)</ID>
+    <ID>MaxLineLength:BiometricPromptHelper.kt:BiometricPromptHelper$NotificationUtils.showInfoSnackbar(activity, activity.getString(R.string.no_biometric_keys_enrolled), Snackbar.LENGTH_LONG)</ID>
+    <ID>MaxLineLength:BiometricPromptHelper.kt:BiometricPromptHelper$when</ID>
+    <ID>MaxLineLength:DataManager.kt:DataManager$DiagnosticLog.i("DataManager", "addWebsite: id=" + newSite.ID + " url=" + newSite.baseUrl + " order=" + newSite.order)</ID>
+    <ID>MaxLineLength:DataManager.kt:DataManager$DiagnosticLog.i("DataManager", "loadAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active)")</ID>
+    <ID>MaxLineLength:DataManager.kt:DataManager$DiagnosticLog.i("DataManager", "saveWebAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active)")</ID>
+    <ID>MaxLineLength:DataManager.kt:DataManager$LEGACY_DATA_FORMAT -&gt; DataVersionConverter.convertToDataFormat(jsonInput, DataVersionConverter.getLegacyTo1300Map())</ID>
+    <ID>MaxLineLength:DataManager.kt:DataManager$if (checksum != newChecksum) throw InvalidChecksumException("Checksums between backup and restored settings do not match.")</ID>
+    <ID>MaxLineLength:FaviconUtils.kt:FaviconUtils$/** Logs the cause of a failed fetch path so field diagnosis can distinguish HTTP errors from decode errors (refs #195/#196). */</ID>
+    <ID>MaxLineLength:FaviconUtils.kt:FaviconUtils$DiagnosticLog.i("Favicon", "ICO container: extracted embedded PNG (" + it.size + " bytes) from " + url)</ID>
+    <ID>MaxLineLength:FaviconUtils.kt:FaviconUtils$canvas.drawBitmap(scaled, (target - w) / 2f, (target - h) / 2f, Paint(Paint.FILTER_BITMAP_FLAG or Paint.ANTI_ALIAS_FLAG))</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$DiagnosticLog.i("AddDialog", "OK: url=" + urlWithProtocol + " id=" + newSite.ID + " order=" + newSite.order)</ID>
+    <ID>MaxLineLength:MainActivity.kt:MainActivity$listPane.layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)</ID>
+    <ID>MaxLineLength:MovableFloatingActionButton.kt:MovableFloatingActionButton$newX = maxOf(newX, layoutParams.leftMargin.toFloat())</ID>
+    <ID>MaxLineLength:MovableFloatingActionButton.kt:MovableFloatingActionButton$newX = minOf(newX, (parentWidth - viewWidth - layoutParams.rightMargin).toFloat())</ID>
+    <ID>MaxLineLength:MovableFloatingActionButton.kt:MovableFloatingActionButton$newY = minOf(newY, (parentHeight - viewHeight - layoutParams.bottomMargin).toFloat())</ID>
+    <ID>MaxLineLength:MovableFloatingActionButton.kt:MovableFloatingActionButton.Companion$// Often, there will be a slight, unintentional, drag when the user taps the FAB, so we need to account for this.</ID>
+    <ID>MaxLineLength:NotificationUtils.kt:NotificationUtils$val tv = snackbar.view.findViewById&lt;TextView&gt;(com.google.android.material.R.id.snackbar_text).findViewById&lt;TextView&gt;(com.google.android.material.R.id.snackbar_text)</ID>
+    <ID>MaxLineLength:SessionRestoreTest.kt:SessionRestoreTest$val errorPage = "https://appassets.androidplatform.net/assets/errorSite/error_de.html?retry=https%3A%2F%2Fexample.com"</ID>
+    <ID>MaxLineLength:ShortcutDialogFragment.kt:ShortcutDialogFragment$NotificationUtils.showInfoSnackbar(requireActivity(), getString(R.string.no_filemanager), Snackbar.LENGTH_LONG)</ID>
+    <ID>MaxLineLength:ShortcutDialogFragment.kt:ShortcutDialogFragment$foundIcons[Int.MAX_VALUE] = "https://d12xoj7p9moygp.cloudfront.net/favicon/apple-touch-icon-wave-152x152.png"</ID>
+    <ID>MaxLineLength:ShortcutDialogFragment.kt:ShortcutDialogFragment$foundIcons[Int.MAX_VALUE] = "https://tubestatic.orf.at/mojo/1_3/storyserver//tube/common/images/apple-icons/oe3.png"</ID>
+    <ID>MaxLineLength:ShortcutDialogFragment.kt:ShortcutDialogFragment$foundIcons[Int.MAX_VALUE] = "https://www.oebb.at/.resources/pv-2017/themes/images/favicons/android-chrome-192x192.png"</ID>
+    <ID>MaxLineLength:ShortcutDialogFragmentTest.kt:ShortcutDialogFragmentTest$"https://example.com" to Jsoup.parse(html(metaRefresh = "0; URL='https://example.org/'"), "https://example.com")</ID>
+    <ID>MaxLineLength:ShortcutDialogFragmentTest.kt:ShortcutDialogFragmentTest$"https://example.com" to Jsoup.parse(html(title = "Example", iconHref = "/favicon.png"), "https://example.com")</ID>
+    <ID>MaxLineLength:ShortcutDialogFragmentTest.kt:ShortcutDialogFragmentTest$"https://example.com" to Jsoup.parse(html(title = "HTML title", manifestHref = "/manifest.json"), "https://example.com")</ID>
+    <ID>MaxLineLength:ShortcutDialogFragmentTest.kt:ShortcutDialogFragmentTest$"https://example.org/" to Jsoup.parse(html(title = "Redirected", iconHref = "/icon.png"), "https://example.org/")</ID>
+    <ID>MaxLineLength:ShortcutDialogFragmentTest.kt:ShortcutDialogFragmentTest$if (metaRefresh != null) head.append("&lt;meta http-equiv='refresh' content='").append(metaRefresh.replace("'", "&amp;apos;")).append("'&gt;")</ID>
+    <ID>MaxLineLength:ShortcutDialogFragmentTest.kt:ShortcutDialogFragmentTest$private</ID>
+    <ID>MaxLineLength:SslErrorDialogHelper.kt:SslErrorDialogHelper$dialog.getButton(AlertDialog.BUTTON_NEGATIVE).setTextColor(ContextCompat.getColor(activity, android.R.color.holo_red_dark))</ID>
+    <ID>MaxLineLength:SslErrorDialogHelper.kt:SslErrorDialogHelper$dialog.getButton(AlertDialog.BUTTON_POSITIVE).setTextColor(ContextCompat.getColor(activity, android.R.color.holo_green_dark))</ID>
+    <ID>MaxLineLength:WebApp.kt:WebApp$//This part of the copy ctor should be callable independently from actual object construction to copy values of the global web app template</ID>
+    <ID>MaxLineLength:WebApp.kt:WebApp$val sectionDetailedWebAppSettings = mSwitch.rootView.findViewById&lt;LinearLayout&gt;(R.id.sectionWebAppDetailSettings)</ID>
+    <ID>MaxLineLength:WebAppDeserializer.kt:WebAppDeserializer$If the value in JSON string is null, we set an empty array for usual web apps and the default adblock provider for the global web app.</ID>
+    <ID>MaxLineLength:WebAppListAdapter.kt:WebAppListAdapter$override fun getViewToTouchToStartDraggingItem</ID>
+    <ID>MaxLineLength:WebAppListAdapter.kt:WebAppListAdapter$val size = computeIconSizePx(viewHolder.itemView.width, viewHolder.itemView.resources.displayMetrics.density)</ID>
+    <ID>MaxLineLength:WebAppListFragment.kt:WebAppListFragment.&lt;no name provided&gt;$DiagnosticLog.i("WebAppList", "onItemSwiped RIGHT_TO_LEFT: id=" + item.ID + " title=" + item.title + " sortingMode=" + DataManager.getInstance().settings.sortingMode)</ID>
+    <ID>MaxLineLength:WebAppListFragment.kt:WebAppListFragment.&lt;no name provided&gt;$view?.let { Snackbar.make(it, getString(R.string.x_was_removed, item.title), Snackbar.LENGTH_SHORT) }</ID>
+    <ID>MaxLineLength:WebAppSettingsFragment.kt:WebAppSettingsFragment.UserAgentPresetAdapter$private</ID>
+    <ID>MaxLineLength:WebAppSettingsFragmentTest.kt:WebAppSettingsFragmentTest$val prefs = RuntimeEnvironment.getApplication().getSharedPreferences("user_agent_presets", Activity.MODE_PRIVATE)</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$.</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$BiometricPromptHelper(this).showPrompt({ fullActivityView.visibility = View.VISIBLE }, { finish() }, getString(R.string.bioprompt_restricted_webapp))</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$BiometricPromptHelper(this).showPrompt({ setupWebView() }, { finish() }, getString(R.string.bioprompt_restricted_webapp))</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$DateUtils.isInInterval(DateUtils.convertStringToCalendar(webapp.timespanDarkModeBegin)!!, Calendar.getInstance(), DateUtils.convertStringToCalendar(webapp.timespanDarkModeEnd)!!)</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$Log.e("SBX", "Web app " + webapp.ID + " has sandbox enabled but no valid container id; running without sandbox")</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$Log.e("SBX", "Web app " + webapp.ID + " started in a sandbox process without a valid container id; skipping sandbox registration")</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$WebSettingsCompat.setForceDarkStrategy(wv!!.settings, WebSettingsCompat.DARK_STRATEGY_PREFER_WEB_THEME_OVER_USER_AGENT_DARKENING)</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$WebSettingsCompat.setForceDarkStrategy(wv!!.settings, WebSettingsCompat.DARK_STRATEGY_WEB_THEME_DARKENING_ONLY)</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$WebView.setDataDirectorySuffix(webapp.containerId.toString() + webapp.alphanumericBaseUrl + "_" + webapp.ID)</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$adblockLifecycleHelper.beforeAdblockOperation { adblockProviderApiHelper.synchronizeAdblockProviderWithSettings(adblockConfigs) }</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$val colorOnSurface = MaterialColors.getColor(center, com.google.android.material.R.attr.colorOnSurface, Color.BLACK)</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$wv!!.evaluateJavascript("document.querySelectorAll('audio').forEach(x =&gt; x.pause());document.querySelectorAll('video').forEach(x =&gt; x.pause());", null)</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$wv!!.settings.userAgentString = webapp.userAgent!!.replace("\u0000", "").replace("\n", "").replace("\r", "")</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity.&lt;no name provided&gt;$WebViewLauncher.startWebView(DataManager.getInstance().getPredecessor(webappID), this@WebViewActivity)</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity.&lt;no name provided&gt;$WebViewLauncher.startWebView(DataManager.getInstance().getSuccessor(webappID), this@WebViewActivity)</ID>
+    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity.&lt;no name provided&gt;$if</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomBrowser$host.wv!!.evaluateJavascript("document.addEventListener(\"visibilitychange\",function (event) {event.stopImmediatePropagation();},true);", null)</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomBrowser$host.wv!!.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html")</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomBrowser$view.evaluateJavascript("document.addEventListener( \"visibilitychange\" , (event) =&gt; { event.stopImmediatePropagation(); } );", null)</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomBrowser$view.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html?retry=" + retryTarget)</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomWebChromeClient$NotificationUtils.showInfoSnackbar(host.hostActivity, host.hostActivity.getString(R.string.no_filemanager), Snackbar.LENGTH_LONG)</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomWebChromeClient$return host.hostActivity.getString(host.hostActivity.resources.getIdentifier(prefix + variable + suffix, "string", host.hostActivity.packageName))</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomWebChromeClient$this.handlePermissionRequest("camera", host.webapp!!.isCameraPermission, arrayOf(Manifest.permission.CAMERA), Const.PERMISSION_CAMERA, permissionsToGrant, arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) { host.webapp!!.isCameraPermission = true }</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomWebChromeClient$this.handlePermissionRequest("drm", host.webapp!!.isDrmAllowed, arrayOf(), -1, permissionsToGrant, arrayOf(PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID)) { host.webapp!!.isDrmAllowed = true }</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomWebChromeClient$this.handlePermissionRequest("location", host.webapp!!.isAllowLocationAccess, arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION), Const.PERMISSION_RC_LOCATION, ArrayList(), arrayOf()) { host.webapp!!.isAllowLocationAccess = true }</ID>
+    <ID>MaxLineLength:WebViewClients.kt:CustomWebChromeClient$this.handlePermissionRequest("microphone", host.webapp!!.isMicrophonePermission, arrayOf(Manifest.permission.RECORD_AUDIO, Manifest.permission.MODIFY_AUDIO_SETTINGS), Const.PERMISSION_AUDIO, permissionsToGrant, arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) { host.webapp!!.isMicrophonePermission = true }</ID>
+    <ID>MaxLineLength:WebViewDownloadHelper.kt:WebViewDownloadHelper$NotificationUtils.showInfoSnackbar(activity, activity.getString(R.string.blob_download_requires_js), Snackbar.LENGTH_SHORT)</ID>
+    <ID>MaxLineLength:WebViewDownloadHelper.kt:WebViewDownloadHelper$NotificationUtils.showInfoSnackbar(activity, activity.getString(R.string.download_saved), Snackbar.LENGTH_SHORT)</ID>
+    <ID>MaxLineLength:WebViewDownloadHelper.kt:WebViewDownloadHelper$NotificationUtils.showInfoSnackbar(activity, activity.getString(R.string.file_download), Snackbar.LENGTH_SHORT)</ID>
+    <ID>MaxLineLength:WebViewDownloadHelper.kt:WebViewDownloadHelper$NotificationUtils.showInfoSnackbar(activity, activity.getString(R.string.file_download_failed), Snackbar.LENGTH_SHORT)</ID>
+    <ID>MaxLineLength:WebViewDownloadHelper.kt:WebViewDownloadHelper$NotificationUtils.showInfoSnackbar(activity, activity.getString(R.string.no_pdf_viewer), Snackbar.LENGTH_SHORT)</ID>
+    <ID>NewLineAtEndOfFile:AdblockLifecycleHelper.kt:com.sickrager.nativewebapp.helper.AdblockLifecycleHelper.kt</ID>
+    <ID>NewLineAtEndOfFile:AdblockListAdapter.kt:com.sickrager.nativewebapp.fragments.adblocklist.AdblockListAdapter.kt</ID>
+    <ID>NewLineAtEndOfFile:AdblockListFragment.kt:com.sickrager.nativewebapp.fragments.adblocklist.AdblockListFragment.kt</ID>
+    <ID>NewLineAtEndOfFile:AdblockProviderApiHelper.kt:com.sickrager.nativewebapp.helper.AdblockProviderApiHelper.kt</ID>
+    <ID>NewLineAtEndOfFile:BiometricPromptHelper.kt:com.sickrager.nativewebapp.helper.BiometricPromptHelper.kt</ID>
+    <ID>NewLineAtEndOfFile:ColorUtils.kt:com.sickrager.nativewebapp.util.ColorUtils.kt</ID>
+    <ID>NewLineAtEndOfFile:ContextExtensions.kt:com.sickrager.nativewebapp.util.ContextExtensions.kt</ID>
+    <ID>NewLineAtEndOfFile:DateUtils.kt:com.sickrager.nativewebapp.util.DateUtils.kt</ID>
+    <ID>NewLineAtEndOfFile:DateUtilsTest.kt:com.sickrager.nativewebapp.DateUtilsTest.kt</ID>
+    <ID>NewLineAtEndOfFile:EntryPointUtils.kt:com.sickrager.nativewebapp.util.EntryPointUtils.kt</ID>
+    <ID>NewLineAtEndOfFile:GlobalSettingsDeserializer.kt:com.sickrager.nativewebapp.model.deserializer.GlobalSettingsDeserializer.kt</ID>
+    <ID>NewLineAtEndOfFile:IconPopupMenuHelper.kt:com.sickrager.nativewebapp.helper.IconPopupMenuHelper.kt</ID>
+    <ID>NewLineAtEndOfFile:LocUtils.kt:com.sickrager.nativewebapp.util.LocUtils.kt</ID>
+    <ID>NewLineAtEndOfFile:NewsActivity.kt:com.sickrager.nativewebapp.activities.NewsActivity.kt</ID>
+    <ID>NewLineAtEndOfFile:NotificationUtils.kt:com.sickrager.nativewebapp.util.NotificationUtils.kt</ID>
+    <ID>NewLineAtEndOfFile:ProcessUtils.kt:com.sickrager.nativewebapp.util.ProcessUtils.kt</ID>
+    <ID>NewLineAtEndOfFile:ResourceImageGetter.kt:com.sickrager.nativewebapp.util.ResourceImageGetter.kt</ID>
+    <ID>NewLineAtEndOfFile:ShortcutIconUtils.kt:com.sickrager.nativewebapp.util.ShortcutIconUtils.kt</ID>
+    <ID>NewLineAtEndOfFile:ToolbarBaseActivity.kt:com.sickrager.nativewebapp.activities.ToolbarBaseActivity.kt</ID>
+    <ID>NewLineAtEndOfFile:WebApp.kt:com.sickrager.nativewebapp.model.WebApp.kt</ID>
+    <ID>NewLineAtEndOfFile:WebAppDeserializer.kt:com.sickrager.nativewebapp.model.deserializer.WebAppDeserializer.kt</ID>
+    <ID>NewLineAtEndOfFile:WebAppListAdapter.kt:com.sickrager.nativewebapp.fragments.webapplist.WebAppListAdapter.kt</ID>
+    <ID>NewLineAtEndOfFile:WebViewLauncher.kt:com.sickrager.nativewebapp.util.WebViewLauncher.kt</ID>
+    <ID>PrintStackTrace:DataManager.kt:DataManager$e</ID>
+    <ID>PrintStackTrace:MainActivity.kt:MainActivity$t</ID>
+    <ID>PrintStackTrace:SettingsActivity.kt:SettingsActivity$e</ID>
+    <ID>PrintStackTrace:ShortcutDialogFragment.kt:ShortcutDialogFragment$e</ID>
+    <ID>PrintStackTrace:UserAgentPresetStore.kt:UserAgentPresetStore$e</ID>
+    <ID>PrintStackTrace:WebViewActivity.kt:WebViewActivity$e</ID>
+    <ID>PrintStackTrace:WebViewActivity.kt:WebViewActivity$tr</ID>
+    <ID>PrintStackTrace:WebViewClients.kt:CustomWebChromeClient$e</ID>
+    <ID>PrintStackTrace:WebViewLauncher.kt:WebViewLauncher$e</ID>
+    <ID>ReturnCount:BackupReminder.kt:BackupReminder$fun shouldShow: Boolean</ID>
+    <ID>ReturnCount:BlobDownloadBridge.kt:BlobDownloadBridge$@Synchronized fun deliver</ID>
+    <ID>ReturnCount:DataManager.kt:DataManager$fun getWebAppIgnoringGlobalOverride: WebApp?</ID>
+    <ID>ReturnCount:DataVersionConverter.kt:DataVersionConverter$@JvmStatic fun getDataFormat: Int</ID>
+    <ID>ReturnCount:FaviconUtils.kt:FaviconUtils$internal fun extractPngFromIco: ByteArray?</ID>
+    <ID>ReturnCount:FaviconUtils.kt:FaviconUtils$private fun downloadImage: Boolean</ID>
+    <ID>ReturnCount:FaviconUtils.kt:FaviconUtils$private fun fetchAllPaths: Boolean</ID>
+    <ID>ReturnCount:MainActivity.kt:MainActivity$override fun onOptionsItemSelected: Boolean</ID>
+    <ID>ReturnCount:MainActivity.kt:MainActivity$override fun openWebAppSettings: Boolean</ID>
+    <ID>ReturnCount:MainActivity.kt:MainActivity$private fun handleSharedText</ID>
+    <ID>ReturnCount:MainActivity.kt:MainActivity.Companion$@VisibleForTesting internal fun computeTwoPaneListWidthPx: Int</ID>
+    <ID>ReturnCount:SettingsActivity.kt:SettingsActivity$override fun onActivityResult</ID>
+    <ID>ReturnCount:UpdateCheckUtils.kt:UpdateCheckUtils$fun isVersionNewer: Boolean</ID>
+    <ID>ReturnCount:WebAppListAdapter.kt:WebAppListAdapter.Companion$internal fun computeIconSizePx: Int</ID>
+    <ID>ReturnCount:WebAppListFragment.kt:WebAppListFragment.&lt;no name provided&gt;$override fun onItemSwiped: Boolean</ID>
+    <ID>ReturnCount:WebViewActivity.kt:WebViewActivity.&lt;no name provided&gt;$override fun onTouch: Boolean</ID>
+    <ID>ReturnCount:WebViewClients.kt:CustomBrowser$override fun shouldInterceptRequest: WebResourceResponse?</ID>
+    <ID>ReturnCount:WebViewClients.kt:CustomBrowser$override fun shouldOverrideUrlLoading: Boolean</ID>
+    <ID>ReturnCount:WebViewDownloadHelper.kt:WebViewDownloadHelper$fun startDownload</ID>
+    <ID>StringShouldBeRawString:BackupCodecTest.kt:BackupCodecTest$"{\"format\":1,\"webApps\":[{\"baseUrl\":\"https://example.org\",\"ID\":0,\"adBlockSettings\":null}],\"globalSettings\":null}"</ID>
+    <ID>StringShouldBeRawString:BackupCryptoTest.kt:BackupCryptoTest$"{\"format\":\"something-else\"}"</ID>
+    <ID>StringShouldBeRawString:BackupCryptoTest.kt:BackupCryptoTest$"{\"webApps\":[],\"globalSettings\":{}}"</ID>
+    <ID>StringShouldBeRawString:ShortcutDialogFragment.kt:ShortcutDialogFragment$".*URL\\s*=\\s*[\"']?(.*?)[\"']?$"</ID>
+    <ID>StringShouldBeRawString:ShortcutDialogFragmentTest.kt:ShortcutDialogFragmentTest$"https://example.com/manifest.json" to "{\"name\": \"Example App\", \"start_url\": \"/app\", \"icons\": [{\"src\": \"/icons/icon-240.png\", \"sizes\": \"240x240\"}]}"</ID>
+    <ID>StringShouldBeRawString:UpdateCheckUtils.kt:UpdateCheckUtils$"\"tag_name\"\\s*:\\s*\"([^\"]+)\""</ID>
+    <ID>StringShouldBeRawString:UpdateCheckUtils.kt:UpdateCheckUtils$"^\\d+(\\.\\d+)*"</ID>
+    <ID>StringShouldBeRawString:Utility.kt:Utility$"attachment; filename=\"(.*)\"; filename\\*=UTF-8''(.*)"</ID>
+    <ID>SwallowedException:BackupCrypto.kt:BackupCrypto$e: GeneralSecurityException</ID>
+    <ID>SwallowedException:BlobDownloadBridge.kt:BlobDownloadBridge$e: IllegalArgumentException</ID>
+    <ID>SwallowedException:ChangelogActivity.kt:ChangelogActivity$e: Exception</ID>
+    <ID>SwallowedException:DataManager.kt:DataManager$e: IndexOutOfBoundsException</ID>
+    <ID>SwallowedException:DateUtils.kt:DateUtils$e: Exception</ID>
+    <ID>SwallowedException:GlobalSettingsDeserializer.kt:GlobalSettingsDeserializer$e: NullPointerException</ID>
+    <ID>SwallowedException:SettingsActivity.kt:SettingsActivity$e: WrongBackupPasswordException</ID>
+    <ID>SwallowedException:UserAgentPresetStore.kt:UserAgentPresetStore$e: JSONException</ID>
+    <ID>SwallowedException:Utility.kt:Utility$ex: Exception</ID>
+    <ID>SwallowedException:WebAppDeserializer.kt:WebAppDeserializer$e: Exception</ID>
+    <ID>SwallowedException:WebViewDownloadHelper.kt:WebViewDownloadHelper$e: ActivityNotFoundException</ID>
+    <ID>SwallowedException:WebViewDownloadHelper.kt:WebViewDownloadHelper$ex: Exception</ID>
+    <ID>ThrowsCount:BackupCrypto.kt:BackupCrypto$fun decrypt: ByteArray</ID>
+    <ID>TooGenericExceptionCaught:AboutActivity.kt:AboutActivity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BackupCrypto.kt:BackupCrypto$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ChangelogActivity.kt:ChangelogActivity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DataManager.kt:DataManager$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:DataManager.kt:DataManager$e: IndexOutOfBoundsException</ID>
+    <ID>TooGenericExceptionCaught:DateUtils.kt:DateUtils$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:FaviconUtils.kt:FaviconUtils$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:GlobalSettingsDeserializer.kt:GlobalSettingsDeserializer$e: NullPointerException</ID>
+    <ID>TooGenericExceptionCaught:MainActivity.kt:MainActivity$t: Throwable</ID>
+    <ID>TooGenericExceptionCaught:SettingsActivity.kt:SettingsActivity$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ShortcutDialogFragment.kt:ShortcutDialogFragment$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:UpdateCheckUtils.kt:UpdateCheckUtils$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:UserAgentPresetStore.kt:UserAgentPresetStore$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:Utility.kt:Utility$ex: Exception</ID>
+    <ID>TooGenericExceptionCaught:WebAppDeserializer.kt:WebAppDeserializer$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WebViewActivity.kt:WebViewActivity$e: RuntimeException</ID>
+    <ID>TooGenericExceptionCaught:WebViewActivity.kt:WebViewActivity$tr: Throwable</ID>
+    <ID>TooGenericExceptionCaught:WebViewClients.kt:CustomWebChromeClient$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WebViewDownloadHelper.kt:WebViewDownloadHelper$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:WebViewDownloadHelper.kt:WebViewDownloadHelper$ex: Exception</ID>
+    <ID>TooGenericExceptionCaught:WebViewLauncher.kt:WebViewLauncher$e: NullPointerException</ID>
+    <ID>TooManyFunctions:AboutActivity.kt:AboutActivity : AppCompatActivity</ID>
+    <ID>TooManyFunctions:DataManager.kt:DataManager</ID>
+    <ID>TooManyFunctions:FaviconUtils.kt:FaviconUtils</ID>
+    <ID>TooManyFunctions:MainActivity.kt:MainActivity : AppCompatActivitySettingsOpenListenerHost</ID>
+    <ID>TooManyFunctions:ShortcutDialogFragment.kt:ShortcutDialogFragment : DialogFragment</ID>
+    <ID>TooManyFunctions:UserAgentPresetStore.kt:UserAgentPresetStore</ID>
+    <ID>TooManyFunctions:WebApp.kt:WebApp</ID>
+    <ID>TooManyFunctions:WebAppSettingsFragment.kt:WebAppSettingsFragment : Fragment</ID>
+    <ID>TooManyFunctions:WebViewActivity.kt:WebViewActivity : AppCompatActivityWebViewClientsHost</ID>
+    <ID>VariableNaming:SettingsActivity.kt:SettingsActivity$val modified_settings = settings.copy()</ID>
+    <ID>VariableNaming:WebViewActivity.kt:WebViewActivity$private var CUSTOM_HEADERS: Map&lt;String, String&gt;? = null</ID>
+    <ID>VariableNaming:WebViewActivity.kt:WebViewActivity$private var reload_handler: Handler? = null</ID>
+    <ID>VariableNaming:WebViewActivity.kt:WebViewActivity$val new_id = intent.getIntExtra(Const.INTENT_WEBAPPID, -1)</ID>
+    <ID>VariableNaming:WebViewActivity.kt:WebViewActivity$val new_webapp = DataManager.getInstance().getWebApp(new_id)</ID>
+    <ID>VariableNaming:WebViewClients.kt:CustomBrowser$val webapp_uri = Uri.parse(host.webapp!!.baseUrl)</ID>
+    <ID>VariableNaming:WebViewClients.kt:WebViewClientsHost$var currently_reloading: Boolean</ID>
+    <ID>VariableNaming:WebViewDownloadHelper.kt:WebViewDownloadHelper$val file_name = Utility.getFileNameFromDownload(dl_url, contentDisposition, mimeType)</ID>
+    <ID>WildcardImport:DateUtilsTest.kt:import org.junit.Assert.*</ID>
+    <ID>WildcardImport:WebApp.kt:import android.widget.*</ID>
+  </CurrentIssues>
+</SmellBaseline>
