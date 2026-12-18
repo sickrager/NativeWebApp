@@ -148,11 +148,14 @@ jobs:
             fi
           fi
           if [ ! -f app/lint-baseline.xml ]; then
-            # Lint bricht beim allerersten Erzeugen der Baseline absichtlich ab
-            # ("Aborting build since new baseline file was created"); der Datei-
-            # existenz-Check danach unterscheidet diesen erwarteten Fall von
-            # einem echten Fehler (refs #324, CI-Laeufe 2 und 3 von PR #325).
-            ./gradlew :app:lintDebug --update-baseline --stacktrace || true
+            # AGP 9.5.3 kennt an :app:lintDebug keine Option --update-baseline
+            # (CI-Lauf 5 von PR #325). Lint legt eine fehlende, in der DSL
+            # konfigurierte Baseline beim ersten Lauf selbst an und bricht dann
+            # absichtlich ab ("Aborting build since new baseline file was
+            # created"); der folgende Analyse-Schritt nutzt sie. Der Datei-
+            # existenz-Check unterscheidet diesen erwarteten Fall von einem
+            # echten Fehler (refs #324).
+            ./gradlew :app:lintDebug --stacktrace || true
             if [ ! -f app/lint-baseline.xml ]; then
               echo "::error::app/lint-baseline.xml wurde nicht erzeugt. Ursache steht im lintDebug-Log oben."
               exit 1
