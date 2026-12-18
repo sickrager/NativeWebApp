@@ -2,6 +2,11 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.16.0
+
+* Új: titkosított teljes biztonsági mentés: az összes webalkalmazás a beállításaikkal és sorrendjükkel együtt, valamint a globális beállítások egy jelszóval védett fájlba exportálhatók, és ugyanazon vagy másik eszközön importálhatók; a kulcs Argon2id segítségével származik, a fájl AES-256-GCM titkosítással védett, az importált webalkalmazások mindig új bejegyzésként jönnek létre, és megtartják eredeti címüket (resolves #273)
+* Új: biztonsági mentési emlékeztetők: ha az utolsó teljes biztonsági mentési export 30 napnál régebbi, az alkalmazás diszkrét figyelmeztetést jelenít meg új titkosított mentés készítéséhez; az emlékeztető a beállításokban tartósan kikapcsolható, és az adatok sosem hagyják el az eszközt (resolves #262)
+
 ## Version 1.15.6
 
 * Változás: a WebView képernyő belső átszervezése: a letöltések kezelése, az SSL figyelmeztető párbeszédablak és a WebView visszahívások most külön modulokban vannak; a viselkedés és a felület változatlan (refs #268)
