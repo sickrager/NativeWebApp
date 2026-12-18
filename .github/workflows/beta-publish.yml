@@ -12,10 +12,18 @@ on:
         required: true
         default: false
         type: boolean
+  # Einmal-Ausstoss (18.12.2026, Wiederholung nach versehentlicher
+  # Release-Loeschung durch den Nutzer): Der Connector hat keinen
+  # workflow_dispatch; ein expliziter Nutzer-Auftrag wird ueber eine
+  # Auftragsdatei dokumentiert, deren Push den Lauf ausloest. Die Datei
+  # wird nach dem Publish wieder entfernt.
+  push:
+    branches: [DEV-WebViewProfile]
+    paths: ['.github/PUBLISH_BETA_ORDER']
 
 jobs:
   publish-beta:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_beta == true && github.ref == 'refs/heads/DEV-WebViewProfile' }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && inputs.publish_beta == true && github.ref == 'refs/heads/DEV-WebViewProfile') || (github.event_name == 'push' && github.ref == 'refs/heads/DEV-WebViewProfile') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
