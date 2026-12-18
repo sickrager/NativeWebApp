@@ -2,6 +2,11 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.16.0
+
+* Neu: verschlüsselter Voll-Backup: alle Web-Apps inklusive ihrer je-App-Einstellungen und Reihenfolge sowie die globalen Einstellungen lassen sich in eine passwortgeschützte Datei exportieren und auf demselben oder einem anderen Gerät importieren; die Schlüsselableitung erfolgt mit Argon2id, die Datei wird mit AES-256-GCM verschlüsselt, importierte Web-Apps werden immer als neue Einträge angelegt und behalten ihre ursprüngliche Adresse (resolves #273)
+* Neu: Backup-Erinnerung: liegt der letzte Voll-Backup-Export länger als 30 Tage zurück, zeigt die App einen dezenten Hinweis, einen neuen verschlüsselten Backup zu erstellen; die Erinnerung lässt sich in den Einstellungen dauerhaft abschalten, und es verlassen niemals Daten das Gerät (resolves #262)
+
 ## Version 1.15.6
 
 * Änderung: interne Neustrukturierung des WebView-Bildschirms: die Download-Verarbeitung, der SSL-Warndialog und die WebView-Rückrufe liegen jetzt in eigenen Modulen; Verhalten und Oberfläche sind unverändert (refs #268)

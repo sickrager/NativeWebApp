@@ -2,6 +2,11 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.16.0
+
+* Novo: šifrirana potpuna sigurnosna kopija: sve web aplikacije zajedno s njihovim postavkama i redoslijedom te globalne postavke mogu se izvesti u jednu lozinkom zaštićenu datoteku i uvesti na istom ili drugom uređaju; ključ se izvodi Argon2idom, datoteka je šifrirana AES-256-GCM, uvezene web aplikacije uvijek se stvaraju kao novi unosi i zadržavaju svoju izvornu adresu (resolves #273)
+* Novo: podsjetnici za sigurnosne kopije: ako je zadnji izvoz potpune sigurnosne kopije stariji od 30 dana, aplikacija prikazuje diskretni savjet da se stvori nova šifrirana sigurnosna kopija; podsjetnik se u postavkama može trajno isključiti, a podaci nikada ne napuštaju uređaj (resolves #262)
+
 ## Version 1.15.6
 
 * Promjena: interna reorganizacija WebView zaslona: obrada preuzimanja, dijalog SSL upozorenja i WebView povratni pozivi sada su u odvojenim modulima; ponašanje i sučelje su nepromijenjeni (refs #268)
