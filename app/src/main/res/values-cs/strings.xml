@@ -216,4 +216,6 @@
     <string name="backup_reminder_text">Vaše webové aplikace jsou uloženy pouze v tomto zařízení. Vytvářejte čas od času šifrovanou zálohu, abyste o nic nepřišli.</string>
     <string name="backup_reminder_now">Zálohovat nyní</string>
     <string name="backup_reminder_disable">Nepřipomínat znovu</string>
+    <string name="profile_migration_title">Migrace profilů</string>
+    <string name="profile_migration_message">Webové aplikace nyní běží v samostatných profilech WebView. Protože tato aktualizace spustí každou webovou aplikaci s novým profilem, je třeba soubory cookie a data webů jednou znovu vytvořit, proto se možná budete muset znovu přihlásit. Nastavení vašich webových aplikací zůstává zachováno.</string>
 </resources>
