@@ -2,6 +2,13 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
+
+* Novinka: API profilů WebView nahrazuje sandbox procesů: každá webová aplikace běží ve vlastním profilu WebView s oddělenými soubory cookie a daty webů (refs #246)
+* Novinka: jednorázové upozornění pro stávající instalace: soubory cookie a data webů je po aktualizaci třeba jednou znovu vytvořit, proto může být nutné opětovné přihlášení (refs #246)
+* Odstraněno: kontejnery sandboxu a jejich samostatné procesy; webové aplikace nadále fungují nezávisle prostřednictvím API profilů (refs #246)
+* Poznámka: beta verze větve API profilů; zatím není součástí vydání hlavní větve
+
 ## Version 1.16.0
 
 * Nové: šifrovaná úplná záloha: všechny webové aplikace včetně jejich nastavení a pořadí plus globální nastavení lze exportovat do jednoho souboru chráněného heslem a importovat na stejném nebo jiném zařízení; klíč je odvozen pomocí Argon2id, soubor je šifrován AES-256-GCM, importované webové aplikace se vždy vytvoří jako nové položky a zachovají svou původní adresu (resolves #273)
