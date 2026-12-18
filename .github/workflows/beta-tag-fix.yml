@@ -1,0 +1,24 @@
+# Einmal-Workflow: setzt den Beta-Tag v1.17.0-beta.1 auf den gebauten
+# Beta-Commit zurueck (gh release create ohne --target zeigte ihn auf den
+# Default-Branch-HEAD; refs #246, Lehre 65). Loescht sich nach dem Lauf selbst.
+name: Beta tag fix (one-time)
+on:
+  push:
+    branches: [DEV-WebViewProfile]
+    paths: ['.github/workflows/beta-tag-fix.yml']
+jobs:
+  retag:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Re-point tag v1.17.0-beta.1 to the built beta commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir tmp && cd tmp && git init
+          git remote add origin "https://x-access-token:${GH_TOKEN}@github.com/sickrager/NativeWebApp.git"
+          git fetch --depth 1 origin refs/heads/DEV-WebViewProfile
+          git tag -f v1.17.0-beta.1 2ef37bfb1e5766d23171f67dd42834a67b67e207
+          git push origin refs/tags/v1.17.0-beta.1 --force
+          echo "Tag v1.17.0-beta.1 re-pointed to 2ef37bfb1e5766d23171f67dd42834a67b67e207"
