@@ -2,6 +2,14 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
+
+* Novo: API profilov WebView nadomešča peskovnik procesov: vsaka spletna aplikacija teče v svojem profilu WebView z ločenimi piškotki in podatki spletišč (refs #246)
+* Novo: enkratno obvestilo za obstoječe namestitve: piškotke in podatke spletišč je treba po posodobitvi enkrat znova zgraditi, zato je morda potrebna ponovna prijava (refs #246)
+* Odstranjeno: vsebniki peskovnika in njihovi ločeni procesi; spletne aplikacije prek API-ja profilov še naprej delujejo neodvisno (refs #246)
+* Opomba: izdaja beta veje API-ja profilov; še ni del izdaj glavne veje
+
+
 ## Version 1.16.0
 
 * Novo: šifrirana popolna varnostna kopija: vse spletne aplikacije skupaj z njihovimi nastavitvami in vrstnim redom ter globalne nastavitve je mogoče izvoziti v eno z geslom zaščiteno datoteko in uvoziti na isti ali drugi napravi; ključ je izpeljan z Argon2id, datoteka je šifrirana z AES-256-GCM, uvožene spletne aplikacije se vedno ustvarijo kot novi vnosi in obdržijo svoj prvotni naslov (resolves #273)

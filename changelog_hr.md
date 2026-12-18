@@ -2,6 +2,14 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
+
+* Novo: API WebView profila zamjenjuje pješčanik procesa: svaka web-aplikacija radi u svom WebView profilu s odvojenim kolačićima i podacima web-mjesta (refs #246)
+* Novo: jednokratna obavijest za postojeće instalacije: kolačiće i podatke web-mjesta treba nakon ažuriranja jednom ponovno izgraditi, pa je možda potrebna ponovna prijava (refs #246)
+* Uklonjeno: spremnici pješčanika i njihovi odvojeni procesi; web-aplikacije putem API-ja profila i dalje rade neovisno (refs #246)
+* Napomena: beta izdanje grane API-ja profila; još nije dio izdanja glavne grane
+
+
 ## Version 1.16.0
 
 * Novo: šifrirana potpuna sigurnosna kopija: sve web aplikacije zajedno s njihovim postavkama i redoslijedom te globalne postavke mogu se izvesti u jednu lozinkom zaštićenu datoteku i uvesti na istom ili drugom uređaju; ključ se izvodi Argon2idom, datoteka je šifrirana AES-256-GCM, uvezene web aplikacije uvijek se stvaraju kao novi unosi i zadržavaju svoju izvornu adresu (resolves #273)
