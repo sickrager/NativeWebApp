@@ -221,4 +221,6 @@
     <string name="backup_reminder_text">Sus aplicaciones web se almacenan solo en este dispositivo. Cree de vez en cuando una copia de seguridad cifrada para no perder nada.</string>
     <string name="backup_reminder_now">Hacer copia ahora</string>
     <string name="backup_reminder_disable">No volver a recordar</string>
+    <string name="profile_migration_title">Migración de perfiles</string>
+    <string name="profile_migration_message">Las web apps ahora se ejecutan en perfiles de WebView separados. Como esta actualización inicia cada web app con un perfil nuevo, las cookies y los datos de los sitios deben reconstruirse una sola vez, por lo que puede que tenga que iniciar sesión de nuevo. Los ajustes de sus web apps se conservan.</string>
 </resources>
