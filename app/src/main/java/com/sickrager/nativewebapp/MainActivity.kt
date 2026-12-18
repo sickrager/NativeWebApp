@@ -76,8 +76,7 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
         }
 
         maybeShowBackupReminder()
-
-
+        maybeShowProfileMigrationNotice()
     }
 
     override fun onResume() {
@@ -142,6 +141,26 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
                 DataManager.getInstance().settings = settings
             }
             .show()
+    }
+
+    /**
+     * Einmaliger Hinweis für Bestandsinstallationen zur Profil-Migration
+     * (refs #246): Jede Web-App startet ab dieser Version in einem frischen
+     * WebView-Profil, Cookies und Websitedaten werden daher einmal neu
+     * aufgebaut, eine Neuanmeldung kann erforderlich sein. Erscheint nur,
+     * wenn bereits Web-Apps vorhanden sind, und nur genau einmal.
+     */
+    private fun maybeShowProfileMigrationNotice() {
+        val data = DataManager.getInstance()
+        if (data.profileMigrationNoticeShown) return
+        if (data.websites.size == 0) return
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.profile_migration_title)
+            .setMessage(R.string.profile_migration_message)
+            .setPositiveButton(R.string.ok, null)
+            .create()
+        dialog.setOnDismissListener { DataManager.getInstance().profileMigrationNoticeShown = true }
+        dialog.show()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
