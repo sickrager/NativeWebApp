@@ -1,5 +1,6 @@
 
 
+
 package com.sickrager.nativewebapp
 
 import android.Manifest
@@ -61,6 +62,7 @@ import com.sickrager.nativewebapp.helper.CustomBrowser
 import com.sickrager.nativewebapp.helper.CustomWebChromeClient
 import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper
+import com.sickrager.nativewebapp.helper.WindowInsetsPaddingHelper
 import com.sickrager.nativewebapp.helper.PermissionGrantedCallback
 import com.sickrager.nativewebapp.helper.SslErrorDialogHelper
 import com.sickrager.nativewebapp.helper.WebViewClientsHost
@@ -754,11 +756,12 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         ViewCompat.setOnApplyWindowInsetsListener(content) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            if (showBars) {
-                v.setPadding(bars.left, bars.top, bars.right, maxOf(bars.bottom, ime.bottom))
-            } else {
-                v.setPadding(0, 0, 0, ime.bottom)
-            }
+            val padding = WindowInsetsPaddingHelper.resolve(
+                showBars,
+                WindowInsetsPaddingHelper.Insets(bars.left, bars.top, bars.right, bars.bottom),
+                WindowInsetsPaddingHelper.Insets(ime.left, ime.top, ime.right, ime.bottom)
+            )
+            v.setPadding(padding.left, padding.top, padding.right, padding.bottom)
             insets
         }
     }
