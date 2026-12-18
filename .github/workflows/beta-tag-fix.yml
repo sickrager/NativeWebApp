@@ -13,6 +13,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      # Der Tag zeigt auf einen Commit mit Workflow-Dateien; ohne diese
+      # Berechtigung lehnt GitHub den Tag-Push ab (Nutzer-Log 18.12.2026).
+      workflows: write
     steps:
       - name: Re-point tag v1.17.0-beta.1 to the built beta commit
         env:
