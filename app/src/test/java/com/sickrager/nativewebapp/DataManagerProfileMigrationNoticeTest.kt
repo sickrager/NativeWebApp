@@ -25,8 +25,9 @@ class DataManagerProfileMigrationNoticeTest {
     /** Default: Der Hinweis wurde noch nicht gezeigt (Schlüssel liegt nicht in GENERAL_INFO). */
     @Test
     fun noticeFlagDefaultsToFalseAndWritesNoKey() {
+        // Robolectric erzeugt je Testmethode eine frische Application, der
+        // GENERAL_INFO-Speicher enthaelt den Schluessel also noch nicht.
         val dm = DataManager.getInstance()
-        dm.profileMigrationNoticeShown = false
         assertFalse(dm.profileMigrationNoticeShown)
         assertFalse(generalInfoPrefs().contains(DataManager.PROFILE_MIGRATION_NOTICE_SHOWN))
     }
