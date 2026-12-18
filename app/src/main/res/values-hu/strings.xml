@@ -131,10 +131,6 @@
     <string name="backup">Biztonsági mentés</string>
     <string name="use_google_safe_browsing">Google Safe Browsing használata</string>
     <string name="block_all_third_party_requests">Harmadik feles kérések blokkolása</string>
-    <string name="sandbox">Sandbox</string>
-    <string name="no_sandbox">Ne használjon sandboxot.</string>
-    <string name="all_sandboxes_used">Jelenleg minden sandbox használatban van.</string>
-    <string name="enable_sandbox">Sandbox engedélyezése</string>
     <string name="show_fullscreen">Teljes képernyő (magával ragadó mód)</string>
     <string name="site_not_found">Az oldal nem tölthető be.</string>
     <string name="icon_not_found">Az ikon nem tölthető be.</string>
@@ -199,7 +195,7 @@
     <string name="close_search">Keresés bezárása</string>
     <string name="warning">Figyelem</string>
     <string name="favicon_refresh_started">Favicon frissítése…</string>
-    <string name="about_description">NativeWebApp\nkészítette sickrager ©\na cylonid Native Alpha projektjén alapul %1$s\n\nA NativeWebApp bármilyen weboldalt teljes képernyős, keret nélküli webalkalmazássá alakít az Android rendszer WebView-jával. Minden webalkalmazás megtartja saját beállításait (JavaScript, sütik, hirdetésblokkoló, sandbox, felhasználói ügynök, sötét mód és egyebek), és a kezdőképernyő parancsikonjából indítható.\n\nA NativeWebAppnak csak egy verziója létezik; minden funkciót tartalmaz. Az előre elkészített APK-k a GitHub kiadási oldalán jelennek meg.</string>
+    <string name="about_description">NativeWebApp\nkészítette sickrager ©\na cylonid Native Alpha projektjén alapul %1$s\n\nA NativeWebApp bármilyen weboldalt teljes képernyős, keret nélküli webalkalmazássá alakít az Android rendszer WebView-jával. Minden webalkalmazás megtartja saját beállításait (JavaScript, sütik, hirdetésblokkoló, felhasználói ügynök, sötét mód és egyebek), és a kezdőképernyő parancsikonjából indítható.\n\nA NativeWebAppnak csak egy verziója létezik; minden funkciót tartalmaz. Az előre elkészített APK-k a GitHub kiadási oldalán jelennek meg.</string>
     <string name="about_version">Verzió %1$s</string>
     <string name="about_apk_download">APK letöltése (GitHub kiadások)</string>
     <string name="update_available">Új verzió érhető el: %1$s</string>

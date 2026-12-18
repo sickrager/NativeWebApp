@@ -131,10 +131,6 @@
     <string name="backup">Varnostna kopija</string>
     <string name="use_google_safe_browsing">Uporabi Google Safe Browsing</string>
     <string name="block_all_third_party_requests">Blokiraj zahteve tretjih strani</string>
-    <string name="sandbox">Peskovnik</string>
-    <string name="no_sandbox">Ne uporabljaj peskovnika.</string>
-    <string name="all_sandboxes_used">Vsi peskovniki so trenutno v uporabi.</string>
-    <string name="enable_sandbox">Omogoči peskovnik</string>
     <string name="show_fullscreen">Celozaslonski način (potopni način)</string>
     <string name="site_not_found">Strani ni bilo mogoče naložiti.</string>
     <string name="icon_not_found">Ikone ni bilo mogoče naložiti.</string>
@@ -199,7 +195,7 @@
     <string name="close_search">Zapri iskanje</string>
     <string name="warning">Opozorilo</string>
     <string name="favicon_refresh_started">Osveževanje favikone…</string>
-    <string name="about_description">NativeWebApp\navtor sickrager ©\ntemelji na Native Alpha avtorja cylonid %1$s\n\nNativeWebApp spremeni katero koli spletno stran v celozaslonsko spletno aplikacijo brez okvirjev s pomočjo sistemskega WebView-a Android. Vsaka spletna aplikacija ohrani svoje nastavitve (JavaScript, piškotki, blokiranje oglasov, peskovnik, uporabniški agent, temni način in več) in jo je mogoče zagnati iz bližnjice na domačem zaslonu.\n\nObstaja samo ena različica NativeWebApp; vse funkcije so vključene. Vnaprej izdelane datoteke APK so objavljene na strani izdaj GitHub.</string>
+    <string name="about_description">NativeWebApp\navtor sickrager ©\ntemelji na Native Alpha avtorja cylonid %1$s\n\nNativeWebApp spremeni katero koli spletno stran v celozaslonsko spletno aplikacijo brez okvirjev s pomočjo sistemskega WebView-a Android. Vsaka spletna aplikacija ohrani svoje nastavitve (JavaScript, piškotki, blokiranje oglasov, uporabniški agent, temni način in več) in jo je mogoče zagnati iz bližnjice na domačem zaslonu.\n\nObstaja samo ena različica NativeWebApp; vse funkcije so vključene. Vnaprej izdelane datoteke APK so objavljene na strani izdaj GitHub.</string>
     <string name="about_version">Različica %1$s</string>
     <string name="about_apk_download">Prenos APK (izdaje GitHub)</string>
     <string name="update_available">Na voljo je nova različica: %1$s</string>
