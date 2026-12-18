@@ -1,3 +1,5 @@
+
+
 package com.sickrager.nativewebapp
 
 import android.Manifest
@@ -58,6 +60,7 @@ import com.sickrager.nativewebapp.helper.BiometricPromptHelper
 import com.sickrager.nativewebapp.helper.CustomBrowser
 import com.sickrager.nativewebapp.helper.CustomWebChromeClient
 import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
+import com.sickrager.nativewebapp.helper.MultitouchGestureHelper
 import com.sickrager.nativewebapp.helper.PermissionGrantedCallback
 import com.sickrager.nativewebapp.helper.SslErrorDialogHelper
 import com.sickrager.nativewebapp.helper.WebViewClientsHost
@@ -84,13 +87,6 @@ import java.util.Calendar
 import java.util.Collections
 
 class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
-
-    companion object {
-        // Constants for touchlistener
-        private const val NONE = 0
-        private const val SWIPE = 1
-        private const val TRESHOLD = 100
-    }
 
     // Host contract for the extracted WebView clients (refs #268, step 3):
     // these members are the shared state the clients read and write.
@@ -336,72 +332,37 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         // JS bridge for blob: downloads (resolves #265)
         wv!!.addJavascriptInterface(downloadHelper.createJavascriptInterface(), "NativeWebAppBlob")
         wv!!.setOnTouchListener(object : View.OnTouchListener {
-            private var mode = NONE
-            private var startX = 0f
-            private var stopX = 0f
-            private var startY = 0f
-            private var stopY = 0f
+            private val gestureHelper = MultitouchGestureHelper()
 
             override fun onTouch(v: View, event: MotionEvent): Boolean {
                 val webapp = DataManager.getInstance().getWebApp(webappID)!!
-                if (webapp.isRequestDesktop)
-                    return false
+                if (webapp.isRequestDesktop) return false
 
+                var consumed = false
                 when (event.action and MotionEvent.ACTION_MASK) {
                     MotionEvent.ACTION_POINTER_DOWN -> {
                         // This happens when you touch the screen with two fingers
-                        mode = SWIPE
-                        // You can also use event.getY(1) or the average of the two
-                        startX = event.getX(0)
-                        startY = event.getY(0)
-                        return true
+                        consumed = gestureHelper.onPointerDown(event.getX(0), event.getY(0)).consumed
                     }
-
                     MotionEvent.ACTION_POINTER_UP -> {
                         // This happens when you release the second finger
-                        mode = NONE
-                        if (Math.abs(startX - stopX) > TRESHOLD) {
-                            if (startX > stopX) {
-                                if (event.pointerCount == 3 && DataManager.getInstance().settings.isThreeFingerMultitouch) {
-                                    WebViewLauncher.startWebView(DataManager.getInstance().getPredecessor(webappID), this@WebViewActivity)
-                                    finish()
-                                } else if (DataManager.getInstance().settings.isTwoFingerMultitouch) {
-                                    if (wv!!.canGoForward())
-                                        wv!!.goForward()
-                                }
-                            } else {
-                                if (event.pointerCount == 3 && DataManager.getInstance().settings.isThreeFingerMultitouch) {
-                                    WebViewLauncher.startWebView(DataManager.getInstance().getSuccessor(webappID), this@WebViewActivity)
-                                    finish()
-                                } else if (DataManager.getInstance().settings.isTwoFingerMultitouch)
-                                    handleBackPress()
-                            }
-                            return true
-                        }
-                        if (DataManager.getInstance().settings.isMultitouchReload && Math.abs(startY - stopY) > TRESHOLD) {
-                            if (stopY > startY) {
-                                currently_reloading = true
-                                wv!!.reload()
-                            }
-                            return true
-                        }
-                        // Fall-through of the Java switch: replicate the ACTION_MOVE handling
-                        if (mode == SWIPE) {
-                            stopX = event.getX(0)
-                            stopY = event.getY(0)
-                        }
-                        return false
+                        val settings = DataManager.getInstance().settings
+                        val result = gestureHelper.onPointerUp(
+                            event.pointerCount,
+                            MultitouchGestureHelper.Settings(
+                                isTwoFingerMultitouch = settings.isTwoFingerMultitouch,
+                                isThreeFingerMultitouch = settings.isThreeFingerMultitouch,
+                                isMultitouchReload = settings.isMultitouchReload
+                            )
+                        )
+                        executeGestureAction(result.action)
+                        consumed = result.consumed
                     }
-
                     MotionEvent.ACTION_MOVE -> {
-                        if (mode == SWIPE) {
-                            stopX = event.getX(0)
-                            stopY = event.getY(0)
-                        }
-                        return false
+                        consumed = gestureHelper.onMove(event.getX(0), event.getY(0)).consumed
                     }
                 }
-                return false
+                return consumed
             }
         })
     }
@@ -643,6 +604,35 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         this.setDarkModeIfNeeded()
+    }
+
+    /** Führt die vom MultitouchGestureHelper entschiedene Geste aus (refs #249, Teil 2). */
+    private fun executeGestureAction(action: MultitouchGestureHelper.Action) {
+        when (action) {
+            MultitouchGestureHelper.Action.OPEN_PREDECESSOR -> {
+                WebViewLauncher.startWebView(
+                    DataManager.getInstance().getPredecessor(webappID),
+                    this@WebViewActivity
+                )
+                finish()
+            }
+            MultitouchGestureHelper.Action.OPEN_SUCCESSOR -> {
+                WebViewLauncher.startWebView(
+                    DataManager.getInstance().getSuccessor(webappID),
+                    this@WebViewActivity
+                )
+                finish()
+            }
+            MultitouchGestureHelper.Action.GO_FORWARD -> {
+                if (wv!!.canGoForward()) wv!!.goForward()
+            }
+            MultitouchGestureHelper.Action.BACK -> handleBackPress()
+            MultitouchGestureHelper.Action.RELOAD -> {
+                currently_reloading = true
+                wv!!.reload()
+            }
+            MultitouchGestureHelper.Action.NONE -> Unit
+        }
     }
 
     /**
