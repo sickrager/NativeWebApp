@@ -3,6 +3,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.16.3
+
+* Sprememba: Diagnostična izdaja za zožitev posredovanja dotikovnih dogodkov pri prijavljeni težavi z večprstnimi gestami; dogodki dejavnosti in poslušalca, fokus okna in vidnost pogleda se zdaj beležijo, rutinsko beleženje nalaganja podatkov je odstranjeno, sočasni zapisi v dnevnik pa so sinhronizirani brez spremembe delovanja gest (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Sprememba: Diagnostična izdaja za prijavljeno težavo z večprstnimi gestami; dotikovni dogodki, odločitve gest in izvedena dejanja se zdaj brez spremembe delovanja beležijo v izbirni diagnostični dnevnik (refs #331)

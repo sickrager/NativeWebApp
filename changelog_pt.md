@@ -3,6 +3,10 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.16.3
+
+* Alteração: versão de diagnóstico para delimitar o encaminhamento de eventos de toque no problema relatado com gestos de múltiplos toques; os eventos da atividade e do listener, o foco da janela e a visibilidade da view agora são registrados, o registro rotineiro de carregamento de dados é removido e as gravações simultâneas são sincronizadas sem alterar o comportamento dos gestos (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Alteração: versão de diagnóstico para o problema relatado com gestos de múltiplos toques; eventos de toque, decisões dos gestos e ações executadas agora são registrados no registro de diagnóstico opcional sem alterar o comportamento (refs #331)
