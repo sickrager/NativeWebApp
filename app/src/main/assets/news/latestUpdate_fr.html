@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Nouveautés</h1>
-        <h3>Version: v1.16.3</h3>
+        <h3>Version: v1.16.4</h3>
         <div class="list-wrapper">
           <ul>
-<li>Changement : version de diagnostic pour circonscrire la transmission des événements tactiles dans le problème signalé avec les gestes multipoints ; les événements de l’activité et de l’écouteur, le focus de la fenêtre et la visibilité de la vue sont désormais consignés, la journalisation routinère du chargement des données est supprimée et les écritures concurrentes sont synchronisées, sans modifier le comportement des gestes</li>
+<li>Changement : version de diagnostic pour suivre les événements tactiles depuis la distribution dans l’activité à travers les conteneurs, les WebView, l’écouteur et l’assistant de gestes jusqu’à l’exécution des actions et au chargement des pages ; les identifiants de geste, numéros de séquence, données de pointeurs et résumés limités des mouvements sont consignés par processus sans modifier le comportement des gestes</li>
 </ul>
 <h3>Nouveautés précédentes (en anglais)</h3>
 <ul>
-<li>Change: diagnostic release for the reported multi-touch gesture issue; touch events, gesture decisions and executed actions are now recorded in the optional diagnostic log without changing behavior</li>
+<li>Change: diagnostic release to narrow down touch delivery for the reported multi-touch gesture issue; activity and listener events, window focus and view visibility are now recorded, routine data-load logging is removed, and concurrent log writes are synchronized without changing gesture behavior</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

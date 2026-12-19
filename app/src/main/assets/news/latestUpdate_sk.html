@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.16.3</h3>
+        <h3>Version: v1.16.4</h3>
         <div class="list-wrapper">
           <ul>
-<li>Zmena: Diagnostické vydanie na zúženie odovzdávania dotykových udalostí pri nahlásenom probléme s viachodovými gestami; udalosti aktivity a listenera, fokus okna a viditeľnosť zobrazenia sa teraz protokolujú, rutinné protokolovanie načítavania údajov je odstránené a súbežné zápisy do protokolu sú synchronizované bez zmeny správania gest</li>
+<li>Zmena: Diagnostické vydanie na sledovanie dotykových udalostí od spracovania v aktivite cez kontajnery, WebView, listener a pomocníka gest až po vykonanie akcie a načítanie stránky; ID gest, sekvenčné čísla, údaje ukazovateľov a obmedzené zhrnutia pohybov sa protokolujú pre každý proces bez zmeny správania gest</li>
 </ul>
 <h3>Staršie novinky (po anglicky)</h3>
 <ul>
-<li>Change: diagnostic release for the reported multi-touch gesture issue; touch events, gesture decisions and executed actions are now recorded in the optional diagnostic log without changing behavior</li>
+<li>Change: diagnostic release to narrow down touch delivery for the reported multi-touch gesture issue; activity and listener events, window focus and view visibility are now recorded, routine data-load logging is removed, and concurrent log writes are synchronized without changing gesture behavior</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
