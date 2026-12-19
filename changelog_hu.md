@@ -3,6 +3,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.16.4
+
+* Változás: diagnosztikai kiadás az érintési események teljes láncának naplózásához az activitytól a tárolókon, WebView-kon, listeneren és gesztussegéden keresztül a műveletvégrehajtásig és az oldalbetöltésig; a gesztusazonosítókat, sorozatszámokat, mutatóadatokat és korlátozott mozgásösszefoglalókat folyamatonként naplózza a rendszer a gesztusok működésének megváltoztatása nélkül (refs #339, refs #331, refs #341)
+
 ## Version 1.16.3
 
 * Változás: diagnosztikai kiadás az érintési események továbbításának szűkítéséhez a bejelentett többujjas gesztusproblémánál; az activity és a listener eseményei, az ablakfókusz és a nézet láthatósága mostantól naplózásra kerül, a rutinszerű adatbetöltési naplózás megszűnik, a párhuzamos naplóírások pedig szinkronizáltak, a gesztusok működése változatlan marad (refs #331, refs #336)
