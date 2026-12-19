@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.16.2
+
+* Änderung: Diagnose-Release für das gemeldete Problem mit Mehrfinger-Gesten; Touch-Ereignisse, Gesten-Entscheidungen und ausgeführte Aktionen werden jetzt ohne Verhaltensänderung im optionalen Diagnose-Protokoll aufgezeichnet (refs #331)
+
 ## Version 1.16.1
 
 * Fix: Die lokalisierten In-App-Changelogs zeigten nach v1.16.0 noch die vorherige Version; die Sprachdateien werden jetzt an der Repository-Wurzel gepflegt und von der CI gebündelt, sodass wieder jede Sprache die aktuelle Sektion zeigt (fixes #321)
