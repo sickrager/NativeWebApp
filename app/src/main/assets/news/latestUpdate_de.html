@@ -17,12 +17,10 @@
     <main>
       <article id="update">
         <h1>Aktuelle Neuerungen</h1>
-        <h3>Version: v1.16.1</h3>
+        <h3>Version: v1.16.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Fix: Die lokalisierten In-App-Changelogs zeigten nach v1.16.0 noch die vorherige Version; jetzt zeigt wieder jede Sprache die aktuelle Sektion</li>
-<li>Änderung: Statische Codeanalyse mit Detekt und Android Lint läuft jetzt in der CI mit eingefrorenen Baselines; neue Befunde brechen den Build ab</li>
-<li>Änderung: Die Entscheidungslogik des WebView-Bildschirms ist jetzt durch hermetische Tests für Sandbox und Container, Mehrfinger-Gesten und Window-Insets abgesichert; das Verhalten bleibt unverändert</li>
+<li>Änderung: Diagnose-Release für das gemeldete Problem mit Mehrfinger-Gesten; Touch-Ereignisse, Gesten-Entscheidungen und ausgeführte Aktionen werden jetzt ohne Verhaltensänderung im optionalen Diagnose-Protokoll aufgezeichnet</li>
           </ul>
           <p><b>Hinweis:</b> NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Garantie und ohne Gewährleistung bereitgestellt; die APK ist mit einem selbst erzeugten, nicht offiziellen Signaturzertifikat signiert.</p>
         </div>

@@ -26,12 +26,10 @@
     <main>
       <article id="update">
         <h1>News</h1>
-        <h3>Version: v1.16.1</h3>
+        <h3>Version: v1.16.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Fix: the localized in-app changelogs still showed the previous release after v1.16.0; every language now shows the current section again</li>
-<li>Change: static code analysis with Detekt and Android Lint now runs in CI with frozen baselines; new findings fail the build</li>
-<li>Change: the decision logic of the WebView screen is now covered by hermetic tests for sandbox and container handling, multi-touch gestures and window insets; behavior is unchanged</li>
+<li>Change: diagnostic release for the reported multi-touch gesture issue; touch events, gesture decisions and executed actions are now recorded in the optional diagnostic log without changing behavior</li>
           </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
