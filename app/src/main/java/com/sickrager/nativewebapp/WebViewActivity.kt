@@ -62,6 +62,7 @@ import com.sickrager.nativewebapp.helper.CustomBrowser
 import com.sickrager.nativewebapp.helper.CustomWebChromeClient
 import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper
+import com.sickrager.nativewebapp.helper.TouchDiagnostics
 import com.sickrager.nativewebapp.helper.WindowInsetsPaddingHelper
 import com.sickrager.nativewebapp.helper.PermissionGrantedCallback
 import com.sickrager.nativewebapp.helper.SslErrorDialogHelper
@@ -337,16 +338,19 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         wv!!.setOnTouchListener(object : View.OnTouchListener {
             private val gestureHelper = MultitouchGestureHelper()
 
+            init {
+                TouchDiagnostics.logListenerRegistration(
+                    wv!!,
+                    resources.getResourceEntryName(wv!!.id),
+                    webapp!!.isRequestDesktop,
+                    DataManager.getInstance().settings
+                )
+            }
+
             override fun onTouch(v: View, event: MotionEvent): Boolean {
+                TouchDiagnostics.logEvent("Listener", event)
                 val webapp = DataManager.getInstance().getWebApp(webappID)!!
                 val action = event.action and MotionEvent.ACTION_MASK
-                if (action != MotionEvent.ACTION_MOVE) {
-                    DiagnosticLog.i(
-                        "Gesten",
-                        "Event action=$action finger=${event.pointerCount} " +
-                            "x=${event.getX(0)} y=${event.getY(0)}"
-                    )
-                }
                 if (webapp.isRequestDesktop) {
                     if (action == MotionEvent.ACTION_POINTER_DOWN || action == MotionEvent.ACTION_POINTER_UP) {
                         DiagnosticLog.i("Gesten", "Verworfen: Desktop-Modus aktiv")
@@ -389,6 +393,14 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
                 return consumed
             }
         })
+    }
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean =
+        super.dispatchTouchEvent(TouchDiagnostics.logEvent("Activity", event, " focus=${hasWindowFocus()}"))
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        TouchDiagnostics.logWindowFocus(hasFocus)
     }
 
     @SuppressLint("RequiresFeature")
