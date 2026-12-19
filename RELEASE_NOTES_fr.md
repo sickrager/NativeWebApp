@@ -1,10 +1,10 @@
 
-# NativeWebApp v1.16.2 (Français)
+# NativeWebApp v1.16.3 (Français)
 
 NativeWebApp est un projet open source indépendant, publié sous GPL-3.0. Il n’existe qu’une seule version de l’application ; les APK précompilées sont disponibles sur la page des versions GitHub.
 
-## Notes de version v1.16.2
+## Notes de version v1.16.3
 
-- Changement : version de diagnostic pour le problème signalé avec les gestes multipoints ; les événements tactiles, les décisions des gestes et les actions exécutées sont désormais consignés dans le journal de diagnostic optionnel sans modification du comportement (refs #331)
+- Changement : version de diagnostic pour circonscrire la transmission des événements tactiles dans le problème signalé avec les gestes multipoints ; les événements de l’activité et de l’écouteur, le focus de la fenêtre et la visibilité de la vue sont désormais consignés, la journalisation routinère du chargement des données est supprimée et les écritures concurrentes sont synchronisées, sans modifier le comportement des gestes (refs #331, refs #336)
 
 Notes complètes (anglais) : RELEASE_NOTES.md
