@@ -3,6 +3,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.16.4
+
+* Promjena: dijagnostičko izdanje za praćenje dodirnih događaja od obrade u aktivnosti preko kontejnera, WebView prikaza, slušatelja i pomoćnika za geste do izvršenja radnje i učitavanja stranice; ID-ovi gesti, sekvencijski brojevi, podaci pokazivača i ograničeni sažeci pomaka bilježe se po procesu bez promjene ponašanja gesti (refs #339, refs #331, refs #341)
+
 ## Version 1.16.3
 
 * Promjena: dijagnostičko izdanje za sužavanje proslijeđivanja dodirnih događaja kod prijavljenog problema s višedodirnim gestama; događaji aktivnosti i slušatelja, fokus prozora i vidljivost prikaza sada se bilježe, rutinsko bilježenje učitavanja podataka uklonjeno je, a istodobni zapisi sinkronizirani su bez promjene ponašanja gesti (refs #331, refs #336)
