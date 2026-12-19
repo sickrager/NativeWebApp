@@ -73,6 +73,7 @@ import com.sickrager.nativewebapp.model.SandboxManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DateUtils
+import com.sickrager.nativewebapp.util.DiagnosticLog
 import com.sickrager.nativewebapp.util.EntryPointUtils
 import com.sickrager.nativewebapp.util.LocaleUtils
 import com.sickrager.nativewebapp.util.SessionRestore
@@ -338,13 +339,27 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
             override fun onTouch(v: View, event: MotionEvent): Boolean {
                 val webapp = DataManager.getInstance().getWebApp(webappID)!!
-                if (webapp.isRequestDesktop) return false
+                val action = event.action and MotionEvent.ACTION_MASK
+                if (action != MotionEvent.ACTION_MOVE) {
+                    DiagnosticLog.i(
+                        "Gesten",
+                        "Event action=$action finger=${event.pointerCount} " +
+                            "x=${event.getX(0)} y=${event.getY(0)}"
+                    )
+                }
+                if (webapp.isRequestDesktop) {
+                    if (action == MotionEvent.ACTION_POINTER_DOWN || action == MotionEvent.ACTION_POINTER_UP) {
+                        DiagnosticLog.i("Gesten", "Verworfen: Desktop-Modus aktiv")
+                    }
+                    return false
+                }
 
                 var consumed = false
-                when (event.action and MotionEvent.ACTION_MASK) {
+                when (action) {
                     MotionEvent.ACTION_POINTER_DOWN -> {
                         // This happens when you touch the screen with two fingers
                         consumed = gestureHelper.onPointerDown(event.getX(0), event.getY(0)).consumed
+                        DiagnosticLog.i("Gesten", "PointerDown consumed=$consumed")
                     }
                     MotionEvent.ACTION_POINTER_UP -> {
                         // This happens when you release the second finger
@@ -356,6 +371,13 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
                                 isThreeFingerMultitouch = settings.isThreeFingerMultitouch,
                                 isMultitouchReload = settings.isMultitouchReload
                             )
+                        )
+                        DiagnosticLog.i(
+                            "Gesten",
+                            "PointerUp action=${result.action} consumed=${result.consumed} " +
+                                "twoFinger=${settings.isTwoFingerMultitouch} " +
+                                "threeFinger=${settings.isThreeFingerMultitouch} " +
+                                "reload=${settings.isMultitouchReload}"
                         )
                         executeGestureAction(result.action)
                         consumed = result.consumed
@@ -610,6 +632,9 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
     /** Führt die vom MultitouchGestureHelper entschiedene Geste aus (refs #249, Teil 2). */
     private fun executeGestureAction(action: MultitouchGestureHelper.Action) {
+        if (action != MultitouchGestureHelper.Action.NONE) {
+            DiagnosticLog.i("Gesten", "Aktion ausführen: $action")
+        }
         when (action) {
             MultitouchGestureHelper.Action.OPEN_PREDECESSOR -> {
                 WebViewLauncher.startWebView(
@@ -626,12 +651,18 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
                 finish()
             }
             MultitouchGestureHelper.Action.GO_FORWARD -> {
-                if (wv!!.canGoForward()) wv!!.goForward()
+                val canGoForward = wv!!.canGoForward()
+                DiagnosticLog.i("Gesten", "GO_FORWARD canGoForward=$canGoForward")
+                if (canGoForward) wv!!.goForward()
             }
-            MultitouchGestureHelper.Action.BACK -> handleBackPress()
+            MultitouchGestureHelper.Action.BACK -> {
+                DiagnosticLog.i("Gesten", "BACK canGoBack=${wv!!.canGoBack()}")
+                handleBackPress()
+            }
             MultitouchGestureHelper.Action.RELOAD -> {
                 currently_reloading = true
                 wv!!.reload()
+                DiagnosticLog.i("Gesten", "RELOAD aufgerufen")
             }
             MultitouchGestureHelper.Action.NONE -> Unit
         }
