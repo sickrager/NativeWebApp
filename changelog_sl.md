@@ -3,6 +3,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.16.2
+
+* Sprememba: Diagnostična izdaja za prijavljeno težavo z večprstnimi gestami; dotikovni dogodki, odločitve gest in izvedena dejanja se zdaj brez spremembe delovanja beležijo v izbirni diagnostični dnevnik (refs #331)
+
 ## Version 1.16.1
 
 * Popravek: Lokalizirani dnevniki sprememb v aplikaciji so po v1.16.0 še vedno prikazovali prejšnjo različico; jezikovne datoteke se zdaj vzdržujejo v korenu repozitorija in jih združi CI, zato vsak jezik znova prikaže trenutni razdelek (fixes #321)

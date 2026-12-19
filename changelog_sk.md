@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.16.2
+
+* Zmena: Diagnostické vydanie pre nahlásený problém s viachodovými gestami; dotykové udalosti, rozhodovanie gest a vykonané akcie sa teraz bez zmeny správania zaznamenávajú do voliteľného diagnostického protokolu (refs #331)
+
 ## Version 1.16.1
 
 * Oprava: Lokalizované changelogy priamo v aplikácii po v1.16.0 stále zobrazovali predchádzajúcu verziu; jazykové súbory sa teraz spravujú v koreni repozitára a balí ich CI, takže každý jazyk opäť zobrazuje aktuálnu sekciu (fixes #321)

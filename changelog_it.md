@@ -3,6 +3,10 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.16.2
+
+* Modifica: release di diagnostica per il problema segnalato con i gesti multi-touch; eventi touch, decisioni dei gesti e azioni eseguite vengono ora registrati nel registro di diagnostica opzionale senza modificare il comportamento (refs #331)
+
 ## Version 1.16.1
 
 * Correzione: I changelog localizzati nell’app mostravano ancora la versione precedente dopo v1.16.0; i file di lingua sono ora mantenuti nella radice del repository e aggregati dalla CI, quindi ogni lingua mostra di nuovo la sezione corrente (fixes #321)
