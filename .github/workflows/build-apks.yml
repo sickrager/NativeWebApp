@@ -189,6 +189,8 @@ jobs:
       # Invarianten vor dem Publish-Schritt. Bei Verletzung wird das Publish
       # uebersprungen und der Lauf bleibt gruen (macht Regel 19 zur CI-Invariante,
       # Unfallklasse v1.11.0).
+      # Release-Issue-Titel: Beginnt mit "Release v<Version> " (Leerzeichen, kein Doppelpunkt),
+      # sonst überspringt der Guard das Publish (Befund v1.16.2, refs #333).
       - name: Publish-Guard (Tag, Changelog-Sektion, Release-Issue)
         id: publish-guard
         if: ${{ github.event_name == 'push' }}
