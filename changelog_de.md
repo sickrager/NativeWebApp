@@ -1,6 +1,13 @@
+
 # CHANGELOG (deutsch)
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
+
+## Version 1.16.1
+
+* Fix: Die lokalisierten In-App-Changelogs zeigten nach v1.16.0 noch die vorherige Version; die Sprachdateien werden jetzt an der Repository-Wurzel gepflegt und von der CI gebündelt, sodass wieder jede Sprache die aktuelle Sektion zeigt (fixes #321)
+* Änderung: Statische Codeanalyse mit Detekt und Android Lint läuft jetzt in der CI mit eingefrorenen Baselines; neue Befunde brechen den Build ab, Bestandsbefunde sind in den Baseline-Dateien dokumentiert (refs #324)
+* Änderung: Die Entscheidungslogik des WebView-Bildschirms ist jetzt durch hermetische Tests für Sandbox und Container, Mehrfinger-Gesten und Window-Insets abgesichert; die Logik wurde dafür ohne Verhaltensänderung in prüfbare Helper ausgelagert (refs #249)
 
 ## Version 1.16.0
 
