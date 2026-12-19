@@ -62,6 +62,7 @@ import com.sickrager.nativewebapp.helper.CustomBrowser
 import com.sickrager.nativewebapp.helper.CustomWebChromeClient
 import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper
+import com.sickrager.nativewebapp.helper.TouchDiagnostics
 import com.sickrager.nativewebapp.helper.WindowInsetsPaddingHelper
 import com.sickrager.nativewebapp.helper.PermissionGrantedCallback
 import com.sickrager.nativewebapp.helper.SslErrorDialogHelper
@@ -337,8 +338,17 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         wv!!.setOnTouchListener(object : View.OnTouchListener {
             private val gestureHelper = MultitouchGestureHelper()
 
+            init {
+                TouchDiagnostics.logListenerRegistration(
+                    wv!!,
+                    resources.getResourceEntryName(wv!!.id),
+                    webapp!!.isRequestDesktop,
+                    DataManager.getInstance().settings
+                )
+            }
+
             override fun onTouch(v: View, event: MotionEvent): Boolean {
-                logTouchEvent("Listener", event, v)
+                TouchDiagnostics.logEvent("Listener", event, hasWindowFocus(), v)
                 val webapp = DataManager.getInstance().getWebApp(webappID)!!
                 val action = event.action and MotionEvent.ACTION_MASK
                 if (webapp.isRequestDesktop) {
@@ -383,42 +393,14 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
                 return consumed
             }
         })
-        val gestureSettings = DataManager.getInstance().settings
-        DiagnosticLog.i(
-            "Gesten",
-            "Listener registriert view=${resources.getResourceEntryName(wv!!.id)} " +
-                "visibility=${wv!!.visibility} shown=${wv!!.isShown} " +
-                "desktop=${webapp!!.isRequestDesktop} " +
-                "twoFinger=${gestureSettings.isTwoFingerMultitouch} " +
-                "threeFinger=${gestureSettings.isThreeFingerMultitouch} " +
-                "reload=${gestureSettings.isMultitouchReload}"
-        )
     }
 
-    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        logTouchEvent("Activity", event)
-        return super.dispatchTouchEvent(event)
-    }
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean =
+        super.dispatchTouchEvent(TouchDiagnostics.logEvent("Activity", event, hasWindowFocus()))
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        DiagnosticLog.i("Gesten", "Fensterfokus=$hasFocus")
-    }
-
-    private fun logTouchEvent(source: String, event: MotionEvent, view: View? = null) {
-        val action = event.action and MotionEvent.ACTION_MASK
-        if (action == MotionEvent.ACTION_MOVE) return
-        val viewState = view?.let { " view=${it.id} shown=${it.isShown}" } ?: ""
-        val coordinates = if (event.pointerCount > 0) {
-            " x=${event.getX(0)} y=${event.getY(0)}"
-        } else {
-            ""
-        }
-        DiagnosticLog.i(
-            "Gesten",
-            "$source$viewState action=$action index=${event.actionIndex} " +
-                "finger=${event.pointerCount}$coordinates focus=${hasWindowFocus()}"
-        )
+        TouchDiagnostics.logWindowFocus(hasFocus)
     }
 
     @SuppressLint("RequiresFeature")
