@@ -1,10 +1,12 @@
-# NativeWebApp v1.16.0 (Čeština)
+
+# NativeWebApp v1.16.1 (Čeština)
 
 NativeWebApp je nezávislý open-source projekt, publikovaný pod GPL-3.0. Existuje pouze jedna verze aplikace; předpřipravené APK jsou k dispozici na stránce vydání GitHub.
 
-## Poznámky k vydání v1.16.0
+## Poznámky k vydání v1.16.1
 
-- Nové: šifrovaná úplná záloha: všechny webové aplikace včetně jejich nastavení a pořadí plus globální nastavení lze exportovat do jednoho souboru chráněného heslem a importovat na stejném nebo jiném zařízení; klíč je odvozen pomocí Argon2id, soubor je šifrován AES-256-GCM, importované webové aplikace se vždy vytvoří jako nové položky a zachovají svou původní adresu (resolves #273)
-- Nové: připomínky záloh: pokud poslední export úplné zálohy proběhl před více než 30 dny, aplikace zobrazí diskrétní upozornění k vytvoření nové šifrované zálohy; připomínku lze v nastavení trvale vypnout a data nikdy neopustí zařízení (resolves #262)
+- Oprava: Lokalizované changelogy přímo v aplikaci po v1.16.0 stále zobrazovaly předchozí verzi; jazykové soubory se nyní spravují v kořeni repozitáře a sestavuje je CI, takže každý jazyk opět zobrazuje aktuální sekci (fixes #321)
+- Změna: Statická analýza kódu pomocí Detekt a Android Lint nyní běží v CI se zmrazenými baselines; nové nálezy sestavení ukončí, stávající nálezy jsou evidovány v baseline souborech (refs #324)
+- Změna: Rozhodovací logika obrazovky WebView je nyní pokryta hermetickými testy pro sandbox a kontejnery, vícedotyková gesta a výřezy okna (window insets); logika byla bez změny chování přesunuta do testovatelných pomocníků (refs #249)
 
 Kompletní poznámky (anglicky): RELEASE_NOTES.md
