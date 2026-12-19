@@ -122,8 +122,6 @@ class DataManager private constructor() {
             }
             if (oldDataFormat != DataVersionConverter.getDataFormat(currentDataFormattedJson)) saveWebAppData()
         }
-        DiagnosticLog.i("DataManager", "loadAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active)")
-
         SandboxManager.getInstance()?.let { it.nextContainer = appdata!!.getInt(shared_pref_next_container, 0) }
 
         if (appdata!!.getBoolean(shared_pref_global_settings_json, false)) {
