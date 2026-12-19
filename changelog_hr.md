@@ -3,6 +3,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.16.2
+
+* Promjena: dijagnostičko izdanje za prijavljeni problem s višedodirnim gestama; dodirni događaji, odluke gesta i izvršene radnje sada se bilježe u opcionalnom dijagnostičkom zapisniku bez promjene ponašanja (refs #331)
+
 ## Version 1.16.1
 
 * Ispravak: Lokalizirani changelogovi unutar aplikacije nakon v1.16.0 i dalje su prikazivali prethodnu verziju; jezične datoteke sada se održavaju u korijenu repozitorija i pakira ih CI, pa svaki jezik ponovno prikazuje trenutnu sekciju (fixes #321)

@@ -26,16 +26,14 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.16.1</h3>
+        <h3>Version: v1.16.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Oprava: Lokalizované changelogy v aplikaci po v1.16.0 stále zobrazovaly předchozí verzi; každý jazyk nyní opět zobrazuje aktuální sekci</li>
-<li>Změna: Statická analýza kódu pomocí Detekt a Android Lint nyní běží v CI se zmrazenými baselines; nové nálezy sestavení ukončí</li>
-<li>Změna: Rozhodovací logika obrazovky WebView je nyní pokryta hermetickými testy pro sandbox a kontejnery, vícedotyková gesta a výřezy okna; chování zůstává beze změny</li>
+<li>Změna: Diagnostické vydání pro nahlášený problém s vícedotykovými gesty; dotykové události, rozhodování gest a provedené akce se nyní bez změny chování zaznamenávají do volitelného diagnostického protokolu</li>
 </ul>
 <h3>Starší novinky (anglicky)</h3>
 <ul>
-<li>New: encrypted full backup: all web apps, including their per-app settings and order, plus the global settings can be exported into one password-protected file and imported on the same or another device; key derivation uses Argon2id, the file is encrypted with AES-256-GCM</li>
+<li>Fix: the localized in-app changelogs still showed the previous release after v1.16.0; every language now shows the current section again</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

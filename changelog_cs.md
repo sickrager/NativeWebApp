@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.16.2
+
+* Změna: Diagnostické vydání pro nahlášený problém s vícedotykovými gesty; dotykové události, rozhodování gest a provedené akce se nyní bez změny chování zaznamenávají do volitelného diagnostického protokolu (refs #331)
+
 ## Version 1.16.1
 
 * Oprava: Lokalizované changelogy přímo v aplikaci po v1.16.0 stále zobrazovaly předchozí verzi; jazykové soubory se nyní spravují v kořeni repozitáře a sestavuje je CI, takže každý jazyk opět zobrazuje aktuální sekci (fixes #321)

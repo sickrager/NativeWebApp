@@ -3,6 +3,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.16.2
+
+* Changement : version de diagnostic pour le problème signalé avec les gestes multipoints ; les événements tactiles, les décisions des gestes et les actions exécutées sont désormais consignés dans le journal de diagnostic optionnel sans modification du comportement (refs #331)
+
 ## Version 1.16.1
 
 * Correction : les changelogs localisés dans l’application affichaient encore la version précédente après v1.16.0 ; les fichiers de langue sont désormais maintenus à la racine du dépôt et regroupés par la CI, si bien que chaque langue affiche à nouveau la section actuelle (fixes #321)

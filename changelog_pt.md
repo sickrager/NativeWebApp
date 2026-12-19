@@ -3,6 +3,10 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.16.2
+
+* Alteração: versão de diagnóstico para o problema relatado com gestos de múltiplos toques; eventos de toque, decisões dos gestos e ações executadas agora são registrados no registro de diagnóstico opcional sem alterar o comportamento (refs #331)
+
 ## Version 1.16.1
 
 * Correção: Os changelogs localizados no aplicativo ainda mostravam a versão anterior após v1.16.0; os arquivos de idioma agora são mantidos na raiz do repositório e agrupados pela CI, então cada idioma volta a mostrar a seção atual (fixes #321)

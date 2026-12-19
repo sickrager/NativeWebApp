@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.16.2
+
+* Change: diagnostic release for the reported multi-touch gesture issue; touch events, gesture decisions and executed actions are now recorded in the optional diagnostic log without changing behavior (refs #331)
+
+**Deutsch**
+
+* Änderung: Diagnose-Release für das gemeldete Problem mit Mehrfinger-Gesten; Touch-Ereignisse, Gesten-Entscheidungen und ausgeführte Aktionen werden jetzt ohne Verhaltensänderung im optionalen Diagnose-Protokoll aufgezeichnet (refs #331)
+
 ## Version 1.16.1
 
 * Fix: the localized in-app changelogs still showed the previous release after v1.16.0; the language files are now maintained at the repository root and bundled by CI, so every language shows the current section again (fixes #321)

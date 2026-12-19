@@ -26,16 +26,14 @@
     <main>
       <article id="update">
         <h1>Hírek</h1>
-        <h3>Version: v1.16.1</h3>
+        <h3>Version: v1.16.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Javítás: A honosított alkalmazáson belüli changelogok a v1.16.0 után is az előző verziót mutatták; most minden nyelv ismét az aktuális szakaszt jeleníti meg</li>
-<li>Változás: A Detekt és az Android Lint statikus elemzése mostantól befagyasztott baseline-okkal fut a CI-ben; az új észrevételek meghiúsítják a buildet</li>
-<li>Változás: A WebView-képernyő döntési logikáját mostantól hermetikus tesztek fedik le sandbox, többujjas gesztusok és ablak-beugrók esetén; a viselkedés változatlan marad</li>
+<li>Változás: diagnosztikai kiadás a bejelentett többujjas gesztusproblémához; az érintési események, a gesztusok döntései és a végrehajtott műveletek mostantól viselkedésváltozás nélkül kerülnek rögzítésre a választható diagnosztikai naplóban</li>
 </ul>
 <h3>Korábbi hírek (angolul)</h3>
 <ul>
-<li>New: encrypted full backup: all web apps, including their per-app settings and order, plus the global settings can be exported into one password-protected file and imported on the same or another device; key derivation uses Argon2id, the file is encrypted with AES-256-GCM</li>
+<li>Fix: the localized in-app changelogs still showed the previous release after v1.16.0; every language now shows the current section again</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

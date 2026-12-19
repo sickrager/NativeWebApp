@@ -3,6 +3,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.16.2
+
+* Változás: diagnosztikai kiadás a bejelentett többujjas gesztusproblémához; az érintési események, a gesztusok döntései és a végrehajtott műveletek mostantól viselkedésváltozás nélkül kerülnek rögzítésre a választható diagnosztikai naplóban (refs #331)
+
 ## Version 1.16.1
 
 * Javítás: A honosított alkalmazáson belüli changelogok a v1.16.0 után is az előző verziót mutatták; a nyelvi fájlokat mostantól a tároló gyökerében karbantartjuk és a CI csomagolja, így minden nyelv ismét az aktuális szakaszt jeleníti meg (fixes #321)
