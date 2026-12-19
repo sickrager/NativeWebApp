@@ -7,10 +7,9 @@ import com.sickrager.nativewebapp.util.DiagnosticLog
 
 /** Touch-Logging außerhalb der Activity, damit deren Detekt-Größenlimit nicht überschritten wird (refs #336). */
 object TouchDiagnostics {
-    fun logEvent(source: String, event: MotionEvent, hasWindowFocus: Boolean, view: View? = null): MotionEvent {
+    fun logEvent(source: String, event: MotionEvent, focusSuffix: String = ""): MotionEvent {
         val action = event.action and MotionEvent.ACTION_MASK
         if (action == MotionEvent.ACTION_MOVE) return event
-        val viewState = view?.let { " view=${it.id} shown=${it.isShown}" } ?: ""
         val coordinates = if (event.pointerCount > 0) {
             " x=${event.getX(0)} y=${event.getY(0)}"
         } else {
@@ -18,8 +17,8 @@ object TouchDiagnostics {
         }
         DiagnosticLog.i(
             "Gesten",
-            "$source$viewState action=$action index=${event.actionIndex} " +
-                "finger=${event.pointerCount}$coordinates focus=$hasWindowFocus"
+            "$source action=$action index=${event.actionIndex} " +
+                "finger=${event.pointerCount}$coordinates$focusSuffix"
         )
         return event
     }

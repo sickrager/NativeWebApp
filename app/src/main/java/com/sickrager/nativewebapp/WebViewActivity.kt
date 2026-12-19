@@ -348,7 +348,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             }
 
             override fun onTouch(v: View, event: MotionEvent): Boolean {
-                TouchDiagnostics.logEvent("Listener", event, hasWindowFocus(), v)
+                TouchDiagnostics.logEvent("Listener", event)
                 val webapp = DataManager.getInstance().getWebApp(webappID)!!
                 val action = event.action and MotionEvent.ACTION_MASK
                 if (webapp.isRequestDesktop) {
@@ -396,7 +396,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean =
-        super.dispatchTouchEvent(TouchDiagnostics.logEvent("Activity", event, hasWindowFocus()))
+        super.dispatchTouchEvent(TouchDiagnostics.logEvent("Activity", event, " focus=${hasWindowFocus()}"))
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
