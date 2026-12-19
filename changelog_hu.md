@@ -1,6 +1,13 @@
+
 # CHANGELOG (magyar)
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
+
+## Version 1.16.1
+
+* Javítás: A honosított alkalmazáson belüli changelogok a v1.16.0 után is az előző verziót mutatták; a nyelvi fájlokat mostantól a tároló gyökerében karbantartjuk és a CI csomagolja, így minden nyelv ismét az aktuális szakaszt jeleníti meg (fixes #321)
+* Változás: A Detekt és az Android Lint statikus kódelemzése mostantól befagyasztott baseline-okkal fut a CI-ben; az új észrevételek meghiúsítják a buildet, a meglévők a baseline-fájlokban szerepelnek (refs #324)
+* Változás: A WebView-képernyő döntési logikáját mostantól hermetikus tesztek fedik le a sandbox és tárolók, a többujjas gesztusok és az ablak-beugrók (window insets) esetén; a logika viselkedésváltozás nélkül, tesztelhető segédosztályokba került (refs #249)
 
 ## Version 1.16.0
 
