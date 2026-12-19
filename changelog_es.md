@@ -3,6 +3,10 @@
 
 Este documento contiene las novedades del release actual en español. Historia completa (inglés): changelog.md
 
+## Version 1.16.4
+
+* Cambio: versión de diagnóstico para seguir los eventos táctiles desde el procesamiento de la actividad a través de contenedores, WebViews, listener y auxiliar de gestos hasta la ejecución de acciones y la carga de páginas; los ID de gesto, números de secuencia, datos de punteros y resúmenes limitados de movimientos se registran por proceso sin cambiar el comportamiento de los gestos (refs #339, refs #331, refs #341)
+
 ## Version 1.16.3
 
 * Cambio: versión de diagnóstico para delimitar la transmisión de eventos táctiles en el problema informado con los gestos multitáctiles; ahora se registran los eventos de la actividad y del listener, el foco de la ventana y la visibilidad de la vista, se elimina el registro rutinario de carga de datos y se sincronizan las escrituras concurrentes sin cambiar el comportamiento de los gestos (refs #331, refs #336)

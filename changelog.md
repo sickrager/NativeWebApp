@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.16.4
+
+* Change: diagnostic release to trace touch events from activity dispatch through containers, WebViews, listener and gesture helper to action execution and page loading; gesture IDs, sequence numbers, pointer data and bounded move summaries are recorded per process without changing gesture behavior (refs #339, refs #331, refs #341)
+
+**Deutsch**
+
+* Änderung: Diagnose-Release zur Aufzeichnung der Touch-Kette von der Activity über Container, WebViews, Listener und Gesten-Helper bis zur Aktionsausführung und zum Seitenladen; Gesten-IDs, Sequenznummern, Pointer-Daten und begrenzte Move-Zusammenfassungen werden pro Prozess protokolliert, ohne das Gestenverhalten zu ändern (refs #339, refs #331, refs #341)
+
 ## Version 1.16.3
 
 * Change: diagnostic release to narrow down touch delivery for the reported multi-touch gesture issue; activity and listener events, window focus and view visibility are now recorded, routine data-load logging is removed, and concurrent log writes are synchronized without changing gesture behavior (refs #331, refs #336)

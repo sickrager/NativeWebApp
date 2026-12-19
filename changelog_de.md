@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.16.4
+
+* Änderung: Diagnose-Release zur Aufzeichnung der Touch-Kette von der Activity über Container, WebViews, Listener und Gesten-Helper bis zur Aktionsausführung und zum Seitenladen; Gesten-IDs, Sequenznummern, Pointer-Daten und begrenzte Move-Zusammenfassungen werden pro Prozess protokolliert, ohne das Gestenverhalten zu ändern (refs #339, refs #331, refs #341)
+
 ## Version 1.16.3
 
 * Änderung: Diagnose-Release zur Eingrenzung der Touch-Weiterleitung beim gemeldeten Problem mit Mehrfinger-Gesten; Activity- und Listener-Ereignisse, Fensterfokus und View-Sichtbarkeit werden jetzt protokolliert, die routinemäßige Ladeprotokollierung entfällt und gleichzeitige Schreibzugriffe auf das Protokoll werden synchronisiert, ohne das Gestenverhalten zu ändern (refs #331, refs #336)

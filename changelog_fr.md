@@ -3,6 +3,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.16.4
+
+* Changement : version de diagnostic pour suivre les événements tactiles depuis la distribution dans l’activité à travers les conteneurs, les WebView, l’écouteur et l’assistant de gestes jusqu’à l’exécution des actions et au chargement des pages ; les identifiants de geste, numéros de séquence, données de pointeurs et résumés limités des mouvements sont consignés par processus sans modifier le comportement des gestes (refs #339, refs #331, refs #341)
+
 ## Version 1.16.3
 
 * Changement : version de diagnostic pour circonscrire la transmission des événements tactiles dans le problème signalé avec les gestes multipoints ; les événements de l’activité et de l’écouteur, le focus de la fenêtre et la visibilité de la vue sont désormais consignés, la journalisation routinère du chargement des données est supprimée et les écritures concurrentes sont synchronisées, sans modifier le comportement des gestes (refs #331, refs #336)

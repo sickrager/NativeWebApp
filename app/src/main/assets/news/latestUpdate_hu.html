@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Hírek</h1>
-        <h3>Version: v1.16.3</h3>
+        <h3>Version: v1.16.4</h3>
         <div class="list-wrapper">
           <ul>
-<li>Változás: diagnosztikai kiadás az érintési események továbbításának szűkítéséhez a bejelentett többujjas gesztusproblémánál; az activity és a listener eseményei, az ablakfókusz és a nézet láthatósága mostantól naplózásra kerül, a rutinszerű adatbetöltési naplózás megszűnik, a párhuzamos naplóírások pedig szinkronizáltak, a gesztusok működése változatlan marad</li>
+<li>Változás: diagnosztikai kiadás az érintési események teljes láncának naplózásához az activitytól a tárolókon, WebView-kon, listeneren és gesztussegéden keresztül a műveletvégrehajtásig és az oldalbetöltésig; a gesztusazonosítókat, sorozatszámokat, mutatóadatokat és korlátozott mozgásösszefoglalókat folyamatonként naplózza a rendszer a gesztusok működésének megváltoztatása nélkül</li>
 </ul>
 <h3>Korábbi hírek (angolul)</h3>
 <ul>
-<li>Change: diagnostic release for the reported multi-touch gesture issue; touch events, gesture decisions and executed actions are now recorded in the optional diagnostic log without changing behavior</li>
+<li>Change: diagnostic release to narrow down touch delivery for the reported multi-touch gesture issue; activity and listener events, window focus and view visibility are now recorded, routine data-load logging is removed, and concurrent log writes are synchronized without changing gesture behavior</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

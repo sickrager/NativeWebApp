@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.16.4
+
+* Změna: Diagnostické vydání pro sledování dotykových událostí od aktivity přes kontejnery a WebView, listener a pomocnou třídu gest až po provedení akce a načtení stránky; ID gest, sekvenční čísla, data ukazatelů a omezená shrnutí pohybů se protokolují pro každý proces bez změny chování gest (refs #339, refs #331, refs #341)
+
 ## Version 1.16.3
 
 * Změna: Diagnostické vydání pro zúžení předávání dotykových událostí u nahlášeného problému s vícedotykovými gesty; události aktivity a dotykového posluchače, fokus okna a viditelnost zobrazení se nyní protokolují, rutinní protokolování načítání dat je odstraněno a souběžné zápisy do protokolu jsou synchronizovány bez změny chování gest (refs #331, refs #336)
