@@ -3,6 +3,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.16.3
+
+* Változás: diagnosztikai kiadás az érintési események továbbításának szűkítéséhez a bejelentett többujjas gesztusproblémánál; az activity és a listener eseményei, az ablakfókusz és a nézet láthatósága mostantól naplózásra kerül, a rutinszerű adatbetöltési naplózás megszűnik, a párhuzamos naplóírások pedig szinkronizáltak, a gesztusok működése változatlan marad (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Változás: diagnosztikai kiadás a bejelentett többujjas gesztusproblémához; az érintési események, a gesztusok döntései és a végrehajtott műveletek mostantól viselkedésváltozás nélkül kerülnek rögzítésre a választható diagnosztikai naplóban (refs #331)

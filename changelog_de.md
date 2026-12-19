@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.16.3
+
+* Änderung: Diagnose-Release zur Eingrenzung der Touch-Weiterleitung beim gemeldeten Problem mit Mehrfinger-Gesten; Activity- und Listener-Ereignisse, Fensterfokus und View-Sichtbarkeit werden jetzt protokolliert, die routinemäßige Ladeprotokollierung entfällt und gleichzeitige Schreibzugriffe auf das Protokoll werden synchronisiert, ohne das Gestenverhalten zu ändern (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Änderung: Diagnose-Release für das gemeldete Problem mit Mehrfinger-Gesten; Touch-Ereignisse, Gesten-Entscheidungen und ausgeführte Aktionen werden jetzt ohne Verhaltensänderung im optionalen Diagnose-Protokoll aufgezeichnet (refs #331)

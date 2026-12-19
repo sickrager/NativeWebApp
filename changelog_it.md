@@ -3,6 +3,10 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.16.3
+
+* Modifica: release di diagnostica per delimitare la trasmissione degli eventi touch nel problema segnalato con i gesti multi-touch; gli eventi dell’activity e del listener, il focus della finestra e la visibilità della view vengono ora registrati, la registrazione routinaria del caricamento dei dati è rimossa e le scritture contemporanee sono sincronizzate senza modificare il comportamento dei gesti (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Modifica: release di diagnostica per il problema segnalato con i gesti multi-touch; eventi touch, decisioni dei gesti e azioni eseguite vengono ora registrati nel registro di diagnostica opzionale senza modificare il comportamento (refs #331)

@@ -3,6 +3,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.16.3
+
+* Promjena: dijagnostičko izdanje za sužavanje proslijeđivanja dodirnih događaja kod prijavljenog problema s višedodirnim gestama; događaji aktivnosti i slušatelja, fokus prozora i vidljivost prikaza sada se bilježe, rutinsko bilježenje učitavanja podataka uklonjeno je, a istodobni zapisi sinkronizirani su bez promjene ponašanja gesti (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Promjena: dijagnostičko izdanje za prijavljeni problem s višedodirnim gestama; dodirni događaji, odluke gesta i izvršene radnje sada se bilježe u opcionalnom dijagnostičkom zapisniku bez promjene ponašanja (refs #331)

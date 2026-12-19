@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.16.3
+
+* Change: diagnostic release to narrow down touch delivery for the reported multi-touch gesture issue; activity and listener events, window focus and view visibility are now recorded, routine data-load logging is removed, and concurrent log writes are synchronized without changing gesture behavior (refs #331, refs #336)
+
+**Deutsch**
+
+* Änderung: Diagnose-Release zur Eingrenzung der Touch-Weiterleitung beim gemeldeten Problem mit Mehrfinger-Gesten; Activity- und Listener-Ereignisse, Fensterfokus und View-Sichtbarkeit werden jetzt protokolliert, die routinemäßige Ladeprotokollierung entfällt und gleichzeitige Schreibzugriffe auf das Protokoll werden synchronisiert, ohne das Gestenverhalten zu ändern (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Change: diagnostic release for the reported multi-touch gesture issue; touch events, gesture decisions and executed actions are now recorded in the optional diagnostic log without changing behavior (refs #331)

@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.16.3
+
+* Zmena: Diagnostické vydanie na zúženie odovzdávania dotykových udalostí pri nahlásenom probléme s viachodovými gestami; udalosti aktivity a listenera, fokus okna a viditeľnosť zobrazenia sa teraz protokolujú, rutinné protokolovanie načítavania údajov je odstránené a súbežné zápisy do protokolu sú synchronizované bez zmeny správania gest (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Zmena: Diagnostické vydanie pre nahlásený problém s viachodovými gestami; dotykové udalosti, rozhodovanie gest a vykonané akcie sa teraz bez zmeny správania zaznamenávajú do voliteľného diagnostického protokolu (refs #331)

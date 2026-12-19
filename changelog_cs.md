@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.16.3
+
+* Změna: Diagnostické vydání pro zúžení předávání dotykových událostí u nahlášeného problému s vícedotykovými gesty; události aktivity a dotykového posluchače, fokus okna a viditelnost zobrazení se nyní protokolují, rutinní protokolování načítání dat je odstraněno a souběžné zápisy do protokolu jsou synchronizovány bez změny chování gest (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Změna: Diagnostické vydání pro nahlášený problém s vícedotykovými gesty; dotykové události, rozhodování gest a provedené akce se nyní bez změny chování zaznamenávají do volitelného diagnostického protokolu (refs #331)

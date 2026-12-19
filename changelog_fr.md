@@ -3,6 +3,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.16.3
+
+* Changement : version de diagnostic pour circonscrire la transmission des événements tactiles dans le problème signalé avec les gestes multipoints ; les événements de l’activité et de l’écouteur, le focus de la fenêtre et la visibilité de la vue sont désormais consignés, la journalisation routinère du chargement des données est supprimée et les écritures concurrentes sont synchronisées, sans modifier le comportement des gestes (refs #331, refs #336)
+
 ## Version 1.16.2
 
 * Changement : version de diagnostic pour le problème signalé avec les gestes multipoints ; les événements tactiles, les décisions des gestes et les actions exécutées sont désormais consignés dans le journal de diagnostic optionnel sans modification du comportement (refs #331)
