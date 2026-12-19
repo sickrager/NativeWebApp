@@ -1,9 +1,10 @@
 
-# NativeWebApp v1.16.1
+# NativeWebApp v1.16.2
 
 NativeWebApp is an independent open-source project, published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since v1.5.2 of the original project
+- Change: diagnostic release for the reported multi-touch gesture issue; touch events, gesture decisions and executed actions are now recorded in the optional diagnostic log without changing behavior (refs #331)
 - Fix: the localized in-app changelogs still showed the previous release after v1.16.0; the language files are now maintained at the repository root and bundled by CI, so every language shows the current section again (fixes #321)
 - Change: static code analysis with Detekt and Android Lint now runs in CI with frozen baselines; new findings fail the build, existing findings are tracked in the baseline files (refs #324)
 - Change: the decision logic of the WebView screen is now covered by hermetic tests for sandbox and container handling, multi-touch gestures and window insets; the logic was extracted into testable helpers without behavior changes (refs #249)
