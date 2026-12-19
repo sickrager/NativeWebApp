@@ -1,7 +1,6 @@
 
 
 
-
 package com.sickrager.nativewebapp
 
 import android.Manifest
