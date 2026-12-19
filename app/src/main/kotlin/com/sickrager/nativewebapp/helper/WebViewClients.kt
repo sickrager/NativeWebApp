@@ -223,6 +223,7 @@ class CustomBrowser(private val host: WebViewClientsHost) : WebViewClient() {
     }
 
     override fun onPageFinished(view: WebView, url: String) {
+        TouchDiagnostics.logPageLoad("Page.finished", view, url)
         if (url == "about:blank") {
             val langExtension = LocaleUtils.fileEnding
             host.wv!!.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html")
@@ -232,6 +233,7 @@ class CustomBrowser(private val host: WebViewClientsHost) : WebViewClient() {
     }
 
     override fun onPageStarted(view: WebView, url: String, favicon: Bitmap?) {
+        TouchDiagnostics.logPageLoad("Page.started", view, url)
         val scriptFilter = getAdFilter()
         if (scriptFilter != null) scriptFilter.performScript(view, url)
         super.onPageStarted(view, url, favicon)

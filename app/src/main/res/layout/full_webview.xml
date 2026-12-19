@@ -6,11 +6,11 @@
     android:layout_height="match_parent"
     app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-    <FrameLayout
+    <com.sickrager.nativewebapp.helper.DiagnosticFrameLayout
         android:id="@+id/webviewActivity"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-        <WebView
+        <com.sickrager.nativewebapp.helper.DiagnosticWebView
             android:id="@+id/webview"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -20,7 +20,7 @@
             android:focusableInTouchMode="true"
             tools:ignore="MissingConstraints" />
 
-        <WebView
+        <com.sickrager.nativewebapp.helper.DiagnosticWebView
             android:id="@+id/adblockwebview"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
@@ -48,7 +48,7 @@
             android:text=""
             />
 
-        </FrameLayout>
+        </com.sickrager.nativewebapp.helper.DiagnosticFrameLayout>
 
     <LinearLayout
         android:id="@+id/findInPageBar"
