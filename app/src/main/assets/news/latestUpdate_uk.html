@@ -26,16 +26,14 @@
     <main>
       <article id="update">
         <h1>Новини</h1>
-        <h3>Version: v1.16.1</h3>
+        <h3>Version: v1.16.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Виправлення: Локалізовані журнали змін у застосунку після v1.16.0 все ще показували попередню версію; тепер кожна мова знову показує поточний розділ</li>
-<li>Зміна: Статичний аналіз за допомогою Detekt і Android Lint тепер виконується в CI із замороженими baseline; нові зауваження зривають збірку</li>
-<li>Зміна: Логіку прийняття рішень екрана WebView тепер покрито герметичними тестами для sandbox, багатодотикових жестів і вставок вікна; поведінка не змінюється</li>
+<li>Зміна: діагностичний випуск для повідомленої проблеми з багатодотиковими жестами; торкальні події, рішення жестів і виконані дії тепер записуються до необов’язкового діагностичного журналу без зміни поведінки</li>
 </ul>
 <h3>Попередні новини (англійською)</h3>
 <ul>
-<li>New: encrypted full backup: all web apps, including their per-app settings and order, plus the global settings can be exported into one password-protected file and imported on the same or another device; key derivation uses Argon2id, the file is encrypted with AES-256-GCM</li>
+<li>Fix: the localized in-app changelogs still showed the previous release after v1.16.0; every language now shows the current section again</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
