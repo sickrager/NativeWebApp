@@ -1,4 +1,17 @@
+
 # CHANGELOG
+
+## Version 1.16.1
+
+* Fix: the localized in-app changelogs still showed the previous release after v1.16.0; the language files are now maintained at the repository root and bundled by CI, so every language shows the current section again (fixes #321)
+* Change: static code analysis with Detekt and Android Lint now runs in CI with frozen baselines; new findings fail the build, existing findings are tracked in the baseline files (refs #324)
+* Change: the decision logic of the WebView screen is now covered by hermetic tests for sandbox and container handling, multi-touch gestures and window insets; the logic was extracted into testable helpers without behavior changes (refs #249)
+
+**Deutsch**
+
+* Fix: Die lokalisierten In-App-Changelogs zeigten nach v1.16.0 noch die vorherige Version; die Sprachdateien werden jetzt an der Repository-Wurzel gepflegt und von der CI gebündelt, sodass wieder jede Sprache die aktuelle Sektion zeigt (fixes #321)
+* Änderung: Statische Codeanalyse mit Detekt und Android Lint läuft jetzt in der CI mit eingefrorenen Baselines; neue Befunde brechen den Build ab, Bestandsbefunde sind in den Baseline-Dateien dokumentiert (refs #324)
+* Änderung: Die Entscheidungslogik des WebView-Bildschirms ist jetzt durch hermetische Tests für Sandbox und Container, Mehrfinger-Gesten und Window-Insets abgesichert; die Logik wurde dafür ohne Verhaltensänderung in prüfbare Helper ausgelagert (refs #249)
 
 ## Version 1.16.0
 
