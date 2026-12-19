@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -25,16 +26,16 @@
     <main>
       <article id="update">
         <h1>Novedades</h1>
-        <h3>Version: v1.16.0</h3>
+        <h3>Version: v1.16.1</h3>
         <div class="list-wrapper">
           <ul>
-<li>Nuevo: copia de seguridad completa cifrada: todas las aplicaciones web, incluidos sus ajustes y su orden, más los ajustes globales se pueden exportar a un único archivo protegido con contraseña e importar en el mismo u otro dispositivo; la clave se deriva con Argon2id, el archivo se cifra con AES-256-GCM</li>
-<li>Nuevo: recordatorios de copia de seguridad: cuando la última exportación de la copia de seguridad completa tiene más de 30 días, la aplicación muestra un aviso discreto para crear una nueva copia cifrada; el recordatorio se puede desactivar permanentemente en los ajustes y los datos nunca salen del dispositivo</li>
-<li>Change: internal restructuring of the WebView screen: download handling, the SSL warning dialog and the WebView callbacks now live in separate modules; behavior and interface are unchanged</li>
+<li>Corrección: Los changelogs localizados de la aplicación seguían mostrando la versión anterior tras v1.16.0; cada idioma vuelve a mostrar la sección actual</li>
+<li>Cambio: El análisis estático con Detekt y Android Lint ahora se ejecuta en CI con líneas base congeladas; los nuevos hallazgos fallan la compilación</li>
+<li>Cambio: La lógica de decisión de la pantalla WebView ahora está cubierta por pruebas herméticas para sandbox, gestos multitáctiles e insets de ventana; el comportamiento no cambia</li>
 </ul>
 <h3>Novedades anteriores (inglés)</h3>
 <ul>
-<li>Fix: the tile grid no longer visibly jumps between column counts while scrolling or during system scroll captures; the provisional column count is now estimated from the window width instead of starting from zero, unsettled list widths are ignored, and every real column change is written to the diagnostic log</li>
+<li>New: encrypted full backup: all web apps, including their per-app settings and order, plus the global settings can be exported into one password-protected file and imported on the same or another device; key derivation uses Argon2id, the file is encrypted with AES-256-GCM</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

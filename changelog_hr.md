@@ -1,6 +1,13 @@
+
 # CHANGELOG (hrvatski)
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
+
+## Version 1.16.1
+
+* Ispravak: Lokalizirani changelogovi unutar aplikacije nakon v1.16.0 i dalje su prikazivali prethodnu verziju; jezične datoteke sada se održavaju u korijenu repozitorija i pakira ih CI, pa svaki jezik ponovno prikazuje trenutnu sekciju (fixes #321)
+* Promjena: Statička analiza koda pomoću Detekta i Android Lint alata sada se izvodi u CI-ju sa zamrznutim baselineovima; novi nalazi prekidaju build, a postojeći se prate u baseline datotekama (refs #324)
+* Promjena: Logika odlučivanja WebView zaslona sada je pokrivena hermetičkim testovima za sandbox i spremnike, višedodirne geste i umetke prozora (window insets); logika je bez promjene ponašanja izdvojena u pomoćne module koji se mogu testirati (refs #249)
 
 ## Version 1.16.0
 

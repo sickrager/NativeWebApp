@@ -1,6 +1,13 @@
+
 # CHANGELOG (slovenčina)
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
+
+## Version 1.16.1
+
+* Oprava: Lokalizované changelogy priamo v aplikácii po v1.16.0 stále zobrazovali predchádzajúcu verziu; jazykové súbory sa teraz spravujú v koreni repozitára a balí ich CI, takže každý jazyk opäť zobrazuje aktuálnu sekciu (fixes #321)
+* Zmena: Statická analýza kódu pomocou Detekt a Android Lint teraz beží v CI so zmrazenými baseline; nové nálezy zlyhajú build a existujúce sú evidované v baseline súboroch (refs #324)
+* Zmena: Rozhodovacia logika obrazovky WebView je teraz pokrytá hermetickými testami pre sandbox a kontajnery, viachodové gestá a výrezy okna (window insets); logika bola bez zmeny správania presunutá do testovateľných pomocníkov (refs #249)
 
 ## Version 1.16.0
 

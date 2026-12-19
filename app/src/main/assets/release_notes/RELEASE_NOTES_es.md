@@ -1,10 +1,12 @@
-# NativeWebApp v1.16.0 (Español)
+
+# NativeWebApp v1.16.1 (Español)
 
 NativeWebApp es un proyecto de código abierto independiente, publicado bajo GPL-3.0. Existe una sola versión de la aplicación; los APK precompilados están disponibles en la página de versiones de GitHub.
 
-## Notas de la versión v1.16.0
+## Notas de la versión v1.16.1
 
-- Nuevo: copia de seguridad completa cifrada: todas las aplicaciones web, incluidos sus ajustes y su orden, más los ajustes globales se pueden exportar a un único archivo protegido con contraseña e importar en el mismo u otro dispositivo; la clave se deriva con Argon2id, el archivo se cifra con AES-256-GCM, las aplicaciones web importadas siempre se crean como entradas nuevas y conservan su dirección original (resolves #273)
-- Nuevo: recordatorios de copia de seguridad: cuando la última exportación de la copia de seguridad completa tiene más de 30 días, la aplicación muestra un aviso discreto para crear una nueva copia cifrada; el recordatorio se puede desactivar permanentemente en los ajustes y los datos nunca salen del dispositivo (resolves #262)
+- Corrección: Los changelogs localizados dentro de la aplicación seguían mostrando la versión anterior tras v1.16.0; los archivos de idioma ahora se mantienen en la raíz del repositorio y los empaqueta la CI, de modo que cada idioma vuelve a mostrar la sección actual (fixes #321)
+- Cambio: El análisis estático de código con Detekt y Android Lint ahora se ejecuta en CI con líneas base congeladas; los nuevos hallazgos fallan la compilación y los existentes quedan registrados en los archivos de línea base (refs #324)
+- Cambio: La lógica de decisión de la pantalla WebView ahora está cubierta por pruebas herméticas para sandbox y contenedores, gestos multitáctiles e insets de ventana; la lógica se extrajo a helpers comprobables sin cambios de comportamiento (refs #249)
 
 Notas completas (inglés): RELEASE_NOTES.md

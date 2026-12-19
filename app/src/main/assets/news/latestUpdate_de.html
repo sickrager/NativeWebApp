@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 
@@ -16,12 +17,12 @@
     <main>
       <article id="update">
         <h1>Aktuelle Neuerungen</h1>
-        <h3>Version: v1.16.0</h3>
+        <h3>Version: v1.16.1</h3>
         <div class="list-wrapper">
           <ul>
-<li>Neu: verschlüsselter Voll-Backup: alle Web-Apps inklusive ihrer je-App-Einstellungen und Reihenfolge sowie die globalen Einstellungen lassen sich in eine passwortgeschützte Datei exportieren und auf demselben oder einem anderen Gerät importieren; die Schlüsselableitung erfolgt mit Argon2id, die Datei wird mit AES-256-GCM verschlüsselt</li>
-<li>Neu: Backup-Erinnerung: liegt der letzte Voll-Backup-Export länger als 30 Tage zurück, zeigt die App einen dezenten Hinweis, einen neuen verschlüsselten Backup zu erstellen; die Erinnerung lässt sich in den Einstellungen dauerhaft abschalten, und es verlassen niemals Daten das Gerät</li>
-<li>Änderung: interne Neustrukturierung des WebView-Bildschirms: die Download-Verarbeitung, der SSL-Warndialog und die WebView-Rückrufe liegen jetzt in eigenen Modulen; Verhalten und Oberfläche sind unverändert</li>
+<li>Fix: Die lokalisierten In-App-Changelogs zeigten nach v1.16.0 noch die vorherige Version; jetzt zeigt wieder jede Sprache die aktuelle Sektion</li>
+<li>Änderung: Statische Codeanalyse mit Detekt und Android Lint läuft jetzt in der CI mit eingefrorenen Baselines; neue Befunde brechen den Build ab</li>
+<li>Änderung: Die Entscheidungslogik des WebView-Bildschirms ist jetzt durch hermetische Tests für Sandbox und Container, Mehrfinger-Gesten und Window-Insets abgesichert; das Verhalten bleibt unverändert</li>
           </ul>
           <p><b>Hinweis:</b> NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Garantie und ohne Gewährleistung bereitgestellt; die APK ist mit einem selbst erzeugten, nicht offiziellen Signaturzertifikat signiert.</p>
         </div>
