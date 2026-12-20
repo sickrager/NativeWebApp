@@ -17,10 +17,11 @@
     <main>
       <article id="update">
         <h1>Aktuelle Neuerungen</h1>
-        <h3>Version: v1.16.5</h3>
+        <h3>Version: v1.16.6</h3>
         <div class="list-wrapper">
           <ul>
-<li>Fix: Die persistente Touch-Weiterleitung bleibt nun auch dann installiert, wenn der externe Touch-Listener der WebView ausgetauscht wird; dadurch funktionieren Zwei-Finger-Navigation und Reload auch bei sichtbaren Zoom-Buttons. Schwellen, Richtungen, Konsumierungsentscheidungen, Navigation, Reload und displayZoomControls bleiben unverändert</li>
+<li>Fix: Die WebView erhält nun den vollständigen Touch-Strom; stabile Pointer-IDs, Richtungsdominanz und Pinch-Unterdrückung verhindern fälschliche Rücknavigation und doppelte Gestenaktionen, während die horizontale Zwei- und Drei-Finger-Navigation erhalten bleibt</li>
+<li>Änderung: Das vertikale Zwei-Finger-Reload wird durch Ein-Finger-Pull-to-Refresh am Seitenanfang ersetzt und verwendet die vorhandene Reload-Einstellung; sichtbare Zoombuttons werden ausgeblendet, und die Refresh-Anzeige endet nach abgeschlossenem Seitenladen, bei Hauptframe-Fehlern und einem Ladefortschritt von 100 %</li>
           </ul>
           <p><b>Hinweis:</b> NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Garantie und ohne Gewährleistung bereitgestellt; die APK ist mit einem selbst erzeugten, nicht offiziellen Signaturzertifikat signiert.</p>
         </div>
