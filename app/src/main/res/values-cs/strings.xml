@@ -88,7 +88,7 @@
     <string name="no_filemanager">Nainstalujte správce souborů.</string>
     <string name="export_settings_web_apps"><![CDATA[Exportovat nastavení a webové aplikace]]></string>
     <string name="import_settings_web_apps"><![CDATA[Importovat nastavení a webové aplikace]]></string>
-    <string name="global_settings_multitouch_reload">Znovu načíst stránku posunutím dvěma prsty ↓</string>
+    <string name="global_settings_multitouch_reload">Znovu načíst stránku přetažením dolů jedním prstem</string>
     <string name="allow_location_access">Povolit přístup k poloze</string>
     <string name="allow_drm_content">Povolit obsah DRM</string>
     <string name="dialog_permission_location_title">Žádost o oprávnění polohy</string>

@@ -88,7 +88,7 @@
     <string name="no_filemanager">Instalirajte upravitelja datotekama.</string>
     <string name="export_settings_web_apps"><![CDATA[Izvezi postavke i web aplikacije]]></string>
     <string name="import_settings_web_apps"><![CDATA[Uvezi postavke i web aplikacije]]></string>
-    <string name="global_settings_multitouch_reload">Koristite ↓ pokret s dva prsta za ponovno učitavanje stranice</string>
+    <string name="global_settings_multitouch_reload">Povucite prema dolje jednim prstom za ponovno učitavanje stranice</string>
     <string name="allow_location_access">Dopusti pristup lokaciji</string>
     <string name="allow_drm_content">Dopusti DRM sadržaj</string>
     <string name="dialog_permission_location_title">Zahtjev za dozvolu lokacije</string>
