@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.16.5
+
+* Fix: Die persistente Touch-Weiterleitung bleibt nun auch dann installiert, wenn der externe Touch-Listener der WebView ausgetauscht wird; dadurch funktionieren Zwei-Finger-Navigation und Reload auch bei sichtbaren Zoom-Buttons. Schwellen, Richtungen, Konsumierungsentscheidungen, Navigation, Reload und displayZoomControls bleiben unverändert (refs #343)
+
 ## Version 1.16.4
 
 * Änderung: Diagnose-Release zur Aufzeichnung der Touch-Kette von der Activity über Container, WebViews, Listener und Gesten-Helper bis zur Aktionsausführung und zum Seitenladen; Gesten-IDs, Sequenznummern, Pointer-Daten und begrenzte Move-Zusammenfassungen werden pro Prozess protokolliert, ohne das Gestenverhalten zu ändern (refs #339, refs #331, refs #341)

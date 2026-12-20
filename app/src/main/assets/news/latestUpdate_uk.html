@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Новини</h1>
-        <h3>Version: v1.16.4</h3>
+        <h3>Version: v1.16.5</h3>
         <div class="list-wrapper">
           <ul>
-<li>Зміна: діагностичний випуск для відстеження торкальних подій від обробки в активності через контейнери, WebView, слухача та помічник жестів до виконання дії й завантаження сторінки; ідентифікатори жестів, порядкові номери, дані вказівників і обмежені підсумки рухів записуються для кожного процесу без зміни поведінки жестів</li>
+<li>Виправлено: постійна передача торкальних подій залишається встановленою навіть після заміни зовнішнього торкального слухача WebView, тому навігація та перезавантаження двома пальцями працюють і при видимих елементах масштабування; пороги жестів, напрямки, рішення про споживання, навігація, перезавантаження та displayZoomControls залишаються незмінними</li>
 </ul>
 <h3>Попередні новини (англійською)</h3>
 <ul>
-<li>Change: diagnostic release to narrow down touch delivery for the reported multi-touch gesture issue; activity and listener events, window focus and view visibility are now recorded, routine data-load logging is removed, and concurrent log writes are synchronized without changing gesture behavior</li>
+<li>Change: diagnostic release to trace touch events from activity dispatch through containers, WebViews, listener and gesture helper to action execution and page loading; gesture IDs, sequence numbers, pointer data and bounded move summaries are recorded per process without changing gesture behavior</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

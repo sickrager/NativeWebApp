@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Novità</h1>
-        <h3>Version: v1.16.4</h3>
+        <h3>Version: v1.16.5</h3>
         <div class="list-wrapper">
           <ul>
-<li>Modifica: release di diagnostica per tracciare gli eventi touch dalla distribuzione nell’activity attraverso container, WebView, listener e l’helper dei gesti fino all’esecuzione delle azioni e al caricamento delle pagine; ID dei gesti, numeri di sequenza, dati dei puntatori e riepiloghi limitati dei movimenti vengono registrati per processo senza modificare il comportamento dei gesti</li>
+<li>Correzione: la distribuzione persistente dei tocchi resta installata anche quando il listener tattile esterno di WebView viene sostituito, quindi navigazione e reload a due dita funzionano anche con i controlli zoom visibili; soglie, direzioni, decisioni di consumo, navigazione, reload e displayZoomControls restano invariati</li>
 </ul>
 <h3>Novità precedenti (in inglese)</h3>
 <ul>
-<li>Change: diagnostic release to narrow down touch delivery for the reported multi-touch gesture issue; activity and listener events, window focus and view visibility are now recorded, routine data-load logging is removed, and concurrent log writes are synchronized without changing gesture behavior</li>
+<li>Change: diagnostic release to trace touch events from activity dispatch through containers, WebViews, listener and gesture helper to action execution and page loading; gesture IDs, sequence numbers, pointer data and bounded move summaries are recorded per process without changing gesture behavior</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
