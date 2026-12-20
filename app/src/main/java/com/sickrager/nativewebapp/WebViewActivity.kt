@@ -60,6 +60,8 @@ import com.sickrager.nativewebapp.helper.AdblockProviderApiHelper
 import com.sickrager.nativewebapp.helper.BiometricPromptHelper
 import com.sickrager.nativewebapp.helper.CustomBrowser
 import com.sickrager.nativewebapp.helper.CustomWebChromeClient
+import com.sickrager.nativewebapp.helper.DiagnosticWebView
+import com.sickrager.nativewebapp.helper.WebViewGestureTouchHandler
 import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper
 import com.sickrager.nativewebapp.helper.TouchDiagnostics
@@ -334,77 +336,8 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         }
         // JS bridge for blob: downloads (resolves #265)
         wv!!.addJavascriptInterface(downloadHelper.createJavascriptInterface(), "NativeWebAppBlob")
-        wv!!.setOnTouchListener(object : View.OnTouchListener {
-            private val gestureHelper = MultitouchGestureHelper()
-
-            init {
-                TouchDiagnostics.logListenerRegistration(
-                    TouchDiagnostics.ListenerRegistration(
-                        view = wv!!,
-                        viewName = resources.getResourceEntryName(wv!!.id),
-                        desktop = webapp!!.isRequestDesktop,
-                        settings = DataManager.getInstance().settings,
-                        zoom = TouchDiagnostics.ZoomState(
-                            enabled = webapp!!.isEnableZooming,
-                            support = wv!!.settings.supportZoom(),
-                            builtInControls = wv!!.settings.builtInZoomControls,
-                            displayControls = wv!!.settings.displayZoomControls
-                        )
-                    )
-                )
-            }
-
-            override fun onTouch(v: View, event: MotionEvent): Boolean {
-                TouchDiagnostics.logEvent("Listener", event, v)
-                val webapp = DataManager.getInstance().getWebApp(webappID)!!
-                val action = event.action and MotionEvent.ACTION_MASK
-                if (webapp.isRequestDesktop) {
-                    if (action == MotionEvent.ACTION_POINTER_DOWN || action == MotionEvent.ACTION_POINTER_UP) {
-                        TouchDiagnostics.logEvent("Listener.desktop", event, v, "verworfen=true")
-                    }
-                    TouchDiagnostics.logEvent("Listener.result", event, v, "handled=false")
-                    return false
-                }
-
-                var consumed = false
-                when (action) {
-                    MotionEvent.ACTION_POINTER_DOWN -> {
-                        // This happens when you touch the screen with two fingers
-                        consumed = gestureHelper.onPointerDown(event.getX(0), event.getY(0)).consumed
-                        TouchDiagnostics.logEvent("Helper.pointerDown", event, v, "consumed=$consumed")
-                    }
-                    MotionEvent.ACTION_POINTER_UP -> {
-                        // This happens when you release the second finger
-                        val settings = DataManager.getInstance().settings
-                        val result = gestureHelper.onPointerUp(
-                            event.pointerCount,
-                            MultitouchGestureHelper.Settings(
-                                isTwoFingerMultitouch = settings.isTwoFingerMultitouch,
-                                isThreeFingerMultitouch = settings.isThreeFingerMultitouch,
-                                isMultitouchReload = settings.isMultitouchReload
-                            )
-                        )
-                        TouchDiagnostics.logEvent(
-                            "Helper.pointerUp",
-                            event,
-                            v,
-                            "action=${result.action} consumed=${result.consumed} " +
-                                "twoFinger=${settings.isTwoFingerMultitouch} " +
-                                "threeFinger=${settings.isThreeFingerMultitouch} " +
-                                "reload=${settings.isMultitouchReload}"
-                        )
-                        executeGestureAction(result.action)
-                        consumed = result.consumed
-                    }
-                    MotionEvent.ACTION_MOVE -> {
-                        consumed = gestureHelper.onMove(event.getX(0), event.getY(0)).consumed
-                        TouchDiagnostics.logEvent("Helper.move", event, v, "consumed=$consumed")
-                    }
-                }
-                TouchDiagnostics.logEvent("Listener.result", event, v, "handled=$consumed")
-                return consumed
-            }
-        })
+        WebViewGestureTouchHandler.install(wv!! as DiagnosticWebView, webapp,
+            DataManager.getInstance().settings, ::executeGestureAction)
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
