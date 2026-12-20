@@ -3,6 +3,11 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.16.6
+
+* Oprava: WebView teraz prijíma úplný tok dotykových udalostí; stabilné ID ukazovateľov, dominancia smeru a potlačenie pinch gesta zabraňujú falošnej navigácii späť a dvojitému vykonaniu gest, pričom horizontálna navigácia dvoma a tromi prstami zostáva zachovaná (refs #351)
+* Zmena: Vertikálne obnovenie dvoma prstami je nahradené potiahnutím jedným prstom nadol na začiatku stránky pomocou existujúceho nastavenia obnovenia; viditeľné tlačidlá zoomu sú skryté a indikátor obnovenia sa ukončí po dokončení načítania stránky, pri chybe hlavného rámca a pri načítaní na 100 % (refs #351)
+
 ## Version 1.16.5
 
 * Oprava: trvalé odovzdávanie dotykových udalostí zostáva nainštalované aj pri výmene externého dotykového listenera WebView, takže navigácia a obnovenie dvoma prstami fungujú aj pri viditeľných ovládacích prvkoch zoomu; prahy gest, smery, rozhodnutia o spotrebovaní, navigácia, obnovenie a displayZoomControls zostávajú nezmenené (refs #343)

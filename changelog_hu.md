@@ -3,6 +3,11 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.16.6
+
+* Javítás: a WebView mostantól a teljes érintési eseményfolyamot megkapja; a stabil mutatóazonosítók, az iránydominancia és a csípőgesztus elnyomása megakadályozza a téves visszanavigálást és a gesztusműveletek kétszeri végrehajtását, miközben a vízszintes két- és háromujjas navigáció megmarad (refs #351)
+* Módosítás: a függőleges kétujjas újratöltést a lap tetején egy ujjal lefelé húzható frissítés váltja fel a meglévő újratöltési beállítással; a látható zoomgombok elrejtésre kerülnek, a frissítésjelző pedig a lap betöltésének befejezésekor, főkerethiba esetén és 100 %-os folyamatjelzésnél leáll (refs #351)
+
 ## Version 1.16.5
 
 * Javítás: a perzisztens érintés-továbbítás akkor is telepítve marad, ha a WebView külső érintéskezelője cserélődik, így kétujjas navigáció és újratöltés a látható zoomvezérlőkkel is működik; a gesztusküszöbök, irányok, fogyasztási döntések, navigáció, újratöltés és displayZoomControls változatlanok (refs #343)
