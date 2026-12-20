@@ -218,4 +218,7 @@
     <string name="backup_reminder_disable">Ne podsjećaj me više</string>
     <string name="profile_migration_title">Migracija profila</string>
     <string name="profile_migration_message">Web-aplikacije sada rade u odvojenim WebView profilima. Budući da ovo ažuriranje pokreće svaku web-aplikaciju s novim profilom, kolačiće i podatke web-mjesta treba jednom ponovno izgraditi, pa ćete se možda morati ponovno prijaviti. Postavke vaših web-aplikacija ostaju nepromijenjene.</string>
+    <string name="sandbox_all">Sandbox za sve web-aplikacije</string>
+    <string name="sandbox_all_confirm_enable">Omogućiti sandbox (izolirane profile) za sve web-aplikacije? Sve otvorene web-aplikacije bit će zatvorene.</string>
+    <string name="sandbox_all_confirm_disable">Onemogućiti sandbox (izolirane profile) za sve web-aplikacije? Od tada će sve web-aplikacije dijeliti profil i prijavljeno stanje ove aplikacije. Sve otvorene web-aplikacije bit će zatvorene.</string>
 </resources>

@@ -223,4 +223,7 @@
     <string name="backup_reminder_disable">No volver a recordar</string>
     <string name="profile_migration_title">Migración de perfiles</string>
     <string name="profile_migration_message">Las web apps ahora se ejecutan en perfiles de WebView separados. Como esta actualización inicia cada web app con un perfil nuevo, las cookies y los datos de los sitios deben reconstruirse una sola vez, por lo que puede que tenga que iniciar sesión de nuevo. Los ajustes de sus web apps se conservan.</string>
+    <string name="sandbox_all">Sandbox para todas las apps web</string>
+    <string name="sandbox_all_confirm_enable">¿Activar la sandbox (perfiles aislados) para todas las apps web? Todas las apps web abiertas se cerrarán.</string>
+    <string name="sandbox_all_confirm_disable">¿Desactivar la sandbox (perfiles aislados) para todas las apps web? A partir de entonces, todas las apps web compartirán el perfil y el estado de sesión de esta app. Todas las apps web abiertas se cerrarán.</string>
 </resources>

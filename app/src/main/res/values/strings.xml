@@ -224,4 +224,7 @@
     <string name="backup_reminder_disable">Do not remind me again</string>
     <string name="profile_migration_title">Profile migration</string>
     <string name="profile_migration_message">Web apps now run in separate WebView profiles. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected.</string>
+    <string name="sandbox_all">Sandbox for all Web Apps</string>
+    <string name="sandbox_all_confirm_enable">Enable the sandbox (isolated profiles) for all web apps? All open web apps will be closed.</string>
+    <string name="sandbox_all_confirm_disable">Disable the sandbox (isolated profiles) for all web apps? All web apps will then share the profile and login state of this app. All open web apps will be closed.</string>
 </resources>

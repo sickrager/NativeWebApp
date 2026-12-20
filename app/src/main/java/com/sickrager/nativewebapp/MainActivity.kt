@@ -1,5 +1,6 @@
 package com.sickrager.nativewebapp
 
+import android.app.ActivityManager
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
@@ -17,6 +18,7 @@ import androidx.appcompat.app.AlertDialog
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
+import androidx.appcompat.widget.SwitchCompat
 import androidx.activity.addCallback
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.view.ViewCompat
@@ -26,11 +28,13 @@ import com.sickrager.nativewebapp.databinding.AddWebsiteDialogueBinding
 import com.sickrager.nativewebapp.fragments.webapplist.WebAppListFragment
 import com.sickrager.nativewebapp.fragments.webappsettings.WebAppSettingsFragment
 import com.sickrager.nativewebapp.helper.AdblockLifecycleHelper
+import com.sickrager.nativewebapp.helper.GlobalSandboxToggle
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DiagnosticLog
 import com.sickrager.nativewebapp.util.EntryPointUtils.entryPointReached
+import com.sickrager.nativewebapp.util.ProcessUtils
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import io.github.edsuns.adfilter.AdFilter
 
@@ -167,6 +171,7 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
         // Inflate the menu; this adds items to the action bar if it is present.
         menuInflater.inflate(R.menu.menu_main, menu)
         menu.findItem(sortingModeToMenuId(DataManager.getInstance().settings.sortingMode))?.isChecked = true
+        setUpGlobalSandboxSwitch(menu)
         return true
     }
 
@@ -184,6 +189,48 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
         R.id.action_sort_newest -> Const.SORTING_NEWEST_FIRST
         R.id.action_sort_oldest -> Const.SORTING_OLDEST_FIRST
         else -> Const.SORTING_MANUAL
+    }
+
+    /**
+     * Global sandbox switch in the toolbar (refs #360): ON when every active
+     * web app runs on its own profile. Toggling asks for confirmation,
+     * applies the isolation flag to all web apps, closes all running web
+     * apps and re-syncs the switch state.
+     */
+    private fun setUpGlobalSandboxSwitch(menu: Menu) {
+        val switch = menu.findItem(R.id.action_sandbox_all)?.actionView as? SwitchCompat ?: return
+        switch.contentDescription = getString(R.string.sandbox_all)
+        syncGlobalSandboxSwitch(switch)
+    }
+
+    private fun confirmGlobalSandbox(switch: SwitchCompat, isChecked: Boolean) {
+        val message =
+            if (isChecked) R.string.sandbox_all_confirm_enable
+            else R.string.sandbox_all_confirm_disable
+        AlertDialog.Builder(this)
+            .setTitle(R.string.sandbox_all)
+            .setMessage(message)
+            .setPositiveButton(R.string.ok) { _, _ -> applyGlobalSandbox(switch, isChecked) }
+            .setNegativeButton(R.string.cancel) { _, _ -> syncGlobalSandboxSwitch(switch) }
+            .show()
+    }
+
+    private fun applyGlobalSandbox(switch: SwitchCompat, enabled: Boolean) {
+        val data = DataManager.getInstance()
+        GlobalSandboxToggle.applyIsolationToAll(data.websites, enabled)
+        data.saveWebAppData()
+        DiagnosticLog.i("Sandbox", "Global sandbox switch: enabled=" + enabled)
+        val activityManager = getSystemService(ActivityManager::class.java)
+        ProcessUtils.closeAllWebAppsAndProcesses(activityManager)
+        webAppListFragment.updateWebAppList()
+        syncGlobalSandboxSwitch(switch)
+    }
+
+    private fun syncGlobalSandboxSwitch(switch: SwitchCompat) {
+        val isolated = GlobalSandboxToggle.allWebAppsIsolated(DataManager.getInstance().activeWebsites)
+        switch.setOnCheckedChangeListener(null)
+        switch.isChecked = isolated
+        switch.setOnCheckedChangeListener { _, isChecked -> confirmGlobalSandbox(switch, isChecked) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

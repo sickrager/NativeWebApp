@@ -223,4 +223,7 @@
     <string name="backup_reminder_disable">Ne plus me le rappeler</string>
     <string name="profile_migration_title">Migration des profils</string>
     <string name="profile_migration_message">Les web apps s’exécutent désormais dans des profils WebView distincts. Comme cette mise à jour démarre chaque web app avec un profil vierge, les cookies et les données des sites doivent être reconstruits une seule fois ; vous devrez peut-être vous reconnecter. Les réglages de vos web apps restent inchangés.</string>
+    <string name="sandbox_all">Sandbox pour toutes les applications Web</string>
+    <string name="sandbox_all_confirm_enable">Activer la sandbox (profils isolés) pour toutes les applications Web ? Toutes les applications Web ouvertes seront fermées.</string>
+    <string name="sandbox_all_confirm_disable">Désactiver la sandbox (profils isolés) pour toutes les applications Web ? Toutes les applications Web partageront ensuite le profil et l’état de connexion de cette application. Toutes les applications Web ouvertes seront fermées.</string>
 </resources>

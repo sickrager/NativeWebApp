@@ -218,4 +218,7 @@
     <string name="backup_reminder_disable">Ne opominjaj več</string>
     <string name="profile_migration_title">Selitev profilov</string>
     <string name="profile_migration_message">Spletne aplikacije zdaj delujejo v ločenih profilih WebView. Ker ta posodobitev zažene vsako spletno aplikacijo s svežim profilom, je piškotke in podatke spletišč treba enkrat znova zgraditi, zato se boste morda morali znova prijaviti. Nastavitve vaših spletnih aplikacij ostanejo nespremenjene.</string>
+    <string name="sandbox_all">Sandbox za vse spletne aplikacije</string>
+    <string name="sandbox_all_confirm_enable">Omogočim sandbox (izolirane profile) za vse spletne aplikacije? Vse odprte spletne aplikacije se bodo zaprle.</string>
+    <string name="sandbox_all_confirm_disable">Onemogočim sandbox (izolirane profile) za vse spletne aplikacije? Od zdaj si bodo vse spletne aplikacije delile profil in prijavno stanje te aplikacije. Vse odprte spletne aplikacije se bodo zaprle.</string>
 </resources>
