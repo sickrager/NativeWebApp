@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.16.5
+
+* Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged (refs #343)
+
+**Deutsch**
+
+* Fix: Die persistente Touch-Weiterleitung bleibt nun auch dann installiert, wenn der externe Touch-Listener der WebView ausgetauscht wird; dadurch funktionieren Zwei-Finger-Navigation und Reload auch bei sichtbaren Zoom-Buttons. Schwellen, Richtungen, Konsumierungsentscheidungen, Navigation, Reload und displayZoomControls bleiben unverändert (refs #343)
+
 ## Version 1.16.4
 
 * Change: diagnostic release to trace touch events from activity dispatch through containers, WebViews, listener and gesture helper to action execution and page loading; gesture IDs, sequence numbers, pointer data and bounded move summaries are recorded per process without changing gesture behavior (refs #339, refs #331, refs #341)
