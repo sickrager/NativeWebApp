@@ -223,7 +223,6 @@ dependencies {
     testImplementation 'org.robolectric:robolectric:4.18.1'
     testImplementation 'org.json:json:20250107'
     testImplementation 'org.mockito:mockito-core:5.25.0'
-    testImplementation 'org.mockito:mockito-android:5.25.0'
     testImplementation 'org.mockito.kotlin:mockito-kotlin:5.4.0'
     androidTestImplementation 'org.mockito:mockito-android:5.17.0'
     androidTestImplementation 'androidx.test.espresso:espresso-contrib:3.6.1'
