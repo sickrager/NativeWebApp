@@ -90,7 +90,7 @@
     <string name="no_filemanager">Veuillez installer un gestionnaire de fichiers.</string>
     <string name="export_settings_web_apps"><![CDATA[Exporter les paramètres & Web Apps]]></string>
     <string name="import_settings_web_apps"><![CDATA[Importer les paramètres & Web Apps]]></string>
-    <string name="global_settings_multitouch_reload">Utiliser un balayage à deux doigts ↓ pour recharger la page</string>
+    <string name="global_settings_multitouch_reload">Faites glisser vers le bas avec un doigt pour recharger la page</string>
     <string name="allow_location_access">Autoriser l’accès à la position</string>
     <string name="allow_drm_content">Autoriser le contenu DRM</string>
     <string name="dialog_permission_location_title">Demande d’autorisation de localisation</string>

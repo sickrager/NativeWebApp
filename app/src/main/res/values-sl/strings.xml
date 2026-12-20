@@ -88,7 +88,7 @@
     <string name="no_filemanager">Namestite upravitelja datotek.</string>
     <string name="export_settings_web_apps"><![CDATA[Izvozi nastavitve in spletne aplikacije]]></string>
     <string name="import_settings_web_apps"><![CDATA[Uvozi nastavitve in spletne aplikacije]]></string>
-    <string name="global_settings_multitouch_reload">Uporabite dvoprstni ↓ gib za ponovno nalaganje strani</string>
+    <string name="global_settings_multitouch_reload">Povlecite z enim prstom navzdol za ponovno nalaganje strani</string>
     <string name="allow_location_access">Dovoli dostop do lokacije</string>
     <string name="allow_drm_content">Dovoli vsebino DRM</string>
     <string name="dialog_permission_location_title">Zahtevek za dovoljenje lokacije</string>

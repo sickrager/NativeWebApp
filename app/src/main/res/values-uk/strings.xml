@@ -90,7 +90,7 @@
     <string name="no_filemanager">Будь ласка, встановіть файловий менеджер.</string>
     <string name="export_settings_web_apps"><![CDATA[Експортувати налаштування & вебзастосунки]]></string>
     <string name="import_settings_web_apps"><![CDATA[Імпортувати налаштування & вебзастосунки]]></string>
-    <string name="global_settings_multitouch_reload">Свайп двома пальцями ↓ для перезавантаження сторінки</string>
+    <string name="global_settings_multitouch_reload">Потягніть вниз одним пальцем, щоб перезавантажити сторінку</string>
     <string name="allow_location_access">Дозволити доступ до розташування</string>
     <string name="allow_drm_content">Дозволити вміст DRM</string>
     <string name="dialog_permission_location_title">Запит на доступ до розташування</string>

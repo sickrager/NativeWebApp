@@ -276,7 +276,6 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             this.applyWindowInsets(true)
             this.showSystemBars()
         }
-        wv!!.setWebViewClient(CustomBrowser(this))
         // Safe Browsing is enabled by default and can be disabled per web app (resolves #5)
         wv!!.settings.setSafeBrowsingEnabled(webapp.isSafeBrowsing)
         wv!!.settings.setDomStorageEnabled(true)
@@ -318,9 +317,12 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             wv!!.settings.setBuiltInZoomControls(true)
         }
 
+        val refreshController = WebViewGestureTouchHandler.install(wv!! as DiagnosticWebView, webapp,
+            DataManager.getInstance().settings, ::executeGestureAction)
+        wv!!.setWebViewClient(CustomBrowser(this, refreshController))
         CUSTOM_HEADERS = initCustomHeaders(webapp.isSendSavedataRequest)
         loadURL(wv!!, url)
-        wv!!.setWebChromeClient(CustomWebChromeClient(this))
+        wv!!.setWebChromeClient(CustomWebChromeClient(this, refreshController))
         wv!!.setOnLongClickListener {
             if (webapp.alwaysUseFallbackContextMenu) return@setOnLongClickListener false
             if (fallbackToDefaultLongClickBehaviour) {
@@ -336,8 +338,6 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         }
         // JS bridge for blob: downloads (resolves #265)
         wv!!.addJavascriptInterface(downloadHelper.createJavascriptInterface(), "NativeWebAppBlob")
-        WebViewGestureTouchHandler.install(wv!! as DiagnosticWebView, webapp,
-            DataManager.getInstance().settings, ::executeGestureAction)
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
@@ -589,7 +589,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         this.setDarkModeIfNeeded()
     }
 
-    /** Führt die vom MultitouchGestureHelper entschiedene Geste aus (refs #249, Teil 2). */
+    /** Führt die von den Gesten- und Refresh-Helpern gemeldete Aktion aus (refs #249, #351). */
     private fun executeGestureAction(action: MultitouchGestureHelper.Action) {
         if (action != MultitouchGestureHelper.Action.NONE) {
             TouchDiagnostics.logAction(this, action, "start")
@@ -666,7 +666,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         this.setDarkModeIfNeeded()
 
         if (webapp!!.isBiometricProtection) {
-            val fullActivityView = findViewById<View>(R.id.webviewActivity)
+            val fullActivityView = findViewById<View>(R.id.webviewRefresh)
             fullActivityView.visibility = View.GONE
             BiometricPromptHelper(this).showPrompt({ fullActivityView.visibility = View.VISIBLE }, { finish() }, getString(R.string.bioprompt_restricted_webapp))
         }

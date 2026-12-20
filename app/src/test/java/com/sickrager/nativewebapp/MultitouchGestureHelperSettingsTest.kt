@@ -1,112 +1,96 @@
-
 package com.sickrager.nativewebapp
 
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper.Action
+import com.sickrager.nativewebapp.helper.MultitouchGestureHelper.Pointer
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper.Settings
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Hermetische JVM-Tests für die einstellungsabhängigen Entscheidungen von
- * [MultitouchGestureHelper] (refs #249, Teil 2): Drei-Finger-Vorrang, Fallback
- * auf Zwei-Finger, Reload-Richtung und das Verhalten über Gestengrenzen
- * hinweg. Reine Testergänzung ohne Android-Abhängigkeiten.
- */
+/** Hermetische Tests für Einstellungsvorrang und Gestengrenzen (refs #351). */
 class MultitouchGestureHelperSettingsTest {
 
-    private fun settings(twoFinger: Boolean, threeFinger: Boolean, reload: Boolean) = Settings(
+    private fun settings(twoFinger: Boolean, threeFinger: Boolean) = Settings(
         isTwoFingerMultitouch = twoFinger,
-        isThreeFingerMultitouch = threeFinger,
-        isMultitouchReload = reload
+        isThreeFingerMultitouch = threeFinger
     )
 
-    private fun swipeLeft(helper: MultitouchGestureHelper) {
-        helper.onPointerDown(500f, 0f)
-        helper.onMove(100f, 0f)
-    }
+    private fun pointers(count: Int, x: Float): List<Pointer> =
+        (0 until count).map { index -> Pointer(index, x, 100f + index * 200f) }
 
-    private fun swipeRight(helper: MultitouchGestureHelper) {
-        helper.onPointerDown(100f, 0f)
-        helper.onMove(500f, 0f)
+    private fun swipe(
+        helper: MultitouchGestureHelper,
+        start: List<Pointer>,
+        end: List<Pointer>
+    ) {
+        helper.onDown()
+        helper.onPointerDown(start)
+        helper.onMove(end)
+        helper.onPointerUp(end, start.first().id)
     }
 
     @Test
     fun threeFingerSwipeLeftOpensPredecessorWithPrecedence() {
         val helper = MultitouchGestureHelper(50f)
-        swipeLeft(helper)
-        val result = helper.onPointerUp(3, settings(twoFinger = true, threeFinger = true, reload = false))
-        assertTrue(result.consumed)
-        assertEquals(Action.OPEN_PREDECESSOR, result.action)
+        swipe(helper, pointers(3, 500f), pointers(3, 100f))
+        val result = helper.onUp(settings(twoFinger = true, threeFinger = true))
+        assertEquals(Action.OPEN_PREDECESSOR, result)
     }
 
     @Test
     fun threeFingerSwipeRightOpensSuccessor() {
         val helper = MultitouchGestureHelper(50f)
-        swipeRight(helper)
-        val result = helper.onPointerUp(3, settings(twoFinger = false, threeFinger = true, reload = false))
-        assertEquals(Action.OPEN_SUCCESSOR, result.action)
+        swipe(helper, pointers(3, 100f), pointers(3, 500f))
+        val result = helper.onUp(settings(twoFinger = false, threeFinger = true))
+        assertEquals(Action.OPEN_SUCCESSOR, result)
     }
 
     @Test
     fun threeFingerWithDisabledSettingFallsBackToTwoFinger() {
         val helper = MultitouchGestureHelper(50f)
-        swipeLeft(helper)
-        val result = helper.onPointerUp(3, settings(twoFinger = true, threeFinger = false, reload = false))
-        assertEquals(Action.GO_FORWARD, result.action)
+        swipe(helper, pointers(3, 500f), pointers(3, 100f))
+        val result = helper.onUp(settings(twoFinger = true, threeFinger = false))
+        assertEquals(Action.GO_FORWARD, result)
     }
 
     @Test
-    fun verticalSwipeDownReloadsWhenEnabled() {
+    fun horizontalSwipeWithDisabledSettingsHasNoAction() {
         val helper = MultitouchGestureHelper(50f)
-        helper.onPointerDown(0f, 100f)
-        helper.onMove(0f, 500f)
-        val result = helper.onPointerUp(2, settings(twoFinger = false, threeFinger = false, reload = true))
-        assertTrue(result.consumed)
-        assertEquals(Action.RELOAD, result.action)
+        swipe(helper, pointers(2, 500f), pointers(2, 100f))
+        val result = helper.onUp(settings(twoFinger = false, threeFinger = false))
+        assertEquals(Action.NONE, result)
     }
 
     @Test
-    fun verticalSwipeUpIsConsumedWithoutReload() {
+    fun twoFingerSwipeDoesNotUseThreeFingerSetting() {
         val helper = MultitouchGestureHelper(50f)
-        helper.onPointerDown(0f, 500f)
-        helper.onMove(0f, 100f)
-        val result = helper.onPointerUp(2, settings(twoFinger = false, threeFinger = false, reload = true))
-        assertTrue(result.consumed)
-        assertEquals(Action.NONE, result.action)
+        swipe(helper, pointers(2, 500f), pointers(2, 100f))
+        val result = helper.onUp(settings(twoFinger = false, threeFinger = true))
+        assertEquals(Action.NONE, result)
     }
 
     @Test
-    fun verticalSwipeWithoutReloadSettingIsNotConsumed() {
+    fun additionalPointerStartsNewReferenceGeometry() {
         val helper = MultitouchGestureHelper(50f)
-        helper.onPointerDown(0f, 100f)
-        helper.onMove(0f, 500f)
-        val result = helper.onPointerUp(2, settings(twoFinger = false, threeFinger = false, reload = false))
-        assertFalse(result.consumed)
-        assertEquals(Action.NONE, result.action)
+        helper.onDown()
+        helper.onPointerDown(pointers(2, 500f))
+        helper.onPointerDown(pointers(3, 500f))
+        helper.onMove(pointers(3, 100f))
+        helper.onPointerUp(pointers(3, 100f), 0)
+        val result = helper.onUp(settings(twoFinger = true, threeFinger = true))
+        assertEquals(Action.OPEN_PREDECESSOR, result)
     }
 
     @Test
-    fun horizontalDecisionWinsOverReload() {
+    fun inconsistentPointerIdsCancelGesture() {
         val helper = MultitouchGestureHelper(50f)
-        helper.onPointerDown(500f, 100f)
-        helper.onMove(100f, 500f)
-        val result = helper.onPointerUp(2, settings(twoFinger = true, threeFinger = false, reload = true))
-        assertEquals(Action.GO_FORWARD, result.action)
-    }
-
-    @Test
-    fun stopCoordinatesSurviveGestureBoundaryAsInOriginal() {
-        val helper = MultitouchGestureHelper(50f)
-        swipeRight(helper)
-        val first = helper.onPointerUp(2, settings(twoFinger = true, threeFinger = false, reload = false))
-        assertEquals(Action.BACK, first.action)
-        // Neuer Pointer-Down ohne Move: Der ursprüngliche Listener setzt die
-        // Stoppkoordinaten nicht zurück, es gilt weiter stopX = 500.
-        helper.onPointerDown(400f, 0f)
-        val result = helper.onPointerUp(2, settings(twoFinger = true, threeFinger = false, reload = false))
-        assertEquals(Action.BACK, result.action)
+        val start = pointers(2, 500f)
+        val end = listOf(Pointer(0, 100f, 100f), Pointer(9, 100f, 300f))
+        helper.onDown()
+        helper.onPointerDown(start)
+        helper.onMove(end)
+        helper.onPointerUp(end, 9)
+        val result = helper.onUp(settings(twoFinger = true, threeFinger = true))
+        assertEquals(Action.NONE, result)
     }
 }

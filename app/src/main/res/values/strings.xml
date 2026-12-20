@@ -91,7 +91,7 @@
     <string name="no_filemanager">Please install a file manager.</string>
     <string name="export_settings_web_apps"><![CDATA[Export settings & Web Apps]]></string>
     <string name="import_settings_web_apps"><![CDATA[Import settings & Web Apps]]></string>
-    <string name="global_settings_multitouch_reload">Use two-finger swipes ↓ to reload page</string>
+    <string name="global_settings_multitouch_reload">Pull down with one finger to reload page</string>
     <string name="allow_location_access">Allow location access</string>
     <string name="allow_drm_content">Allow DRM content</string>
     <string name="dialog_permission_location_title">Location Permission Request</string>
