@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## Version 1.17.0-beta.2 (Beta-Release der Profil-API-Strecke)
+
+* New: global sandbox switch in the toolbar of the web app overview: enables or disables profile isolation for all web apps at once, with a confirmation dialog; open web apps are closed in the process (refs #360)
+* Note: beta release of the profile API track; not yet part of the mainline releases
+
+**Deutsch**
+
+* Neu: globaler Sandbox-Schalter in der Toolbar der Web-App-Übersicht: aktiviert oder deaktiviert die Profil-Isolation für alle Web-Apps auf einmal, mit Bestätigungsdialog; dabei werden offene Web-Apps geschlossen (refs #360)
+* Hinweis: Beta-Release der Profil-API-Strecke; noch nicht Teil der Hauptlinien-Releases
+
 ## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
 
 * New: the WebView profile API replaces the process sandbox: every web app runs in its own WebView profile with separate cookies and website data (refs #246)

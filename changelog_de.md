@@ -2,6 +2,11 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.17.0-beta.2 (Beta-Release der Profil-API-Strecke)
+
+* Neu: globaler Sandbox-Schalter in der Toolbar der Web-App-Übersicht: aktiviert oder deaktiviert die Profil-Isolation für alle Web-Apps auf einmal, mit Bestätigungsdialog; dabei werden offene Web-Apps geschlossen (refs #360)
+* Hinweis: Beta-Release der Profil-API-Strecke; noch nicht Teil der Hauptlinien-Releases
+
 ## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
 
 * Neu: die WebView-Profil-API löst die Prozess-Sandbox ab: Jede Web-App läuft in ihrem eigenen WebView-Profil mit getrennten Cookies und Websitedaten (refs #246)

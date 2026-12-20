@@ -2,6 +2,10 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.17.0-beta.2 (Beta-Release der Profil-API-Strecke)
+
+* Novinka: globálny prepínač sandboxu v panely prehľadu webových aplikácií: naraz zapne alebo vypne izoláciu profilov pre všetky webové aplikácie, s potvrdzovacím dialógom; otvorené webové aplikácie sa pritom zavrú (refs #360)
+
 ## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
 
 * Nové: API profilov WebView nahrádza sandbox procesov: každá webová aplikácia beží vo vlastnom profile WebView s oddelenými súbormi cookie a údajmi webových stránok (refs #246)

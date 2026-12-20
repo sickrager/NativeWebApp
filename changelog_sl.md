@@ -2,6 +2,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.17.0-beta.2 (Beta-Release der Profil-API-Strecke)
+
+* Novost: splošno stikalo za peskovnik v orodni vrstici pregleda spletnih aplikacij: naenkrat vklopi ali izklopi izolacijo profilov za vse spletne aplikacije, s potrditvenim pogovornim oknom; odprte spletne aplikacije se pri tem zaprejo (refs #360)
+
 ## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
 
 * Novo: API profilov WebView nadomešča peskovnik procesov: vsaka spletna aplikacija teče v svojem profilu WebView z ločenimi piškotki in podatki spletišč (refs #246)
