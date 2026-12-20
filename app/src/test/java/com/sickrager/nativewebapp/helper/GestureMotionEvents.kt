@@ -29,7 +29,7 @@ internal object GestureMotionEvents {
             coords.size = 1f
             coords
         }
-        val action = actionMasked or (actionIndex shl MotionEvent.ACTION_INDEX_SHIFT)
+        val action = actionMasked or (actionIndex shl MotionEvent.ACTION_POINTER_INDEX_SHIFT)
         return MotionEvent.obtain(
             downTime,
             eventTime,
