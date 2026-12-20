@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Novice</h1>
-        <h3>Version: v1.16.4</h3>
+        <h3>Version: v1.16.5</h3>
         <div class="list-wrapper">
           <ul>
-<li>Sprememba: Diagnostična izdaja za sledenje dotikovnim dogodkom od obdelave v dejavnosti prek vsebnikov, WebView, poslušalca in pomočnika za geste do izvedbe dejanja in nalaganja strani; ID-ji gest, zaporedne številke, podatki kazalnikov in omejeni povzetki gibov se beležijo za vsak proces brez spreminjanja delovanja gest</li>
+<li>Popravek: trajno posredovanje dotikov ostane nameščeno tudi ob zamenjavi zunanjega dotiknega poslušalca WebView, zato navigacija in ponovno nalaganje z dvema prstoma delujeta tudi z vidnimi kontrolami za zumiranje; pragi gest, smeri, odločitve o porabi, navigacija, ponovno nalaganje in displayZoomControls ostanejo nespremenjeni</li>
 </ul>
 <h3>Prejšnje novice (v angleščini)</h3>
 <ul>
-<li>Change: diagnostic release to narrow down touch delivery for the reported multi-touch gesture issue; activity and listener events, window focus and view visibility are now recorded, routine data-load logging is removed, and concurrent log writes are synchronized without changing gesture behavior</li>
+<li>Change: diagnostic release to trace touch events from activity dispatch through containers, WebViews, listener and gesture helper to action execution and page loading; gesture IDs, sequence numbers, pointer data and bounded move summaries are recorded per process without changing gesture behavior</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

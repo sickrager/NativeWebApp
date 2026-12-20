@@ -17,10 +17,10 @@
     <main>
       <article id="update">
         <h1>Aktuelle Neuerungen</h1>
-        <h3>Version: v1.16.4</h3>
+        <h3>Version: v1.16.5</h3>
         <div class="list-wrapper">
           <ul>
-<li>Änderung: Diagnose-Release zur Aufzeichnung der Touch-Kette von der Activity über Container, WebViews, Listener und Gesten-Helper bis zur Aktionsausführung und zum Seitenladen; Gesten-IDs, Sequenznummern, Pointer-Daten und begrenzte Move-Zusammenfassungen werden pro Prozess protokolliert, ohne das Gestenverhalten zu ändern</li>
+<li>Fix: Die persistente Touch-Weiterleitung bleibt nun auch dann installiert, wenn der externe Touch-Listener der WebView ausgetauscht wird; dadurch funktionieren Zwei-Finger-Navigation und Reload auch bei sichtbaren Zoom-Buttons. Schwellen, Richtungen, Konsumierungsentscheidungen, Navigation, Reload und displayZoomControls bleiben unverändert</li>
           </ul>
           <p><b>Hinweis:</b> NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Garantie und ohne Gewährleistung bereitgestellt; die APK ist mit einem selbst erzeugten, nicht offiziellen Signaturzertifikat signiert.</p>
         </div>
