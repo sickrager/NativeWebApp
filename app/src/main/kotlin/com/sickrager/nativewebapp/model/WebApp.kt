@@ -17,6 +17,8 @@ data class WebApp(var baseUrl: String, val ID: Int) {
     var title: String
     var isActiveEntry = true
     var isOverrideGlobalSettings = true
+    // Per-app profile isolation for the global sandbox switch (refs #360).
+    var isUseIsolatedProfile = true
 
     var isOpenUrlExternal = false
     var isAllowCookies = true
@@ -78,6 +80,7 @@ data class WebApp(var baseUrl: String, val ID: Int) {
 
     //This part of the copy ctor should be callable independently from actual object construction to copy values of the global web app template
     fun copySettings(other: WebApp) {
+        isUseIsolatedProfile = other.isUseIsolatedProfile
         isOpenUrlExternal = other.isOpenUrlExternal
         isAllowCookies = other.isAllowCookies
         isAllowThirdPartyCookies = other.isAllowThirdPartyCookies

@@ -44,6 +44,10 @@ object WebViewProfileHelper {
             Log.w(TAG, "MULTI_PROFILE not supported by the WebView provider; " + webapp.title + " runs on the default profile")
             return null
         }
+        if (!webapp.isUseIsolatedProfile) {
+            Log.i(TAG, webapp.title + " runs on the default profile (sandbox disabled, refs #360)")
+            return null
+        }
         // WebViewCompat.setProfile takes the profile NAME (webkit 1.14.0); the
         // profile object itself is created by ProfileStore.getOrCreateProfile.
         val profileName = profileNameFor(webapp)
@@ -59,8 +63,9 @@ object WebViewProfileHelper {
      * apps.
      */
     @JvmStatic
-    fun cookieManagerFor(webapp: WebApp): CookieManager =
-        if (WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
+    fun cookieManagerFor(webapp: WebApp): CookieManager {
+        if (!webapp.isUseIsolatedProfile) return CookieManager.getInstance()
+        return if (WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
             try {
                 ProfileStore.getInstance().getProfile(profileNameFor(webapp))?.cookieManager
                     ?: CookieManager.getInstance()
@@ -71,6 +76,7 @@ object WebViewProfileHelper {
         } else {
             CookieManager.getInstance()
         }
+    }
 
     /**
      * Deletes the web app's profile data (cookies, web storage, cache).

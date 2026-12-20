@@ -18,8 +18,20 @@ class WebAppDeserializer : JsonDeserializer<WebApp> {
     ): WebApp {
         val obj = json.asJsonObject
         val webapp = Gson().fromJson(obj, WebApp::class.java)
+        patchIsolationFlag(webapp, obj)
         patchDataVersion1500(webapp, obj)
         return webapp
+    }
+
+    /**
+     * Web apps persisted before the global sandbox switch existed (refs #360)
+     * must stay isolated: Gson leaves a missing boolean at its JVM default
+     * (false), so the flag is restored explicitly when the JSON has no entry.
+     */
+    private fun patchIsolationFlag(webapp: WebApp, obj: JsonObject) {
+        if (!obj.has("isUseIsolatedProfile")) {
+            webapp.isUseIsolatedProfile = true
+        }
     }
 
     /**
