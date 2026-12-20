@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.16.5
+
+* Oprava: Persistentní předávání dotykových událostí zůstává nainstalováno i při výměně externího posluchače dotyků WebView, takže gesta dvěma prsty pro navigaci a obnovení fungují i při viditelných ovládacích prvcích zoomu; prahy gest, směry, rozhodnutí o spotřebování, navigace, obnovení a displayZoomControls zůstávají beze změny (refs #343)
+
 ## Version 1.16.4
 
 * Změna: Diagnostické vydání pro sledování dotykových událostí od aktivity přes kontejnery a WebView, listener a pomocnou třídu gest až po provedení akce a načtení stránky; ID gest, sekvenční čísla, data ukazatelů a omezená shrnutí pohybů se protokolují pro každý proces bez změny chování gest (refs #339, refs #331, refs #341)

@@ -3,6 +3,10 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.16.5
+
+* Correzione: la distribuzione persistente dei tocchi resta installata anche quando il listener tattile esterno di WebView viene sostituito, quindi navigazione e reload a due dita funzionano anche con i controlli zoom visibili; soglie, direzioni, decisioni di consumo, navigazione, reload e displayZoomControls restano invariati (refs #343)
+
 ## Version 1.16.4
 
 * Modifica: release di diagnostica per tracciare gli eventi touch dalla distribuzione nell’activity attraverso container, WebView, listener e l’helper dei gesti fino all’esecuzione delle azioni e al caricamento delle pagine; ID dei gesti, numeri di sequenza, dati dei puntatori e riepiloghi limitati dei movimenti vengono registrati per processo senza modificare il comportamento dei gesti (refs #339, refs #331, refs #341)

@@ -3,6 +3,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.16.5
+
+* Javítás: a perzisztens érintés-továbbítás akkor is telepítve marad, ha a WebView külső érintéskezelője cserélődik, így kétujjas navigáció és újratöltés a látható zoomvezérlőkkel is működik; a gesztusküszöbök, irányok, fogyasztási döntések, navigáció, újratöltés és displayZoomControls változatlanok (refs #343)
+
 ## Version 1.16.4
 
 * Változás: diagnosztikai kiadás az érintési események teljes láncának naplózásához az activitytól a tárolókon, WebView-kon, listeneren és gesztussegéden keresztül a műveletvégrehajtásig és az oldalbetöltésig; a gesztusazonosítókat, sorozatszámokat, mutatóadatokat és korlátozott mozgásösszefoglalókat folyamatonként naplózza a rendszer a gesztusok működésének megváltoztatása nélkül (refs #339, refs #331, refs #341)

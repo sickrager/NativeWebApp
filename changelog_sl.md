@@ -3,6 +3,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.16.5
+
+* Popravek: trajno posredovanje dotikov ostane nameščeno tudi ob zamenjavi zunanjega dotiknega poslušalca WebView, zato navigacija in ponovno nalaganje z dvema prstoma delujeta tudi z vidnimi kontrolami za zumiranje; pragi gest, smeri, odločitve o porabi, navigacija, ponovno nalaganje in displayZoomControls ostanejo nespremenjeni (refs #343)
+
 ## Version 1.16.4
 
 * Sprememba: Diagnostična izdaja za sledenje dotikovnim dogodkom od obdelave v dejavnosti prek vsebnikov, WebView, poslušalca in pomočnika za geste do izvedbe dejanja in nalaganja strani; ID-ji gest, zaporedne številke, podatki kazalnikov in omejeni povzetki gibov se beležijo za vsak proces brez spreminjanja delovanja gest (refs #339, refs #331, refs #341)

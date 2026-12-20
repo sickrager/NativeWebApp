@@ -3,6 +3,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.16.5
+
+* Correction : la distribution persistante des tactiles reste installée lorsque l’écouteur tactile externe de WebView est remplacé, afin que la navigation et le rechargement à deux doigts fonctionnent aussi avec les commandes de zoom visibles ; seuils, directions, décisions de consommation, navigation, rechargement et displayZoomControls restent inchangés (refs #343)
+
 ## Version 1.16.4
 
 * Changement : version de diagnostic pour suivre les événements tactiles depuis la distribution dans l’activité à travers les conteneurs, les WebView, l’écouteur et l’assistant de gestes jusqu’à l’exécution des actions et au chargement des pages ; les identifiants de geste, numéros de séquence, données de pointeurs et résumés limités des mouvements sont consignés par processus sans modifier le comportement des gestes (refs #339, refs #331, refs #341)
