@@ -18,7 +18,6 @@
     <string name="global_settings">Global Settings</string>
     <string name="these_settings_are_applied_globally_and_override_app_specific_settings">These settings are used by all Web Apps, except those which explicitly override the global settings.</string>
     <string name="clear_cookies_after_usage">Clear cookies after usage</string>
-    <string name="use_three_finger_swipes_to_switch_between_web_apps_experimental">Use three-finger swipes ⇄ to switch between Web Apps (experimental)</string>
     <string name="select_ui_mode">Select UI mode</string>
     <string name="save">Save</string>
     <string name="loading_icon_and_website_title">Loading icon and website title…</string>
