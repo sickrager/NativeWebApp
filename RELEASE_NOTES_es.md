@@ -1,10 +1,10 @@
 
-# NativeWebApp v1.16.4 (Español)
+# NativeWebApp v1.16.5 (Español)
 
 NativeWebApp es un proyecto de código abierto independiente, publicado bajo GPL-3.0. Existe una sola versión de la aplicación; los APK precompilados están disponibles en la página de versiones de GitHub.
 
-## Notas de la versión v1.16.4
+## Notas de la versión v1.16.5
 
-- Cambio: versión de diagnóstico para seguir los eventos táctiles desde el procesamiento de la actividad a través de contenedores, WebViews, listener y auxiliar de gestos hasta la ejecución de acciones y la carga de páginas; los ID de gesto, números de secuencia, datos de punteros y resúmenes limitados de movimientos se registran por proceso sin cambiar el comportamiento de los gestos (refs #339, refs #331, refs #341)
+- Corrección: la distribución persistente de toques sigue instalada cuando se sustituye el listener táctil externo de WebView, por lo que la navegación y la recarga con dos dedos también funcionan con los controles de zoom visibles; los umbrales, direcciones, decisiones de consumo, navegación, recarga y displayZoomControls no cambian (refs #343)
 
 Notas completas (inglés): RELEASE_NOTES.md
