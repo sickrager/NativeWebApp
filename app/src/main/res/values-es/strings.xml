@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name" translatable="false">NativeWebApp</string>
+    <string name="app_name" translatable="false">NativeWebApp Beta</string>
     <string name="action_settings">Configuraciones</string>
     <!-- Strings used for fragments for navigation -->
     <string name="spinner_prompt">Modo de interfaz</string>
