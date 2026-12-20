@@ -88,6 +88,10 @@ android {
     }
     buildTypes {
         release {
+            // Beta track: distinct application id so the beta installs parallel to the stable
+            // app and later updates never collide (refs #363, Nutzerauftrag 20.12.2026)
+            applicationIdSuffix ".beta"
+            resValue "string", "app_name", "NativeWebApp Beta"
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             // Release APKs are signed with the same stable key as debug builds so they are
