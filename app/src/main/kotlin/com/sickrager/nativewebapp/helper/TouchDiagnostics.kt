@@ -157,7 +157,6 @@ object TouchDiagnostics {
                 "zoomSetting=${zoom.enabled} supportZoom=${zoom.support} " +
                 "builtInZoom=${zoom.builtInControls} displayZoom=${zoom.displayControls} " +
                 "twoFinger=${settings.isTwoFingerMultitouch} " +
-                "threeFinger=${settings.isThreeFingerMultitouch} " +
                 "reload=${settings.isMultitouchReload} " +
                 "provider=${provider?.packageName ?: "unknown"} " +
                 "providerVersion=${provider?.versionName ?: "unknown"} " +

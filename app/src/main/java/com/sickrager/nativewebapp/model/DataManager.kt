@@ -147,7 +147,6 @@ class DataManager private constructor() {
         settings.setClearCookies(appdata!!.getBoolean(shared_pref_glob_cookie, false))
         settings.isTwoFingerMultitouch = appdata!!.getBoolean(shared_pref_glob_2fmultitouch, true)
         settings.isMultitouchReload = appdata!!.getBoolean(shared_pref_glob_multitouch_reload, true)
-        settings.isThreeFingerMultitouch = appdata!!.getBoolean(shared_pref_glob_3fmultitouch, false)
         settings.isShowProgressbar = appdata!!.getBoolean(shared_pref_glob_progressbar, false)
         settings.themeId = appdata!!.getInt(shared_pref_glob_ui_theme, 0)
     }
@@ -309,26 +308,6 @@ class DataManager private constructor() {
         }
     }
 
-    fun getSuccessor(i: Int): WebApp {
-        val invalid = _websites.size
-        var neighbor = i
-        do {
-            neighbor += 1
-            if (neighbor == invalid) neighbor = 0
-        } while (!_websites[neighbor].isActiveEntry)
-        return _websites[neighbor]
-    }
-
-    fun getPredecessor(i: Int): WebApp {
-        val invalid = -1
-        var neighbor = i
-        do {
-            neighbor -= 1
-            if (neighbor == invalid) neighbor = _websites.size - 1
-        } while (!_websites[neighbor].isActiveEntry)
-        return _websites[neighbor]
-    }
-
     private fun assertGlobalWebappData() {
         val override = settings.globalWebApp.isOverrideGlobalSettings
         val container = settings.globalWebApp.containerId
@@ -367,7 +346,6 @@ class DataManager private constructor() {
         private const val shared_pref_glob_cookie = "Cookies"
         private const val shared_pref_glob_2fmultitouch = "TwoFingerMultiTouch"
         private const val shared_pref_glob_multitouch_reload = "ReloadMultiTouch"
-        private const val shared_pref_glob_3fmultitouch = "ThreeFingerMultiTouch"
         private const val shared_pref_glob_progressbar = "LoadProgressBarAlwaysShown"
         private const val shared_pref_glob_ui_theme = "UITheme"
         private const val shared_pref_global_settings_json = "globalSettingsStoredAsJson"

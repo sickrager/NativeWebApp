@@ -14,16 +14,13 @@ class MultitouchGestureHelper(private val threshold: Float) {
 
     enum class Action {
         NONE,
-        OPEN_PREDECESSOR,
-        OPEN_SUCCESSOR,
         GO_FORWARD,
         BACK,
         RELOAD
     }
 
     data class Settings(
-        val isTwoFingerMultitouch: Boolean,
-        val isThreeFingerMultitouch: Boolean
+        val isTwoFingerMultitouch: Boolean
     )
 
     data class Pointer(val id: Int, val x: Float, val y: Float)
@@ -43,7 +40,7 @@ class MultitouchGestureHelper(private val threshold: Float) {
     /**
      * Beginnt mit dem jeweiligen Pointer-Bestand eine neue Referenzmessung.
      * Ein zusätzlicher Finger ersetzt die Referenz, damit keine alten
-     * Koordinaten in eine Drei-Finger-Geste hineinreichen.
+     * Koordinaten in die neue Geste hineinreichen.
      */
     fun onPointerDown(pointers: List<Pointer>) {
         reset()
@@ -101,11 +98,7 @@ class MultitouchGestureHelper(private val threshold: Float) {
         if (snapshot == null || !isHorizontalSwipe(snapshot)) return Action.NONE
         val swipeLeft = snapshot.deltaX < 0f
         return when {
-            snapshot.pointerCount == THREE_FINGER_COUNT && settings.isThreeFingerMultitouch ->
-                if (swipeLeft) Action.OPEN_PREDECESSOR else Action.OPEN_SUCCESSOR
             snapshot.pointerCount == TWO_FINGER_COUNT && settings.isTwoFingerMultitouch ->
-                if (swipeLeft) Action.GO_FORWARD else Action.BACK
-            snapshot.pointerCount == THREE_FINGER_COUNT && settings.isTwoFingerMultitouch ->
                 if (swipeLeft) Action.GO_FORWARD else Action.BACK
             else -> Action.NONE
         }
@@ -130,7 +123,6 @@ class MultitouchGestureHelper(private val threshold: Float) {
         const val DEFAULT_THRESHOLD_DP = 64f
         private const val MIN_POINTER_COUNT = 2
         private const val TWO_FINGER_COUNT = 2
-        private const val THREE_FINGER_COUNT = 3
         private const val DIRECTION_DOMINANCE = 1.5f
         private const val PINCH_SPAN_THRESHOLD_FACTOR = 0.5f
         private const val PINCH_SPAN_RATIO = 0.20f
