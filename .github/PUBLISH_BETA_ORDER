@@ -1,5 +1,0 @@
-PUBLISH BETA ORDER (Einmal-Trigger, danach zu entfernen)
-
-Ausdruecklicher Nutzerauftrag vom 20.12.2026: Beta-Release v1.17.0-beta.2 veroeffentlichen (versionCode 90002, DEV-WebViewProfile d2a628c).
-Releasegrund: PR #361 globaler Sandbox-Schalter (refs #360) nach Squash-Merge 62419c7; Versionsbump und Changelog per PR #362 (d2a628c).
-Nutzerguard: beta-publish.yml bleibt manuell (publish_beta=true bzw. dieser Einmal-Trigger); KEINE automatischen Beta-Publishes (refs #246).
