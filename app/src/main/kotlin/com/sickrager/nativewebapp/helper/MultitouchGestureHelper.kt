@@ -1,24 +1,16 @@
-
 package com.sickrager.nativewebapp.helper
 
 import kotlin.math.abs
 
 /**
- * Entscheidungslogik der Mehrfinger-Gesten aus WebViewActivity (refs #249,
- * Teil 2). Die Klasse kapselt den Zustand des früheren anonymen
- * OnTouchListener (Modus sowie Start-/Stoppkoordinaten) und liefert je Geste
- * eine Aktion plus die Information, ob das Event konsumiert wurde. Sie ist
- * bewusst frei von Android-Abhängigkeiten, damit die Entscheidungen hermetisch
- * per JVM-Test prüfbar sind; die Ausführung der Aktionen bleibt in der
- * Activity.
+ * Erkennt horizontale Mehrfinger-Wischgesten ohne Android-Abhängigkeiten.
  *
- * Verhaltensneutral gegenüber dem ursprünglichen Listener, einschliesslich
- * seiner Eigenheiten: Die Stoppkoordinaten werden nur während eines aktiven
- * Swipes aktualisiert, ein neuer Pointer-Down setzt sie nicht zurück, und der
- * Fall-through im Pointer-Up-Zweig des urspruenglichen Java-switch ist
- * wirkungslos, weil der Modus dort bereits auf NONE steht.
+ * Pointer werden über ihre stabile ID statt über ihren wechselnden Index
+ * zugeordnet. Die Entscheidung verwendet Schwerpunkt, Span und Richtungs-
+ * dominanz. Pinch-Bewegungen und mehrdeutige Gesten lösen keine Navigation aus.
+ * Die Aktion wird erst beim finalen UP genau einmal zurückgegeben (refs #351).
  */
-class MultitouchGestureHelper(private val threshold: Float = DEFAULT_THRESHOLD) {
+class MultitouchGestureHelper(private val threshold: Float) {
 
     enum class Action {
         NONE,
@@ -31,76 +23,116 @@ class MultitouchGestureHelper(private val threshold: Float = DEFAULT_THRESHOLD) 
 
     data class Settings(
         val isTwoFingerMultitouch: Boolean,
-        val isThreeFingerMultitouch: Boolean,
-        val isMultitouchReload: Boolean
+        val isThreeFingerMultitouch: Boolean
     )
 
-    data class Result(val consumed: Boolean, val action: Action = Action.NONE)
+    data class Pointer(val id: Int, val x: Float, val y: Float)
 
-    private enum class Mode { NONE, SWIPE }
+    private var startPointers: Map<Int, Pointer> = emptyMap()
+    private var pendingSnapshot: GestureSnapshot? = null
 
-    private var mode = Mode.NONE
-    private var startX = 0f
-    private var stopX = 0f
-    private var startY = 0f
-    private var stopY = 0f
-
-    /** Zweiter Finger aufgesetzt: Swipe-Modus starten und Startpunkt merken. */
-    fun onPointerDown(x: Float, y: Float): Result {
-        mode = Mode.SWIPE
-        startX = x
-        startY = y
-        return Result(consumed = true)
+    init {
+        require(threshold > 0f) { "threshold must be positive" }
     }
 
-    /** Bewegung: Stoppkoordinaten nur im Swipe-Modus fortschreiben. */
-    fun onMove(x: Float, y: Float): Result {
-        if (mode == Mode.SWIPE) {
-            stopX = x
-            stopY = y
-        }
-        return Result(consumed = false)
+    /** Setzt beim ersten Finger vollständig zurück. */
+    fun onDown() {
+        reset()
     }
 
     /**
-     * Finger gehoben: über die gespeicherten Koordinaten entscheiden.
-     * Horizontale Wischbewegungen haben Vorrang vor dem Reload.
+     * Beginnt mit dem jeweiligen Pointer-Bestand eine neue Referenzmessung.
+     * Ein zusätzlicher Finger ersetzt die Referenz, damit keine alten
+     * Koordinaten in eine Drei-Finger-Geste hineinreichen.
      */
-    fun onPointerUp(pointerCount: Int, settings: Settings): Result {
-        mode = Mode.NONE
-        var result = Result(consumed = false)
-        if (abs(startX - stopX) > threshold) {
-            result = if (startX > stopX) {
-                when {
-                    pointerCount == THREE_FINGER_POINTER_COUNT && settings.isThreeFingerMultitouch ->
-                        Result(consumed = true, action = Action.OPEN_PREDECESSOR)
-                    settings.isTwoFingerMultitouch ->
-                        Result(consumed = true, action = Action.GO_FORWARD)
-                    else -> Result(consumed = true)
-                }
-            } else {
-                when {
-                    pointerCount == THREE_FINGER_POINTER_COUNT && settings.isThreeFingerMultitouch ->
-                        Result(consumed = true, action = Action.OPEN_SUCCESSOR)
-                    settings.isTwoFingerMultitouch ->
-                        Result(consumed = true, action = Action.BACK)
-                    else -> Result(consumed = true)
-                }
-            }
-        } else if (settings.isMultitouchReload && abs(startY - stopY) > threshold) {
-            result = if (stopY > startY) {
-                Result(consumed = true, action = Action.RELOAD)
-            } else {
-                Result(consumed = true)
-            }
-        }
-        return result
+    fun onPointerDown(pointers: List<Pointer>) {
+        reset()
+        if (pointers.size < MIN_POINTER_COUNT) return
+        val mapped = pointers.associateBy { it.id }
+        if (mapped.size != pointers.size) return
+        startPointers = mapped
     }
 
+    /** Verwirft eine Geste, wenn ihre Pointer-Identität inkonsistent wird. */
+    fun onMove(pointers: List<Pointer>) {
+        if (startPointers.isEmpty() || pendingSnapshot != null) return
+        if (!hasSamePointerIds(pointers)) reset()
+    }
+
+    /**
+     * Friert die Entscheidung beim ersten POINTER_UP ein. Das Event enthält
+     * den gehobenen Finger noch, sodass alle Koordinaten verfügbar bleiben.
+     */
+    fun onPointerUp(pointers: List<Pointer>, liftedPointerId: Int) {
+        if (startPointers.isEmpty() || pendingSnapshot != null) return
+        if (pointers.none { it.id == liftedPointerId } || !hasSamePointerIds(pointers)) {
+            reset()
+            return
+        }
+        pendingSnapshot = GestureGeometry.createSnapshot(startPointers, pointers)
+        if (pendingSnapshot == null) reset()
+    }
+
+    /** Gibt höchstens eine Aktion zurück und setzt anschließend alles zurück. */
+    fun onUp(settings: Settings): Action {
+        val snapshot = pendingSnapshot
+        reset()
+        return classify(snapshot, settings)
+    }
+
+    /** Bricht die Geste ohne Aktion ab. */
+    fun onCancel() {
+        reset()
+    }
+
+    /** Löscht Referenz, eingefrorene Entscheidung und alle Gestenreste. */
+    fun reset() {
+        startPointers = emptyMap()
+        pendingSnapshot = null
+    }
+
+    private fun hasSamePointerIds(pointers: List<Pointer>): Boolean {
+        if (pointers.size != startPointers.size) return false
+        val ids = pointers.map { it.id }.toSet()
+        return ids.size == pointers.size && ids == startPointers.keys
+    }
+
+    private fun classify(snapshot: GestureSnapshot?, settings: Settings): Action {
+        if (snapshot == null || !isHorizontalSwipe(snapshot)) return Action.NONE
+        val swipeLeft = snapshot.deltaX < 0f
+        return when {
+            snapshot.pointerCount == THREE_FINGER_COUNT && settings.isThreeFingerMultitouch ->
+                if (swipeLeft) Action.OPEN_PREDECESSOR else Action.OPEN_SUCCESSOR
+            snapshot.pointerCount == TWO_FINGER_COUNT && settings.isTwoFingerMultitouch ->
+                if (swipeLeft) Action.GO_FORWARD else Action.BACK
+            snapshot.pointerCount == THREE_FINGER_COUNT && settings.isTwoFingerMultitouch ->
+                if (swipeLeft) Action.GO_FORWARD else Action.BACK
+            else -> Action.NONE
+        }
+    }
+
+    private fun isHorizontalSwipe(snapshot: GestureSnapshot): Boolean {
+        val horizontalDistance = abs(snapshot.deltaX)
+        return when {
+            horizontalDistance < threshold -> false
+            horizontalDistance <= abs(snapshot.deltaY) * DIRECTION_DOMINANCE -> false
+            !snapshot.directionsAgree -> false
+            else -> !isPinch(snapshot)
+        }
+    }
+
+    private fun isPinch(snapshot: GestureSnapshot): Boolean =
+        snapshot.spanChange >= threshold * PINCH_SPAN_THRESHOLD_FACTOR &&
+            snapshot.spanRatio >= PINCH_SPAN_RATIO
+
     companion object {
-        /** Entspricht dem frueheren TRESHOLD der Activity (100 px). */
-        const val DEFAULT_THRESHOLD = 100f
-        /** Entspricht der Zeigerzahl drei des ursprünglichen Listeners. */
-        private const val THREE_FINGER_POINTER_COUNT = 3
+        /** Produktions-Schwellwert, von der Activity mit der Displaydichte multipliziert. */
+        const val DEFAULT_THRESHOLD_DP = 64f
+        private const val MIN_POINTER_COUNT = 2
+        private const val TWO_FINGER_COUNT = 2
+        private const val THREE_FINGER_COUNT = 3
+        private const val DIRECTION_DOMINANCE = 1.5f
+        private const val PINCH_SPAN_THRESHOLD_FACTOR = 0.5f
+        private const val PINCH_SPAN_RATIO = 0.20f
     }
 }

@@ -70,7 +70,10 @@ fun interface PermissionGrantedCallback {
     fun execute()
 }
 
-class CustomWebChromeClient(private val host: WebViewClientsHost) : WebChromeClient() {
+class CustomWebChromeClient(
+    private val host: WebViewClientsHost,
+    private val refreshController: WebViewRefreshController? = null
+) : WebChromeClient() {
     private var mCustomView: View? = null
     private var mCustomViewCallback: WebChromeClient.CustomViewCallback? = null
     private var mOriginalOrientation = 0
@@ -186,6 +189,7 @@ class CustomWebChromeClient(private val host: WebViewClientsHost) : WebChromeCli
     }
 
     override fun onProgressChanged(view: WebView, progress: Int) {
+        if (progress == 100) refreshController?.stopRefreshing()
         if (DataManager.getInstance().settings.isShowProgressbar || host.currently_reloading) {
             if (host.progressBar!!.visibility == ProgressBar.GONE && progress < 100) {
                 host.progressBar!!.visibility = ProgressBar.VISIBLE
@@ -207,7 +211,10 @@ class CustomWebChromeClient(private val host: WebViewClientsHost) : WebChromeCli
     }
 }
 
-class CustomBrowser(private val host: WebViewClientsHost) : WebViewClient() {
+class CustomBrowser(
+    private val host: WebViewClientsHost,
+    private val refreshController: WebViewRefreshController? = null
+) : WebViewClient() {
 
     private var adblockClient: AdFilter? = null
 
@@ -223,6 +230,7 @@ class CustomBrowser(private val host: WebViewClientsHost) : WebViewClient() {
     }
 
     override fun onPageFinished(view: WebView, url: String) {
+        refreshController?.stopRefreshing()
         TouchDiagnostics.logPageLoad("Page.finished", view, url)
         if (url == "about:blank") {
             val langExtension = LocaleUtils.fileEnding
@@ -249,6 +257,7 @@ class CustomBrowser(private val host: WebViewClientsHost) : WebViewClient() {
     override fun onReceivedError(view: WebView, request: WebResourceRequest, error: WebResourceError) {
         super.onReceivedError(view, request, error)
         if (!request.isForMainFrame) return
+        refreshController?.stopRefreshing()
         val langExtension = LocaleUtils.fileEnding
         val retryTarget = URLEncoder.encode(host.webapp!!.baseUrl, "UTF-8")
         view.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html?retry=" + retryTarget)

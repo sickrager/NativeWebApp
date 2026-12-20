@@ -1,98 +1,120 @@
 package com.sickrager.nativewebapp.helper
 
-import android.annotation.SuppressLint
 import android.view.MotionEvent
 import android.view.View
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.GlobalSettings
 import com.sickrager.nativewebapp.model.WebApp
 
 /**
- * Fachlicher Gesten-Handler aus WebViewActivity, unverändert ausgelagert (refs #343).
+ * Fachliche Gestenbeobachtung hinter dem WebView-Dispatch (refs #351).
  *
- * MultitouchGestureHelper, Einstellungen, Protokollstationen und die Reihenfolge
- * der Aktionsausführung bleiben erhalten. Die Activity führt weiterhin alle
- * Navigations- und Reload-Aktionen über den übergebenen Callback aus.
+ * Diese Klasse ist bewusst kein View.OnTouchListener mehr. Sie konsumiert
+ * keine Pointer-Ereignisse und führt eine erkannte Navigation erst nach dem
+ * vollständigen Dispatch des DiagnosticFrameLayout aus.
  */
-class WebViewGestureTouchHandler private constructor(
-    private val webappID: Int,
+class WebViewGestureTouchHandler internal constructor(
+    private val desktopProvider: () -> Boolean,
+    private val settingsProvider: () -> GlobalSettings,
+    threshold: Float,
     private val actionExecutor: (MultitouchGestureHelper.Action) -> Unit
-) : View.OnTouchListener {
+) {
 
-    private val gestureHelper = MultitouchGestureHelper()
+    private val gestureHelper = MultitouchGestureHelper(threshold)
 
-    /** Wie bisher in setupWebView: keine zusätzliche Klick-Konsumierung einführen. */
-    @SuppressLint("ClickableViewAccessibility")
-    override fun onTouch(view: View, event: MotionEvent): Boolean {
-        TouchDiagnostics.logEvent("Listener", event, view)
-        val webapp = DataManager.getInstance().getWebApp(webappID)!!
-        val action = event.action and MotionEvent.ACTION_MASK
-        if (webapp.isRequestDesktop) {
-            return handleDesktop(view, event, action)
+    /** Wertet das bereits an die WebView weitergeleitete Ereignis nur beobachtend aus. */
+    fun onTouchEvent(view: View, event: MotionEvent) {
+        if (desktopProvider()) {
+            gestureHelper.reset()
+            TouchDiagnostics.logEvent("Gesture.desktop", event, view, "consumed=false")
+            return
         }
-        val consumed = handleGesture(view, event, action)
-        TouchDiagnostics.logEvent("Listener.result", event, view, "handled=$consumed")
-        return consumed
-    }
-
-    private fun handleDesktop(view: View, event: MotionEvent, action: Int): Boolean {
-        if (action == MotionEvent.ACTION_POINTER_DOWN || action == MotionEvent.ACTION_POINTER_UP) {
-            TouchDiagnostics.logEvent("Listener.desktop", event, view, "verworfen=true")
-        }
-        TouchDiagnostics.logEvent("Listener.result", event, view, "handled=false")
-        return false
-    }
-
-    private fun handleGesture(view: View, event: MotionEvent, action: Int): Boolean {
-        var consumed = false
-        when (action) {
-            MotionEvent.ACTION_POINTER_DOWN -> {
-                consumed = gestureHelper.onPointerDown(event.getX(0), event.getY(0)).consumed
-                TouchDiagnostics.logEvent("Helper.pointerDown", event, view, "consumed=$consumed")
+        val pointers = pointers(event)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                gestureHelper.onDown()
+                TouchDiagnostics.logEvent("Helper.down", event, view, "consumed=false")
             }
-            MotionEvent.ACTION_POINTER_UP -> {
-                consumed = handlePointerUp(view, event)
+            MotionEvent.ACTION_POINTER_DOWN -> {
+                gestureHelper.onPointerDown(pointers)
+                TouchDiagnostics.logEvent("Helper.pointerDown", event, view, "consumed=false")
             }
             MotionEvent.ACTION_MOVE -> {
-                consumed = gestureHelper.onMove(event.getX(0), event.getY(0)).consumed
-                TouchDiagnostics.logEvent("Helper.move", event, view, "consumed=$consumed")
+                gestureHelper.onMove(pointers)
+                TouchDiagnostics.logEvent("Helper.move", event, view, "consumed=false")
+            }
+            MotionEvent.ACTION_POINTER_UP -> {
+                gestureHelper.onPointerUp(pointers, event.getPointerId(event.actionIndex))
+                TouchDiagnostics.logEvent("Helper.pointerUp", event, view, "consumed=false")
+            }
+            MotionEvent.ACTION_UP -> finishGesture(view, event)
+            MotionEvent.ACTION_CANCEL -> {
+                gestureHelper.onCancel()
+                TouchDiagnostics.logEvent("Helper.cancel", event, view, "consumed=false")
             }
         }
-        return consumed
     }
 
-    private fun handlePointerUp(view: View, event: MotionEvent): Boolean {
-        val settings = DataManager.getInstance().settings
-        val result = gestureHelper.onPointerUp(
-            event.pointerCount,
+    private fun finishGesture(view: View, event: MotionEvent) {
+        val settings = settingsProvider()
+        val action = gestureHelper.onUp(
             MultitouchGestureHelper.Settings(
                 isTwoFingerMultitouch = settings.isTwoFingerMultitouch,
-                isThreeFingerMultitouch = settings.isThreeFingerMultitouch,
-                isMultitouchReload = settings.isMultitouchReload
+                isThreeFingerMultitouch = settings.isThreeFingerMultitouch
             )
         )
         TouchDiagnostics.logEvent(
-            "Helper.pointerUp",
+            "Helper.up",
             event,
             view,
-            "action=${result.action} consumed=${result.consumed} " +
-                "twoFinger=${settings.isTwoFingerMultitouch} " +
-                "threeFinger=${settings.isThreeFingerMultitouch} " +
-                "reload=${settings.isMultitouchReload}"
+            "action=$action consumed=false twoFinger=${settings.isTwoFingerMultitouch} " +
+                "threeFinger=${settings.isThreeFingerMultitouch}"
         )
-        actionExecutor(result.action)
-        return result.consumed
+        if (action != MultitouchGestureHelper.Action.NONE) actionExecutor(action)
     }
 
+    private fun pointers(event: MotionEvent): List<MultitouchGestureHelper.Pointer> =
+        (0 until event.pointerCount).map { index ->
+            MultitouchGestureHelper.Pointer(
+                id = event.getPointerId(index),
+                x = event.getX(index),
+                y = event.getY(index)
+            )
+        }
+
     companion object {
-        /** Installiert den persistenten Handler und protokolliert den Registrierungskontext. */
+        /**
+         * Installiert Refresh und Gestenbeobachtung entlang der festen Layout-Hierarchie.
+         * Sichtbare Zoombuttons werden ausgeblendet, Pinch-Zoom selbst bleibt unverändert.
+         */
         fun install(
             view: DiagnosticWebView,
             webapp: WebApp,
             settings: GlobalSettings,
             actionExecutor: (MultitouchGestureHelper.Action) -> Unit
-        ) {
-            val handler = WebViewGestureTouchHandler(webapp.ID, actionExecutor)
+        ): WebViewRefreshController {
+            val container = view.parent as? DiagnosticFrameLayout
+                ?: error("DiagnosticWebView benötigt DiagnosticFrameLayout als Elternansicht")
+            val refreshLayout = container.parent as? SwipeRefreshLayout
+                ?: error("DiagnosticFrameLayout benötigt SwipeRefreshLayout als Elternansicht")
+            view.settings.setDisplayZoomControls(false)
+            view.setOnTouchListener(null)
+            val refreshController = WebViewRefreshController.install(
+                refreshLayout,
+                container,
+                { view },
+                { DataManager.getInstance().settings.isMultitouchReload },
+                { actionExecutor(MultitouchGestureHelper.Action.RELOAD) }
+            )
+            val threshold = MultitouchGestureHelper.DEFAULT_THRESHOLD_DP *
+                view.resources.displayMetrics.density
+            val handler = WebViewGestureTouchHandler(
+                desktopProvider = { webapp.isRequestDesktop },
+                settingsProvider = { DataManager.getInstance().settings },
+                threshold = threshold,
+                actionExecutor = actionExecutor
+            )
             TouchDiagnostics.logListenerRegistration(
                 TouchDiagnostics.ListenerRegistration(
                     view = view,
@@ -107,7 +129,8 @@ class WebViewGestureTouchHandler private constructor(
                     )
                 )
             )
-            view.setGestureTouchListener(handler)
+            container.setGestureTouchHandler(handler::onTouchEvent)
+            return refreshController
         }
     }
 }
