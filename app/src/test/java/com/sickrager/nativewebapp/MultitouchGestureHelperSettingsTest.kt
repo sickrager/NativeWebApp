@@ -7,12 +7,11 @@ import com.sickrager.nativewebapp.helper.MultitouchGestureHelper.Settings
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
-/** Hermetische Tests für Einstellungsvorrang und Gestengrenzen (refs #351). */
+/** Hermetische Tests für Gesteneinstellungen und Gestengrenzen (refs #351, #355). */
 class MultitouchGestureHelperSettingsTest {
 
-    private fun settings(twoFinger: Boolean, threeFinger: Boolean) = Settings(
-        isTwoFingerMultitouch = twoFinger,
-        isThreeFingerMultitouch = threeFinger
+    private fun settings(twoFinger: Boolean) = Settings(
+        isTwoFingerMultitouch = twoFinger
     )
 
     private fun pointers(count: Int, x: Float): List<Pointer> =
@@ -30,26 +29,26 @@ class MultitouchGestureHelperSettingsTest {
     }
 
     @Test
-    fun threeFingerSwipeLeftOpensPredecessorWithPrecedence() {
+    fun threeFingerSwipeLeftHasNoActionEvenWhenTwoFingerEnabled() {
         val helper = MultitouchGestureHelper(50f)
         swipe(helper, pointers(3, 500f), pointers(3, 100f))
-        val result = helper.onUp(settings(twoFinger = true, threeFinger = true))
-        assertEquals(Action.OPEN_PREDECESSOR, result)
+        val result = helper.onUp(settings(twoFinger = true))
+        assertEquals(Action.NONE, result)
     }
 
     @Test
-    fun threeFingerSwipeRightOpensSuccessor() {
+    fun threeFingerSwipeRightHasNoAction() {
         val helper = MultitouchGestureHelper(50f)
         swipe(helper, pointers(3, 100f), pointers(3, 500f))
-        val result = helper.onUp(settings(twoFinger = false, threeFinger = true))
-        assertEquals(Action.OPEN_SUCCESSOR, result)
+        val result = helper.onUp(settings(twoFinger = true))
+        assertEquals(Action.NONE, result)
     }
 
     @Test
-    fun threeFingerWithDisabledSettingFallsBackToTwoFinger() {
+    fun twoFingerSwipeLeftTriggersGoForwardWhenEnabled() {
         val helper = MultitouchGestureHelper(50f)
-        swipe(helper, pointers(3, 500f), pointers(3, 100f))
-        val result = helper.onUp(settings(twoFinger = true, threeFinger = false))
+        swipe(helper, pointers(2, 500f), pointers(2, 100f))
+        val result = helper.onUp(settings(twoFinger = true))
         assertEquals(Action.GO_FORWARD, result)
     }
 
@@ -57,28 +56,28 @@ class MultitouchGestureHelperSettingsTest {
     fun horizontalSwipeWithDisabledSettingsHasNoAction() {
         val helper = MultitouchGestureHelper(50f)
         swipe(helper, pointers(2, 500f), pointers(2, 100f))
-        val result = helper.onUp(settings(twoFinger = false, threeFinger = false))
+        val result = helper.onUp(settings(twoFinger = false))
         assertEquals(Action.NONE, result)
     }
 
     @Test
-    fun twoFingerSwipeDoesNotUseThreeFingerSetting() {
+    fun twoFingerSwipeRightTriggersBackWhenEnabled() {
         val helper = MultitouchGestureHelper(50f)
-        swipe(helper, pointers(2, 500f), pointers(2, 100f))
-        val result = helper.onUp(settings(twoFinger = false, threeFinger = true))
-        assertEquals(Action.NONE, result)
+        swipe(helper, pointers(2, 100f), pointers(2, 500f))
+        val result = helper.onUp(settings(twoFinger = true))
+        assertEquals(Action.BACK, result)
     }
 
     @Test
-    fun additionalPointerStartsNewReferenceGeometry() {
+    fun additionalPointerPreventsTwoFingerAction() {
         val helper = MultitouchGestureHelper(50f)
         helper.onDown()
         helper.onPointerDown(pointers(2, 500f))
         helper.onPointerDown(pointers(3, 500f))
         helper.onMove(pointers(3, 100f))
         helper.onPointerUp(pointers(3, 100f), 0)
-        val result = helper.onUp(settings(twoFinger = true, threeFinger = true))
-        assertEquals(Action.OPEN_PREDECESSOR, result)
+        val result = helper.onUp(settings(twoFinger = true))
+        assertEquals(Action.NONE, result)
     }
 
     @Test
@@ -90,7 +89,7 @@ class MultitouchGestureHelperSettingsTest {
         helper.onPointerDown(start)
         helper.onMove(end)
         helper.onPointerUp(end, 9)
-        val result = helper.onUp(settings(twoFinger = true, threeFinger = true))
+        val result = helper.onUp(settings(twoFinger = true))
         assertEquals(Action.NONE, result)
     }
 }

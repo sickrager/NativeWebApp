@@ -35,7 +35,6 @@ class WebViewGestureTouchHandlerTest {
         view = View(RuntimeEnvironment.getApplication())
         settings = mock()
         whenever(settings.isTwoFingerMultitouch).thenReturn(true)
-        whenever(settings.isThreeFingerMultitouch).thenReturn(false)
         actions = mutableListOf()
         settingsReads = 0
         desktop = false
@@ -161,6 +160,25 @@ class WebViewGestureTouchHandlerTest {
         val end = listOf(
             pointer(0, 536.3125f, 1783.375f),
             pointer(1, 740.125f, 1257.25f)
+        )
+
+        swipe(start, end)
+        finishWithRemainingPointer(end)
+
+        assertEquals(emptyList<MultitouchGestureHelper.Action>(), actions)
+    }
+
+    @Test
+    fun threeFingerSwipeDoesNotExecuteNavigation() {
+        val start = listOf(
+            pointer(0, 500f),
+            pointer(1, 500f, 300f),
+            pointer(2, 500f, 500f)
+        )
+        val end = listOf(
+            pointer(0, 100f),
+            pointer(1, 100f, 300f),
+            pointer(2, 100f, 500f)
         )
 
         swipe(start, end)
