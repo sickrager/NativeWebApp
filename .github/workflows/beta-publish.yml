@@ -5,9 +5,6 @@
 name: Publish Beta APK
 
 on:
-  push:
-    branches: [DEV-WebViewProfile]
-    paths: ['.github/PUBLISH_BETA_ORDER']
   workflow_dispatch:
     inputs:
       publish_beta:
@@ -18,7 +15,7 @@ on:
 
 jobs:
   publish-beta:
-    if: ${{ (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish_beta == true)) && github.ref == 'refs/heads/DEV-WebViewProfile' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_beta == true && github.ref == 'refs/heads/DEV-WebViewProfile' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
