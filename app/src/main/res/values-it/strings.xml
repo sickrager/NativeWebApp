@@ -78,7 +78,7 @@
     <string name="no_filemanager">Installate un gestore di file.</string>
     <string name="export_settings_web_apps"><![CDATA[Esporta Impostazioni & Web App]]></string>
     <string name="import_settings_web_apps"><![CDATA[Importa Impostazioni & Web App]]></string>
-    <string name="global_settings_multitouch_reload">Usa due dita ↓ per ricaricare la pagina</string>
+    <string name="global_settings_multitouch_reload">Trascina verso il basso con un dito per ricaricare la pagina</string>
     <string name="allow_location_access">Consenti l\'accesso alla posizione</string>
     <string name="allow_drm_content">Consenti i contenuti DRM</string>
     <string name="dialog_permission_location_title">Richiesta di autorizzazione alla localizzazione</string>
