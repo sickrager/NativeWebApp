@@ -17,7 +17,6 @@
     <string name="global_settings">Globalne nastavitve</string>
     <string name="these_settings_are_applied_globally_and_override_app_specific_settings">Te nastavitve uporabljajo vse spletne aplikacije, razen tistih, ki jih izrecno preglasijo.</string>
     <string name="clear_cookies_after_usage">Počisti piškotke po uporabi</string>
-    <string name="use_three_finger_swipes_to_switch_between_web_apps_experimental">Uporabite triprstne ⇄ gibi za preklapljanje med spletnimi aplikacijami (eksperimentalno)</string>
     <string name="select_ui_mode">Izberite način vmesnika</string>
     <string name="save">Shrani</string>
     <string name="loading_icon_and_website_title">Nalaganje ikone in naslova spletišča…</string>

@@ -17,7 +17,6 @@
     <string name="global_settings">Globálne nastavenia</string>
     <string name="these_settings_are_applied_globally_and_override_app_specific_settings">Tieto nastavenia používajú všetky webové aplikácie okrem tých, ktoré ich výslovne neprepisujú.</string>
     <string name="clear_cookies_after_usage">Vymazať súbory cookie po použití</string>
-    <string name="use_three_finger_swipes_to_switch_between_web_apps_experimental">⇄ Prepnutie medzi webovými aplikáciami potiahnutím tromi prstami (experimentálne)</string>
     <string name="select_ui_mode">Vybrať režim rozhrania</string>
     <string name="save">Uložiť</string>
     <string name="loading_icon_and_website_title">Načítava sa ikona a názov webu…</string>

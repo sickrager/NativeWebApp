@@ -18,7 +18,6 @@
     <string name="global_settings">Глобальні налаштування</string>
     <string name="these_settings_are_applied_globally_and_override_app_specific_settings">Ці налаштування використовуються всіма вебзастосунками, крім тих, які явно замінюють їх власними налаштуваннями.</string>
     <string name="clear_cookies_after_usage">Очищати cookies після використання</string>
-    <string name="use_three_finger_swipes_to_switch_between_web_apps_experimental">Використовувати свайпи трьома пальцями ⇄ для переключення між вебзастосунками (експериментально)</string>
     <string name="select_ui_mode">Вибрати режим інтерфейсу</string>
     <string name="save">Зберегти</string>
     <string name="loading_icon_and_website_title">Завантаження значка та назви сайту…</string>
