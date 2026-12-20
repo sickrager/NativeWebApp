@@ -1,6 +1,16 @@
 
 # CHANGELOG
 
+## Version 1.16.6
+
+* Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available (refs #351)
+* Change: vertical two-finger reload is replaced by one-finger pull-to-refresh at the top of the page using the existing reload setting; visible zoom buttons are hidden, and the refresh indicator ends when page loading finishes, on main-frame errors and at progress 100 (refs #351)
+
+**Deutsch**
+
+* Fix: Die WebView erhält nun den vollständigen Touch-Strom; stabile Pointer-IDs, Richtungsdominanz und Pinch-Unterdrückung verhindern fälschliche Rücknavigation und doppelte Gestenaktionen, während die horizontale Zwei- und Drei-Finger-Navigation erhalten bleibt (refs #351)
+* Änderung: Das vertikale Zwei-Finger-Reload wird durch Ein-Finger-Pull-to-Refresh am Seitenanfang ersetzt und verwendet die vorhandene Reload-Einstellung; sichtbare Zoombuttons werden ausgeblendet, und die Refresh-Anzeige endet nach abgeschlossenem Seitenladen, bei Hauptframe-Fehlern und einem Ladefortschritt von 100 % (refs #351)
+
 ## Version 1.16.5
 
 * Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged (refs #343)

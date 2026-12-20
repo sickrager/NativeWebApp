@@ -26,14 +26,15 @@
     <main>
       <article id="update">
         <h1>Nouveautés</h1>
-        <h3>Version: v1.16.5</h3>
+        <h3>Version: v1.16.6</h3>
         <div class="list-wrapper">
           <ul>
-<li>Correction : la distribution persistante des tactiles reste installée lorsque l’écouteur tactile externe de WebView est remplacé, afin que la navigation et le rechargement à deux doigts fonctionnent aussi avec les commandes de zoom visibles ; seuils, directions, décisions de consommation, navigation, rechargement et displayZoomControls restent inchangés</li>
+<li>Correction : la WebView reçoit désormais le flux tactile complet ; les identifiants de pointeur stables, la dominance de direction et la suppression du pincement empêchent les retours en arrière erronés et les actions de geste en double, tandis que la navigation horizontale à deux et trois doigts est conservée</li>
+<li>Changement : le rechargement vertical à deux doigts est remplacé par un glissement vers le bas à un doigt en haut de la page avec le paramètre de rechargement existant ; les boutons de zoom visibles sont masqués et l’indicateur d’actualisation se termine à la fin du chargement, en cas d’erreur de la frame principale et à 100 %</li>
 </ul>
 <h3>Nouveautés précédentes (en anglais)</h3>
 <ul>
-<li>Change: diagnostic release to trace touch events from activity dispatch through containers, WebViews, listener and gesture helper to action execution and page loading; gesture IDs, sequence numbers, pointer data and bounded move summaries are recorded per process without changing gesture behavior</li>
+<li>Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

@@ -3,6 +3,11 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.16.6
+
+* Correção: o WebView agora recebe o fluxo de toque completo; IDs estáveis de ponteiro, dominância de direção e supressão de pinça evitam navegações para trás incorretas e ações de gesto duplicadas, mantendo a navegação horizontal com dois e três dedos (refs #351)
+* Alteração: o recarregamento vertical com dois dedos é substituído pelo puxar para atualizar com um dedo no topo da página usando a configuração de recarregamento existente; os botões de zoom visíveis são ocultados e o indicador de atualização termina ao concluir o carregamento da página, em erros do frame principal e ao chegar a 100 % (refs #351)
+
 ## Version 1.16.5
 
 * Correção: o despacho persistente de toques permanece instalado quando o listener de toque externo do WebView é substituído, portanto navegação e recarregamento com dois dedos também funcionam com os controles de zoom visíveis; limiares, direções, decisões de consumo, navegação, recarregamento e displayZoomControls permanecem inalterados (refs #343)
