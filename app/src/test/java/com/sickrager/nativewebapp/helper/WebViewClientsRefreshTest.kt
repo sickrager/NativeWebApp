@@ -1,14 +1,17 @@
 package com.sickrager.nativewebapp.helper
 
+import android.net.Uri
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
+import android.webkit.WebViewClient
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.mockito.kotlin.any
+import org.mockito.kotlin.isNull
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
@@ -68,9 +71,13 @@ class WebViewClientsRefreshTest {
         whenever(host.webapp).thenReturn(webapp)
         val request = mock<WebResourceRequest>()
         whenever(request.isForMainFrame).thenReturn(true)
+        whenever(request.url).thenReturn(Uri.parse("https://example.com"))
+        val error = mock<WebResourceError>()
+        whenever(error.errorCode).thenReturn(WebViewClient.ERROR_HOST_LOOKUP)
+        whenever(error.description).thenReturn("Main frame error")
         val browser = CustomBrowser(host, refreshController)
 
-        browser.onReceivedError(view, request, mock<WebResourceError>())
+        browser.onReceivedError(view, request, error)
 
         verify(refreshController).stopRefreshing()
         verify(view).loadUrl(any())
@@ -96,6 +103,6 @@ class WebViewClientsRefreshTest {
         browser.onPageFinished(view, "https://example.com")
         chromeClient.onProgressChanged(view, 100)
 
-        verify(view).evaluateJavascript(any(), any())
+        verify(view).evaluateJavascript(any(), isNull())
     }
 }
