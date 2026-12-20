@@ -2,6 +2,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.17.0-beta.2 (Beta-Release der Profil-API-Strecke)
+
+* Újdonság: globális sandbox-kapcsoló a webalkalmazások áttekintésének eszköztárában: egy lépésben be- vagy kikapcsolja a profil-elkülönítést az összes webalkalmazás számára, megerősítő párbeszédablakkal; a megnyitott webalkalmazások eközben bezáródnak (refs #360)
+
 ## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
 
 * Új: a WebView profil API felváltja a folyamatsandboxot: minden webalkalmazás saját WebView-profilban fut, külön sütikkel és oldaladatokkal (refs #246)

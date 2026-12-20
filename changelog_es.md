@@ -2,6 +2,10 @@
 
 Este documento contiene las novedades del release actual en español. Historia completa (inglés): changelog.md
 
+## Version 1.17.0-beta.2 (Beta-Release der Profil-API-Strecke)
+
+* Nuevo: interruptor global de sandbox en la barra de la vista general de aplicaciones web: activa o desactiva el aislamiento de perfiles para todas las aplicaciones web a la vez, con un diálogo de confirmación; las aplicaciones web abiertas se cierran en el proceso (refs #360)
+
 ## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
 
 * Nueva función: la API de perfiles de WebView sustituye al sandbox de procesos: cada web app se ejecuta en su propio perfil de WebView con cookies y datos de sitios separados (refs #246)

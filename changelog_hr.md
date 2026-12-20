@@ -2,6 +2,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.17.0-beta.2 (Beta-Release der Profil-API-Strecke)
+
+* Novo: globalni prekidač sandboxa u traci pregleda web aplikacija: odjednom omogućuje ili onemogućuje izolaciju profila za sve web aplikacije, uz dijalog potvrde; pritom se zatvaraju otvorene web aplikacije (refs #360)
+
 ## Version 1.17.0-beta.1 (Beta-Release der Profil-API-Strecke)
 
 * Novo: API WebView profila zamjenjuje pješčanik procesa: svaka web-aplikacija radi u svom WebView profilu s odvojenim kolačićima i podacima web-mjesta (refs #246)
