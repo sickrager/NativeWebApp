@@ -336,12 +336,8 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         }
         // JS bridge for blob: downloads (resolves #265)
         wv!!.addJavascriptInterface(downloadHelper.createJavascriptInterface(), "NativeWebAppBlob")
-        WebViewGestureTouchHandler.install(
-            wv!! as DiagnosticWebView,
-            webapp,
-            DataManager.getInstance().settings,
-            ::executeGestureAction
-        )
+        WebViewGestureTouchHandler.install(wv!! as DiagnosticWebView, webapp,
+            DataManager.getInstance().settings, ::executeGestureAction)
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
