@@ -3,6 +3,11 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.16.6
+
+* Fix: Die WebView erhält nun den vollständigen Touch-Strom; stabile Pointer-IDs, Richtungsdominanz und Pinch-Unterdrückung verhindern fälschliche Rücknavigation und doppelte Gestenaktionen, während die horizontale Zwei- und Drei-Finger-Navigation erhalten bleibt (refs #351)
+* Änderung: Das vertikale Zwei-Finger-Reload wird durch Ein-Finger-Pull-to-Refresh am Seitenanfang ersetzt und verwendet die vorhandene Reload-Einstellung; sichtbare Zoombuttons werden ausgeblendet, und die Refresh-Anzeige endet nach abgeschlossenem Seitenladen, bei Hauptframe-Fehlern und einem Ladefortschritt von 100 % (refs #351)
+
 ## Version 1.16.5
 
 * Fix: Die persistente Touch-Weiterleitung bleibt nun auch dann installiert, wenn der externe Touch-Listener der WebView ausgetauscht wird; dadurch funktionieren Zwei-Finger-Navigation und Reload auch bei sichtbaren Zoom-Buttons. Schwellen, Richtungen, Konsumierungsentscheidungen, Navigation, Reload und displayZoomControls bleiben unverändert (refs #343)
