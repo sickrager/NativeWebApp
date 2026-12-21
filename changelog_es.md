@@ -3,6 +3,11 @@
 
 Este documento contiene las novedades del release actual en español. Historia completa (inglés): changelog.md
 
+## Version 1.16.7
+
+* Corrección: al restaurar aplicaciones web desde una copia de seguridad completa ahora se conserva el estado de sandbox; las aplicaciones con sandbox reciben un ID de contenedor nuevo en lugar de reutilizar el importado, y las aplicaciones sin sandbox reciben NO_CONTAINER (refs #357)
+* Cambio: se han eliminado el gesto experimental con tres dedos, su interruptor y todas las rutas de código asociadas; la navegación horizontal con dos dedos y el deslizar hacia abajo con un dedo para actualizar permanecen sin cambios (refs #355)
+
 ## Version 1.16.6
 
 * Corrección: WebView ahora recibe el flujo táctil completo; los ID estables de puntero, la dominancia de dirección y la supresión de pellizco evitan navegaciones hacia atrás erróneas y acciones de gestos duplicadas, mientras se mantiene la navegación horizontal con dos y tres dedos (refs #351)

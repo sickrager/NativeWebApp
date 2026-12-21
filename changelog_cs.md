@@ -3,6 +3,11 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.16.7
+
+* Oprava: Obnovení webových aplikací z úplné zálohy nyní zachová stav sandboxu; aplikace se sandboxem získají nové ID kontejneru místo opětovného použití importovaného ID, aplikace bez sandboxu získají NO_CONTAINER (refs #357)
+* Změna: Experimentální gesto třemi prsty, jeho přepínač a všechny související kódové cesty byly odstraněny; horizontální navigace dvěma prsty a obnovení tažením jedním prstem zůstávají beze změny (refs #355)
+
 ## Version 1.16.6
 
 * Oprava: WebView nyní obdrží úplný tok dotykových událostí; stabilní ID ukazatelů, dominance směru a potlačení pinch gesta zabraňují falešné navigaci zpět a dvojitému provedení gest, zatímco horizontální navigace dvěma a třemi prsty zůstává zachována (refs #351)

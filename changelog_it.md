@@ -3,6 +3,11 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.16.7
+
+* Correzione: il ripristino delle web app da un backup completo ora conserva lo stato della sandbox; le app con sandbox ricevono un nuovo ID contenitore invece di riutilizzare quello importato, mentre le app senza sandbox ricevono NO_CONTAINER (refs #357)
+* Modifica: sono stati rimossi il gesto sperimentale con tre dita, il relativo interruttore e tutti i percorsi di codice associati; la navigazione orizzontale con due dita e il pull-to-refresh con un dito restano invariati (refs #355)
+
 ## Version 1.16.6
 
 * Correzione: la WebView ora riceve l’intero flusso touch; ID dei puntatori stabili, dominanza direzionale e soppressione del pinch evitano navigazioni indietro errate e azioni dei gesti duplicate, mantenendo la navigazione orizzontale con due e tre dita (refs #351)
