@@ -26,15 +26,15 @@
     <main>
       <article id="update">
         <h1>Novedades</h1>
-        <h3>Version: v1.16.6</h3>
+        <h3>Version: v1.16.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Corrección: WebView ahora recibe el flujo táctil completo; los ID estables de puntero, la dominancia de dirección y la supresión de pellizco evitan navegaciones hacia atrás erróneas y acciones de gestos duplicadas, mientras se mantiene la navegación horizontal con dos y tres dedos</li>
-<li>Cambio: la recarga vertical con dos dedos se sustituye por deslizar hacia abajo con un dedo en la parte superior de la página mediante el ajuste de recarga existente; los botones de zoom visibles se ocultan y el indicador de actualización termina al completar la página, ante errores del marco principal y al llegar al 100 %</li>
+<li>Corrección: al restaurar aplicaciones web desde una copia de seguridad completa ahora se conserva el estado de sandbox; las aplicaciones con sandbox reciben un ID de contenedor nuevo en lugar de reutilizar el importado, y las aplicaciones sin sandbox reciben NO_CONTAINER</li>
+<li>Cambio: se han eliminado el gesto experimental con tres dedos, su interruptor y todas las rutas de código asociadas; la navegación horizontal con dos dedos y el deslizar hacia abajo con un dedo para actualizar permanecen sin cambios</li>
 </ul>
 <h3>Novedades anteriores (inglés)</h3>
 <ul>
-<li>Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged</li>
+<li>Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

@@ -26,15 +26,15 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.16.6</h3>
+        <h3>Version: v1.16.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Oprava: WebView teraz prijíma úplný tok dotykových udalostí; stabilné ID ukazovateľov, dominancia smeru a potlačenie pinch gesta zabraňujú falošnej navigácii späť a dvojitému vykonaniu gest, pričom horizontálna navigácia dvoma a tromi prstami zostáva zachovaná</li>
-<li>Zmena: Vertikálne obnovenie dvoma prstami je nahradené potiahnutím jedným prstom nadol na začiatku stránky pomocou existujúceho nastavenia obnovenia; viditeľné tlačidlá zoomu sú skryté a indikátor obnovenia sa ukončí po dokončení načítania stránky, pri chybe hlavného rámca a pri načítaní na 100 %</li>
+<li>Oprava: Obnovenie webových aplikácií z úplnej zálohy teraz zachová stav sandboxu; aplikácie so sandboxom získajú nové ID kontajnera namiesto opätovného použitia importovaného ID, aplikácie bez sandboxu získajú NO_CONTAINER</li>
+<li>Zmena: Experimentálne gesto tromi prstami, jeho prepínač a všetky súvisiace kódové cesty boli odstránené; horizontálna navigácia dvoma prstami a obnovenie potiahnutím jedným prstom zostávajú nezmenené</li>
 </ul>
 <h3>Staršie novinky (po anglicky)</h3>
 <ul>
-<li>Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged</li>
+<li>Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
