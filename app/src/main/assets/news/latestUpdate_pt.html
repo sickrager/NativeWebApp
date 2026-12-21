@@ -26,15 +26,15 @@
     <main>
       <article id="update">
         <h1>Novidades</h1>
-        <h3>Version: v1.16.6</h3>
+        <h3>Version: v1.16.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Correção: o WebView agora recebe o fluxo de toque completo; IDs estáveis de ponteiro, dominância de direção e supressão de pinça evitam navegações para trás incorretas e ações de gesto duplicadas, mantendo a navegação horizontal com dois e três dedos</li>
-<li>Alteração: o recarregamento vertical com dois dedos é substituído pelo puxar para atualizar com um dedo no topo da página usando a configuração de recarregamento existente; os botões de zoom visíveis são ocultados e o indicador de atualização termina ao concluir o carregamento da página, em erros do frame principal e ao chegar a 100 %</li>
+<li>Correção: a restauração de web apps a partir de um backup completo agora preserva o estado da sandbox; apps com sandbox recebem um novo ID de contêiner em vez de reutilizar o importado, e apps sem sandbox recebem NO_CONTAINER</li>
+<li>Alteração: o gesto experimental com três dedos, seu interruptor e todos os caminhos de código associados foram removidos; a navegação horizontal com dois dedos e o puxar para atualizar com um dedo permanecem inalterados</li>
 </ul>
 <h3>Novidades anteriores (inglês)</h3>
 <ul>
-<li>Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged</li>
+<li>Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

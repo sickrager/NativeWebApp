@@ -26,11 +26,11 @@
     <main>
       <article id="update">
         <h1>News</h1>
-        <h3>Version: v1.16.6</h3>
+        <h3>Version: v1.16.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available</li>
-<li>Change: vertical two-finger reload is replaced by one-finger pull-to-refresh at the top of the page using the existing reload setting; visible zoom buttons are hidden, and the refresh indicator ends when page loading finishes, on main-frame errors and at progress 100</li>
+<li>Fix: restoring web apps from a full backup now preserves their sandbox state; sandboxed apps receive a fresh container ID instead of reusing an imported one, while apps without sandbox receive NO_CONTAINER</li>
+<li>Change: the experimental three-finger gesture, its setting and all associated code paths have been removed; horizontal two-finger navigation and one-finger pull-to-refresh remain unchanged</li>
           </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

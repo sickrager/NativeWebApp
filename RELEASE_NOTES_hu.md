@@ -1,11 +1,11 @@
 
-# NativeWebApp v1.16.6 (Magyar)
+# NativeWebApp v1.16.7 (Magyar)
 
 A NativeWebApp egy független nyílt forráskódú projekt, GPL-3.0 alatt közzétéve. Az alkalmazásnak csak egy verziója létezik; az előre elkészített APK-k a GitHub kiadási oldalán érhetők el.
 
-## v1.16.6 kiadási jegyzetek
+## v1.16.7 kiadási jegyzetek
 
-- Javítás: a WebView mostantól a teljes érintési eseményfolyamot megkapja; a stabil mutatóazonosítók, az iránydominancia és a csípőgesztus elnyomása megakadályozza a téves visszanavigálást és a gesztusműveletek kétszeri végrehajtását, miközben a vízszintes két- és háromujjas navigáció megmarad (refs #351)
-- Módosítás: a függőleges kétujjas újratöltést a lap tetején egy ujjal lefelé húzható frissítés váltja fel a meglévő újratöltési beállítással; a látható zoomgombok elrejtésre kerülnek, a frissítésjelző pedig a lap betöltésének befejezésekor, főkerethiba esetén és 100 %-os folyamatjelzésnél leáll (refs #351)
+- Javítás: a webalkalmazások teljes biztonsági mentésből történő visszaállításakor mostantól megmarad a sandbox állapota; a sandboxot használó alkalmazások új tárolóazonosítót kapnak az importált azonosító újrahasználata helyett, a sandbox nélküli alkalmazások pedig NO_CONTAINER értéket kapnak (refs #357)
+- Módosítás: a kísérleti háromujjas gesztus, annak kapcsolója és az összes kapcsolódó kódút eltávolításra került; a vízszintes kétujjas navigáció és az egyujjas lehúzásos frissítés változatlan marad (refs #355)
 
 Teljes jegyzetek (angolul): RELEASE_NOTES.md

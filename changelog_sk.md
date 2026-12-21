@@ -3,6 +3,11 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.16.7
+
+* Oprava: Obnovenie webových aplikácií z úplnej zálohy teraz zachová stav sandboxu; aplikácie so sandboxom získajú nové ID kontajnera namiesto opätovného použitia importovaného ID, aplikácie bez sandboxu získajú NO_CONTAINER (refs #357)
+* Zmena: Experimentálne gesto tromi prstami, jeho prepínač a všetky súvisiace kódové cesty boli odstránené; horizontálna navigácia dvoma prstami a obnovenie potiahnutím jedným prstom zostávajú nezmenené (refs #355)
+
 ## Version 1.16.6
 
 * Oprava: WebView teraz prijíma úplný tok dotykových udalostí; stabilné ID ukazovateľov, dominancia smeru a potlačenie pinch gesta zabraňujú falošnej navigácii späť a dvojitému vykonaniu gest, pričom horizontálna navigácia dvoma a tromi prstami zostáva zachovaná (refs #351)

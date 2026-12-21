@@ -1,11 +1,11 @@
 
-# NativeWebApp v1.16.6 (Italiano)
+# NativeWebApp v1.16.7 (Italiano)
 
 NativeWebApp è un progetto open source indipendente, pubblicato sotto GPL-3.0. Esiste una sola versione dell’app; le APK precompilate sono disponibili sulla pagina delle release di GitHub.
 
-## Note di rilascio v1.16.6
+## Note di rilascio v1.16.7
 
-- Correzione: la WebView ora riceve l’intero flusso touch; ID dei puntatori stabili, dominanza direzionale e soppressione del pinch evitano navigazioni indietro errate e azioni dei gesti duplicate, mantenendo la navigazione orizzontale con due e tre dita (refs #351)
-- Modifica: il reload verticale con due dita è sostituito dal pull-to-refresh con un dito nella parte superiore della pagina tramite l’impostazione di reload esistente; i pulsanti zoom visibili vengono nascosti e l’indicatore di aggiornamento termina al completamento della pagina, negli errori del frame principale e al raggiungimento del 100 % (refs #351)
+- Correzione: il ripristino delle web app da un backup completo ora conserva lo stato della sandbox; le app con sandbox ricevono un nuovo ID contenitore invece di riutilizzare quello importato, mentre le app senza sandbox ricevono NO_CONTAINER (refs #357)
+- Modifica: sono stati rimossi il gesto sperimentale con tre dita, il relativo interruttore e tutti i percorsi di codice associati; la navigazione orizzontale con due dita e il pull-to-refresh con un dito restano invariati (refs #355)
 
 Note complete (inglese): RELEASE_NOTES.md

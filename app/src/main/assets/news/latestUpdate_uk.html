@@ -26,15 +26,15 @@
     <main>
       <article id="update">
         <h1>Новини</h1>
-        <h3>Version: v1.16.6</h3>
+        <h3>Version: v1.16.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Виправлено: WebView тепер отримує повний потік торкальних подій; стабільні ідентифікатори вказівників, домінування напрямку та придушення жесту pinch запобігають хибній навігації назад і повторному виконанню дій жестів, водночас горизонтальна навігація двома й трьома пальцями зберігається</li>
-<li>Змінено: вертикальне перезавантаження двома пальцями замінено потягуванням одним пальцем униз у верхній частині сторінки з використанням наявного налаштування перезавантаження; видимі кнопки масштабування приховано, а індикатор оновлення завершується після завантаження сторінки, помилки головного фрейма та досягнення 100 %</li>
+<li>Виправлено: під час відновлення вебзастосунків із повної резервної копії тепер зберігається стан пісочниці; застосунки з пісочницею отримують новий ідентифікатор контейнера замість повторного використання імпортованого, а застосунки без пісочниці отримують NO_CONTAINER</li>
+<li>Змінено: експериментальний жест трьома пальцями, його перемикач і всі пов’язані кодові шляхи видалено; горизонтальна навігація двома пальцями та оновлення потягуванням одним пальцем залишаються незмінними</li>
 </ul>
 <h3>Попередні новини (англійською)</h3>
 <ul>
-<li>Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged</li>
+<li>Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

@@ -3,6 +3,11 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.16.7
+
+* Fix: Beim Wiederherstellen von Web-Apps aus einem Voll-Backup bleibt der Sandbox-Status nun erhalten; Web-Apps mit Sandbox erhalten eine frische Container-ID statt einer importierten ID, Web-Apps ohne Sandbox erhalten NO_CONTAINER (refs #357)
+* Änderung: Die experimentelle Drei-Finger-Geste, ihr Schalter und sämtliche zugehörigen Codepfade wurden entfernt; die horizontale Zwei-Finger-Navigation und das Ein-Finger-Pull-to-Refresh bleiben unverändert (refs #355)
+
 ## Version 1.16.6
 
 * Fix: Die WebView erhält nun den vollständigen Touch-Strom; stabile Pointer-IDs, Richtungsdominanz und Pinch-Unterdrückung verhindern fälschliche Rücknavigation und doppelte Gestenaktionen, während die horizontale Zwei- und Drei-Finger-Navigation erhalten bleibt (refs #351)

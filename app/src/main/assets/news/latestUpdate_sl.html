@@ -26,15 +26,15 @@
     <main>
       <article id="update">
         <h1>Novice</h1>
-        <h3>Version: v1.16.6</h3>
+        <h3>Version: v1.16.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Popravek: WebView zdaj prejme celoten tok dotikov; stabilni ID-ji kazalnikov, prevlada smeri in zatiranje pinch geste preprečujejo napačno navigacijo nazaj in podvojena dejanja gest, medtem ko horizontalna navigacija z dvema in tremi prsti ostane ohranjena</li>
-<li>Sprememba: navpično ponovno nalaganje z dvema prstoma je zamenjano s povlekem z enim prstom navzdol na vrhu strani z obstoječo nastavitvijo ponovnega nalaganja; vidni gumbi za povečavo so skriti, kazalnik osveževanja pa se konča ob zaključku nalaganja strani, napaki glavnega okvira in pri 100 %</li>
+<li>Popravek: Obnovitev spletnih aplikacij iz celotne varnostne kopije zdaj ohrani stanje peskovnika; aplikacije s peskovnikom prejmejo nov ID vsebnika namesto ponovne uporabe uvoženega ID-ja, aplikacije brez peskovnika pa prejmejo NO_CONTAINER</li>
+<li>Sprememba: Odstranjeni so eksperimentalna gesta s tremi prsti, njeno stikalo in vse povezane kodne poti; vodoravna navigacija z dvema prstoma in osveževanje s potegom z enim prstom ostaneta nespremenjena</li>
 </ul>
 <h3>Prejšnje novice (v angleščini)</h3>
 <ul>
-<li>Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged</li>
+<li>Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

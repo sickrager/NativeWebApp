@@ -1,6 +1,16 @@
 
 # CHANGELOG
 
+## Version 1.16.7
+
+* Fix: restoring web apps from a full backup now preserves their sandbox state; sandboxed apps receive a fresh container ID instead of reusing an imported one, while apps without sandbox receive NO_CONTAINER (refs #357)
+* Change: the experimental three-finger gesture, its setting and all associated code paths have been removed; horizontal two-finger navigation and one-finger pull-to-refresh remain unchanged (refs #355)
+
+**Deutsch**
+
+* Fix: Beim Wiederherstellen von Web-Apps aus einem Voll-Backup bleibt der Sandbox-Status nun erhalten; Web-Apps mit Sandbox erhalten eine frische Container-ID statt einer importierten ID, Web-Apps ohne Sandbox erhalten NO_CONTAINER (refs #357)
+* Änderung: Die experimentelle Drei-Finger-Geste, ihr Schalter und sämtliche zugehörigen Codepfade wurden entfernt; die horizontale Zwei-Finger-Navigation und das Ein-Finger-Pull-to-Refresh bleiben unverändert (refs #355)
+
 ## Version 1.16.6
 
 * Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available (refs #351)

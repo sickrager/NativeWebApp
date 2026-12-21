@@ -3,6 +3,11 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.16.7
+
+* Popravek: Obnovitev spletnih aplikacij iz celotne varnostne kopije zdaj ohrani stanje peskovnika; aplikacije s peskovnikom prejmejo nov ID vsebnika namesto ponovne uporabe uvoženega ID-ja, aplikacije brez peskovnika pa prejmejo NO_CONTAINER (refs #357)
+* Sprememba: Odstranjeni so eksperimentalna gesta s tremi prsti, njeno stikalo in vse povezane kodne poti; vodoravna navigacija z dvema prstoma in osveževanje s potegom z enim prstom ostaneta nespremenjena (refs #355)
+
 ## Version 1.16.6
 
 * Popravek: WebView zdaj prejme celoten tok dotikov; stabilni ID-ji kazalnikov, prevlada smeri in zatiranje pinch geste preprečujejo napačno navigacijo nazaj in podvojena dejanja gest, medtem ko horizontalna navigacija z dvema in tremi prsti ostane ohranjena (refs #351)

@@ -26,15 +26,15 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.16.6</h3>
+        <h3>Version: v1.16.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Oprava: WebView nyní obdrží úplný tok dotykových událostí; stabilní ID ukazatelů, dominance směru a potlačení pinch gesta zabraňují falešné navigaci zpět a dvojitému provedení gest, zatímco horizontální navigace dvěma a třemi prsty zůstává zachována</li>
-<li>Změna: Vertikální obnovení dvěma prsty je nahrazeno obnovením tažením jedním prstem dolů na začátku stránky pomocí stávajícího nastavení obnovení; viditelná tlačítka zoomu jsou skryta a indikátor obnovení se ukončí po dokončení načítání stránky, při chybě hlavního rámce a při načtení na 100 %</li>
+<li>Oprava: Obnovení webových aplikací z úplné zálohy nyní zachová stav sandboxu; aplikace se sandboxem získají nové ID kontejneru místo opětovného použití importovaného ID, aplikace bez sandboxu získají NO_CONTAINER</li>
+<li>Změna: Experimentální gesto třemi prsty, jeho přepínač a všechny související kódové cesty byly odstraněny; horizontální navigace dvěma prsty a obnovení tažením jedním prstem zůstávají beze změny</li>
 </ul>
 <h3>Starší novinky (anglicky)</h3>
 <ul>
-<li>Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged</li>
+<li>Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

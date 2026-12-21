@@ -3,6 +3,11 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.16.7
+
+* Correction : la restauration d’applications web depuis une sauvegarde complète conserve désormais leur état de sandbox ; les applications avec sandbox reçoivent un nouvel identifiant de conteneur au lieu de réutiliser celui importé, et les applications sans sandbox reçoivent NO_CONTAINER (refs #357)
+* Changement : le geste expérimental à trois doigts, son interrupteur et tous les chemins de code associés ont été supprimés ; la navigation horizontale à deux doigts et le glissement à un doigt pour actualiser restent inchangés (refs #355)
+
 ## Version 1.16.6
 
 * Correction : la WebView reçoit désormais le flux tactile complet ; les identifiants de pointeur stables, la dominance de direction et la suppression du pincement empêchent les retours en arrière erronés et les actions de geste en double, tandis que la navigation horizontale à deux et trois doigts est conservée (refs #351)

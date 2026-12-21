@@ -26,15 +26,15 @@
     <main>
       <article id="update">
         <h1>Hírek</h1>
-        <h3>Version: v1.16.6</h3>
+        <h3>Version: v1.16.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Javítás: a WebView mostantól a teljes érintési eseményfolyamot megkapja; a stabil mutatóazonosítók, az iránydominancia és a csípőgesztus elnyomása megakadályozza a téves visszanavigálást és a gesztusműveletek kétszeri végrehajtását, miközben a vízszintes két- és háromujjas navigáció megmarad</li>
-<li>Módosítás: a függőleges kétujjas újratöltést a lap tetején egy ujjal lefelé húzható frissítés váltja fel a meglévő újratöltési beállítással; a látható zoomgombok elrejtésre kerülnek, a frissítésjelző pedig a lap betöltésének befejezésekor, főkerethiba esetén és 100 %-os folyamatjelzésnél leáll</li>
+<li>Javítás: a webalkalmazások teljes biztonsági mentésből történő visszaállításakor mostantól megmarad a sandbox állapota; a sandboxot használó alkalmazások új tárolóazonosítót kapnak az importált azonosító újrahasználata helyett, a sandbox nélküli alkalmazások pedig NO_CONTAINER értéket kapnak</li>
+<li>Módosítás: a kísérleti háromujjas gesztus, annak kapcsolója és az összes kapcsolódó kódút eltávolításra került; a vízszintes kétujjas navigáció és az egyujjas lehúzásos frissítés változatlan marad</li>
 </ul>
 <h3>Korábbi hírek (angolul)</h3>
 <ul>
-<li>Fix: persistent touch dispatch now remains installed when the WebView's external touch listener is replaced, so two-finger navigation and reload also work with visible zoom controls; gesture thresholds, directions, consumption decisions, navigation, reload and displayZoomControls are unchanged</li>
+<li>Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

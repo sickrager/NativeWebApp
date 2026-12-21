@@ -3,6 +3,11 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.16.7
+
+* Popravak: pri vraćanju web-aplikacija iz cjelovite sigurnosne kopije sada se čuva stanje sandboxa; aplikacije sa sandboxom dobivaju novi ID spremnika umjesto ponovne uporabe uvezenog ID-a, a aplikacije bez sandboxa dobivaju NO_CONTAINER (refs #357)
+* Promjena: uklonjeni su eksperimentalna gesta s tri prsta, njezin prekidač i svi povezani kodni putovi; horizontalna navigacija s dva prsta i povlačenje jednim prstom za osvježavanje ostaju nepromijenjeni (refs #355)
+
 ## Version 1.16.6
 
 * Popravak: WebView sada prima cjelokupni tok dodirnih događaja; stabilni ID-ovi pokazivača, dominacija smjera i suzbijanje pinch geste sprječavaju lažnu navigaciju natrag i dvostruke radnje gesti, dok horizontalna navigacija s dva i tri prsta ostaje sačuvana (refs #351)
