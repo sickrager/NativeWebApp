@@ -595,20 +595,6 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             TouchDiagnostics.logAction(this, action, "start")
         }
         when (action) {
-            MultitouchGestureHelper.Action.OPEN_PREDECESSOR -> {
-                WebViewLauncher.startWebView(
-                    DataManager.getInstance().getPredecessor(webappID),
-                    this@WebViewActivity
-                )
-                finish()
-            }
-            MultitouchGestureHelper.Action.OPEN_SUCCESSOR -> {
-                WebViewLauncher.startWebView(
-                    DataManager.getInstance().getSuccessor(webappID),
-                    this@WebViewActivity
-                )
-                finish()
-            }
             MultitouchGestureHelper.Action.GO_FORWARD -> {
                 val canGoForward = wv!!.canGoForward()
                 TouchDiagnostics.logAction(this, action, "prerequisite", "canGoForward=$canGoForward")

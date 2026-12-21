@@ -5,7 +5,6 @@
     <string name="spinner_prompt">Farbschema</string>
     <string name="clear_cache_after_usage">Cache nach Benutzung löschen</string>
     <string name="clear_cookies_after_usage">Cookies nach Benutzung löschen</string>
-    <string name="use_three_finger_swipes_to_switch_between_web_apps_experimental">Mit Drei-Finger-Wischen ⇄ zwischen Web-Apps wechseln (experimentell)</string>
     <string name="select_ui_mode">Farbschema wählen</string>
     <string name="save">Speichern</string>
     <string name="action_settings">Einstellungen</string>

@@ -60,16 +60,14 @@ class WebViewGestureTouchHandler internal constructor(
         val settings = settingsProvider()
         val action = gestureHelper.onUp(
             MultitouchGestureHelper.Settings(
-                isTwoFingerMultitouch = settings.isTwoFingerMultitouch,
-                isThreeFingerMultitouch = settings.isThreeFingerMultitouch
+                isTwoFingerMultitouch = settings.isTwoFingerMultitouch
             )
         )
         TouchDiagnostics.logEvent(
             "Helper.up",
             event,
             view,
-            "action=$action consumed=false twoFinger=${settings.isTwoFingerMultitouch} " +
-                "threeFinger=${settings.isThreeFingerMultitouch}"
+            "action=$action consumed=false twoFinger=${settings.isTwoFingerMultitouch}"
         )
         if (action != MultitouchGestureHelper.Action.NONE) actionExecutor(action)
     }

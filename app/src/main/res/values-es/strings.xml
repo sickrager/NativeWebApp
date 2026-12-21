@@ -6,7 +6,6 @@
     <string name="global_settings">Ajustes generales</string>
     <string name="these_settings_are_applied_globally_and_override_app_specific_settings">Estas configuraciones son utilizadas por todas las Aplicaciones Web, excepto aquellas que anulan explícitamente las configuraciones generales.</string>
     <string name="clear_cookies_after_usage">Eliminar cookies después del uso</string>
-    <string name="use_three_finger_swipes_to_switch_between_web_apps_experimental">Utiliza el deslizamiento de tres dedos ⇄ para cambiar entre las Aplicaciones Web (experimental)</string>
     <string name="select_ui_mode">Seleccione el modo de interfaz</string>
     <string name="save">Guardar</string>
     <string name="loading_icon_and_website_title">Cargando el icono y el título del sitio web...</string>

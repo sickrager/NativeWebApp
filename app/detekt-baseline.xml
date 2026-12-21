@@ -125,8 +125,6 @@
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$val colorOnSurface = MaterialColors.getColor(center, com.google.android.material.R.attr.colorOnSurface, Color.BLACK)</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$wv!!.evaluateJavascript("document.querySelectorAll('audio').forEach(x =&gt; x.pause());document.querySelectorAll('video').forEach(x =&gt; x.pause());", null)</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$wv!!.settings.userAgentString = webapp.userAgent!!.replace("\u0000", "").replace("\n", "").replace("\r", "")</ID>
-    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity.&lt;no name provided&gt;$WebViewLauncher.startWebView(DataManager.getInstance().getPredecessor(webappID), this@WebViewActivity)</ID>
-    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity.&lt;no name provided&gt;$WebViewLauncher.startWebView(DataManager.getInstance().getSuccessor(webappID), this@WebViewActivity)</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity.&lt;no name provided&gt;$if</ID>
     <ID>MaxLineLength:WebViewClients.kt:CustomBrowser$host.wv!!.evaluateJavascript("document.addEventListener(\"visibilitychange\",function (event) {event.stopImmediatePropagation();},true);", null)</ID>
     <ID>MaxLineLength:WebViewClients.kt:CustomBrowser$host.wv!!.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html")</ID>

@@ -116,13 +116,6 @@
                             android:text="@string/use_two_finger_swipes_for_browser_forward_and_backward_navigation" />
 
                         <com.google.android.material.materialswitch.MaterialSwitch
-                            android:id="@+id/switchGlobalMultiTouch3Fingers"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:checked="@={settings.threeFingerMultitouch}"
-                            android:text="@string/use_three_finger_swipes_to_switch_between_web_apps_experimental" />
-
-                        <com.google.android.material.materialswitch.MaterialSwitch
                             android:id="@+id/switchShowProgressbar"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"

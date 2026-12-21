@@ -1015,17 +1015,6 @@
 
     <issue
         id="MissingTranslation"
-        message="&quot;use_three_finger_swipes_to_switch_between_web_apps_experimental&quot; is not translated in &quot;en&quot; (English)"
-        errorLine1="    &lt;string name=&quot;use_three_finger_swipes_to_switch_between_web_apps_experimental&quot;>Use three-finger swipes ⇄ to switch between Web Apps (experimental)&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="21"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
         message="&quot;select_ui_mode&quot; is not translated in &quot;en&quot; (English)"
         errorLine1="    &lt;string name=&quot;select_ui_mode&quot;>Select UI mode&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">

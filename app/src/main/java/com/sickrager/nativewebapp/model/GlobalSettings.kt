@@ -6,7 +6,6 @@ import com.sickrager.nativewebapp.util.Const
 data class GlobalSettings(
     var isClearCache: Boolean = false,
     var isTwoFingerMultitouch: Boolean = true,
-    var isThreeFingerMultitouch: Boolean = false,
     var isShowProgressbar: Boolean = false,
     var isMultitouchReload: Boolean = true,
     var themeId: Int = 0,

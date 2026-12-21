@@ -17,7 +17,6 @@
     <string name="global_settings">Globális beállítások</string>
     <string name="these_settings_are_applied_globally_and_override_app_specific_settings">Ezeket a beállításokat minden Web App használja, kivéve azokat, amelyek kifejezetten felülírják a globális beállításokat.</string>
     <string name="clear_cookies_after_usage">Sütik törlése használat után</string>
-    <string name="use_three_finger_swipes_to_switch_between_web_apps_experimental">Használjon háromujjas ⇄ lecsúsztatást a Web Appok közötti váltáshoz (kísérleti)</string>
     <string name="select_ui_mode">Felület mód kiválasztása</string>
     <string name="save">Mentés</string>
     <string name="loading_icon_and_website_title">Ikon és weboldal címének betöltése…</string>

@@ -10,10 +10,7 @@ import org.junit.Test
 /** Hermetische Regressionstests für stabile Pointer und Pinch-Unterdrückung (refs #351). */
 class MultitouchGestureHelperTest {
 
-    private val twoFinger = Settings(
-        isTwoFingerMultitouch = true,
-        isThreeFingerMultitouch = false
-    )
+    private val twoFinger = Settings(isTwoFingerMultitouch = true)
 
     private fun pointer(id: Int, x: Float, y: Float) = Pointer(id, x, y)
 
