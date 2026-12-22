@@ -1,11 +1,10 @@
 
-# NativeWebApp v1.16.7 (Italiano)
+# NativeWebApp v1.17.0 (Italiano)
 
 NativeWebApp è un progetto open source indipendente, pubblicato sotto GPL-3.0. Esiste una sola versione dell’app; le APK precompilate sono disponibili sulla pagina delle release di GitHub.
 
-## Note di rilascio v1.16.7
+## Note di rilascio v1.17.0
 
-- Correzione: il ripristino delle web app da un backup completo ora conserva lo stato della sandbox; le app con sandbox ricevono un nuovo ID contenitore invece di riutilizzare quello importato, mentre le app senza sandbox ricevono NO_CONTAINER (refs #357)
-- Modifica: sono stati rimossi il gesto sperimentale con tre dita, il relativo interruttore e tutti i percorsi di codice associati; la navigazione orizzontale con due dita e il pull-to-refresh con un dito restano invariati (refs #355)
+- Modifica: le web app ora utilizzano profili WebView separati tramite AndroidX Multi-Profile invece della precedente sandbox di processo. Poiché questo aggiornamento avvia ogni web app con un profilo nuovo, i cookie e i dati dei siti devono essere ricostruiti una sola volta, quindi potrebbe essere necessario effettuare di nuovo l’accesso. Le impostazioni delle vostre web app restano invariate (refs #246)
 
 Note complete (inglese): RELEASE_NOTES.md
