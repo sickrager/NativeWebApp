@@ -76,8 +76,7 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
         }
 
         maybeShowBackupReminder()
-
-
+        maybeShowProfileMigrationNotice()
     }
 
     override fun onResume() {
@@ -142,6 +141,32 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
                 DataManager.getInstance().settings = settings
             }
             .show()
+    }
+
+    /**
+     * Einmaliger Hinweis für Bestandsinstallationen zur Profil-Migration
+     * (refs #246): Jede Web-App startet ab dieser Version in einem frischen
+     * WebView-Profil, Cookies und Websitedaten werden daher einmal neu
+     * aufgebaut, eine Neuanmeldung kann erforderlich sein. Erscheint nur,
+     * wenn bereits Web-Apps vorhanden sind, und nur genau einmal.
+     */
+    private fun maybeShowProfileMigrationNotice() {
+        val data = DataManager.getInstance()
+        val alreadyShown = data.profileMigrationNoticeShown
+        val webAppCount = data.websites.size
+        if (shouldMarkProfileMigrationNoticeShown(alreadyShown, webAppCount)) {
+            // A fresh installation must never receive the migration notice after
+            // its first web app is created. Mark it as handled on the first start.
+            data.profileMigrationNoticeShown = true
+        }
+        if (!shouldShowProfileMigrationNotice(alreadyShown, webAppCount)) return
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.profile_migration_title)
+            .setMessage(R.string.profile_migration_message)
+            .setPositiveButton(R.string.ok, null)
+            .create()
+        dialog.setOnDismissListener { DataManager.getInstance().profileMigrationNoticeShown = true }
+        dialog.show()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -414,6 +439,16 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
             if (density <= 0f) return false
             return widthPx / density >= EXPANDED_WIDTH_DP
         }
+
+        /** True only for an existing installation that has not seen the notice. */
+        @VisibleForTesting
+        internal fun shouldShowProfileMigrationNotice(alreadyShown: Boolean, webAppCount: Int): Boolean =
+            !alreadyShown && webAppCount > 0
+
+        /** Marks a fresh installation as handled so later web apps trigger no notice. */
+        @VisibleForTesting
+        internal fun shouldMarkProfileMigrationNoticeShown(alreadyShown: Boolean, webAppCount: Int): Boolean =
+            !alreadyShown && webAppCount == 0
 
         private val URL_PATTERN = Regex("""\bhttps?://\S+""")
 

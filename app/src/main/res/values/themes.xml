@@ -49,8 +49,8 @@
     </style>
 
     <style name="AppTheme.WebView">
-        <!-- Empty on purpose: inherits AppTheme; kept because the manifest and the
-             generated sandbox activities reference it (build error fix for #143) -->
+        <!-- Empty on purpose: inherits AppTheme; kept because the manifest and
+             WebViewActivity reference it (build error fix for #143) -->
     </style>
 
     <style name="AppTheme.Launcher">

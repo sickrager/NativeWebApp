@@ -76,7 +76,6 @@
     <ID>MaxLineLength:BiometricPromptHelper.kt:BiometricPromptHelper$NotificationUtils.showInfoSnackbar(activity, activity.getString(R.string.no_biometric_keys_enrolled), Snackbar.LENGTH_LONG)</ID>
     <ID>MaxLineLength:BiometricPromptHelper.kt:BiometricPromptHelper$when</ID>
     <ID>MaxLineLength:DataManager.kt:DataManager$DiagnosticLog.i("DataManager", "addWebsite: id=" + newSite.ID + " url=" + newSite.baseUrl + " order=" + newSite.order)</ID>
-    <ID>MaxLineLength:DataManager.kt:DataManager$DiagnosticLog.i("DataManager", "loadAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active)")</ID>
     <ID>MaxLineLength:DataManager.kt:DataManager$DiagnosticLog.i("DataManager", "saveWebAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active)")</ID>
     <ID>MaxLineLength:DataManager.kt:DataManager$LEGACY_DATA_FORMAT -&gt; DataVersionConverter.convertToDataFormat(jsonInput, DataVersionConverter.getLegacyTo1300Map())</ID>
     <ID>MaxLineLength:DataManager.kt:DataManager$if (checksum != newChecksum) throw InvalidChecksumException("Checksums between backup and restored settings do not match.")</ID>
@@ -116,11 +115,8 @@
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$BiometricPromptHelper(this).showPrompt({ fullActivityView.visibility = View.VISIBLE }, { finish() }, getString(R.string.bioprompt_restricted_webapp))</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$BiometricPromptHelper(this).showPrompt({ setupWebView() }, { finish() }, getString(R.string.bioprompt_restricted_webapp))</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$DateUtils.isInInterval(DateUtils.convertStringToCalendar(webapp.timespanDarkModeBegin)!!, Calendar.getInstance(), DateUtils.convertStringToCalendar(webapp.timespanDarkModeEnd)!!)</ID>
-    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$Log.e("SBX", "Web app " + webapp.ID + " has sandbox enabled but no valid container id; running without sandbox")</ID>
-    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$Log.e("SBX", "Web app " + webapp.ID + " started in a sandbox process without a valid container id; skipping sandbox registration")</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$WebSettingsCompat.setForceDarkStrategy(wv!!.settings, WebSettingsCompat.DARK_STRATEGY_PREFER_WEB_THEME_OVER_USER_AGENT_DARKENING)</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$WebSettingsCompat.setForceDarkStrategy(wv!!.settings, WebSettingsCompat.DARK_STRATEGY_WEB_THEME_DARKENING_ONLY)</ID>
-    <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$WebView.setDataDirectorySuffix(webapp.containerId.toString() + webapp.alphanumericBaseUrl + "_" + webapp.ID)</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$adblockLifecycleHelper.beforeAdblockOperation { adblockProviderApiHelper.synchronizeAdblockProviderWithSettings(adblockConfigs) }</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$val colorOnSurface = MaterialColors.getColor(center, com.google.android.material.R.attr.colorOnSurface, Color.BLACK)</ID>
     <ID>MaxLineLength:WebViewActivity.kt:WebViewActivity$wv!!.evaluateJavascript("document.querySelectorAll('audio').forEach(x =&gt; x.pause());document.querySelectorAll('video').forEach(x =&gt; x.pause());", null)</ID>

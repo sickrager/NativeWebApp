@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.*
 import androidx.appcompat.widget.SwitchCompat
 import com.sickrager.nativewebapp.R
+import com.sickrager.nativewebapp.helper.WebViewProfileHelper
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.ShortcutIconUtils
 import com.sickrager.nativewebapp.util.Utility
@@ -41,8 +42,6 @@ data class WebApp(var baseUrl: String, val ID: Int) {
     var isShowExpertSettings = false
     var isSafeBrowsing = true
     var isBlockThirdPartyRequests = false
-    var containerId: Int = Const.NO_CONTAINER
-    var isUseContainer = false
     var isDrmAllowed = false
     var isShowFullscreen = false
     var isKeepAwake = false
@@ -72,8 +71,6 @@ data class WebApp(var baseUrl: String, val ID: Int) {
     constructor(other: WebApp) : this(other.baseUrl, other.ID) {
         title = other.title
         isOverrideGlobalSettings = other.isOverrideGlobalSettings
-        containerId = other.containerId
-        isUseContainer = other.isUseContainer
         copySettings(other)
     }
 
@@ -133,7 +130,6 @@ data class WebApp(var baseUrl: String, val ID: Int) {
             */
     fun applySettingsForNewWebApp() {
         isOverrideGlobalSettings = false
-        isUseContainer = true
     }
 
     fun markInactive(activity: Activity) {
@@ -142,11 +138,14 @@ data class WebApp(var baseUrl: String, val ID: Int) {
             listOf(ID),
             activity
         )
+        // The web app is gone, so its profile data (cookies, web storage,
+        // cache) is deleted with it (refs #246). ProfileStore is @UiThread;
+        // runOnUiThread keeps this call valid for both current UI callers and
+        // any worker-thread caller without suppressing ThreadConstraint.
+        activity.runOnUiThread {
+            WebViewProfileHelper.deleteProfile(this)
+        }
     }
-
-
-    val alphanumericBaseUrl: String
-        get() = baseUrl.replace("\\P{Alnum}".toRegex(), "").replace("https", "").replace("http", "").replace("www", "")
 
     fun onSwitchCookiesChanged(mSwitch: CompoundButton, isChecked: Boolean) {
         val switchThirdPCookies = mSwitch.rootView.findViewById<SwitchCompat>(R.id.switch3PCookies)
@@ -227,14 +226,6 @@ data class WebApp(var baseUrl: String, val ID: Int) {
     fun onSwitchExpertSettingsChanged(mSwitch: CompoundButton, isChecked: Boolean) {
         val expertSettings = mSwitch.rootView.findViewById<LinearLayout>(R.id.sectionExpertSettings)
         if (isChecked) expertSettings.visibility = View.VISIBLE else expertSettings.visibility = View.GONE
-    }
-
-    fun onSwitchSandboxChanged(mSwitch: CompoundButton?, isChecked: Boolean) {
-        containerId = if (isChecked) {
-            SandboxManager.getInstance()!!.calculateNextFreeContainerId()
-        } else {
-            Const.NO_CONTAINER
-        }
     }
 
     fun onSwitchOverrideGlobalSettingsChanged(mSwitch: CompoundButton, isChecked: Boolean) {

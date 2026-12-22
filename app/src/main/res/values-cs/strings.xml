@@ -130,10 +130,6 @@
     <string name="backup">Záloha</string>
     <string name="use_google_safe_browsing">Používat Google Safe Browsing</string>
     <string name="block_all_third_party_requests">Blokovat požadavky třetích stran</string>
-    <string name="sandbox">Sandbox</string>
-    <string name="no_sandbox">Nepoužívat sandbox.</string>
-    <string name="all_sandboxes_used">Všechny sandboxy jsou momentálně v použití.</string>
-    <string name="enable_sandbox">Povolit sandbox</string>
     <string name="show_fullscreen">Celá obrazovka (immersivní režim)</string>
     <string name="site_not_found">Stránku nebylo možné načíst.</string>
     <string name="icon_not_found">Ikonu nebylo možné načíst.</string>
@@ -198,7 +194,7 @@
     <string name="close_search">Zavřít vyhledávání</string>
     <string name="warning">Varování</string>
     <string name="favicon_refresh_started">Obnovování favikony…</string>
-    <string name="about_description">NativeWebApp\nautor sickrager ©\nzaloženo na Native Alpha od autora cylonid %1$s\n\nNativeWebApp mění libovolný web na webovou aplikaci přes celou obrazovku bez rámců pomocí systémového WebView Androidu. Každá webová aplikace si zachovává vlastní nastavení (JavaScript, soubory cookie, blokování reklam, sandbox, uživatelský agent, tmavý režim a další) a lze ji spustit ze zástupce na domovské obrazovce.\n\nExistuje pouze jedna verze NativeWebApp; všechny funkce jsou zahrnuty. Předpřipravené APK jsou zveřejňovány na stránce vydání GitHub.</string>
+    <string name="about_description">NativeWebApp\nautor sickrager ©\nzaloženo na Native Alpha od autora cylonid %1$s\n\nNativeWebApp mění libovolný web na webovou aplikaci přes celou obrazovku bez rámců pomocí systémového WebView Androidu. Každá webová aplikace si zachovává vlastní nastavení (JavaScript, soubory cookie, blokování reklam, uživatelský agent, tmavý režim a další) a lze ji spustit ze zástupce na domovské obrazovce.\n\nExistuje pouze jedna verze NativeWebApp; všechny funkce jsou zahrnuty. Předpřipravené APK jsou zveřejňovány na stránce vydání GitHub.</string>
     <string name="about_version">Verze %1$s</string>
     <string name="about_apk_download">Stažení APK (vydání GitHub)</string>
     <string name="update_available">K dispozici je nová verze: %1$s</string>
@@ -219,4 +215,6 @@
     <string name="backup_reminder_text">Vaše webové aplikace jsou uloženy pouze v tomto zařízení. Vytvářejte čas od času šifrovanou zálohu, abyste o nic nepřišli.</string>
     <string name="backup_reminder_now">Zálohovat nyní</string>
     <string name="backup_reminder_disable">Nepřipomínat znovu</string>
+    <string name="profile_migration_title">Migrace profilů</string>
+    <string name="profile_migration_message">Webové aplikace nyní běží v samostatných profilech WebView. Protože tato aktualizace spustí každou webovou aplikaci s novým profilem, je třeba soubory cookie a data webů jednou znovu vytvořit, proto se možná budete muset znovu přihlásit. Nastavení vašich webových aplikací zůstává zachováno.</string>
 </resources>

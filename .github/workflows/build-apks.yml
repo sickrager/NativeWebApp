@@ -96,9 +96,8 @@ jobs:
             exit 1
           fi
 
-      # Build only the requested variant. The project's build script moves
-      # AndroidManifest.xml aside during the build, so only one variant may
-      # be built per Gradle invocation.
+      # Build only the requested variant. The profile migration removed the
+      # manifest generator; variant selection remains explicit (refs #246).
       - name: Generate AboutLibraries definitions
         # 15.x main plugin does not hook the Android build automatically; the
         # generated res/raw/aboutlibraries.json is read by the used-libraries
@@ -232,7 +231,7 @@ jobs:
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       # On pushes to dev, publish the release APK to the GitHub Releases page once per
-      # version. Runs a second, separate Gradle invocation (only one variant per invocation).
+      # version. Runs a second, separate Gradle invocation for the release variant.
       - name: Publish release APK to GitHub Releases
         if: ${{ github.event_name == 'push' && steps.publish-guard.outputs.publish == 'true' }}
         env:

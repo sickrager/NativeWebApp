@@ -6,7 +6,6 @@ package com.sickrager.nativewebapp
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.Activity
-import android.app.Application
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -16,6 +15,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.text.Editable
 import android.text.SpannableString
 import android.text.TextWatcher
@@ -31,7 +31,6 @@ import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
-import android.webkit.CookieManager
 import android.webkit.GeolocationPermissions
 import android.webkit.HttpAuthHandler
 import android.webkit.ValueCallback
@@ -70,9 +69,9 @@ import com.sickrager.nativewebapp.helper.PermissionGrantedCallback
 import com.sickrager.nativewebapp.helper.SslErrorDialogHelper
 import com.sickrager.nativewebapp.helper.WebViewClientsHost
 import com.sickrager.nativewebapp.helper.WebViewDownloadHelper
+import com.sickrager.nativewebapp.helper.WebViewProfileHelper
 import com.sickrager.nativewebapp.model.AdblockConfig
 import com.sickrager.nativewebapp.model.DataManager
-import com.sickrager.nativewebapp.model.SandboxManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DateUtils
@@ -179,52 +178,38 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun setupWebView() {
+        // ProfileStore is @UiThread. Current callers already invoke this method
+        // on main; fail fast rather than risking an asynchronous profile assignment.
+        check(Looper.myLooper() == Looper.getMainLooper()) { "setupWebView must run on the main thread" }
         val webapp = this.webapp!!
 
-        val processName = Application.getProcessName()
-        val packageName = packageName
-
-        val hasSandboxing = SandboxManager.getInstance() != null
-        val hasValidContainer = webapp.containerId != Const.NO_CONTAINER
-        // Sandboxed Web App is openend in main process using an old shortcut
-        if (packageName == processName && webapp.isUseContainer && hasSandboxing) {
-            if (hasValidContainer) {
-                WebViewLauncher.startWebViewInNewProcess(webapp, this)
-            } else {
-                // Sandbox enabled without a valid container id (e.g. inherited from the global
-                // web app template): run in the main process instead of restarting endlessly (resolves #18)
-                Log.e("SBX", "Web app " + webapp.ID + " has sandbox enabled but no valid container id; running without sandbox")
-            }
-        }
-
-        if (packageName != processName && hasSandboxing) {
-            if (!hasValidContainer) {
-                // Corrupted sandbox state: continue in this process without sandbox registration
-                // instead of crashing on an invalid container id (resolves #18)
-                Log.e("SBX", "Web app " + webapp.ID + " started in a sandbox process without a valid container id; skipping sandbox registration")
-            } else {
-                val sandboxManager = SandboxManager.getInstance()
-                if (sandboxManager != null) {
-                    if (sandboxManager.isSandboxUsedByAnotherApp(webapp)) {
-                        sandboxManager.unregisterWebAppFromSandbox(webapp.containerId)
-                        WebViewLauncher.startWebViewInNewProcess(webapp, this)
-                    }
-                    try {
-                        sandboxManager.registerWebAppToSandbox(webapp)
-                        WebView.setDataDirectorySuffix(webapp.containerId.toString() + webapp.alphanumericBaseUrl + "_" + webapp.ID)
-                    } catch (e: IllegalStateException) {
-                        e.printStackTrace()
-                    }
-                }
-            }
-        }
-
+        // Every web app runs in this single activity with its own
+        // androidx.webkit profile (refs #246).
         setContentView(R.layout.full_webview)
+
+        val adblockConfigs: List<AdblockConfig> = DataManager.getInstance().settings.globalWebApp.adBlockSettings
+        val useAdblock = webapp.isUseAdblock && adblockConfigs.isNotEmpty() && adFilter != null
+        val standardWebView = findViewById<WebView>(R.id.webview)
+        wv = if (useAdblock) findViewById(R.id.adblockwebview) else standardWebView
+
+        // One androidx.webkit profile per web app isolates cookies, web storage,
+        // geolocation permissions, service workers and the HTTP cache (refs #246).
+        // AndroidX requires setProfile before every other WebView operation except
+        // attaching the view to the hierarchy. On providers without MULTI_PROFILE
+        // the view stays on the default profile (logged fallback). The main-thread
+        // check above keeps this explicit UI confinement synchronous.
+        runOnUiThread {
+            WebViewProfileHelper.assignProfile(wv!!, webapp)
+        }
+
+        if (useAdblock) {
+            standardWebView.visibility = View.GONE
+            wv!!.visibility = View.VISIBLE
+        }
 
         // Enable passkeys (WebAuthn) through the native WebView Credential Manager
         // integration when the installed WebView supports it (resolves #8, upstream #204)
-        enableWebAuthn(findViewById(R.id.webview))
-        enableWebAuthn(findViewById(R.id.adblockwebview))
+        enableWebAuthn(wv)
 
         if (webapp.isKeepAwake) {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -235,16 +220,10 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         // unverändert die Basisadresse (resolves #247).
         val url = SessionRestore.restoreUrl(lastInstanceState, webapp.ID) ?: webapp.baseUrl
 
-        wv = findViewById(R.id.webview)
         progressBar = findViewById(R.id.progressBar)
         setupFindInPage()
 
-        val adblockConfigs: List<AdblockConfig> = DataManager.getInstance().settings.globalWebApp.adBlockSettings
-        if (webapp.isUseAdblock && adblockConfigs.isNotEmpty() && adFilter != null) {
-            wv!!.visibility = View.GONE
-            wv = findViewById(R.id.adblockwebview)
-            wv!!.visibility = View.VISIBLE
-
+        if (useAdblock) {
             adFilter!!.setupWebView(wv!!)
             adblockLifecycleHelper.beforeAdblockOperation { adblockProviderApiHelper.synchronizeAdblockProviderWithSettings(adblockConfigs) }
 
@@ -294,8 +273,14 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
         wv!!.settings.setJavaScriptEnabled(webapp.isAllowJs)
 
-        CookieManager.getInstance().setAcceptCookie(webapp.isAllowCookies)
-        CookieManager.getInstance().setAcceptThirdPartyCookies(wv, webapp.isAllowThirdPartyCookies)
+        // Cookie acceptance is configured on the web app's own profile-local cookie
+        // manager so the setting cannot leak into other web apps (refs #246).
+        // Profile lookup is UI-confined; the check above makes this block synchronous.
+        runOnUiThread {
+            val cookieManager = WebViewProfileHelper.cookieManagerFor(wv)
+            cookieManager.setAcceptCookie(webapp.isAllowCookies)
+            cookieManager.setAcceptThirdPartyCookies(wv, webapp.isAllowThirdPartyCookies)
+        }
 
         if (webapp.isBlockImages)
             wv!!.settings.setBlockNetworkImage(true)
@@ -321,7 +306,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             DataManager.getInstance().settings, ::executeGestureAction)
         wv!!.setWebViewClient(CustomBrowser(this, refreshController))
         CUSTOM_HEADERS = initCustomHeaders(webapp.isSendSavedataRequest)
-        loadURL(wv!!, url)
+        loadURL(wv!!, url, webapp)
         wv!!.setWebChromeClient(CustomWebChromeClient(this, refreshController))
         wv!!.setOnLongClickListener {
             if (webapp.alwaysUseFallbackContextMenu) return@setOnLongClickListener false
@@ -634,7 +619,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             return
         }
 
-        loadURL(wv!!, webapp.baseUrl)
+        runOnUiThread { loadURL(wv!!, webapp.baseUrl, webapp) }
         quitOnNextBackpress = true
     }
 
@@ -644,7 +629,13 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
         if (new_id != webappID) {
             val new_webapp = DataManager.getInstance().getWebApp(new_id)
-            WebViewLauncher.startWebViewInNewProcess(new_webapp!!, this)
+            if (new_webapp != null) {
+                // A different web app was launched into this existing document task:
+                // start it in a fresh instance of the single WebViewActivity
+                // (refs #246; formerly a process rebirth).
+                WebViewLauncher.startWebView(new_webapp, this)
+                finish()
+            }
         }
 
         wv!!.onResume()
@@ -700,25 +691,31 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         return Collections.unmodifiableMap(extraHeaders)
     }
 
-    override fun loadURL(view: WebView, url: String) {
-        val webApp = DataManager.getInstance().getWebApp(webappID)!!
-        if (url.contains("http://") && !webApp.isAllowHttp) {
-            val builder = AlertDialog.Builder(this)
+    override fun loadURL(view: WebView, url: String, webApp: WebApp) {
+        // Callers supply the current WebApp, avoiding a worker-inferred DataManager
+        // lookup inside this UI-confined method (refs #246).
+        runOnUiThread {
+            if (url.contains("http://") && !webApp.isAllowHttp) {
+                val builder = AlertDialog.Builder(this)
 
-            builder.setTitle(getString(R.string.no_https_dialog_title))
-            builder.setMessage(getString(R.string.no_https_dialog_msg))
-            builder.setIcon(android.R.drawable.ic_dialog_alert)
-            builder.setPositiveButton(getString(R.string.no_https_dialog_accept)) { _, _ ->
-                webApp.isAllowHttp = true
-                webApp.isOverrideGlobalSettings = true
-                DataManager.getInstance().saveWebAppData()
+                builder.setTitle(getString(R.string.no_https_dialog_title))
+                builder.setMessage(getString(R.string.no_https_dialog_msg))
+                builder.setIcon(android.R.drawable.ic_dialog_alert)
+                builder.setPositiveButton(getString(R.string.no_https_dialog_accept)) { _, _ ->
+                    webApp.isAllowHttp = true
+                    webApp.isOverrideGlobalSettings = true
+                    Thread {
+                        DataManager.getInstance().saveWebAppData()
+                    }.start()
+                    view.loadUrl(url, CUSTOM_HEADERS!!)
+                }
+                builder.setNegativeButton(getString(android.R.string.cancel)) { _, _ -> finish() }
+                val dialog = builder.create()
+                dialog.show()
+            } else {
                 view.loadUrl(url, CUSTOM_HEADERS!!)
             }
-            builder.setNegativeButton(getString(android.R.string.cancel)) { _, _ -> finish() }
-            val dialog = builder.create()
-            dialog.show()
-        } else
-            view.loadUrl(url, CUSTOM_HEADERS!!)
+        }
     }
 
     /**

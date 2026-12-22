@@ -133,10 +133,6 @@
     <string name="backup">Резервна копія</string>
     <string name="use_google_safe_browsing">Використовувати Google Safe Browsing</string>
     <string name="block_all_third_party_requests">Блокувати сторонні запити</string>
-    <string name="sandbox">Пісочниця</string>
-    <string name="no_sandbox">Не використовувати пісочницю.</string>
-    <string name="all_sandboxes_used">Усі пісочниці зараз зайняті.</string>
-    <string name="enable_sandbox">Увімкнути пісочницю</string>
     <string name="show_fullscreen">Повний екран (режим занурення)</string>
     <string name="site_not_found">Сторінку не вдалося завантажити.</string>
     <string name="icon_not_found">Значок не вдалося завантажити.</string>
@@ -203,7 +199,7 @@
 
 
     <string name="favicon_refresh_started">Оновлення favicon…</string>
-    <string name="about_description">NativeWebApp\nвід sickrager ©\nстворено на основі Native Alpha від cylonid %1$s\n\nNativeWebApp перетворює будь-який вебсайт на вебзастосунок у повноекранному режимі без рамок за допомогою системної WebView Android. Кожний вебзастосунок зберігає власні налаштування (JavaScript, файли cookie, блокування реклами, пісочниця, агент користувача, темний режим тощо) і запускається з ярлика на головному екрані.\n\nІснує лише одна версія NativeWebApp; усі функції включені. Заздалегідь зібрані APK публікуються на сторінці випусків GitHub.</string>
+    <string name="about_description">NativeWebApp\nвід sickrager ©\nстворено на основі Native Alpha від cylonid %1$s\n\nNativeWebApp перетворює будь-який вебсайт на вебзастосунок у повноекранному режимі без рамок за допомогою системної WebView Android. Кожний вебзастосунок зберігає власні налаштування (JavaScript, файли cookie, блокування реклами, агент користувача, темний режим тощо) і запускається з ярлика на головному екрані.\n\nІснує лише одна версія NativeWebApp; усі функції включені. Заздалегідь зібрані APK публікуються на сторінці випусків GitHub.</string>
     <string name="about_version">Версія %1$s</string>
     <string name="about_apk_download">Завантаження APK (випуски GitHub)</string>
     <string name="update_available">Доступна нова версія: %1$s</string>
@@ -224,4 +220,6 @@
     <string name="backup_reminder_text">Ваші вебзастосунки зберігаються лише на цьому пристрої. Час від часу створюйте зашифровану резервну копію, щоб нічого не втратити.</string>
     <string name="backup_reminder_now">Створити копію зараз</string>
     <string name="backup_reminder_disable">Більше не нагадувати</string>
+    <string name="profile_migration_title">Міграція профілів</string>
+    <string name="profile_migration_message">Вебзастосунки тепер працюють в окремих профілях WebView. Оскільки це оновлення запускає кожен вебзастосунок із новим профілем, файли cookie та дані сайтів потрібно один раз відновити, тому можливо, доведеться увійти знову. Налаштування ваших вебзастосунків залишаються без змін.</string>
 </resources>

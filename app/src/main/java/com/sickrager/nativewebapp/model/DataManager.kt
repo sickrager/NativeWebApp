@@ -60,6 +60,12 @@ class DataManager private constructor() {
             generalInfo.edit().putLong(LAST_BACKUP_REMINDER_SHOWN, newValue).apply()
         }
 
+    var profileMigrationNoticeShown: Boolean
+        get() = generalInfo.getBoolean(PROFILE_MIGRATION_NOTICE_SHOWN, false)
+        set(newValue) {
+            generalInfo.edit().putBoolean(PROFILE_MIGRATION_NOTICE_SHOWN, newValue).apply()
+        }
+
     private var _settings = GlobalSettings()
     var settings: GlobalSettings
         get() = _settings
@@ -93,7 +99,6 @@ class DataManager private constructor() {
         val editor = appdata!!.edit()
         val json = Gson().toJson(_websites)
         editor.putString(shared_pref_webappdata, json)
-        SandboxManager.getInstance()?.let { editor.putInt(shared_pref_next_container, it.nextContainer) }
         editor.apply()
         DiagnosticLog.i("DataManager", "saveWebAppData: " + _websites.size + " websites (" + activeWebsitesCount + " active)")
     }
@@ -122,8 +127,6 @@ class DataManager private constructor() {
             }
             if (oldDataFormat != DataVersionConverter.getDataFormat(currentDataFormattedJson)) saveWebAppData()
         }
-        SandboxManager.getInstance()?.let { it.nextContainer = appdata!!.getInt(shared_pref_next_container, 0) }
-
         if (appdata!!.getBoolean(shared_pref_global_settings_json, false)) {
             loadGlobalSettingsLegacy()
         }
@@ -309,14 +312,11 @@ class DataManager private constructor() {
     }
 
     private fun assertGlobalWebappData() {
+        // The global template never runs on its own, so it always starts with
+        // the global override behavior enabled (refs #18 and #246).
         val override = settings.globalWebApp.isOverrideGlobalSettings
-        val container = settings.globalWebApp.containerId
-        if (!override || container != Const.NO_CONTAINER) {
+        if (!override) {
             settings.globalWebApp.isOverrideGlobalSettings = true
-            settings.globalWebApp.containerId = Const.NO_CONTAINER
-            // The global template never runs in a sandbox; without this, web apps that
-            // inherit the global settings would enable the sandbox without a valid container id (resolves #18)
-            settings.globalWebApp.isUseContainer = false
             saveGlobalSettings()
         }
     }
@@ -333,10 +333,10 @@ class DataManager private constructor() {
         const val LAST_SHOWN_UPDATE = "lastShownUpdate"
         const val LAST_BACKUP_EXPORT = "lastBackupExportTime"
         const val LAST_BACKUP_REMINDER_SHOWN = "lastBackupReminderShown"
+        const val PROFILE_MIGRATION_NOTICE_SHOWN = "profileMigrationNoticeShown"
         const val DATA_FORMAT = "dataFormat"
 
         private const val SHARED_PREF_LEGACY_KEY = "GLOBALSETTINGS"
-        private const val shared_pref_next_container = "NEXT_CONTAINER"
 
         private const val shared_pref_webappdata = "WEBSITEDATA"
         private const val shared_pref_globalsettings = "GLOBALSETTINGS"
