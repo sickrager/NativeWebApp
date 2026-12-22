@@ -14,8 +14,8 @@ import com.sickrager.nativewebapp.R
  * onReceivedSslError callback): the warning lists the concrete certificate
  * problem and the affected page (resolves #5, upstream #37/#43) and lets the
  * user cancel or load anyway. The expert setting to ignore SSL errors is
- * passed by the caller and still short-circuits the dialog here. Shared by
- * the main and all generated sandbox activities.
+ * passed by the caller and still short-circuits the dialog here. Used by the
+ * single WebViewActivity after the profile migration (refs #246).
  */
 class SslErrorDialogHelper(private val activity: Activity) {
 

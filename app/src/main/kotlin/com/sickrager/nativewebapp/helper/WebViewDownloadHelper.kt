@@ -10,7 +10,6 @@ import android.net.Uri
 import android.os.Environment
 import android.provider.MediaStore
 import android.util.Log
-import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
 import android.webkit.WebView
 import com.google.android.material.snackbar.Snackbar
@@ -25,7 +24,8 @@ import org.json.JSONObject
  * of the WebViewActivity split; extracted verhaltenneutral from the former
  * monolith): DownloadManager requests, the PDF viewer intent, MediaStore
  * persistence of blob: downloads and the NativeWebAppBlob JS bridge
- * (resolves #265). Shared by the main and all generated sandbox activities.
+ * (resolves #265). Used by the single WebViewActivity after the profile
+ * migration removed all generated activity copies (refs #246).
  */
 class WebViewDownloadHelper(
     private val activity: Activity,
@@ -103,7 +103,9 @@ class WebViewDownloadHelper(
                 }
                 val file_name = Utility.getFileNameFromDownload(dl_url, contentDisposition, mimeType)
                 request.setMimeType(mimeType)
-                val cookie = CookieManager.getInstance().getCookie(dl_url)
+                // Authenticated downloads need the cookies of the profile assigned
+                // to this WebView, not those of the default profile (refs #246).
+                val cookie = WebViewProfileHelper.cookieManagerFor(getWebView()).getCookie(dl_url)
                 if (cookie != null) {
                     request.addRequestHeader("cookie", cookie)
                 }

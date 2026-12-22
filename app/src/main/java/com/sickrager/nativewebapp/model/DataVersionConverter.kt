@@ -53,8 +53,6 @@ object DataVersionConverter {
         map["show_expert_settings"] = "isShowExpertSettings"
         map["safe_browsing"] = "isSafeBrowsing"
         map["block_third_party_requests"] = "isBlockThirdPartyRequests"
-        map["container_id"] = "containerId"
-        map["use_container"] = "isUseContainer"
         map["drm_allowed"] = "isDrmAllowed"
         map["show_fullscreen"] = "isShowFullscreen"
         map["keep_awake"] = "isKeepAwake"

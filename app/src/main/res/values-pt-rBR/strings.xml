@@ -133,10 +133,6 @@
     <string name="backup">Backup</string>
     <string name="use_google_safe_browsing">Usar o Google Safe Browsing</string>
     <string name="block_all_third_party_requests">Bloquear requisições de terceiros</string>
-    <string name="sandbox">Sandbox</string>
-    <string name="no_sandbox">Não usar sandbox.</string>
-    <string name="all_sandboxes_used">Todas as sandboxes estão em uso no momento.</string>
-    <string name="enable_sandbox">Ativar sandbox</string>
     <string name="show_fullscreen">Tela cheia (modo imersivo)</string>
     <string name="site_not_found">A página não pôde ser carregada.</string>
     <string name="icon_not_found">O ícone não pôde ser carregado.</string>
@@ -202,7 +198,7 @@
     <string name="warning">Aviso</string>
 
     <string name="favicon_refresh_started">Atualizando favicon…</string>
-    <string name="about_description">NativeWebApp\npor sickrager ©\nbaseado no Native Alpha de cylonid %1$s\n\nO NativeWebApp transforma qualquer site em um web app de tela cheia e sem bordas usando o WebView do sistema Android. Cada web app mantém suas próprias configurações (JavaScript, cookies, adblock, sandbox, user agent, modo escuro e mais) e pode ser iniciado por um atalho na tela inicial.\n\nExiste apenas uma versão do NativeWebApp; todos os recursos estão incluídos. As APKs pré-compiladas são publicadas na página de versões do GitHub.</string>
+    <string name="about_description">NativeWebApp\npor sickrager ©\nbaseado no Native Alpha de cylonid %1$s\n\nO NativeWebApp transforma qualquer site em um web app de tela cheia e sem bordas usando o WebView do sistema Android. Cada web app mantém suas próprias configurações (JavaScript, cookies, adblock, user agent, modo escuro e mais) e pode ser iniciado por um atalho na tela inicial.\n\nExiste apenas uma versão do NativeWebApp; todos os recursos estão incluídos. As APKs pré-compiladas são publicadas na página de versões do GitHub.</string>
     <string name="about_version">Versão %1$s</string>
     <string name="about_apk_download">Download do APK (versões do GitHub)</string>
     <string name="update_available">Nova versão disponível: %1$s</string>
@@ -223,4 +219,6 @@
     <string name="backup_reminder_text">Seus web apps ficam armazenados apenas neste dispositivo. Crie de vez em quando um backup criptografado para não perder nada.</string>
     <string name="backup_reminder_now">Fazer backup agora</string>
     <string name="backup_reminder_disable">Não me lembrar novamente</string>
+    <string name="profile_migration_title">Migração de perfis</string>
+    <string name="profile_migration_message">As web apps agora são executadas em perfis de WebView separados. Como esta atualização inicia cada web app com um perfil novo, os cookies e os dados dos sites precisam ser reconstruídos uma única vez, por isso talvez seja necessário entrar novamente. As configurações das suas web apps são mantidas.</string>
 </resources>

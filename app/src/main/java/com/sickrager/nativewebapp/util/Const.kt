@@ -11,7 +11,6 @@ object Const {
     const val INTENT_WEBAPP_CHANGED = "webapp_changed"
     const val INTENT_REFRESH_NEW_THEME = "theme_changed"
 
-    const val NO_CONTAINER = -1
 
     const val PERMISSION_RC_LOCATION = 123
     const val PERMISSION_CAMERA = 100

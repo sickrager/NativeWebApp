@@ -38,9 +38,8 @@ import java.net.URLEncoder
 
 /**
  * Host contract for the extracted WebView clients (refs #268, step 3 of the
- * WebViewActivity split): the main screen and every generated sandbox screen
- * implement it, so the two client classes below stay generator-safe (this
- * file contains no rewrite token and is shared by all activities verbatim).
+ * WebViewActivity split). The single WebViewActivity implements it after the
+ * profile migration removed all generated activity copies (refs #246).
  * Behavior-neutral extraction from the former private inner classes.
  */
 interface WebViewClientsHost {

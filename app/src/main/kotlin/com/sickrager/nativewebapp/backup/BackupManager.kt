@@ -1,9 +1,7 @@
 package com.sickrager.nativewebapp.backup
 
 import com.sickrager.nativewebapp.model.DataManager
-import com.sickrager.nativewebapp.model.SandboxManager
 import com.sickrager.nativewebapp.model.WebApp
-import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DiagnosticLog
 
 /**
@@ -63,20 +61,6 @@ object BackupManager {
             val newApp = WebApp(source.baseUrl, data.incrementedID)
             newApp.title = planned.finalTitle
             newApp.copySettings(source)
-            // copySettings does not carry the sandbox fields (refs #357): the import
-            // must transfer the sandbox flag explicitly and always assign a fresh
-            // container id so an imported id can never collide with an existing
-            // web app's sandbox.
-            applySandboxState(
-                newApp,
-                source,
-                SandboxManager.getInstance()!!.calculateNextFreeContainerId()
-            )
-            DiagnosticLog.i(
-                "Sandbox",
-                "Import '" + planned.finalTitle + "': isUseContainer=" + newApp.isUseContainer +
-                    " containerId=" + newApp.containerId
-            )
             nextOrder += 1
             newApp.order = nextOrder
             data.addWebsite(newApp)
@@ -87,15 +71,4 @@ object BackupManager {
         return imported
     }
 
-    /**
-     * Restores the sandbox state of a backed-up web app on its imported copy
-     * (refs #357). copySettings deliberately does not transfer isUseContainer
-     * or containerId (the global template path relies on that), so the
-     * import carries the flag over explicitly. The container id is always
-     * the fresh id handed in by the caller; the imported id is never reused.
-     */
-    internal fun applySandboxState(newApp: WebApp, source: WebApp, nextContainerId: Int) {
-        newApp.isUseContainer = source.isUseContainer
-        newApp.containerId = if (source.isUseContainer) nextContainerId else Const.NO_CONTAINER
-    }
 }
