@@ -693,23 +693,30 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
     override fun loadURL(view: WebView, url: String) {
         val webApp = DataManager.getInstance().getWebApp(webappID)!!
-        if (url.contains("http://") && !webApp.isAllowHttp) {
-            val builder = AlertDialog.Builder(this)
+        // Data lookup may be inferred as worker code; all dialog and WebView
+        // operations are explicitly confined to the UI thread (refs #246).
+        runOnUiThread {
+            if (url.contains("http://") && !webApp.isAllowHttp) {
+                val builder = AlertDialog.Builder(this)
 
-            builder.setTitle(getString(R.string.no_https_dialog_title))
-            builder.setMessage(getString(R.string.no_https_dialog_msg))
-            builder.setIcon(android.R.drawable.ic_dialog_alert)
-            builder.setPositiveButton(getString(R.string.no_https_dialog_accept)) { _, _ ->
-                webApp.isAllowHttp = true
-                webApp.isOverrideGlobalSettings = true
-                DataManager.getInstance().saveWebAppData()
+                builder.setTitle(getString(R.string.no_https_dialog_title))
+                builder.setMessage(getString(R.string.no_https_dialog_msg))
+                builder.setIcon(android.R.drawable.ic_dialog_alert)
+                builder.setPositiveButton(getString(R.string.no_https_dialog_accept)) { _, _ ->
+                    webApp.isAllowHttp = true
+                    webApp.isOverrideGlobalSettings = true
+                    Thread {
+                        DataManager.getInstance().saveWebAppData()
+                    }.start()
+                    view.loadUrl(url, CUSTOM_HEADERS!!)
+                }
+                builder.setNegativeButton(getString(android.R.string.cancel)) { _, _ -> finish() }
+                val dialog = builder.create()
+                dialog.show()
+            } else {
                 view.loadUrl(url, CUSTOM_HEADERS!!)
             }
-            builder.setNegativeButton(getString(android.R.string.cancel)) { _, _ -> finish() }
-            val dialog = builder.create()
-            dialog.show()
-        } else
-            view.loadUrl(url, CUSTOM_HEADERS!!)
+        }
     }
 
     /**
