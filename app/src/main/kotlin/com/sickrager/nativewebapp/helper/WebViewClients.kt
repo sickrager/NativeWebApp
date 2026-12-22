@@ -60,7 +60,7 @@ interface WebViewClientsHost {
     fun showHttpAuthDialog(handler: HttpAuthHandler, host: String, realm: String)
     fun showSystemBars()
     fun hideSystemBars()
-    fun loadURL(view: WebView, url: String)
+    fun loadURL(view: WebView, url: String, webApp: WebApp)
     fun setDarkModeIfNeeded()
 }
 
@@ -334,7 +334,7 @@ class CustomBrowser(
                 return true
             }
         }
-        host.loadURL(view, url)
+        host.hostActivity.runOnUiThread { host.loadURL(view, url, webapp) }
         return true
     }
 

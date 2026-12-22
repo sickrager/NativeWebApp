@@ -306,7 +306,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             DataManager.getInstance().settings, ::executeGestureAction)
         wv!!.setWebViewClient(CustomBrowser(this, refreshController))
         CUSTOM_HEADERS = initCustomHeaders(webapp.isSendSavedataRequest)
-        loadURL(wv!!, url)
+        loadURL(wv!!, url, webapp)
         wv!!.setWebChromeClient(CustomWebChromeClient(this, refreshController))
         wv!!.setOnLongClickListener {
             if (webapp.alwaysUseFallbackContextMenu) return@setOnLongClickListener false
@@ -619,7 +619,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             return
         }
 
-        loadURL(wv!!, webapp.baseUrl)
+        runOnUiThread { loadURL(wv!!, webapp.baseUrl, webapp) }
         quitOnNextBackpress = true
     }
 
@@ -691,10 +691,9 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         return Collections.unmodifiableMap(extraHeaders)
     }
 
-    override fun loadURL(view: WebView, url: String) {
-        val webApp = DataManager.getInstance().getWebApp(webappID)!!
-        // Data lookup may be inferred as worker code; all dialog and WebView
-        // operations are explicitly confined to the UI thread (refs #246).
+    override fun loadURL(view: WebView, url: String, webApp: WebApp) {
+        // Callers supply the current WebApp, avoiding a worker-inferred DataManager
+        // lookup inside this UI-confined method (refs #246).
         runOnUiThread {
             if (url.contains("http://") && !webApp.isAllowHttp) {
                 val builder = AlertDialog.Builder(this)
