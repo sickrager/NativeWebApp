@@ -3,6 +3,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.17.0
+
+* Promjena: web-aplikacije sada koriste odvojene WebView profile putem AndroidX Multi-Profilea umjesto prethodnog procesnog sandboxa. Budući da ovo ažuriranje pokreće svaku web-aplikaciju s novim profilom, kolačiće i podatke web-mjesta treba jednom ponovno izgraditi, pa ćete se možda morati ponovno prijaviti. Postavke vaših web-aplikacija ostaju nepromijenjene (refs #246)
+
 ## Version 1.16.7
 
 * Popravak: pri vraćanju web-aplikacija iz cjelovite sigurnosne kopije sada se čuva stanje sandboxa; aplikacije sa sandboxom dobivaju novi ID spremnika umjesto ponovne uporabe uvezenog ID-a, a aplikacije bez sandboxa dobivaju NO_CONTAINER (refs #357)

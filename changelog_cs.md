@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.17.0
+
+* Změna: Webové aplikace nyní používají samostatné profily WebView prostřednictvím AndroidX Multi-Profile místo předchozího procesového sandboxu. Protože tato aktualizace spustí každou webovou aplikaci s novým profilem, je třeba soubory cookie a data webů jednou znovu vytvořit, takže se možná budete muset znovu přihlásit. Nastavení vašich webových aplikací zůstává zachováno (refs #246)
+
 ## Version 1.16.7
 
 * Oprava: Obnovení webových aplikací z úplné zálohy nyní zachová stav sandboxu; aplikace se sandboxem získají nové ID kontejneru místo opětovného použití importovaného ID, aplikace bez sandboxu získají NO_CONTAINER (refs #357)
