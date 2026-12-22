@@ -15,6 +15,7 @@ import android.graphics.Color
 import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
+import android.os.Looper
 import android.text.Editable
 import android.text.SpannableString
 import android.text.TextWatcher
@@ -177,6 +178,9 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
     @SuppressLint("ClickableViewAccessibility")
     private fun setupWebView() {
+        // ProfileStore is @UiThread. Current callers already invoke this method
+        // on main; fail fast rather than risking an asynchronous profile assignment.
+        check(Looper.myLooper() == Looper.getMainLooper()) { "setupWebView must run on the main thread" }
         val webapp = this.webapp!!
 
         // Every web app runs in this single activity with its own
@@ -192,8 +196,11 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         // geolocation permissions, service workers and the HTTP cache (refs #246).
         // AndroidX requires setProfile before every other WebView operation except
         // attaching the view to the hierarchy. On providers without MULTI_PROFILE
-        // the view stays on the default profile (logged fallback).
-        WebViewProfileHelper.assignProfile(wv!!, webapp)
+        // the view stays on the default profile (logged fallback). The main-thread
+        // check above keeps this explicit UI confinement synchronous.
+        runOnUiThread {
+            WebViewProfileHelper.assignProfile(wv!!, webapp)
+        }
 
         if (useAdblock) {
             standardWebView.visibility = View.GONE
@@ -268,9 +275,12 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
         // Cookie acceptance is configured on the web app's own profile-local cookie
         // manager so the setting cannot leak into other web apps (refs #246).
-        val cookieManager = WebViewProfileHelper.cookieManagerFor(wv)
-        cookieManager.setAcceptCookie(webapp.isAllowCookies)
-        cookieManager.setAcceptThirdPartyCookies(wv, webapp.isAllowThirdPartyCookies)
+        // Profile lookup is UI-confined; the check above makes this block synchronous.
+        runOnUiThread {
+            val cookieManager = WebViewProfileHelper.cookieManagerFor(wv)
+            cookieManager.setAcceptCookie(webapp.isAllowCookies)
+            cookieManager.setAcceptThirdPartyCookies(wv, webapp.isAllowThirdPartyCookies)
+        }
 
         if (webapp.isBlockImages)
             wv!!.settings.setBlockNetworkImage(true)

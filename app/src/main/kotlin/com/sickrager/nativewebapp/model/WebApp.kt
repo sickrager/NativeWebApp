@@ -139,8 +139,12 @@ data class WebApp(var baseUrl: String, val ID: Int) {
             activity
         )
         // The web app is gone, so its profile data (cookies, web storage,
-        // cache) is deleted with it (refs #246).
-        WebViewProfileHelper.deleteProfile(this)
+        // cache) is deleted with it (refs #246). ProfileStore is @UiThread;
+        // runOnUiThread keeps this call valid for both current UI callers and
+        // any worker-thread caller without suppressing ThreadConstraint.
+        activity.runOnUiThread {
+            WebViewProfileHelper.deleteProfile(this)
+        }
     }
 
     fun onSwitchCookiesChanged(mSwitch: CompoundButton, isChecked: Boolean) {

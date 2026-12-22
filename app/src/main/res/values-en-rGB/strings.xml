@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- British English overrides; everything else falls back to the default
-         English strings (values/). -->
+    <!-- British English overrides and explicit en-GB copies; all other strings
+         fall back to the default English strings (values/). -->
     <string name="eula_title">End-user licence agreement</string>
     <string name="license">Licence</string>
+    <string name="about_description">NativeWebApp\nby sickrager ©\nbased on Native Alpha by cylonid %1$s\n\nNativeWebApp turns any website into a borderless, full-screen web app using the Android System WebView. Every web app keeps its own settings (JavaScript, cookies, adblock, user agent, dark mode and more) and can be launched from a home screen shortcut.\n\nThere is only one version of NativeWebApp; every feature is included. Prebuilt APKs are published on the GitHub Releases page.</string>
+    <string name="profile_migration_title">Profile migration</string>
+    <string name="profile_migration_message">Web apps now run in separate WebView profiles. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected.</string>
 </resources>
