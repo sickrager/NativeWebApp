@@ -3,6 +3,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.17.0
+
+* Sprememba: Spletne aplikacije zdaj uporabljajo ločene profile WebView prek AndroidX Multi-Profile namesto prejšnjega procesnega peskovnika. Ker ta posodobitev zažene vsako spletno aplikacijo s svežim profilom, je piškotke in podatke spletišč treba enkrat znova zgraditi, zato se boste morda morali znova prijaviti. Nastavitve vaših spletnih aplikacij ostanejo nespremenjene (refs #246)
+
 ## Version 1.16.7
 
 * Popravek: Obnovitev spletnih aplikacij iz celotne varnostne kopije zdaj ohrani stanje peskovnika; aplikacije s peskovnikom prejmejo nov ID vsebnika namesto ponovne uporabe uvoženega ID-ja, aplikacije brez peskovnika pa prejmejo NO_CONTAINER (refs #357)

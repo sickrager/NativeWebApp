@@ -3,6 +3,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.17.0
+
+* Módosítás: a webalkalmazások mostantól külön WebView-profilokat használnak az AndroidX Multi-Profile segítségével a korábbi folyamatsandbox helyett. Mivel ez a frissítés minden webalkalmazást új profillal indít, a sütiket és az oldaladatokat egyszer újra kell építeni, ezért előfordulhat, hogy újra be kell jelentkeznie. A webalkalmazásai beállításai megmaradnak (refs #246)
+
 ## Version 1.16.7
 
 * Javítás: a webalkalmazások teljes biztonsági mentésből történő visszaállításakor mostantól megmarad a sandbox állapota; a sandboxot használó alkalmazások új tárolóazonosítót kapnak az importált azonosító újrahasználata helyett, a sandbox nélküli alkalmazások pedig NO_CONTAINER értéket kapnak (refs #357)

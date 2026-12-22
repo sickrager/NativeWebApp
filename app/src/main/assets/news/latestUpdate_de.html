@@ -17,11 +17,10 @@
     <main>
       <article id="update">
         <h1>Aktuelle Neuerungen</h1>
-        <h3>Version: v1.16.7</h3>
+        <h3>Version: v1.17.0</h3>
         <div class="list-wrapper">
           <ul>
-<li>Fix: Beim Wiederherstellen von Web-Apps aus einem Voll-Backup bleibt der Sandbox-Status nun erhalten; Web-Apps mit Sandbox erhalten eine frische Container-ID statt einer importierten ID, Web-Apps ohne Sandbox erhalten NO_CONTAINER</li>
-<li>Änderung: Die experimentelle Drei-Finger-Geste, ihr Schalter und sämtliche zugehörigen Codepfade wurden entfernt; die horizontale Zwei-Finger-Navigation und das Ein-Finger-Pull-to-Refresh bleiben unverändert</li>
+<li>Änderung: Web-Apps verwenden nun getrennte WebView-Profile über AndroidX Multi-Profile statt der bisherigen Prozess-Sandbox. Da dieses Update jede Web-App mit einem frischen Profil startet, müssen Cookies und Websitedaten einmal neu aufgebaut werden; gegebenenfalls müssen Sie sich neu anmelden. Die Einstellungen Ihrer Web-Apps bleiben erhalten</li>
           </ul>
           <p><b>Hinweis:</b> NativeWebApp ist ein Hobbyprojekt. Die Software wird ohne Garantie und ohne Gewährleistung bereitgestellt; die APK ist mit einem selbst erzeugten, nicht offiziellen Signaturzertifikat signiert.</p>
         </div>

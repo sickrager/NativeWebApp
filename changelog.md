@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.17.0
+
+* Change: Web apps now use separate WebView profiles via AndroidX Multi-Profile instead of the previous process sandbox. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected (refs #246)
+
+**Deutsch**
+
+* Änderung: Web-Apps verwenden nun getrennte WebView-Profile über AndroidX Multi-Profile statt der bisherigen Prozess-Sandbox. Da dieses Update jede Web-App mit einem frischen Profil startet, müssen Cookies und Websitedaten einmal neu aufgebaut werden; gegebenenfalls müssen Sie sich neu anmelden. Die Einstellungen Ihrer Web-Apps bleiben erhalten (refs #246)
+
 ## Version 1.16.7
 
 * Fix: restoring web apps from a full backup now preserves their sandbox state; sandboxed apps receive a fresh container ID instead of reusing an imported one, while apps without sandbox receive NO_CONTAINER (refs #357)

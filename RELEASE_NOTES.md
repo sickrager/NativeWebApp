@@ -1,9 +1,10 @@
 
-# NativeWebApp v1.16.7
+# NativeWebApp v1.17.0
 
 NativeWebApp is an independent open-source project, published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since v1.5.2 of the original project
+- Change: Web apps now use separate WebView profiles via AndroidX Multi-Profile instead of the previous process sandbox. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected (refs #246)
 - Fix: restoring web apps from a full backup now preserves their sandbox state; sandboxed apps receive a fresh container ID instead of reusing an imported one, while apps without sandbox receive NO_CONTAINER (refs #357)
 - Change: the experimental three-finger gesture, its setting and all associated code paths have been removed; horizontal two-finger navigation and one-finger pull-to-refresh remain unchanged (refs #355)
 - Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available (refs #351)

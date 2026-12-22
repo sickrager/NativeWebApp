@@ -3,6 +3,10 @@
 
 Este documento contiene las novedades del release actual en español. Historia completa (inglés): changelog.md
 
+## Version 1.17.0
+
+* Cambio: las web apps ahora usan perfiles de WebView separados mediante AndroidX Multi-Profile en lugar de la sandbox de procesos anterior. Como esta actualización inicia cada web app con un perfil nuevo, las cookies y los datos de los sitios deben reconstruirse una sola vez, por lo que puede que tenga que iniciar sesión de nuevo. Los ajustes de sus web apps se conservan (refs #246)
+
 ## Version 1.16.7
 
 * Corrección: al restaurar aplicaciones web desde una copia de seguridad completa ahora se conserva el estado de sandbox; las aplicaciones con sandbox reciben un ID de contenedor nuevo en lugar de reutilizar el importado, y las aplicaciones sin sandbox reciben NO_CONTAINER (refs #357)

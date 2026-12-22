@@ -26,15 +26,14 @@
     <main>
       <article id="update">
         <h1>Novosti</h1>
-        <h3>Version: v1.16.7</h3>
+        <h3>Version: v1.17.0</h3>
         <div class="list-wrapper">
           <ul>
-<li>Popravak: pri vraćanju web-aplikacija iz cjelovite sigurnosne kopije sada se čuva stanje sandboxa; aplikacije sa sandboxom dobivaju novi ID spremnika umjesto ponovne uporabe uvezenog ID-a, a aplikacije bez sandboxa dobivaju NO_CONTAINER</li>
-<li>Promjena: uklonjeni su eksperimentalna gesta s tri prsta, njezin prekidač i svi povezani kodni putovi; horizontalna navigacija s dva prsta i povlačenje jednim prstom za osvježavanje ostaju nepromijenjeni</li>
+<li>Promjena: web-aplikacije sada koriste odvojene WebView profile putem AndroidX Multi-Profilea umjesto prethodnog procesnog sandboxa. Budući da ovo ažuriranje pokreće svaku web-aplikaciju s novim profilom, kolačiće i podatke web-mjesta treba jednom ponovno izgraditi, pa ćete se možda morati ponovno prijaviti. Postavke vaših web-aplikacija ostaju nepromijenjene</li>
 </ul>
 <h3>Starije novosti (na engleskom)</h3>
 <ul>
-<li>Fix: the WebView now receives the complete touch stream; stable pointer IDs, direction dominance and pinch suppression prevent false back navigation and duplicate gesture actions, while horizontal two- and three-finger navigation remains available</li>
+<li>Fix: restoring web apps from a full backup now preserves their sandbox state; sandboxed apps receive a fresh container ID instead of reusing an imported one, while apps without sandbox receive NO_CONTAINER</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
