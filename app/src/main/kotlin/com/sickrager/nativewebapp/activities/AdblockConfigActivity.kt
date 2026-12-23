@@ -7,21 +7,29 @@ import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
+import android.view.View
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.sickrager.nativewebapp.R
 import com.sickrager.nativewebapp.databinding.AdblockConfigActivityBinding
 import com.sickrager.nativewebapp.databinding.AddAdblockConfigDialogBinding
 import com.sickrager.nativewebapp.fragments.adblocklist.AdblockListFragment
+import com.sickrager.nativewebapp.helper.AdblockProviderApiHelper
+import com.sickrager.nativewebapp.helper.AdblockUpdateState
+import com.sickrager.nativewebapp.helper.evaluateAdblockUpdate
 import com.sickrager.nativewebapp.model.AdblockConfig
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.NotificationUtils
 import com.sickrager.nativewebapp.util.ProcessUtils
+import io.github.edsuns.adfilter.AdFilter
 
 
 class AdblockConfigActivity : ToolbarBaseActivity<AdblockConfigActivityBinding>() {
     private lateinit var adblockListFragment: AdblockListFragment
+    private var adFilter: AdFilter? = null
+    private var filterUpdateInProgress = false
+    private var previousFilterUpdateTimes: Map<String, Long> = emptyMap()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,6 +45,10 @@ class AdblockConfigActivity : ToolbarBaseActivity<AdblockConfigActivityBinding>(
             updateAdblockList()
         }
 
+        binding.btnUpdateFilters.setOnClickListener { startFilterUpdate() }
+        adFilter = runCatching { AdFilter.get(applicationContext) }.getOrNull()
+        observeFilterUpdates()
+
         setToolbarTitle(getString(R.string.adblock_config))
 
         adblockListFragment =
@@ -45,6 +57,57 @@ class AdblockConfigActivity : ToolbarBaseActivity<AdblockConfigActivityBinding>(
 
     override fun inflateBinding(layoutInflater: LayoutInflater): AdblockConfigActivityBinding {
         return AdblockConfigActivityBinding.inflate(layoutInflater)
+    }
+
+    private fun observeFilterUpdates() {
+        adFilter?.viewModel?.filters?.observe(this) { filters ->
+            if (!filterUpdateInProgress) return@observe
+            when (evaluateAdblockUpdate(filters?.values.orEmpty(), previousFilterUpdateTimes)) {
+                AdblockUpdateState.RUNNING -> showFilterUpdateStatus(R.string.adblock_update_running, true)
+                AdblockUpdateState.SUCCESS -> finishFilterUpdate(R.string.adblock_update_success)
+                AdblockUpdateState.FAILED -> finishFilterUpdate(R.string.adblock_update_failed)
+            }
+        }
+    }
+
+    private fun startFilterUpdate() {
+        val configs = DataManager.getInstance().settings.globalWebApp.adBlockSettings
+        if (configs.isEmpty()) {
+            showFilterUpdateStatus(R.string.adblock_update_empty, false)
+            return
+        }
+        val currentAdFilter = adFilter
+        if (currentAdFilter == null) {
+            showFilterUpdateStatus(R.string.adblock_update_failed, false)
+            return
+        }
+        val installedFilters = currentAdFilter.viewModel.filters.value?.values.orEmpty()
+        previousFilterUpdateTimes = configs.associate { config ->
+            val installedFilter = installedFilters.firstOrNull { it.url == config.value }
+            config.value to (installedFilter?.updateTime ?: -1L)
+        }
+        filterUpdateInProgress = true
+        showFilterUpdateStatus(R.string.adblock_update_running, true)
+        val result = runCatching {
+            AdblockProviderApiHelper(currentAdFilter)
+                .synchronizeAdblockProviderWithSettings(configs, forceUpdate = true)
+        }
+        if (result.isFailure) {
+            result.exceptionOrNull()?.printStackTrace()
+            finishFilterUpdate(R.string.adblock_update_failed)
+        }
+    }
+
+    private fun finishFilterUpdate(message: Int) {
+        filterUpdateInProgress = false
+        previousFilterUpdateTimes = emptyMap()
+        showFilterUpdateStatus(message, false)
+    }
+
+    private fun showFilterUpdateStatus(message: Int, running: Boolean) {
+        binding.adblockUpdateStatus.setText(message)
+        binding.adblockUpdateStatus.visibility = View.VISIBLE
+        binding.btnUpdateFilters.isEnabled = !running
     }
 
     private fun updateAdblockList() {
