@@ -1,10 +1,10 @@
 
-# NativeWebApp v1.17.2 (Magyar)
+# NativeWebApp v1.17.3 (Magyar)
 
 A NativeWebApp egy független nyílt forráskódú projekt, GPL-3.0 alatt közzétéve. Az alkalmazásnak csak egy verziója létezik; az előre elkészített APK-k a GitHub kiadási oldalán érhetők el.
 
-## v1.17.2 kiadási jegyzetek
+## v1.17.3 kiadási jegyzetek
 
-- Újdonság: A globális webalkalmazás-beállítások mostantól alapértelmezett sandboxot kínálnak az új webalkalmazásokhoz. Az érték pontosan egyszer, a létrehozáskor kerül alkalmazásra; a meglévő webalkalmazások nem változnak, az alkalmazásonkénti és az eszköztári kapcsolók megőrzik eddigi működésüket (refs #377)
+- Javítás: Az alkalmazáson belüli változásnapló mostantól mindkét, a nyelvi fájlokban használt felsorolásjelet elfogadja; az 1.17.1 és 1.17.2 szakaszok ismét megjelenítik bejegyzéseiket, a korábbi előzmények pedig olvashatók maradnak (refs #381)
 
 Teljes jegyzetek (angolul): RELEASE_NOTES.md

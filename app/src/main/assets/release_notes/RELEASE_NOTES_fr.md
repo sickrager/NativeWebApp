@@ -1,10 +1,10 @@
 
-# NativeWebApp v1.17.2 (Français)
+# NativeWebApp v1.17.3 (Français)
 
 NativeWebApp est un projet open source indépendant, publié sous GPL-3.0. Il n’existe qu’une seule version de l’application ; les APK précompilées sont disponibles sur la page des versions GitHub.
 
-## Notes de version v1.17.2
+## Notes de version v1.17.3
 
-- Nouveau: les paramètres globaux des applications Web proposent désormais un paramètre sandbox par défaut pour les nouvelles applications Web. La valeur est appliquée une seule fois lors de la création ; les applications Web existantes ne sont pas modifiées et les commutateurs par application et de la barre d’outils conservent leur comportement (refs #377)
+- Correctif : Le journal des modifications intégré accepte désormais les deux préfixes de puces utilisés dans les fichiers linguistiques ; les sections 1.17.1 et 1.17.2 affichent à nouveau leurs entrées et l’historique ancien reste lisible (refs #381)
 
 Notes complètes (anglais) : RELEASE_NOTES.md
