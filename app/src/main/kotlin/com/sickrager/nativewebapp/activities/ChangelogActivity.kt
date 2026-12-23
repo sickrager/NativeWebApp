@@ -9,6 +9,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.sickrager.nativewebapp.R
 import com.sickrager.nativewebapp.databinding.ActivityChangelogBinding
+import com.sickrager.nativewebapp.util.ChangelogParser
 import com.sickrager.nativewebapp.util.LocaleUtils
 
 // In-app changelog screen, opened from the About page (analogous to the
@@ -45,11 +46,12 @@ class ChangelogActivity : ToolbarBaseActivity<ActivityChangelogBinding>() {
 
         for (rawLine in lines) {
             val line = rawLine.trim()
+            val bullet = ChangelogParser.bulletText(line)
             when {
                 line.startsWith("## Version") ->
                     container.addView(sectionHeader(line.removePrefix("## "), textColor, dp))
-                line.startsWith("* ") ->
-                    container.addView(bulletEntry(line.removePrefix("* "), textColor, dp))
+                bullet != null ->
+                    container.addView(bulletEntry(bullet, textColor, dp))
             }
         }
 
