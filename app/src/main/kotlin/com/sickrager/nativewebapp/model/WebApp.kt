@@ -132,8 +132,10 @@ data class WebApp(var baseUrl: String, val ID: Int) {
         This function is used for settings where the ctor needs to have a different setting because
         we want different behaviour for already existing and newly created Web Apps.
             */
-    fun applySettingsForNewWebApp() {
+    fun applySettingsForNewWebApp(useIsolatedProfileByDefault: Boolean) {
         isOverrideGlobalSettings = false
+        // Apply the global default once at creation, never retroactively via copySettings.
+        isUseIsolatedProfile = useIsolatedProfileByDefault
     }
 
     fun markInactive(activity: Activity) {
