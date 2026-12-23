@@ -26,15 +26,14 @@
     <main>
       <article id="update">
         <h1>Novice</h1>
-        <h3>Version: v1.17.1</h3>
+        <h3>Version: v1.17.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Novo: Stikalo peskovnika je znova na voljo za posamezno spletno aplikacijo in globalno v orodni vrstici. Izolirane spletne aplikacije ohranijo lasten profil WebView; po potrjeni izklopu izolacije se uporabi skupni privzeti profil brez brisanja obstoječih podatkov profila</li>
-<li>Popravek: Naslovi novic zdaj uporabljajo odzivne velikosti pisave in ročno deljenje besed, kar preprečuje prelome sredi besed brez vidnega vezaja; popravljena je tudi nemška tipkarska napaka v besedilu EULA</li>
+<li>Novo: Globalne nastavitve spletnih aplikacij zdaj ponujajo privzeti peskovnik za nove spletne aplikacije. Vrednost se uporabi natanko enkrat ob ustvarjanju; obstoječe spletne aplikacije ostanejo nespremenjene, stikala posameznih aplikacij in v orodni vrstici pa ohranijo dosedanje delovanje</li>
 </ul>
 <h3>Prejšnje novice (v angleščini)</h3>
 <ul>
-<li>Change: Web apps now use separate WebView profiles via AndroidX Multi-Profile instead of the previous process sandbox. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected</li>
+<li>New: sandbox switches are available again per web app and globally in the toolbar. Isolated web apps keep their own WebView profile; deactivating isolation after confirmation uses the shared default profile without deleting existing profile data</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
