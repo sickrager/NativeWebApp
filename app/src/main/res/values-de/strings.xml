@@ -227,4 +227,8 @@
     <string name="sandbox_app_hint">Wenn deaktiviert, teilt diese Web-App das Standardprofil, Cookies und den Anmeldestatus mit anderen nicht isolierten Web-Apps. Vorhandene isolierte Profildaten bleiben erhalten. Die Änderung gilt beim nächsten Öffnen dieser Web-App.</string>
     <string name="sandbox_app_confirm_enable">Isoliertes Profil für diese Web-App aktivieren? Die Änderung gilt beim nächsten Öffnen dieser Web-App.</string>
     <string name="sandbox_app_confirm_disable">Isoliertes Profil für diese Web-App deaktivieren? Danach teilt sie das Standardprofil, Cookies und den Anmeldestatus mit anderen nicht isolierten Web-Apps. Vorhandene isolierte Profildaten bleiben erhalten. Die Änderung gilt beim nächsten Öffnen dieser Web-App.</string>
+    <string name="sandbox_global_default">Sandbox für neue Web-Apps</string>
+    <string name="sandbox_global_default_hint">Legt fest, ob neu angelegte Web-Apps ein isoliertes Profil verwenden. Bestehende Web-Apps bleiben unverändert. Wenn deaktiviert, teilen neue Web-Apps das Standardprofil, Cookies und den Anmeldestatus mit anderen nicht isolierten Web-Apps.</string>
+    <string name="sandbox_global_confirm_enable">Sandbox standardmäßig für neue Web-Apps aktivieren? Neu angelegte Web-Apps verwenden dann jeweils ein isoliertes Profil. Bestehende Web-Apps bleiben unverändert.</string>
+    <string name="sandbox_global_confirm_disable">Sandbox standardmäßig für neue Web-Apps deaktivieren? Neu angelegte Web-Apps teilen dann das Standardprofil, Cookies und den Anmeldestatus mit anderen nicht isolierten Web-Apps. Bestehende Web-Apps bleiben unverändert.</string>
 </resources>

@@ -227,4 +227,8 @@
     <string name="sandbox_app_hint">Se disattivata, questa web app condivide il profilo predefinito, i cookie e lo stato di accesso con le altre web app non isolate. I dati del profilo isolato esistente vengono conservati. La modifica viene applicata alla prossima apertura di questa web app.</string>
     <string name="sandbox_app_confirm_enable">Attivare il profilo isolato per questa web app? La modifica viene applicata alla prossima apertura di questa web app.</string>
     <string name="sandbox_app_confirm_disable">Disattivare il profilo isolato per questa web app? Successivamente condividerà il profilo predefinito, i cookie e lo stato di accesso con le altre web app non isolate. I dati del profilo isolato esistente vengono conservati. La modifica viene applicata alla prossima apertura di questa web app.</string>
+    <string name="sandbox_global_default">Sandbox per le nuove web app</string>
+    <string name="sandbox_global_default_hint">Definisce se le web app appena create utilizzano un profilo isolato. Le web app esistenti non vengono modificate. Se disattivata, le nuove web app condividono il profilo predefinito, i cookie e lo stato di accesso con le altre web app non isolate.</string>
+    <string name="sandbox_global_confirm_enable">Attivare la sandbox predefinita per le nuove web app? Le web app appena create utilizzeranno ciascuna un profilo isolato. Le web app esistenti non vengono modificate.</string>
+    <string name="sandbox_global_confirm_disable">Disattivare la sandbox predefinita per le nuove web app? Le web app appena create condivideranno il profilo predefinito, i cookie e lo stato di accesso con le altre web app non isolate. Le web app esistenti non vengono modificate.</string>
 </resources>

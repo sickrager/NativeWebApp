@@ -14,4 +14,8 @@
     <string name="sandbox_app_hint">If disabled, this web app shares the default profile, cookies and login state with other non-isolated web apps. Existing isolated profile data is kept. The change applies the next time this web app is opened.</string>
     <string name="sandbox_app_confirm_enable">Enable the isolated profile for this web app? The change applies the next time this web app is opened.</string>
     <string name="sandbox_app_confirm_disable">Disable the isolated profile for this web app? It will then share the default profile, cookies and login state with other non-isolated web apps. Existing isolated profile data is kept. The change applies the next time this web app is opened.</string>
+    <string name="sandbox_global_default">Sandbox for new web apps</string>
+    <string name="sandbox_global_default_hint">Sets whether newly created web apps use an isolated profile. Existing web apps are not changed. If disabled, new web apps share the default profile, cookies and login state with other non-isolated web apps.</string>
+    <string name="sandbox_global_confirm_enable">Enable the sandbox by default for new web apps? Newly created web apps will each use an isolated profile. Existing web apps are not changed.</string>
+    <string name="sandbox_global_confirm_disable">Disable the sandbox by default for new web apps? Newly created web apps will share the default profile, cookies and login state with other non-isolated web apps. Existing web apps are not changed.</string>
 </resources>
