@@ -427,7 +427,9 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
                     DataManager.getInstance().incrementedOrder
                 )
                 DiagnosticLog.i("AddDialog", "OK: url=" + urlWithProtocol + " id=" + newSite.ID + " order=" + newSite.order)
-                newSite.applySettingsForNewWebApp()
+                newSite.applySettingsForNewWebApp(
+                    DataManager.getInstance().settings.globalWebApp.isUseIsolatedProfile
+                )
                 DataManager.getInstance().addWebsite(newSite)
 
                 updateWebAppList()

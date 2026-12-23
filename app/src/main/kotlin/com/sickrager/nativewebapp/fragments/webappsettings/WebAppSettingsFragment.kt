@@ -124,18 +124,20 @@ class WebAppSettingsFragment : Fragment() {
     private fun setupIsolatedProfileSwitch(modifiedWebapp: WebApp) {
         val switch = binding.switchIsolatedProfile
         val hint = binding.textIsolatedProfileHint
+        switch.visibility = View.VISIBLE
+        hint.visibility = View.VISIBLE
         if (isGlobalWebApp) {
-            switch.visibility = View.GONE
-            hint.visibility = View.GONE
+            switch.setText(R.string.sandbox_global_default)
+            hint.setText(R.string.sandbox_global_default_hint)
         } else {
-            switch.visibility = View.VISIBLE
-            hint.visibility = View.VISIBLE
-            switch.setOnCheckedChangeListener(null)
-            switch.isChecked = modifiedWebapp.isUseIsolatedProfile
-            switch.setOnCheckedChangeListener(
-                IsolatedProfileSwitchListener(this, switch, modifiedWebapp)
-            )
+            switch.setText(R.string.sandbox_app)
+            hint.setText(R.string.sandbox_app_hint)
         }
+        switch.setOnCheckedChangeListener(null)
+        switch.isChecked = modifiedWebapp.isUseIsolatedProfile
+        switch.setOnCheckedChangeListener(
+            IsolatedProfileSwitchListener(this, switch, modifiedWebapp, isGlobalWebApp)
+        )
     }
 
     private fun setupSwitchListeners(webapp: WebApp) {
@@ -314,25 +316,28 @@ class WebAppSettingsFragment : Fragment() {
 }
 
 /**
- * Applies per-app isolation only after confirmation. The switch is immediately
- * restored to the persisted candidate state and changes only the modified copy;
+ * Applies per-app isolation or the new-app default only after confirmation. The switch is
+ * immediately restored to the persisted candidate state and changes only the modified copy;
  * the existing Save button remains responsible for persistence and task closing.
  */
 private class IsolatedProfileSwitchListener(
     private val fragment: WebAppSettingsFragment,
     private val switchIsolatedProfile: CompoundButton,
-    private val webapp: WebApp
+    private val webapp: WebApp,
+    private val isGlobalWebApp: Boolean
 ) : CompoundButton.OnCheckedChangeListener {
 
     override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
         applySilently(webapp.isUseIsolatedProfile)
-        val message = if (isChecked) {
-            R.string.sandbox_app_confirm_enable
-        } else {
-            R.string.sandbox_app_confirm_disable
+        val title = if (isGlobalWebApp) R.string.sandbox_global_default else R.string.sandbox_app
+        val message = when {
+            isGlobalWebApp && isChecked -> R.string.sandbox_global_confirm_enable
+            isGlobalWebApp -> R.string.sandbox_global_confirm_disable
+            isChecked -> R.string.sandbox_app_confirm_enable
+            else -> R.string.sandbox_app_confirm_disable
         }
         AlertDialog.Builder(fragment.requireContext())
-            .setTitle(R.string.sandbox_app)
+            .setTitle(title)
             .setMessage(message)
             .setPositiveButton(R.string.ok) { _, _ ->
                 webapp.isUseIsolatedProfile = isChecked

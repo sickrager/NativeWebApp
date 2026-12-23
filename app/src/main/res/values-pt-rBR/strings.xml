@@ -228,4 +228,8 @@
     <string name="sandbox_app_hint">Se desativada, este web app compartilha o perfil padrão, os cookies e o estado de login com outros web apps não isolados. Os dados do perfil isolado existente são mantidos. A alteração se aplica na próxima abertura deste web app.</string>
     <string name="sandbox_app_confirm_enable">Ativar o perfil isolado para este web app? A alteração se aplica na próxima abertura deste web app.</string>
     <string name="sandbox_app_confirm_disable">Desativar o perfil isolado para este web app? Em seguida, ele compartilhará o perfil padrão, os cookies e o estado de login com outros web apps não isolados. Os dados do perfil isolado existente são mantidos. A alteração se aplica na próxima abertura deste web app.</string>
+    <string name="sandbox_global_default">Sandbox para novos web apps</string>
+    <string name="sandbox_global_default_hint">Define se os web apps recém-criados usam um perfil isolado. Os web apps existentes não são alterados. Se desativada, os novos web apps compartilham o perfil padrão, os cookies e o estado de login com outros web apps não isolados.</string>
+    <string name="sandbox_global_confirm_enable">Ativar a sandbox por padrão para novos web apps? Os web apps recém-criados usarão um perfil isolado. Os web apps existentes não são alterados.</string>
+    <string name="sandbox_global_confirm_disable">Desativar a sandbox por padrão para novos web apps? Os web apps recém-criados compartilharão o perfil padrão, os cookies e o estado de login com outros web apps não isolados. Os web apps existentes não são alterados.</string>
 </resources>

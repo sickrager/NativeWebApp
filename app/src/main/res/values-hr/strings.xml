@@ -224,4 +224,8 @@
     <string name="sandbox_app_hint">Ako je isključeno, ova web-aplikacija dijeli zadani profil, kolačiće i stanje prijave s drugim neizoliranim web-aplikacijama. Postojeći podaci izoliranog profila čuvaju se. Promjena se primjenjuje pri sljedećem otvaranju ove web-aplikacije.</string>
     <string name="sandbox_app_confirm_enable">Omogućiti izolirani profil za ovu web-aplikaciju? Promjena se primjenjuje pri sljedećem otvaranju ove web-aplikacije.</string>
     <string name="sandbox_app_confirm_disable">Onemogućiti izolirani profil za ovu web-aplikaciju? Tada će dijeliti zadani profil, kolačiće i stanje prijave s drugim neizoliranim web-aplikacijama. Postojeći podaci izoliranog profila čuvaju se. Promjena se primjenjuje pri sljedećem otvaranju ove web-aplikacije.</string>
+    <string name="sandbox_global_default">Sandbox za nove web-aplikacije</string>
+    <string name="sandbox_global_default_hint">Određuje koriste li novoizrađene web-aplikacije izolirani profil. Postojeće web-aplikacije ostaju nepromijenjene. Ako je isključeno, nove web-aplikacije dijele zadani profil, kolačiće i stanje prijave s drugim neizoliranim web-aplikacijama.</string>
+    <string name="sandbox_global_confirm_enable">Omogućiti sandbox zadano za nove web-aplikacije? Novoizrađene web-aplikacije koristit će izolirani profil. Postojeće web-aplikacije ostaju nepromijenjene.</string>
+    <string name="sandbox_global_confirm_disable">Onemogućiti sandbox zadano za nove web-aplikacije? Novoizrađene web-aplikacije dijelit će zadani profil, kolačiće i stanje prijave s drugim neizoliranim web-aplikacijama. Postojeće web-aplikacije ostaju nepromijenjene.</string>
 </resources>

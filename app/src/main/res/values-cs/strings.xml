@@ -224,4 +224,8 @@
     <string name="sandbox_app_hint">Pokud je vypnutá, sdílí tato webová aplikace výchozí profil, soubory cookie a stav přihlášení s dalšími neizolovanými webovými aplikacemi. Stávající data izolovaného profilu zůstanou zachována. Změna se projeví při příštím otevření této webové aplikace.</string>
     <string name="sandbox_app_confirm_enable">Povolit izolovaný profil pro tuto webovou aplikaci? Změna se projeví při příštím otevření této webové aplikace.</string>
     <string name="sandbox_app_confirm_disable">Zakázat izolovaný profil pro tuto webovou aplikaci? Poté bude sdílet výchozí profil, soubory cookie a stav přihlášení s dalšími neizolovanými webovými aplikacemi. Stávající data izolovaného profilu zůstanou zachována. Změna se projeví při příštím otevření této webové aplikace.</string>
+    <string name="sandbox_global_default">Sandbox pro nové webové aplikace</string>
+    <string name="sandbox_global_default_hint">Nastavuje, zda nově vytvořené webové aplikace používají izolovaný profil. Stávající webové aplikace se nezmění. Pokud je vypnutá, sdílejí nové webové aplikace výchozí profil, soubory cookie a stav přihlášení s dalšími neizolovanými webovými aplikacemi.</string>
+    <string name="sandbox_global_confirm_enable">Zapnout sandbox ve výchozím nastavení pro nové webové aplikace? Nově vytvořené webové aplikace budou používat izolovaný profil. Stávající webové aplikace se nezmění.</string>
+    <string name="sandbox_global_confirm_disable">Vypnout sandbox ve výchozím nastavení pro nové webové aplikace? Nově vytvořené webové aplikace budou sdílet výchozí profil, soubory cookie a stav přihlášení s dalšími neizolovanými webovými aplikacemi. Stávající webové aplikace se nezmění.</string>
 </resources>
