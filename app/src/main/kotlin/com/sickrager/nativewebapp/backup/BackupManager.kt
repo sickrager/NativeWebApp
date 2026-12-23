@@ -41,6 +41,16 @@ object BackupManager {
         return importFromContent(content)
     }
 
+    /**
+     * Copy settings for an imported app and transfer per-app isolation explicitly.
+     * This import-specific path avoids changing copySettings, which is also used by the
+     * global template and must not overwrite the isolation flag of an existing app.
+     */
+    internal fun copySettingsForImport(newApp: WebApp, source: WebApp) {
+        newApp.copySettings(source)
+        newApp.isUseIsolatedProfile = source.isUseIsolatedProfile
+    }
+
     fun importFromContent(content: BackupContent): Int {
         val data = DataManager.getInstance()
         val existingBaseUrls = HashSet<String>()
@@ -60,7 +70,7 @@ object BackupManager {
             val source = content.webApps[index]
             val newApp = WebApp(source.baseUrl, data.incrementedID)
             newApp.title = planned.finalTitle
-            newApp.copySettings(source)
+            copySettingsForImport(newApp, source)
             nextOrder += 1
             newApp.order = nextOrder
             data.addWebsite(newApp)
