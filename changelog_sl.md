@@ -3,6 +3,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.17.3
+
+- Popravek: Interni dnevnik sprememb zdaj podpira obe predponi oznak, uporabljeni v jezikovnih datotekah; razdelka 1.17.1 in 1.17.2 znova prikazujeta svoje vnose, starejša zgodovina pa ostaja berljiva (refs #381)
+
 ## Version 1.17.2
 
 - Novo: Globalne nastavitve spletnih aplikacij zdaj ponujajo privzeti peskovnik za nove spletne aplikacije. Vrednost se uporabi natanko enkrat ob ustvarjanju; obstoječe spletne aplikacije ostanejo nespremenjene, stikala posameznih aplikacij in v orodni vrstici pa ohranijo dosedanje delovanje (refs #377)

@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.17.3
+
+- Oprava: Interný zoznam zmien teraz podporuje obe predpony odrážok používané v jazykových súboroch; sekcie 1.17.1 a 1.17.2 opäť zobrazujú svoje položky a staršia história zostáva čitateľná (refs #381)
+
 ## Version 1.17.2
 
 - Novinka: Globálne nastavenia webových aplikácií teraz ponúkajú predvolený sandbox pre nové webové aplikácie. Hodnota sa použije presne raz pri vytvorení; existujúce webové aplikácie sa nezmenia a prepínače jednotlivých aplikácií aj na paneli nástrojov zachovajú doterajšie správanie (refs #377)
