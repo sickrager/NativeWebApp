@@ -16,6 +16,7 @@ import android.widget.CompoundButton
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.TimePicker
+import androidx.appcompat.app.AlertDialog
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import com.sickrager.nativewebapp.R
@@ -97,6 +98,7 @@ class WebAppSettingsFragment : Fragment() {
         setupShortcutButton()
         setupSwitchListeners(webapp!!)
         setupBiometricSwitch(modifiedWebapp)
+        setupIsolatedProfileSwitch(modifiedWebapp)
     }
 
     override fun onDestroyView() {
@@ -117,6 +119,23 @@ class WebAppSettingsFragment : Fragment() {
         switchBiometricAccess.setOnCheckedChangeListener(null)
         switchBiometricAccess.isChecked = modifiedWebapp.isBiometricProtection
         switchBiometricAccess.setOnCheckedChangeListener(listener)
+    }
+
+    private fun setupIsolatedProfileSwitch(modifiedWebapp: WebApp) {
+        val switch = binding.switchIsolatedProfile
+        val hint = binding.textIsolatedProfileHint
+        if (isGlobalWebApp) {
+            switch.visibility = View.GONE
+            hint.visibility = View.GONE
+        } else {
+            switch.visibility = View.VISIBLE
+            hint.visibility = View.VISIBLE
+            switch.setOnCheckedChangeListener(null)
+            switch.isChecked = modifiedWebapp.isUseIsolatedProfile
+            switch.setOnCheckedChangeListener(
+                IsolatedProfileSwitchListener(this, switch, modifiedWebapp)
+            )
+        }
     }
 
     private fun setupSwitchListeners(webapp: WebApp) {
@@ -291,6 +310,43 @@ class WebAppSettingsFragment : Fragment() {
         binding.globalSettingsInfoText.visibility = View.VISIBLE
 
         host?.updateToolbarTitle(getString(R.string.global_web_app_settings))
+    }
+}
+
+/**
+ * Applies per-app isolation only after confirmation. The switch is immediately
+ * restored to the persisted candidate state and changes only the modified copy;
+ * the existing Save button remains responsible for persistence and task closing.
+ */
+private class IsolatedProfileSwitchListener(
+    private val fragment: WebAppSettingsFragment,
+    private val switchIsolatedProfile: CompoundButton,
+    private val webapp: WebApp
+) : CompoundButton.OnCheckedChangeListener {
+
+    override fun onCheckedChanged(buttonView: CompoundButton, isChecked: Boolean) {
+        applySilently(webapp.isUseIsolatedProfile)
+        val message = if (isChecked) {
+            R.string.sandbox_app_confirm_enable
+        } else {
+            R.string.sandbox_app_confirm_disable
+        }
+        AlertDialog.Builder(fragment.requireContext())
+            .setTitle(R.string.sandbox_app)
+            .setMessage(message)
+            .setPositiveButton(R.string.ok) { _, _ ->
+                webapp.isUseIsolatedProfile = isChecked
+                applySilently(isChecked)
+            }
+            .setNegativeButton(R.string.cancel) { _, _ -> applySilently(webapp.isUseIsolatedProfile) }
+            .setOnCancelListener { applySilently(webapp.isUseIsolatedProfile) }
+            .show()
+    }
+
+    private fun applySilently(value: Boolean) {
+        switchIsolatedProfile.setOnCheckedChangeListener(null)
+        switchIsolatedProfile.isChecked = value
+        switchIsolatedProfile.setOnCheckedChangeListener(this)
     }
 }
 

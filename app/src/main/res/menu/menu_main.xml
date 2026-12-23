@@ -3,6 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:context="com.sickrager.nativewebapp.MainActivity">
     <item
+        android:id="@+id/action_sandbox_all"
+        android:orderInCategory="10"
+        android:title="@string/sandbox_all"
+        app:actionViewClass="androidx.appcompat.widget.SwitchCompat"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/action_sort"
         android:orderInCategory="90"
         android:title="@string/action_sort"

@@ -1,5 +1,6 @@
 package com.sickrager.nativewebapp
 
+import android.app.ActivityManager
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
@@ -16,6 +17,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AlertDialog
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SwitchCompat
 import androidx.appcompat.widget.Toolbar
 import androidx.activity.addCallback
 import androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -26,17 +28,20 @@ import com.sickrager.nativewebapp.databinding.AddWebsiteDialogueBinding
 import com.sickrager.nativewebapp.fragments.webapplist.WebAppListFragment
 import com.sickrager.nativewebapp.fragments.webappsettings.WebAppSettingsFragment
 import com.sickrager.nativewebapp.helper.AdblockLifecycleHelper
+import com.sickrager.nativewebapp.helper.GlobalSandboxToggle
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
 import com.sickrager.nativewebapp.util.DiagnosticLog
 import com.sickrager.nativewebapp.util.EntryPointUtils.entryPointReached
+import com.sickrager.nativewebapp.util.ProcessUtils
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import io.github.edsuns.adfilter.AdFilter
 
 
 class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListener, WebAppSettingsFragment.Host {
     private lateinit var webAppListFragment: WebAppListFragment
+    private var globalSandboxSwitch: SwitchCompat? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         setTheme(R.style.AppTheme)
@@ -104,6 +109,7 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
     fun updateWebAppList() {
         webAppListFragment.updateWebAppList()
+        syncGlobalSandboxSwitch()
     }
 
     private fun personalizeToolbar() {
@@ -173,6 +179,7 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
         // Inflate the menu; this adds items to the action bar if it is present.
         menuInflater.inflate(R.menu.menu_main, menu)
         menu.findItem(sortingModeToMenuId(DataManager.getInstance().settings.sortingMode))?.isChecked = true
+        setUpGlobalSandboxSwitch(menu)
         return true
     }
 
@@ -190,6 +197,52 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
         R.id.action_sort_newest -> Const.SORTING_NEWEST_FIRST
         R.id.action_sort_oldest -> Const.SORTING_OLDEST_FIRST
         else -> Const.SORTING_MANUAL
+    }
+
+    /**
+     * Global sandbox switch in the toolbar (refs #360/#372). The displayed state
+     * is derived from all active web apps and refreshed by updateWebAppList().
+     */
+    private fun setUpGlobalSandboxSwitch(menu: Menu) {
+        val switch = menu.findItem(R.id.action_sandbox_all)?.actionView as? SwitchCompat ?: return
+        globalSandboxSwitch = switch
+        switch.contentDescription = getString(R.string.sandbox_all)
+        syncGlobalSandboxSwitch()
+    }
+
+    private fun confirmGlobalSandbox(isChecked: Boolean) {
+        // Restore the actual state while the confirmation is visible.
+        syncGlobalSandboxSwitch()
+        val message = if (isChecked) {
+            R.string.sandbox_all_confirm_enable
+        } else {
+            R.string.sandbox_all_confirm_disable
+        }
+        AlertDialog.Builder(this)
+            .setTitle(R.string.sandbox_all)
+            .setMessage(message)
+            .setPositiveButton(R.string.ok) { _, _ -> applyGlobalSandbox(isChecked) }
+            .setNegativeButton(R.string.cancel) { _, _ -> syncGlobalSandboxSwitch() }
+            .setOnCancelListener { syncGlobalSandboxSwitch() }
+            .show()
+    }
+
+    private fun applyGlobalSandbox(enabled: Boolean) {
+        val data = DataManager.getInstance()
+        GlobalSandboxToggle.applyIsolationToAll(data.websites, enabled)
+        data.saveWebAppData()
+        DiagnosticLog.i("Sandbox", "Global sandbox switch: enabled=" + enabled)
+        val activityManager = getSystemService(ActivityManager::class.java)
+        ProcessUtils.closeAllWebAppsAndProcesses(activityManager)
+        updateWebAppList()
+    }
+
+    private fun syncGlobalSandboxSwitch() {
+        val switch = globalSandboxSwitch ?: return
+        val isolated = GlobalSandboxToggle.allActiveWebAppsIsolated(DataManager.getInstance().websites)
+        switch.setOnCheckedChangeListener(null)
+        switch.isChecked = isolated
+        switch.setOnCheckedChangeListener { _, isChecked -> confirmGlobalSandbox(isChecked) }
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {

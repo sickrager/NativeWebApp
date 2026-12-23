@@ -91,6 +91,23 @@
                         android:text="@string/these_settings_are_applied_globally_and_override_app_specific_settings"
                         android:textAppearance="@style/TextAppearance.AppCompat.Small" />
 
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchIsolatedProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/settings_bottom_innersection"
+                        android:text="@string/sandbox_app"
+                        android:textAppearance="@style/TextAppearance.AppCompat.Medium"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/textIsolatedProfileHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="@dimen/settings_bottom"
+                        android:text="@string/sandbox_app_hint"
+                        android:textAppearance="@style/TextAppearance.AppCompat.Small" />
+
                     <LinearLayout
                         android:id="@+id/sectionWebAppDetailSettings"
                         android:layout_width="match_parent"
