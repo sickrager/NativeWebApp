@@ -26,14 +26,15 @@
     <main>
       <article id="update">
         <h1>Novità</h1>
-        <h3>Version: v1.17.0</h3>
+        <h3>Version: v1.17.1</h3>
         <div class="list-wrapper">
           <ul>
-<li>Modifica: le web app ora utilizzano profili WebView separati tramite AndroidX Multi-Profile invece della precedente sandbox di processo. Poiché questo aggiornamento avvia ogni web app con un profilo nuovo, i cookie e i dati dei siti devono essere ricostruiti una sola volta, quindi potrebbe essere necessario effettuare di nuovo l’accesso. Le impostazioni delle vostre web app restano invariate</li>
+<li>Novità: l’interruttore della sandbox è nuovamente disponibile per singola web app e globalmente nella barra degli strumenti. Le web app isolate conservano il proprio profilo WebView; dopo la conferma della disattivazione dell’isolamento viene usato il profilo predefinito condiviso senza eliminare i dati del profilo esistenti</li>
+<li>Correzione: i titoli delle notizie ora usano dimensioni del carattere reattive e sillabazione manuale, evitando interruzioni a metà parola senza un trattino visibile; corretto anche il refuso tedesco nel testo dell’EULA</li>
 </ul>
 <h3>Novità precedenti (in inglese)</h3>
 <ul>
-<li>Fix: restoring web apps from a full backup now preserves their sandbox state; sandboxed apps receive a fresh container ID instead of reusing an imported one, while apps without sandbox receive NO_CONTAINER</li>
+<li>Change: Web apps now use separate WebView profiles via AndroidX Multi-Profile instead of the previous process sandbox. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
