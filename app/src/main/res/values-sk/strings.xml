@@ -228,4 +228,9 @@
     <string name="sandbox_global_default_hint">Nastavuje, či novo vytvorené webové aplikácie používajú izolovaný profil. Existujúce webové aplikácie sa nezmenia. Ak je vypnutá, nové webové aplikácie zdieľajú predvolený profil, súbory cookie a stav prihlásenia s inými neizolovanými webovými aplikáciami.</string>
     <string name="sandbox_global_confirm_enable">Zapnúť sandbox predvolene pre nové webové aplikácie? Novo vytvorené webové aplikácie budú používať izolovaný profil. Existujúce webové aplikácie sa nezmenia.</string>
     <string name="sandbox_global_confirm_disable">Vypnúť sandbox predvolene pre nové webové aplikácie? Novo vytvorené webové aplikácie budú zdieľať predvolený profil, súbory cookie a stav prihlásenia s inými neizolovanými webovými aplikáciami. Existujúce webové aplikácie sa nezmenia.</string>
+    <string name="adblock_update_filters">Aktualizovať zoznam filtrov</string>
+    <string name="adblock_update_running">Aktualizácia zoznamov filtrov…</string>
+    <string name="adblock_update_success">Zoznamy filtrov aktualizované. Webovú aplikáciu úplne zatvorte a znova otvorte.</string>
+    <string name="adblock_update_failed">Aktualizácia sa nepodarila. Skontrolujte sieťové pripojenie a adresy URL filtrov.</string>
+    <string name="adblock_update_empty">Nie sú nakonfigurované žiadne zoznamy filtrov.</string>
 </resources>

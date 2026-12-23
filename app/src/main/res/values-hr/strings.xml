@@ -228,4 +228,9 @@
     <string name="sandbox_global_default_hint">Određuje koriste li novoizrađene web-aplikacije izolirani profil. Postojeće web-aplikacije ostaju nepromijenjene. Ako je isključeno, nove web-aplikacije dijele zadani profil, kolačiće i stanje prijave s drugim neizoliranim web-aplikacijama.</string>
     <string name="sandbox_global_confirm_enable">Omogućiti sandbox zadano za nove web-aplikacije? Novoizrađene web-aplikacije koristit će izolirani profil. Postojeće web-aplikacije ostaju nepromijenjene.</string>
     <string name="sandbox_global_confirm_disable">Onemogućiti sandbox zadano za nove web-aplikacije? Novoizrađene web-aplikacije dijelit će zadani profil, kolačiće i stanje prijave s drugim neizoliranim web-aplikacijama. Postojeće web-aplikacije ostaju nepromijenjene.</string>
+    <string name="adblock_update_filters">Ažuriraj popis filtera</string>
+    <string name="adblock_update_running">Ažuriranje popisa filtera…</string>
+    <string name="adblock_update_success">Popisi filtera ažurirani. Potpuno zatvorite i ponovno otvorite web-aplikaciju.</string>
+    <string name="adblock_update_failed">Ažuriranje nije uspjelo. Provjerite mrežnu vezu i URL-ove filtera.</string>
+    <string name="adblock_update_empty">Nema konfiguriranih popisa filtera.</string>
 </resources>

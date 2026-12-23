@@ -18,4 +18,9 @@
     <string name="sandbox_global_default_hint">Sets whether newly created web apps use an isolated profile. Existing web apps are not changed. If disabled, new web apps share the default profile, cookies and login state with other non-isolated web apps.</string>
     <string name="sandbox_global_confirm_enable">Enable the sandbox by default for new web apps? Newly created web apps will each use an isolated profile. Existing web apps are not changed.</string>
     <string name="sandbox_global_confirm_disable">Disable the sandbox by default for new web apps? Newly created web apps will share the default profile, cookies and login state with other non-isolated web apps. Existing web apps are not changed.</string>
+    <string name="adblock_update_filters">Update filter list</string>
+    <string name="adblock_update_running">Updating filter lists…</string>
+    <string name="adblock_update_success">Filter lists updated. Please completely close and reopen the web app.</string>
+    <string name="adblock_update_failed">Update failed. Please check the network connection and filter URLs.</string>
+    <string name="adblock_update_empty">No filter lists configured.</string>
 </resources>

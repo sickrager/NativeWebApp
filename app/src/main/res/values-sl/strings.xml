@@ -228,4 +228,9 @@
     <string name="sandbox_global_default_hint">Določa, ali novo ustvarjene spletne aplikacije uporabljajo izoliran profil. Obstoječe spletne aplikacije ostanejo nespremenjene. Če je izklopljen, si nove spletne aplikacije delijo privzeti profil, piškotke in stanje prijave z drugimi neizoliranimi spletnimi aplikacijami.</string>
     <string name="sandbox_global_confirm_enable">Omogočiti sandbox privzeto za nove spletne aplikacije? Novo ustvarjene spletne aplikacije bodo uporabljale izoliran profil. Obstoječe spletne aplikacije ostanejo nespremenjene.</string>
     <string name="sandbox_global_confirm_disable">Onemogočiti sandbox privzeto za nove spletne aplikacije? Novo ustvarjene spletne aplikacije si bodo delile privzeti profil, piškotke in stanje prijave z drugimi neizoliranimi spletnimi aplikacijami. Obstoječe spletne aplikacije ostanejo nespremenjene.</string>
+    <string name="adblock_update_filters">Posodobi seznam filtrov</string>
+    <string name="adblock_update_running">Posodabljanje seznamov filtrov …</string>
+    <string name="adblock_update_success">Seznami filtrov so posodobljeni. Spletno aplikacijo popolnoma zaprite in znova odprite.</string>
+    <string name="adblock_update_failed">Posodobitev ni uspela. Preverite omrežno povezavo in URL-je filtrov.</string>
+    <string name="adblock_update_empty">Ni konfiguriranih seznamov filtrov.</string>
 </resources>

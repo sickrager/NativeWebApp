@@ -233,4 +233,9 @@
     <string name="sandbox_global_default_hint">Define si las apps web recién creadas usan un perfil aislado. Las apps web existentes no se modifican. Si se desactiva, las apps web nuevas comparten el perfil predeterminado, las cookies y el estado de sesión con otras apps web no aisladas.</string>
     <string name="sandbox_global_confirm_enable">¿Activar la sandbox de forma predeterminada para las apps web nuevas? Las apps web recién creadas usarán un perfil aislado. Las apps web existentes no se modifican.</string>
     <string name="sandbox_global_confirm_disable">¿Desactivar la sandbox de forma predeterminada para las apps web nuevas? Las apps web recién creadas compartirán el perfil predeterminado, las cookies y el estado de sesión con otras apps web no aisladas. Las apps web existentes no se modifican.</string>
+    <string name="adblock_update_filters">Actualizar lista de filtros</string>
+    <string name="adblock_update_running">Actualizando listas de filtros…</string>
+    <string name="adblock_update_success">Listas de filtros actualizadas. Cierra y vuelve a abrir por completo la aplicación web.</string>
+    <string name="adblock_update_failed">Error al actualizar. Comprueba la conexión de red y las URL de los filtros.</string>
+    <string name="adblock_update_empty">No hay listas de filtros configuradas.</string>
 </resources>
