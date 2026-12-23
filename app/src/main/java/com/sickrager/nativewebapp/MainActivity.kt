@@ -109,7 +109,8 @@ class MainActivity : AppCompatActivity(), WebAppListFragment.SettingsOpenListene
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
     fun updateWebAppList() {
         webAppListFragment.updateWebAppList()
-        syncGlobalSandboxSwitch()
+        // UI-only sync must not change this method's existing thread inference.
+        runOnUiThread { syncGlobalSandboxSwitch() }
     }
 
     private fun personalizeToolbar() {
