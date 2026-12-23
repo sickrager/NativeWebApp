@@ -5,6 +5,7 @@ import com.sickrager.nativewebapp.fragments.webapplist.WebAppListAdapter
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -18,7 +19,7 @@ import org.robolectric.Robolectric
  * Die Tests bilden den kompletten Add-Pfad aus
  * MainActivity.buildAddWebsiteDialog() nach:
  *  1. WebApp anlegen (inkl. Protokoll-Praefix-Logik des Dialogs),
- *  2. applySettingsForNewWebApp(),
+ *  2. applySettingsForNewWebApp(globalDefault),
  *  3. DataManager.addWebsite() (speichert in die Shared Preferences),
  *  4. Adapter-Update (sofortige Anzeige) bzw.
  *  5. loadAppData() (Anzeige nach App-Neustart).
@@ -36,13 +37,14 @@ class DataManagerAddWebAppTest {
     private fun addWebAppLikeDialog(url: String): String {
         val urlWithProtocol =
             if (url.startsWith("https://") || url.startsWith("http://")) url else "https://" + url
+        val data = DataManager.getInstance()
         val newSite = WebApp(
             urlWithProtocol,
-            DataManager.getInstance().incrementedID,
-            DataManager.getInstance().incrementedOrder
+            data.incrementedID,
+            data.incrementedOrder
         )
-        newSite.applySettingsForNewWebApp()
-        DataManager.getInstance().addWebsite(newSite)
+        newSite.applySettingsForNewWebApp(data.settings.globalWebApp.isUseIsolatedProfile)
+        data.addWebsite(newSite)
         return urlWithProtocol
     }
 
@@ -104,5 +106,27 @@ class DataManagerAddWebAppTest {
 
         assertEquals(countBefore + 1, adapter.itemCount)
         assertTrue(adapter.dataSet.any { it.baseUrl == "https://addtest-adapter.example" })
+    }
+
+    @Test
+    fun addWebsiteUsesDisabledGlobalDefaultWithoutChangingExistingApps() {
+        val dm = DataManager.getInstance()
+        val previousDefault = dm.settings.globalWebApp.isUseIsolatedProfile
+        val existing = WebApp("https://addtest-existing.example", dm.incrementedID, dm.incrementedOrder)
+        existing.isUseIsolatedProfile = true
+        dm.addWebsite(existing)
+        try {
+            dm.settings.globalWebApp.isUseIsolatedProfile = false
+            dm.saveGlobalSettings()
+            val newUrl = "https://addtest-global-default.example"
+
+            addWebAppLikeDialog(newUrl)
+
+            assertFalse(dm.websites.first { it.baseUrl == newUrl }.isUseIsolatedProfile)
+            assertTrue(dm.websites.first { it.baseUrl == existing.baseUrl }.isUseIsolatedProfile)
+        } finally {
+            dm.settings.globalWebApp.isUseIsolatedProfile = previousDefault
+            dm.saveGlobalSettings()
+        }
     }
 }

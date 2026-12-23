@@ -4,6 +4,7 @@ import android.app.Activity
 import android.content.Intent
 import android.view.View
 import android.widget.CompoundButton
+import android.widget.TextView
 import com.sickrager.nativewebapp.fragments.webappsettings.WebAppSettingsFragment
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
@@ -42,7 +43,7 @@ class WebAppSettingsFragmentTest {
     private fun addWebApp(url: String): Int {
         val dm = DataManager.getInstance()
         val site = WebApp(url, dm.incrementedID, dm.incrementedOrder)
-        site.applySettingsForNewWebApp()
+        site.applySettingsForNewWebApp(true)
         dm.addWebsite(site)
         return site.ID
     }
@@ -70,22 +71,33 @@ class WebAppSettingsFragmentTest {
     }
 
     @Test
-    fun globalWebAppLaunchesFragmentWithGlobalTitleAndHiddenElements() {
+    fun globalWebAppLaunchesFragmentWithGlobalTitleAndVisibleIsolationDefault() {
         seedUserAgentPresetCache()
-        val id = DataManager.getInstance().settings.globalWebApp.ID
-        val context = RuntimeEnvironment.getApplication()
-        val intent = Intent(context, WebAppSettingsActivity::class.java)
-            .putExtra(Const.INTENT_WEBAPPID, id)
-        val controller = Robolectric.buildActivity(WebAppSettingsActivity::class.java, intent)
-        val activity = controller.setup().get()
+        val data = DataManager.getInstance()
+        val previousDefault = data.settings.globalWebApp.isUseIsolatedProfile
+        data.settings.globalWebApp.isUseIsolatedProfile = true
+        data.saveGlobalSettings()
+        try {
+            val intent = Intent(RuntimeEnvironment.getApplication(), WebAppSettingsActivity::class.java)
+                .putExtra(Const.INTENT_WEBAPPID, data.settings.globalWebApp.ID)
+            val controller = Robolectric.buildActivity(WebAppSettingsActivity::class.java, intent)
+            val activity = controller.setup().get()
 
-        val fragment = activity.supportFragmentManager.findFragmentById(R.id.webapp_settings_container)
-        assertTrue(fragment is WebAppSettingsFragment)
-        assertEquals(activity.getString(R.string.global_web_app_settings), activity.supportActionBar?.title)
-        // Global web app: shortcut and per-app isolation controls are hidden
-        assertEquals(View.GONE, activity.findViewById<View>(R.id.btnRecreateShortcut).visibility)
-        assertEquals(View.GONE, activity.findViewById<View>(R.id.switchIsolatedProfile).visibility)
-        assertEquals(View.GONE, activity.findViewById<View>(R.id.textIsolatedProfileHint).visibility)
+            val fragment = activity.supportFragmentManager.findFragmentById(R.id.webapp_settings_container)
+            assertTrue(fragment is WebAppSettingsFragment)
+            assertEquals(activity.getString(R.string.global_web_app_settings), activity.supportActionBar?.title)
+            assertEquals(View.GONE, activity.findViewById<View>(R.id.btnRecreateShortcut).visibility)
+            val isolationSwitch = activity.findViewById<CompoundButton>(R.id.switchIsolatedProfile)
+            val hint = activity.findViewById<TextView>(R.id.textIsolatedProfileHint)
+            assertEquals(View.VISIBLE, isolationSwitch.visibility)
+            assertEquals(View.VISIBLE, hint.visibility)
+            assertTrue(isolationSwitch.isChecked)
+            assertEquals(activity.getString(R.string.sandbox_global_default), isolationSwitch.text)
+            assertEquals(activity.getString(R.string.sandbox_global_default_hint), hint.text)
+        } finally {
+            data.settings.globalWebApp.isUseIsolatedProfile = previousDefault
+            data.saveGlobalSettings()
+        }
     }
 
     @Test
@@ -103,5 +115,28 @@ class WebAppSettingsFragmentTest {
 
         val isolationSwitch = activity.findViewById<CompoundButton>(R.id.switchIsolatedProfile)
         assertFalse(isolationSwitch.isChecked)
+    }
+
+    @Test
+    fun globalWebAppShowsDisabledIsolationDefault() {
+        seedUserAgentPresetCache()
+        val data = DataManager.getInstance()
+        val previousDefault = data.settings.globalWebApp.isUseIsolatedProfile
+        data.settings.globalWebApp.isUseIsolatedProfile = false
+        data.saveGlobalSettings()
+        try {
+            val intent = Intent(RuntimeEnvironment.getApplication(), WebAppSettingsActivity::class.java)
+                .putExtra(Const.INTENT_WEBAPPID, data.settings.globalWebApp.ID)
+            val controller = Robolectric.buildActivity(WebAppSettingsActivity::class.java, intent)
+            val activity = controller.setup().get()
+
+            val isolationSwitch = activity.findViewById<CompoundButton>(R.id.switchIsolatedProfile)
+            assertEquals(View.VISIBLE, isolationSwitch.visibility)
+            assertFalse(isolationSwitch.isChecked)
+            assertEquals(activity.getString(R.string.sandbox_global_default), isolationSwitch.text)
+        } finally {
+            data.settings.globalWebApp.isUseIsolatedProfile = previousDefault
+            data.saveGlobalSettings()
+        }
     }
 }
