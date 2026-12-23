@@ -3,6 +3,11 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.17.1
+
+- Neu: Der Sandbox-Schalter ist pro Web-App und global in der Toolbar wieder verfügbar. Isolierte Web-Apps behalten ihr eigenes WebView-Profil; nach bestätigter Deaktivierung wird das gemeinsame Standardprofil verwendet, ohne vorhandene Profildaten zu löschen (refs #360, refs #372)
+- Fix: News-Überschriften verwenden responsive Schriftgrößen und manuelle Silbentrennung gegen wortinterne Umbrüche ohne sichtbaren Bindestrich; der deutsche Tippfehler im EULA-Text ist ebenfalls korrigiert (refs #367)
+
 ## Version 1.17.0
 
 * Änderung: Web-Apps verwenden nun getrennte WebView-Profile über AndroidX Multi-Profile statt der bisherigen Prozess-Sandbox. Da dieses Update jede Web-App mit einem frischen Profil startet, müssen Cookies und Websitedaten einmal neu aufgebaut werden; gegebenenfalls müssen Sie sich neu anmelden. Die Einstellungen Ihrer Web-Apps bleiben erhalten (refs #246)
