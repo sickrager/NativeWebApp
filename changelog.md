@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.17.2
+
+- New: the global web app settings now provide a sandbox default for newly created web apps. The value is applied exactly once at creation; existing web apps are not changed, and the per-app and toolbar switches keep their existing behavior (refs #377)
+
+**Deutsch**
+
+- Neu: Die globalen Web-App-Einstellungen bieten nun einen Sandbox-Standard für neu angelegte Web-Apps. Der Wert wird beim Anlegen genau einmal übernommen; bestehende Web-Apps bleiben unverändert, und die Schalter pro Web-App und in der Toolbar behalten ihre bisherige Semantik (refs #377)
+
 ## Version 1.17.1
 
 - New: sandbox switches are available again per web app and globally in the toolbar. Isolated web apps keep their own WebView profile; deactivating isolation after confirmation uses the shared default profile without deleting existing profile data (refs #360, refs #372)

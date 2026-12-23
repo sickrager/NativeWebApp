@@ -26,15 +26,14 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.17.1</h3>
+        <h3>Version: v1.17.2</h3>
         <div class="list-wrapper">
           <ul>
-<li>Novinka: Přepínač sandboxu je opět k dispozici pro jednotlivé webové aplikace i globálně na panelu nástrojů. Izolované webové aplikace si zachovávají vlastní profil WebView; po potvrzeném vypnutí izolace se použije sdílený výchozí profil bez odstranění existujících dat profilu</li>
-<li>Oprava: Nadpisy novinek nyní používají responzivní velikosti písma a ruční dělení slov, takže nedochází k zalomení uprostřed slov bez viditelného spojovníku; opraven je také překlep v německém textu EULA</li>
+<li>Novinka: Globální nastavení webových aplikací nyní nabízejí výchozí sandbox pro nové webové aplikace. Hodnota se použije právě jednou při vytvoření; existující webové aplikace se nezmění a přepínače jednotlivých aplikací i na panelu nástrojů zachovají dosavadní chování</li>
 </ul>
 <h3>Starší novinky (anglicky)</h3>
 <ul>
-<li>Change: Web apps now use separate WebView profiles via AndroidX Multi-Profile instead of the previous process sandbox. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected</li>
+<li>New: sandbox switches are available again per web app and globally in the toolbar. Isolated web apps keep their own WebView profile; deactivating isolation after confirmation uses the shared default profile without deleting existing profile data</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

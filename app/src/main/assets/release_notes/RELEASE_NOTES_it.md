@@ -1,11 +1,10 @@
 
-# NativeWebApp v1.17.1 (Italiano)
+# NativeWebApp v1.17.2 (Italiano)
 
 NativeWebApp è un progetto open source indipendente, pubblicato sotto GPL-3.0. Esiste una sola versione dell’app; le APK precompilate sono disponibili sulla pagina delle release di GitHub.
 
-## Note di rilascio v1.17.1
+## Note di rilascio v1.17.2
 
-- Novità: l’interruttore della sandbox è nuovamente disponibile per singola web app e globalmente nella barra degli strumenti. Le web app isolate conservano il proprio profilo WebView; dopo la conferma della disattivazione dell’isolamento viene usato il profilo predefinito condiviso senza eliminare i dati del profilo esistenti (refs #360, refs #372)
-- Correzione: i titoli delle notizie ora usano dimensioni del carattere reattive e sillabazione manuale, evitando interruzioni a metà parola senza un trattino visibile; corretto anche il refuso tedesco nel testo dell’EULA (refs #367)
+- Novità: le impostazioni globali delle web app offrono ora una sandbox predefinita per le nuove web app. Il valore viene applicato una sola volta alla creazione; le web app esistenti non vengono modificate e gli interruttori per singola app e della barra degli strumenti mantengono il comportamento precedente (refs #377)
 
 Note complete (inglese): RELEASE_NOTES.md

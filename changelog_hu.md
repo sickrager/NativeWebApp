@@ -3,6 +3,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.17.2
+
+- Újdonság: A globális webalkalmazás-beállítások mostantól alapértelmezett sandboxot kínálnak az új webalkalmazásokhoz. Az érték pontosan egyszer, a létrehozáskor kerül alkalmazásra; a meglévő webalkalmazások nem változnak, az alkalmazásonkénti és az eszköztári kapcsolók megőrzik eddigi működésüket (refs #377)
+
 ## Version 1.17.1
 
 - Újdonság: a sandbox kapcsoló ismét elérhető webalkalmazásonként és globálisan az eszköztáron. Az izolált webalkalmazások megőrzik saját WebView-profiljukat; az izoláció megerősített kikapcsolása után a közös alapértelmezett profil használatos a meglévő profiladatok törlése nélkül (refs #360, refs #372)
