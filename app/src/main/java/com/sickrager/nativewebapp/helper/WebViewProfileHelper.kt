@@ -14,6 +14,8 @@ import com.sickrager.nativewebapp.model.WebApp
  *
  * A profile isolates the cookie jar, web storage, geolocation permissions,
  * service workers and the HTTP cache of one web app from all other web apps.
+ * When webapp.isUseIsolatedProfile is false, no profile operation is attempted and the
+ * WebView remains on the default profile (refs #360/#372).
  * The profile must be assigned BEFORE every other WebView operation except
  * attaching it to the view hierarchy (the AndroidX Profile API does not allow
  * reassigning a profile afterwards).
@@ -38,10 +40,18 @@ object WebViewProfileHelper {
      * Assigns the web app's profile to the given WebView. Must be called on
      * the UI thread before every other WebView operation except attaching the
      * view to the hierarchy. Returns the assigned profile or null if the
-     * device WebView does not support MULTI_PROFILE or the assignment fails.
+     * device WebView does not support MULTI_PROFILE, isolation is disabled, or the assignment fails.
      */
     @JvmStatic
     fun assignProfile(webView: WebView, webapp: WebApp): Profile? {
+        if (!webapp.isUseIsolatedProfile) {
+            Log.i(TAG, webapp.title + " runs on the default profile (sandbox disabled, refs #360/#372)")
+            return null
+        }
+        return assignIsolatedProfile(webView, webapp)
+    }
+
+    private fun assignIsolatedProfile(webView: WebView, webapp: WebApp): Profile? {
         if (!WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
             Log.w(
                 TAG,
@@ -75,7 +85,8 @@ object WebViewProfileHelper {
      * global manager when profiles are unavailable or the lookup fails. Cookie
      * acceptance and authenticated downloads must use this manager, otherwise
      * they would read or change the default profile instead of the web app's
-     * own profile.
+     * own profile. WebViewCompat.getProfile returns the default profile when none was assigned,
+     * so this also selects the correct manager when isolation is disabled.
      */
     @JvmStatic
     fun cookieManagerFor(webView: WebView?): CookieManager {

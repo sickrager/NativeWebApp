@@ -217,4 +217,11 @@
     <string name="backup_reminder_disable">Ne emlékeztessen többé</string>
     <string name="profile_migration_title">Profilmigráció</string>
     <string name="profile_migration_message">A webalkalmazások mostantól külön WebView-profilokban futnak. Mivel ez a frissítés minden webalkalmazást új profillal indít, a sütiket és az oldaladatokat egyszer újra kell építeni, ezért előfordulhat, hogy újra be kell jelentkeznie. A webalkalmazásai beállításai megmaradnak.</string>
+    <string name="sandbox_all">Sandbox minden webalkalmazáshoz</string>
+    <string name="sandbox_all_confirm_enable">Bekapcsolja a sandboxot (izolált profilok) minden webalkalmazáshoz? Minden nyitott webalkalmazás bezáródik.</string>
+    <string name="sandbox_all_confirm_disable">Kikapcsolja a sandboxot (izolált profilok) minden webalkalmazáshoz? Ettől kezdve minden webalkalmazás ennek az appnak a profilját és bejelentkezési állapotát használja. Minden nyitott webalkalmazás bezáródik.</string>
+    <string name="sandbox_app">Sandbox (izolált profil)</string>
+    <string name="sandbox_app_hint">Ha kikapcsolja, ez a webalkalmazás az alapértelmezett profilt, a sütiket és a bejelentkezési állapotot osztja meg más, nem izolált webalkalmazásokkal. A meglévő izolált profil adatai megmaradnak. A módosítás a webalkalmazás következő megnyitásakor lép érvénybe.</string>
+    <string name="sandbox_app_confirm_enable">Izolált profil engedélyezése ehhez a webalkalmazáshoz? A módosítás a webalkalmazás következő megnyitásakor lép érvénybe.</string>
+    <string name="sandbox_app_confirm_disable">Izolált profil letiltása ehhez a webalkalmazáshoz? Ezután az alapértelmezett profilt, a sütiket és a bejelentkezési állapotot osztja meg más, nem izolált webalkalmazásokkal. A meglévő izolált profil adatai megmaradnak. A módosítás a webalkalmazás következő megnyitásakor lép érvénybe.</string>
 </resources>

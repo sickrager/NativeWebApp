@@ -3,11 +3,13 @@ package com.sickrager.nativewebapp
 import android.app.Activity
 import android.content.Intent
 import android.view.View
+import android.widget.CompoundButton
 import com.sickrager.nativewebapp.fragments.webappsettings.WebAppSettingsFragment
 import com.sickrager.nativewebapp.model.DataManager
 import com.sickrager.nativewebapp.model.WebApp
 import com.sickrager.nativewebapp.util.Const
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -59,8 +61,12 @@ class WebAppSettingsFragmentTest {
         assertNotNull(fragment)
         assertTrue(fragment is WebAppSettingsFragment)
         assertEquals(activity.getString(R.string.web_app_settings), activity.supportActionBar?.title)
-        // Regular web app: the shortcut button is visible
+        // Regular web app: the shortcut button and per-app isolation controls are visible
         assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.btnRecreateShortcut).visibility)
+        val isolationSwitch = activity.findViewById<CompoundButton>(R.id.switchIsolatedProfile)
+        assertEquals(View.VISIBLE, isolationSwitch.visibility)
+        assertEquals(View.VISIBLE, activity.findViewById<View>(R.id.textIsolatedProfileHint).visibility)
+        assertTrue(isolationSwitch.isChecked)
     }
 
     @Test
@@ -76,7 +82,26 @@ class WebAppSettingsFragmentTest {
         val fragment = activity.supportFragmentManager.findFragmentById(R.id.webapp_settings_container)
         assertTrue(fragment is WebAppSettingsFragment)
         assertEquals(activity.getString(R.string.global_web_app_settings), activity.supportActionBar?.title)
-        // Global web app: the shortcut section is hidden
+        // Global web app: shortcut and per-app isolation controls are hidden
         assertEquals(View.GONE, activity.findViewById<View>(R.id.btnRecreateShortcut).visibility)
+        assertEquals(View.GONE, activity.findViewById<View>(R.id.switchIsolatedProfile).visibility)
+        assertEquals(View.GONE, activity.findViewById<View>(R.id.textIsolatedProfileHint).visibility)
+    }
+
+    @Test
+    fun regularWebAppShowsDisabledIsolationState() {
+        seedUserAgentPresetCache()
+        val id = addWebApp("https://fragment-test-isolation-disabled.example")
+        val data = DataManager.getInstance()
+        data.websites[id].isUseIsolatedProfile = false
+        data.saveWebAppData()
+        val context = RuntimeEnvironment.getApplication()
+        val intent = Intent(context, WebAppSettingsActivity::class.java)
+            .putExtra(Const.INTENT_WEBAPPID, id)
+        val controller = Robolectric.buildActivity(WebAppSettingsActivity::class.java, intent)
+        val activity = controller.setup().get()
+
+        val isolationSwitch = activity.findViewById<CompoundButton>(R.id.switchIsolatedProfile)
+        assertFalse(isolationSwitch.isChecked)
     }
 }

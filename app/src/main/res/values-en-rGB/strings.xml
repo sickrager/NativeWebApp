@@ -7,4 +7,11 @@
     <string name="about_description">NativeWebApp\nby sickrager ©\nbased on Native Alpha by cylonid %1$s\n\nNativeWebApp turns any website into a borderless, full-screen web app using the Android System WebView. Every web app keeps its own settings (JavaScript, cookies, adblock, user agent, dark mode and more) and can be launched from a home screen shortcut.\n\nThere is only one version of NativeWebApp; every feature is included. Prebuilt APKs are published on the GitHub Releases page.</string>
     <string name="profile_migration_title">Profile migration</string>
     <string name="profile_migration_message">Web apps now run in separate WebView profiles. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected.</string>
+    <string name="sandbox_all">Sandbox for all Web Apps</string>
+    <string name="sandbox_all_confirm_enable">Enable the sandbox (isolated profiles) for all web apps? All open web apps will be closed.</string>
+    <string name="sandbox_all_confirm_disable">Disable the sandbox (isolated profiles) for all web apps? All web apps will then share the profile and login state of this app. All open web apps will be closed.</string>
+    <string name="sandbox_app">Sandbox (isolated profile)</string>
+    <string name="sandbox_app_hint">If disabled, this web app shares the default profile, cookies and login state with other non-isolated web apps. Existing isolated profile data is kept. The change applies the next time this web app is opened.</string>
+    <string name="sandbox_app_confirm_enable">Enable the isolated profile for this web app? The change applies the next time this web app is opened.</string>
+    <string name="sandbox_app_confirm_disable">Disable the isolated profile for this web app? It will then share the default profile, cookies and login state with other non-isolated web apps. Existing isolated profile data is kept. The change applies the next time this web app is opened.</string>
 </resources>
