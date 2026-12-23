@@ -3,6 +3,10 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.17.2
+
+- Novo: as configurações globais dos web apps agora oferecem uma sandbox padrão para novos web apps. O valor é aplicado apenas uma vez na criação; os web apps existentes não são alterados e os interruptores por app e da barra de ferramentas mantêm o comportamento anterior (refs #377)
+
 ## Version 1.17.1
 
 - Novo: o interruptor de sandbox está novamente disponível por web app e globalmente na barra de ferramentas. Os aplicativos web isolados mantêm seu próprio perfil do WebView; após a confirmação da desativação do isolamento, o perfil padrão compartilhado é usado sem excluir os dados de perfil existentes (refs #360, refs #372)

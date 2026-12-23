@@ -3,6 +3,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.17.2
+
+- Novo: Globalne postavke web-aplikacija sada nude zadani sandbox za nove web-aplikacije. Vrijednost se primjenjuje točno jednom pri izradi; postojeće web-aplikacije ostaju nepromijenjene, a prekidači po aplikaciji i na alatnoj traci zadržavaju dosadašnje ponašanje (refs #377)
+
 ## Version 1.17.1
 
 - Novo: prekidač sandboxa ponovno je dostupan za pojedinu web-aplikaciju i globalno na alatnoj traci. Izolirane web-aplikacije zadržavaju vlastiti WebView profil; nakon potvrđene deaktivacije izolacije koristi se zajednički zadani profil bez brisanja postojećih podataka profila (refs #360, refs #372)

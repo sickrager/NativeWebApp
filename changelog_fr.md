@@ -3,6 +3,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.17.2
+
+- Nouveau: les paramètres globaux des applications Web proposent désormais un paramètre sandbox par défaut pour les nouvelles applications Web. La valeur est appliquée une seule fois lors de la création ; les applications Web existantes ne sont pas modifiées et les commutateurs par application et de la barre d’outils conservent leur comportement (refs #377)
+
 ## Version 1.17.1
 
 - Nouveau: le commutateur de sandbox est de nouveau disponible pour chaque web app et globalement dans la barre d’outils. Les web apps isolées conservent leur propre profil WebView ; après confirmation de la désactivation de l’isolation, le profil par défaut partagé est utilisé sans supprimer les données de profil existantes (refs #360, refs #372)

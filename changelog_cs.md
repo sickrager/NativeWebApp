@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.17.2
+
+- Novinka: Globální nastavení webových aplikací nyní nabízejí výchozí sandbox pro nové webové aplikace. Hodnota se použije právě jednou při vytvoření; existující webové aplikace se nezmění a přepínače jednotlivých aplikací i na panelu nástrojů zachovají dosavadní chování (refs #377)
+
 ## Version 1.17.1
 
 - Novinka: Přepínač sandboxu je opět k dispozici pro jednotlivé webové aplikace i globálně na panelu nástrojů. Izolované webové aplikace si zachovávají vlastní profil WebView; po potvrzeném vypnutí izolace se použije sdílený výchozí profil bez odstranění existujících dat profilu (refs #360, refs #372)

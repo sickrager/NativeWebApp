@@ -3,6 +3,10 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.17.2
+
+- Novità: le impostazioni globali delle web app offrono ora una sandbox predefinita per le nuove web app. Il valore viene applicato una sola volta alla creazione; le web app esistenti non vengono modificate e gli interruttori per singola app e della barra degli strumenti mantengono il comportamento precedente (refs #377)
+
 ## Version 1.17.1
 
 - Novità: l’interruttore della sandbox è nuovamente disponibile per singola web app e globalmente nella barra degli strumenti. Le web app isolate conservano il proprio profilo WebView; dopo la conferma della disattivazione dell’isolamento viene usato il profilo predefinito condiviso senza eliminare i dati del profilo esistenti (refs #360, refs #372)

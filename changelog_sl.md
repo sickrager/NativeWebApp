@@ -3,6 +3,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.17.2
+
+- Novo: Globalne nastavitve spletnih aplikacij zdaj ponujajo privzeti peskovnik za nove spletne aplikacije. Vrednost se uporabi natanko enkrat ob ustvarjanju; obstoječe spletne aplikacije ostanejo nespremenjene, stikala posameznih aplikacij in v orodni vrstici pa ohranijo dosedanje delovanje (refs #377)
+
 ## Version 1.17.1
 
 - Novo: Stikalo peskovnika je znova na voljo za posamezno spletno aplikacijo in globalno v orodni vrstici. Izolirane spletne aplikacije ohranijo lasten profil WebView; po potrjeni izklopu izolacije se uporabi skupni privzeti profil brez brisanja obstoječih podatkov profila (refs #360, refs #372)
