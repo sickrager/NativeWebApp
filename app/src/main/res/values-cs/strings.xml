@@ -217,4 +217,11 @@
     <string name="backup_reminder_disable">Nepřipomínat znovu</string>
     <string name="profile_migration_title">Migrace profilů</string>
     <string name="profile_migration_message">Webové aplikace nyní běží v samostatných profilech WebView. Protože tato aktualizace spustí každou webovou aplikaci s novým profilem, je třeba soubory cookie a data webů jednou znovu vytvořit, proto se možná budete muset znovu přihlásit. Nastavení vašich webových aplikací zůstává zachováno.</string>
+    <string name="sandbox_all">Sandbox pro všechny webové aplikace</string>
+    <string name="sandbox_all_confirm_enable">Zapnout sandbox (izolované profily) pro všechny webové aplikace? Všechny otevřené webové aplikace se zavřou.</string>
+    <string name="sandbox_all_confirm_disable">Vypnout sandbox (izolované profily) pro všechny webové aplikace? Poté budou všechny webové aplikace sdílet profil a přihlašovací stav této aplikace. Všechny otevřené webové aplikace se zavřou.</string>
+    <string name="sandbox_app">Sandbox (izolovaný profil)</string>
+    <string name="sandbox_app_hint">Pokud je vypnutá, sdílí tato webová aplikace výchozí profil, soubory cookie a stav přihlášení s dalšími neizolovanými webovými aplikacemi. Stávající data izolovaného profilu zůstanou zachována. Změna se projeví při příštím otevření této webové aplikace.</string>
+    <string name="sandbox_app_confirm_enable">Povolit izolovaný profil pro tuto webovou aplikaci? Změna se projeví při příštím otevření této webové aplikace.</string>
+    <string name="sandbox_app_confirm_disable">Zakázat izolovaný profil pro tuto webovou aplikaci? Poté bude sdílet výchozí profil, soubory cookie a stav přihlášení s dalšími neizolovanými webovými aplikacemi. Stávající data izolovaného profilu zůstanou zachována. Změna se projeví při příštím otevření této webové aplikace.</string>
 </resources>

@@ -220,4 +220,11 @@
     <string name="backup_reminder_disable">Non ricordarmelo più</string>
     <string name="profile_migration_title">Migrazione dei profili</string>
     <string name="profile_migration_message">Le web app vengono ora eseguite in profili WebView separati. Poiché questo aggiornamento avvia ogni web app con un profilo nuovo, i cookie e i dati dei siti devono essere ricostruiti una sola volta, quindi potrebbe essere necessario effettuare di nuovo l’accesso. Le impostazioni delle vostre web app restano invariate.</string>
+    <string name="sandbox_all">Sandbox per tutte le web app</string>
+    <string name="sandbox_all_confirm_enable">Attivare la sandbox (profili isolati) per tutte le web app? Tutte le web app aperte verranno chiuse.</string>
+    <string name="sandbox_all_confirm_disable">Disattivare la sandbox (profili isolati) per tutte le web app? Da quel momento tutte le web app condivideranno il profilo e lo stato di accesso di questa app. Tutte le web app aperte verranno chiuse.</string>
+    <string name="sandbox_app">Sandbox (profilo isolato)</string>
+    <string name="sandbox_app_hint">Se disattivata, questa web app condivide il profilo predefinito, i cookie e lo stato di accesso con le altre web app non isolate. I dati del profilo isolato esistente vengono conservati. La modifica viene applicata alla prossima apertura di questa web app.</string>
+    <string name="sandbox_app_confirm_enable">Attivare il profilo isolato per questa web app? La modifica viene applicata alla prossima apertura di questa web app.</string>
+    <string name="sandbox_app_confirm_disable">Disattivare il profilo isolato per questa web app? Successivamente condividerà il profilo predefinito, i cookie e lo stato di accesso con le altre web app non isolate. I dati del profilo isolato esistente vengono conservati. La modifica viene applicata alla prossima apertura di questa web app.</string>
 </resources>

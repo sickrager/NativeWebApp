@@ -222,4 +222,11 @@
     <string name="backup_reminder_disable">Ne plus me le rappeler</string>
     <string name="profile_migration_title">Migration des profils</string>
     <string name="profile_migration_message">Les web apps s’exécutent désormais dans des profils WebView distincts. Comme cette mise à jour démarre chaque web app avec un profil vierge, les cookies et les données des sites doivent être reconstruits une seule fois ; vous devrez peut-être vous reconnecter. Les réglages de vos web apps restent inchangés.</string>
+    <string name="sandbox_all">Sandbox pour toutes les applications Web</string>
+    <string name="sandbox_all_confirm_enable">Activer la sandbox (profils isolés) pour toutes les applications Web ? Toutes les applications Web ouvertes seront fermées.</string>
+    <string name="sandbox_all_confirm_disable">Désactiver la sandbox (profils isolés) pour toutes les applications Web ? Toutes les applications Web partageront ensuite le profil et l’état de connexion de cette application. Toutes les applications Web ouvertes seront fermées.</string>
+    <string name="sandbox_app">Sandbox (profil isolé)</string>
+    <string name="sandbox_app_hint">Si cette option est désactivée, cette application Web partage le profil par défaut, les cookies et l’état de connexion avec les autres applications Web non isolées. Les données du profil isolé existant sont conservées. La modification s’applique à la prochaine ouverture de cette application Web.</string>
+    <string name="sandbox_app_confirm_enable">Activer le profil isolé pour cette application Web ? La modification s’applique à la prochaine ouverture de cette application Web.</string>
+    <string name="sandbox_app_confirm_disable">Désactiver le profil isolé pour cette application Web ? Elle partagera ensuite le profil par défaut, les cookies et l’état de connexion avec les autres applications Web non isolées. Les données du profil isolé existant sont conservées. La modification s’applique à la prochaine ouverture de cette application Web.</string>
 </resources>
