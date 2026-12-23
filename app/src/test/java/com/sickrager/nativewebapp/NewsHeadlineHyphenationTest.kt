@@ -70,26 +70,26 @@ class NewsHeadlineHyphenationTest {
         assertTrue(
             "Headline rule must disable arbitrary breaks and enable manual hyphens",
             css.contains(Regex(
-                "h1,\\s*h2,\\s*h3\\s*\\{[^}]*overflow-wrap:\\s*normal;" +
-                    "[^}]*word-break:\\s*normal;[^}]*hyphens:\\s*manual;" +
-                    "[^}]*-webkit-hyphens:\\s*manual;"
+                """h1,\s*h2,\s*h3\s*\{[^}]*overflow-wrap:\s*normal;""" +
+                    """[^}]*word-break:\s*normal;[^}]*hyphens:\s*manual;""" +
+                    """[^}]*-webkit-hyphens:\s*manual;"""
             ))
         )
         assertTrue(
             "Body text must retain emergency wrapping",
             css.contains(Regex(
-                "main\\s*\\{[^}]*min-width:\\s*0;[^}]*overflow-wrap:\\s*break-word;"
+                """main\s*\{[^}]*min-width:\s*0;[^}]*overflow-wrap:\s*break-word;"""
             ))
         )
-        assertEquals(3, Regex("font-size:\\s*clamp\\(").findAll(css).count())
+        assertEquals(3, Regex("""font-size:\s*clamp\(""").findAll(css).count())
         assertTrue(css.contains(Regex(
-            "h1\\s*\\{[^}]*font-size:\\s*clamp\\(1\\.25rem,\\s*6vw,\\s*2em\\);"
+            """h1\s*\{[^}]*font-size:\s*clamp\(1\.25rem,\s*6vw,\s*2em\);"""
         )))
         assertTrue(css.contains(Regex(
-            "h2\\s*\\{[^}]*font-size:\\s*clamp\\(1\\.15rem,\\s*5vw,\\s*1\\.75em\\);"
+            """h2\s*\{[^}]*font-size:\s*clamp\(1\.15rem,\s*5vw,\s*1\.75em\);"""
         )))
         assertTrue(css.contains(Regex(
-            "h3\\s*\\{[^}]*font-size:\\s*clamp\\(1rem,\\s*4vw,\\s*1\\.17em\\);"
+            """h3\s*\{[^}]*font-size:\s*clamp\(1rem,\s*4vw,\s*1\.17em\);"""
         )))
     }
 
