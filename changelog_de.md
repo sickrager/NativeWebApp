@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.17.2
+
+- Neu: Die globalen Web-App-Einstellungen bieten nun einen Sandbox-Standard für neu angelegte Web-Apps. Der Wert wird beim Anlegen genau einmal übernommen; bestehende Web-Apps bleiben unverändert, und die Schalter pro Web-App und in der Toolbar behalten ihre bisherige Semantik (refs #377)
+
 ## Version 1.17.1
 
 - Neu: Der Sandbox-Schalter ist pro Web-App und global in der Toolbar wieder verfügbar. Isolierte Web-Apps behalten ihr eigenes WebView-Profil; nach bestätigter Deaktivierung wird das gemeinsame Standardprofil verwendet, ohne vorhandene Profildaten zu löschen (refs #360, refs #372)
