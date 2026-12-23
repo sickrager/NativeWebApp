@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.17.3
+
+- Oprava: Interní seznam změn nyní podporuje oba v jazykových souborech používané symboly odrážek; sekce 1.17.1 a 1.17.2 opět zobrazují své položky a starší historie zůstává čitelná (refs #381)
+
 ## Version 1.17.2
 
 - Novinka: Globální nastavení webových aplikací nyní nabízejí výchozí sandbox pro nové webové aplikace. Hodnota se použije právě jednou při vytvoření; existující webové aplikace se nezmění a přepínače jednotlivých aplikací i na panelu nástrojů zachovají dosavadní chování (refs #377)

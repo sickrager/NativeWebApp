@@ -3,6 +3,10 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.17.3
+
+- Correção: O registro de alterações integrado agora aceita ambos os prefixos de marcador usados nos arquivos de idiomas; as seções 1.17.1 e 1.17.2 voltam a exibir suas entradas, e o histórico anterior continua legível (refs #381)
+
 ## Version 1.17.2
 
 - Novo: as configurações globais dos web apps agora oferecem uma sandbox padrão para novos web apps. O valor é aplicado apenas uma vez na criação; os web apps existentes não são alterados e os interruptores por app e da barra de ferramentas mantêm o comportamento anterior (refs #377)

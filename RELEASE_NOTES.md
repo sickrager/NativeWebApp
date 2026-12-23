@@ -1,9 +1,10 @@
 
-# NativeWebApp v1.17.2
+# NativeWebApp v1.17.3
 
 NativeWebApp is an independent open-source project, published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since v1.5.2 of the original project
+- Fix: the in-app changelog now accepts both bullet prefixes used by the localized files; sections 1.17.1 and 1.17.2 show their entries again, and older history remains readable (refs #381)
 - New: the global web app settings now provide a sandbox default for newly created web apps. The value is applied exactly once at creation; existing web apps are not changed, and the per-app and toolbar switches keep their existing behavior (refs #377)
 - New: sandbox switches are available again per web app and globally in the toolbar. Isolated web apps keep their own WebView profile; deactivating isolation after confirmation uses the shared default profile without deleting existing profile data (refs #360, refs #372)
 - Fix: news headings now use responsive font sizes and manual hyphenation, preventing mid-word breaks without a visible hyphen; the German EULA typo is also corrected (refs #367)

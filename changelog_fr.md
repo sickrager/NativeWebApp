@@ -3,6 +3,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.17.3
+
+- Correctif : Le journal des modifications intégré accepte désormais les deux préfixes de puces utilisés dans les fichiers linguistiques ; les sections 1.17.1 et 1.17.2 affichent à nouveau leurs entrées et l’historique ancien reste lisible (refs #381)
+
 ## Version 1.17.2
 
 - Nouveau: les paramètres globaux des applications Web proposent désormais un paramètre sandbox par défaut pour les nouvelles applications Web. La valeur est appliquée une seule fois lors de la création ; les applications Web existantes ne sont pas modifiées et les commutateurs par application et de la barre d’outils conservent leur comportement (refs #377)

@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.17.3
+
+- Fix: Das In-App-Änderungsprotokoll akzeptiert nun beide in den Sprachdateien verwendeten Aufzählungspräfixe; die Sektionen 1.17.1 und 1.17.2 zeigen ihre Einträge wieder an, und die ältere Historie bleibt lesbar (refs #381)
+
 ## Version 1.17.2
 
 - Neu: Die globalen Web-App-Einstellungen bieten nun einen Sandbox-Standard für neu angelegte Web-Apps. Der Wert wird beim Anlegen genau einmal übernommen; bestehende Web-Apps bleiben unverändert, und die Schalter pro Web-App und in der Toolbar behalten ihre bisherige Semantik (refs #377)

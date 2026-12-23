@@ -3,6 +3,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.17.3
+
+- Ispravak: Interni dnevnik promjena sada prihvaća oba prefiksa oznaka korištena u jezičnim datotekama; odjeljci 1.17.1 i 1.17.2 ponovno prikazuju svoje unose, a starija povijest ostaje čitljiva (refs #381)
+
 ## Version 1.17.2
 
 - Novo: Globalne postavke web-aplikacija sada nude zadani sandbox za nove web-aplikacije. Vrijednost se primjenjuje točno jednom pri izradi; postojeće web-aplikacije ostaju nepromijenjene, a prekidači po aplikaciji i na alatnoj traci zadržavaju dosadašnje ponašanje (refs #377)
