@@ -26,14 +26,15 @@
     <main>
       <article id="update">
         <h1>Новини</h1>
-        <h3>Version: v1.17.0</h3>
+        <h3>Version: v1.17.1</h3>
         <div class="list-wrapper">
           <ul>
-<li>Змінено: вебзастосунки тепер використовують окремі профілі WebView через AndroidX Multi-Profile замість попередньої пісочниці процесу. Оскільки це оновлення запускає кожен вебзастосунок із новим профілем, файли cookie та дані сайтів потрібно один раз відновити, тому можливо, доведеться увійти знову. Налаштування ваших вебзастосунків залишаються без змін</li>
+<li>Нове: перемикач пісочниці знову доступний для окремого вебзастосунку та глобально на панелі інструментів. Ізольовані вебзастосунки зберігають власний профіль WebView; після підтвердженого вимкнення ізоляції використовується спільний типовий профіль без видалення наявних даних профілю</li>
+<li>Виправлення: заголовки новин тепер використовують адаптивні розміри шрифту та ручний перенос слів, що запобігає розривам усередині слів без видимого дефіса; також виправлено німецьку друкарську помилку в тексті EULA</li>
 </ul>
 <h3>Попередні новини (англійською)</h3>
 <ul>
-<li>Fix: restoring web apps from a full backup now preserves their sandbox state; sandboxed apps receive a fresh container ID instead of reusing an imported one, while apps without sandbox receive NO_CONTAINER</li>
+<li>Change: Web apps now use separate WebView profiles via AndroidX Multi-Profile instead of the previous process sandbox. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

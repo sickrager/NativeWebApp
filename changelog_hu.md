@@ -3,6 +3,11 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.17.1
+
+- Újdonság: a sandbox kapcsoló ismét elérhető webalkalmazásonként és globálisan az eszköztáron. Az izolált webalkalmazások megőrzik saját WebView-profiljukat; az izoláció megerősített kikapcsolása után a közös alapértelmezett profil használatos a meglévő profiladatok törlése nélkül (refs #360, refs #372)
+- Javítás: a hírek címei mostantól reszponzív betűméretet és kézi szótagolást használnak, így a szavak közepén nem történik törés látható kötőjel nélkül; a német EULA-szöveg gépelési hibája is javítva lett (refs #367)
+
 ## Version 1.17.0
 
 * Módosítás: a webalkalmazások mostantól külön WebView-profilokat használnak az AndroidX Multi-Profile segítségével a korábbi folyamatsandbox helyett. Mivel ez a frissítés minden webalkalmazást új profillal indít, a sütiket és az oldaladatokat egyszer újra kell építeni, ezért előfordulhat, hogy újra be kell jelentkeznie. A webalkalmazásai beállításai megmaradnak (refs #246)

@@ -26,14 +26,15 @@
     <main>
       <article id="update">
         <h1>Hírek</h1>
-        <h3>Version: v1.17.0</h3>
+        <h3>Version: v1.17.1</h3>
         <div class="list-wrapper">
           <ul>
-<li>Módosítás: a webalkalmazások mostantól külön WebView-profilokat használnak az AndroidX Multi-Profile segítségével a korábbi folyamatsandbox helyett. Mivel ez a frissítés minden webalkalmazást új profillal indít, a sütiket és az oldaladatokat egyszer újra kell építeni, ezért előfordulhat, hogy újra be kell jelentkeznie. A webalkalmazásai beállításai megmaradnak</li>
+<li>Újdonság: a sandbox kapcsoló ismét elérhető webalkalmazásonként és globálisan az eszköztáron. Az izolált webalkalmazások megőrzik saját WebView-profiljukat; az izoláció megerősített kikapcsolása után a közös alapértelmezett profil használatos a meglévő profiladatok törlése nélkül</li>
+<li>Javítás: a hírek címei mostantól reszponzív betűméretet és kézi szótagolást használnak, így a szavak közepén nem történik törés látható kötőjel nélkül; a német EULA-szöveg gépelési hibája is javítva lett</li>
 </ul>
 <h3>Korábbi hírek (angolul)</h3>
 <ul>
-<li>Fix: restoring web apps from a full backup now preserves their sandbox state; sandboxed apps receive a fresh container ID instead of reusing an imported one, while apps without sandbox receive NO_CONTAINER</li>
+<li>Change: Web apps now use separate WebView profiles via AndroidX Multi-Profile instead of the previous process sandbox. Because this update starts every web app with a fresh profile, cookies and website data have to be rebuilt once, so you may need to sign in again. Your web app settings are unaffected</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

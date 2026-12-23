@@ -3,6 +3,11 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.17.1
+
+- Novo: prekidač sandboxa ponovno je dostupan za pojedinu web-aplikaciju i globalno na alatnoj traci. Izolirane web-aplikacije zadržavaju vlastiti WebView profil; nakon potvrđene deaktivacije izolacije koristi se zajednički zadani profil bez brisanja postojećih podataka profila (refs #360, refs #372)
+- Ispravak: naslovi vijesti sada koriste responzivne veličine fonta i ručno dijeljenje riječi, čime se sprječava lomljenje usred riječi bez vidljive crtice; ispravljena je i njemačka tipografska pogreška u EULA tekstu (refs #367)
+
 ## Version 1.17.0
 
 * Promjena: web-aplikacije sada koriste odvojene WebView profile putem AndroidX Multi-Profilea umjesto prethodnog procesnog sandboxa. Budući da ovo ažuriranje pokreće svaku web-aplikaciju s novim profilom, kolačiće i podatke web-mjesta treba jednom ponovno izgraditi, pa ćete se možda morati ponovno prijaviti. Postavke vaših web-aplikacija ostaju nepromijenjene (refs #246)

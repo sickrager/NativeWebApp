@@ -3,6 +3,11 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.17.1
+
+- Novinka: Přepínač sandboxu je opět k dispozici pro jednotlivé webové aplikace i globálně na panelu nástrojů. Izolované webové aplikace si zachovávají vlastní profil WebView; po potvrzeném vypnutí izolace se použije sdílený výchozí profil bez odstranění existujících dat profilu (refs #360, refs #372)
+- Oprava: Nadpisy novinek nyní používají responzivní velikosti písma a ruční dělení slov, takže nedochází k zalomení uprostřed slov bez viditelného spojovníku; opraven je také překlep v německém textu EULA (refs #367)
+
 ## Version 1.17.0
 
 * Změna: Webové aplikace nyní používají samostatné profily WebView prostřednictvím AndroidX Multi-Profile místo předchozího procesového sandboxu. Protože tato aktualizace spustí každou webovou aplikaci s novým profilem, je třeba soubory cookie a data webů jednou znovu vytvořit, takže se možná budete muset znovu přihlásit. Nastavení vašich webových aplikací zůstává zachováno (refs #246)

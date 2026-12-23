@@ -3,6 +3,11 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.17.1
+
+- Novo: o interruptor de sandbox está novamente disponível por web app e globalmente na barra de ferramentas. Os aplicativos web isolados mantêm seu próprio perfil do WebView; após a confirmação da desativação do isolamento, o perfil padrão compartilhado é usado sem excluir os dados de perfil existentes (refs #360, refs #372)
+- Correção: os títulos das notícias agora usam tamanhos de fonte responsivos e hifenização manual, evitando quebras no meio das palavras sem um hífen visível; o erro de digitação alemão no texto do EULA também foi corrigido (refs #367)
+
 ## Version 1.17.0
 
 * Alteração: as web apps agora usam perfis de WebView separados por meio do AndroidX Multi-Profile em vez da sandbox de processo anterior. Como esta atualização inicia cada web app com um perfil novo, os cookies e os dados dos sites precisam ser reconstruídos uma única vez, por isso talvez seja necessário entrar novamente. As configurações das suas web apps são mantidas (refs #246)
