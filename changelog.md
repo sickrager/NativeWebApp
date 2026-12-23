@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.17.3
+
+- Fix: the in-app changelog now accepts both bullet prefixes used by the localized files; sections 1.17.1 and 1.17.2 show their entries again, and older history remains readable (refs #381)
+
+**Deutsch**
+
+- Fix: Das In-App-Änderungsprotokoll akzeptiert nun beide in den Sprachdateien verwendeten Aufzählungspräfixe; die Sektionen 1.17.1 und 1.17.2 zeigen ihre Einträge wieder an, und die ältere Historie bleibt lesbar (refs #381)
+
 ## Version 1.17.2
 
 - New: the global web app settings now provide a sandbox default for newly created web apps. The value is applied exactly once at creation; existing web apps are not changed, and the per-app and toolbar switches keep their existing behavior (refs #377)
