@@ -3,6 +3,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.17.4
+
+- Újdonság: A hirdetésblokkoló beállításai mostantól a „Szűrőlista frissítése” gombot kínálják. Azonnal letölti az összes konfigurált szűrőlistát, megjeleníti a folyamatot, a sikert vagy a hibát, és a gomb a frissítés alatt letiltott (refs #385)
+
 ## Version 1.17.3
 
 - Javítás: Az alkalmazáson belüli változásnapló mostantól mindkét, a nyelvi fájlokban használt felsorolásjelet elfogadja; az 1.17.1 és 1.17.2 szakaszok ismét megjelenítik bejegyzéseiket, a korábbi előzmények pedig olvashatók maradnak (refs #381)

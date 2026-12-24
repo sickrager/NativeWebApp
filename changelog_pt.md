@@ -3,6 +3,10 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.17.4
+
+- Novidade: as configurações do bloqueador de anúncios agora oferecem o botão «Atualizar lista de filtros». Ele baixa imediatamente todas as listas configuradas, mostra o progresso, o sucesso ou o erro e fica desativado durante a atualização (refs #385)
+
 ## Version 1.17.3
 
 - Correção: O registro de alterações integrado agora aceita ambos os prefixos de marcador usados nos arquivos de idiomas; as seções 1.17.1 e 1.17.2 voltam a exibir suas entradas, e o histórico anterior continua legível (refs #381)

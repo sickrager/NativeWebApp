@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.17.4
+
+- Novinka: Nastavení Adblockeru nyní nabízí tlačítko „Aktualizovat seznam filtrů“. Okamžitě znovu stáhne všechny nakonfigurované seznamy filtrů, zobrazí průběh, úspěch nebo chybu a během aktualizace je deaktivováno (refs #385)
+
 ## Version 1.17.3
 
 - Oprava: Interní seznam změn nyní podporuje oba v jazykových souborech používané symboly odrážek; sekce 1.17.1 a 1.17.2 opět zobrazují své položky a starší historie zůstává čitelná (refs #381)

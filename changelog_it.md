@@ -3,6 +3,10 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.17.4
+
+- Novità: le impostazioni del blocco annunci ora offrono il pulsante «Aggiorna elenco filtri». Scarica immediatamente tutti gli elenchi configurati, mostra avanzamento, esito positivo o errore e viene disattivato durante l’aggiornamento (refs #385)
+
 ## Version 1.17.3
 
 - Correzione: Il registro modifiche integrato ora accetta entrambi i prefissi di elenco puntato usati nei file delle lingue; le sezioni 1.17.1 e 1.17.2 mostrano di nuovo le voci e la cronologia precedente resta leggibile (refs #381)
