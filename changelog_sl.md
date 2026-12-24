@@ -3,6 +3,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.17.4
+
+- Novost: Nastavitve blokade oglasov zdaj ponujajo gumb »Posodobi seznam filtrov«. Ta takoj znova prenese vse konfigurirane sezname filtrov, prikaže potek, uspeh ali napako in je med posodabljanjem onemogočen (refs #385)
+
 ## Version 1.17.3
 
 - Popravek: Interni dnevnik sprememb zdaj podpira obe predponi oznak, uporabljeni v jezikovnih datotekah; razdelka 1.17.1 in 1.17.2 znova prikazujeta svoje vnose, starejša zgodovina pa ostaja berljiva (refs #381)

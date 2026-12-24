@@ -1,10 +1,10 @@
 
-# NativeWebApp v1.17.3 (Italiano)
+# NativeWebApp v1.17.4 (Italiano)
 
 NativeWebApp è un progetto open source indipendente, pubblicato sotto GPL-3.0. Esiste una sola versione dell’app; le APK precompilate sono disponibili sulla pagina delle release di GitHub.
 
-## Note di rilascio v1.17.3
+## Note di rilascio v1.17.4
 
-- Correzione: Il registro modifiche integrato ora accetta entrambi i prefissi di elenco puntato usati nei file delle lingue; le sezioni 1.17.1 e 1.17.2 mostrano di nuovo le voci e la cronologia precedente resta leggibile (refs #381)
+- Novità: le impostazioni del blocco annunci ora offrono il pulsante «Aggiorna elenco filtri». Scarica immediatamente tutti gli elenchi configurati, mostra avanzamento, esito positivo o errore e viene disattivato durante l’aggiornamento (refs #385)
 
 Note complete (inglese): RELEASE_NOTES.md

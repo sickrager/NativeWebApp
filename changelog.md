@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.17.4
+
+- New: the adblock settings now provide an "Update filter list" button. It immediately refreshes all configured filter lists, shows progress, success or failure, and is disabled while an update is running (refs #385)
+
+**Deutsch**
+
+- Neu: Die Adblocker-Einstellungen bieten nun die Schaltfläche „Filterliste aktualisieren“. Sie lädt alle konfigurierten Filterlisten sofort neu, zeigt Fortschritt, Erfolg oder Fehler an und ist während der Aktualisierung deaktiviert (refs #385)
+
 ## Version 1.17.3
 
 - Fix: the in-app changelog now accepts both bullet prefixes used by the localized files; sections 1.17.1 and 1.17.2 show their entries again, and older history remains readable (refs #381)

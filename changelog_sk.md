@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.17.4
+
+- Novinka: Nastavenia blokovača reklám teraz ponúkajú tlačidlo „Aktualizovať zoznam filtrov“. Okamžite znovu stiahne všetky nakonfigurované zoznamy filtrov, zobrazí priebeh, úspech alebo chybu a počas aktualizácie je deaktivované (refs #385)
+
 ## Version 1.17.3
 
 - Oprava: Interný zoznam zmien teraz podporuje obe predpony odrážok používané v jazykových súboroch; sekcie 1.17.1 a 1.17.2 opäť zobrazujú svoje položky a staršia história zostáva čitateľná (refs #381)

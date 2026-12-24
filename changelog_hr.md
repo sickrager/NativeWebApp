@@ -3,6 +3,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.17.4
+
+- Novo: Postavke blokatora oglasa sada nude gumb „Ažuriraj popis filtera“. On odmah ponovno preuzima sve konfigurirane popise filtera, prikazuje napredak, uspjeh ili pogrešku te je tijekom ažuriranja onemogućen (refs #385)
+
 ## Version 1.17.3
 
 - Ispravak: Interni dnevnik promjena sada prihvaća oba prefiksa oznaka korištena u jezičnim datotekama; odjeljci 1.17.1 i 1.17.2 ponovno prikazuju svoje unose, a starija povijest ostaje čitljiva (refs #381)

@@ -3,6 +3,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.17.4
+
+- Nouveauté : les paramètres du bloqueur de publicité proposent désormais le bouton « Mettre à jour la liste de filtres ». Il télécharge immédiatement toutes les listes configurées, affiche la progression, la réussite ou l’erreur et est désactivé pendant la mise à jour (refs #385)
+
 ## Version 1.17.3
 
 - Correctif : Le journal des modifications intégré accepte désormais les deux préfixes de puces utilisés dans les fichiers linguistiques ; les sections 1.17.1 et 1.17.2 affichent à nouveau leurs entrées et l’historique ancien reste lisible (refs #381)

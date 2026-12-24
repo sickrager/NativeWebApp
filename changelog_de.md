@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.17.4
+
+- Neu: Die Adblocker-Einstellungen bieten nun die Schaltfläche „Filterliste aktualisieren“. Sie lädt alle konfigurierten Filterlisten sofort neu, zeigt Fortschritt, Erfolg oder Fehler an und ist während der Aktualisierung deaktiviert (refs #385)
+
 ## Version 1.17.3
 
 - Fix: Das In-App-Änderungsprotokoll akzeptiert nun beide in den Sprachdateien verwendeten Aufzählungspräfixe; die Sektionen 1.17.1 und 1.17.2 zeigen ihre Einträge wieder an, und die ältere Historie bleibt lesbar (refs #381)
