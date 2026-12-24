@@ -48,6 +48,20 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/restore_standard_setting" />
+
+                        <Button
+                            android:id="@+id/btnUpdateFilters"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/adblock_update_filters" />
+
+                        <TextView
+                            android:id="@+id/adblock_update_status"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                            android:visibility="gone"
+                            tools:text="@string/adblock_update_running" />
                     </LinearLayout>
 
 

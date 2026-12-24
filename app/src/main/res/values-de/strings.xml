@@ -231,4 +231,9 @@
     <string name="sandbox_global_default_hint">Legt fest, ob neu angelegte Web-Apps ein isoliertes Profil verwenden. Bestehende Web-Apps bleiben unverändert. Wenn deaktiviert, teilen neue Web-Apps das Standardprofil, Cookies und den Anmeldestatus mit anderen nicht isolierten Web-Apps.</string>
     <string name="sandbox_global_confirm_enable">Sandbox standardmäßig für neue Web-Apps aktivieren? Neu angelegte Web-Apps verwenden dann jeweils ein isoliertes Profil. Bestehende Web-Apps bleiben unverändert.</string>
     <string name="sandbox_global_confirm_disable">Sandbox standardmäßig für neue Web-Apps deaktivieren? Neu angelegte Web-Apps teilen dann das Standardprofil, Cookies und den Anmeldestatus mit anderen nicht isolierten Web-Apps. Bestehende Web-Apps bleiben unverändert.</string>
+    <string name="adblock_update_filters">Filterliste aktualisieren</string>
+    <string name="adblock_update_running">Filterlisten werden aktualisiert …</string>
+    <string name="adblock_update_success">Filterlisten aktualisiert. Bitte die Web-App vollständig schließen und neu öffnen.</string>
+    <string name="adblock_update_failed">Aktualisierung fehlgeschlagen. Bitte Netzwerkverbindung und Filter-URLs prüfen.</string>
+    <string name="adblock_update_empty">Keine Filterlisten konfiguriert.</string>
 </resources>

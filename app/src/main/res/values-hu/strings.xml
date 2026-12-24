@@ -228,4 +228,9 @@
     <string name="sandbox_global_default_hint">Meghatározza, hogy az újonnan létrehozott webalkalmazások izolált profilt használnak-e. A meglévő webalkalmazások nem változnak. Kikapcsolt állapotban az új webalkalmazások az alapértelmezett profilt, a sütiket és a bejelentkezési állapotot osztják meg más, nem izolált webalkalmazásokkal.</string>
     <string name="sandbox_global_confirm_enable">Bekapcsolja a sandboxot alapértelmezetten az új webalkalmazásokhoz? Az újonnan létrehozott webalkalmazások izolált profilt használnak. A meglévő webalkalmazások nem változnak.</string>
     <string name="sandbox_global_confirm_disable">Kikapcsolja a sandboxot alapértelmezetten az új webalkalmazásokhoz? Az újonnan létrehozott webalkalmazások az alapértelmezett profilt, a sütiket és a bejelentkezési állapotot osztják meg más, nem izolált webalkalmazásokkal. A meglévő webalkalmazások nem változnak.</string>
+    <string name="adblock_update_filters">Szűrőlista frissítése</string>
+    <string name="adblock_update_running">Szűrőlisták frissítése…</string>
+    <string name="adblock_update_success">A szűrőlisták frissítve. Zárja be teljesen, majd nyissa meg újra a webalkalmazást.</string>
+    <string name="adblock_update_failed">A frissítés sikertelen. Ellenőrizze a hálózati kapcsolatot és a szűrők URL-címeit.</string>
+    <string name="adblock_update_empty">Nincsenek konfigurált szűrőlisták.</string>
 </resources>

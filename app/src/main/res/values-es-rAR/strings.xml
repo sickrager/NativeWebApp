@@ -2,4 +2,9 @@
 <resources>
     <!-- Español (Argentina): hereda de values-es; solo diferencias regionales. -->
     <string name="create_shortcut_on_home_screen">Crear atajo en la pantalla principal</string>
+    <string name="adblock_update_filters">Actualizar lista de filtros</string>
+    <string name="adblock_update_running">Actualizando listas de filtros…</string>
+    <string name="adblock_update_success">Listas de filtros actualizadas. Cierra y vuelve a abrir por completo la aplicación web.</string>
+    <string name="adblock_update_failed">Error al actualizar. Comprueba la conexión de red y las URL de los filtros.</string>
+    <string name="adblock_update_empty">No hay listas de filtros configuradas.</string>
 </resources>
