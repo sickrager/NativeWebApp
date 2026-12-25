@@ -1,6 +1,16 @@
 
 # CHANGELOG
 
+## Version 1.17.5
+
+- Change: adds diagnostics for the missing "Save image" menu entry and rejects empty image URLs; the actual device cause still needs to be confirmed from the logged hit-test data (refs #389)
+- Change: adds viewport diagnostics and prevents handled window insets from being applied twice; the actual device cause and effect still need to be confirmed (refs #390)
+
+**Deutsch**
+
+- Änderung: Diagnose für den fehlenden Menüpunkt „Bild speichern“ ergänzt und leere Bild-URLs zurückgewiesen; die tatsächliche Geräteursache muss anhand der protokollierten HitTest-Daten noch bestätigt werden (refs #389)
+- Änderung: Viewport-Diagnose ergänzt und eine doppelte Verarbeitung bereits behandelter Window-Insets verhindert; die tatsächliche Geräteursache und Wirkung müssen auf dem Gerät noch bestätigt werden (refs #390)
+
 ## Version 1.17.4
 
 - New: the adblock settings now provide an "Update filter list" button. It immediately refreshes all configured filter lists, shows progress, success or failure, and is disabled while an update is running (refs #385)

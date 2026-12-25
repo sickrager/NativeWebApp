@@ -3,6 +3,11 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.17.5
+
+- Zmena: Pridaná diagnostika chýbajúcej položky „Uložiť obrázok“ a odmietanie prázdnych adries URL obrázkov; skutočnú príčinu v zariadení bude potrebné ešte potvrdiť podľa protokolovaných údajov HitTest (refs #389)
+- Zmena: Pridaná diagnostika viewpoortu a zabránené dvojitému použitiu už spracovaných insetov okna; skutočnú príčinu a účinok v zariadení bude potrebné ešte potvrdiť (refs #390)
+
 ## Version 1.17.4
 
 - Novinka: Nastavenia blokovača reklám teraz ponúkajú tlačidlo „Aktualizovať zoznam filtrov“. Okamžite znovu stiahne všetky nakonfigurované zoznamy filtrov, zobrazí priebeh, úspech alebo chybu a počas aktualizácie je deaktivované (refs #385)

@@ -3,6 +3,11 @@
 
 Este documento contiene las novedades del release actual en español. Historia completa (inglés): changelog.md
 
+## Version 1.17.5
+
+- Cambio: se añade diagnóstico para la opción «Guardar imagen» que falta y se rechazan las URL de imagen vacías; la causa real en el dispositivo aún debe confirmarse con los datos HitTest registrados (refs #389)
+- Cambio: se añade diagnóstico del viewport y se evita aplicar dos veces los insets de ventana ya procesados; la causa y el efecto reales en el dispositivo todavía deben confirmarse (refs #390)
+
 ## Version 1.17.4
 
 - Novedad: Los ajustes del bloqueador de anuncios ahora ofrecen el botón «Actualizar lista de filtros». Descarga de inmediato todas las listas de filtros configuradas, muestra el progreso, el éxito o el error y se desactiva durante la actualización (refs #385)
