@@ -6,10 +6,10 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
 /**
- * Verarbeitet SystemBars und IME native als Padding (refs #390).
- * Die verarbeiteten Typen werden mit Insets.NONE statt CONSUMED an die
- * WebView weitergegeben. So verhindert die App doppeltes Padding und
- * Ghost-Padding, ohne Aktualisierungsbenachrichtigungen zu blockieren.
+ * Verarbeitet SystemBars und IME nativ als Padding (refs #390).
+ * Für die verarbeiteten Typen werden die Inset-Werte mit Insets.NONE statt
+ * CONSUMED an die WebView weitergegeben. So verhindert die App doppeltes
+ * Padding und Ghost-Padding, ohne Aktualisierungsbenachrichtigungen zu blockieren.
  */
 object WebViewInsetsHelper {
 
