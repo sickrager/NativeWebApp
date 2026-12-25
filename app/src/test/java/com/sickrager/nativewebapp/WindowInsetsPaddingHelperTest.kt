@@ -63,4 +63,14 @@ class WindowInsetsPaddingHelperTest {
         val padding = WindowInsetsPaddingHelper.resolve(false, insets(1, 2, 3, 4), insets(0, 0, 0, 0))
         assertEquals(Padding(0, 0, 0, 0), padding)
     }
+
+    @Test
+    fun showBarsHandlesSystemBarsAndIme() {
+        assertEquals(3, WindowInsetsPaddingHelper.handledTypeMask(true, 1, 2))
+    }
+
+    @Test
+    fun fullscreenHandlesOnlyIme() {
+        assertEquals(2, WindowInsetsPaddingHelper.handledTypeMask(false, 1, 2))
+    }
 }

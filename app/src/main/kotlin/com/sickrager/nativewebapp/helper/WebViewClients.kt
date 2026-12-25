@@ -246,6 +246,11 @@ class CustomBrowser(
         super.onPageStarted(view, url, favicon)
     }
 
+    override fun onScaleChanged(view: WebView, oldScale: Float, newScale: Float) {
+        WebViewViewportDiagnostics.logScale(view, oldScale, newScale)
+        super.onScaleChanged(view, oldScale, newScale)
+    }
+
     /**
      * Loads the localized in-app error page for main frame failures (resolves
      * #264). Failures of sub resources must not replace the page, so they are

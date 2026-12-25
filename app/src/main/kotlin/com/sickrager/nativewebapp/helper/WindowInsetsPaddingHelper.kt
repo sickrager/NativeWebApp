@@ -27,4 +27,8 @@ object WindowInsetsPaddingHelper {
         } else {
             Padding(0, 0, 0, ime.bottom)
         }
+
+    /** Native verarbeitete Inset-Typen, die an die WebView genullt werden. */
+    fun handledTypeMask(showBars: Boolean, systemBarsMask: Int, imeMask: Int): Int =
+        if (showBars) systemBarsMask or imeMask else imeMask
 }
