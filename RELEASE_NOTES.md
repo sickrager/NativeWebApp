@@ -1,9 +1,11 @@
 
-# NativeWebApp v1.17.4
+# NativeWebApp v1.17.5
 
 NativeWebApp is an independent open-source project, published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since v1.5.2 of the original project
+- Change: adds diagnostics for the missing "Save image" menu entry and rejects empty image URLs; the actual device cause still needs to be confirmed from the logged hit-test data (refs #389)
+- Change: adds viewport diagnostics and prevents handled window insets from being applied twice; the actual device cause and effect still need to be confirmed (refs #390)
 - New: the adblock settings now provide an "Update filter list" button. It immediately refreshes all configured filter lists, shows progress, success or failure, and is disabled while an update is running (refs #385)
 - Fix: the in-app changelog now accepts both bullet prefixes used by the localized files; sections 1.17.1 and 1.17.2 show their entries again, and older history remains readable (refs #381)
 - New: the global web app settings now provide a sandbox default for newly created web apps. The value is applied exactly once at creation; existing web apps are not changed, and the per-app and toolbar switches keep their existing behavior (refs #377)
