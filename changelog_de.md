@@ -3,6 +3,11 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.17.5
+
+- Änderung: Diagnose für den fehlenden Menüpunkt „Bild speichern“ ergänzt und leere Bild-URLs zurückgewiesen; die tatsächliche Geräteursache muss anhand der protokollierten HitTest-Daten noch bestätigt werden (refs #389)
+- Änderung: Viewport-Diagnose ergänzt und eine doppelte Verarbeitung bereits behandelter Window-Insets verhindert; die tatsächliche Geräteursache und Wirkung müssen auf dem Gerät noch bestätigt werden (refs #390)
+
 ## Version 1.17.4
 
 - Neu: Die Adblocker-Einstellungen bieten nun die Schaltfläche „Filterliste aktualisieren“. Sie lädt alle konfigurierten Filterlisten sofort neu, zeigt Fortschritt, Erfolg oder Fehler an und ist während der Aktualisierung deaktiviert (refs #385)
