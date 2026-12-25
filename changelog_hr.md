@@ -3,6 +3,11 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.17.5
+
+- Promjena: dodana dijagnostika za nedostajuću stavku „Spremi sliku“ i odbacivanje praznih URL-ova slika; stvarni uzrok na uređaju još treba potvrditi prema zabilježenim HitTest podacima (refs #389)
+- Promjena: dodana dijagnostika viewporta i spriječena dvostruka primjena već obrađenih insetova prozora; stvarni uzrok i učinak na uređaju još treba potvrditi (refs #390)
+
 ## Version 1.17.4
 
 - Novo: Postavke blokatora oglasa sada nude gumb „Ažuriraj popis filtera“. On odmah ponovno preuzima sve konfigurirane popise filtera, prikazuje napredak, uspjeh ili pogrešku te je tijekom ažuriranja onemogućen (refs #385)
