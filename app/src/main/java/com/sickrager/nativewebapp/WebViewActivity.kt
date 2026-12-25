@@ -62,6 +62,7 @@ import com.sickrager.nativewebapp.helper.CustomWebChromeClient
 import com.sickrager.nativewebapp.helper.DiagnosticWebView
 import com.sickrager.nativewebapp.helper.WebViewGestureTouchHandler
 import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
+import com.sickrager.nativewebapp.helper.ImageHitTestDiagnostics
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper
 import com.sickrager.nativewebapp.helper.TouchDiagnostics
 import com.sickrager.nativewebapp.helper.WindowInsetsPaddingHelper
@@ -466,14 +467,9 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         if (center == null) return
         mPopupMenu = IconPopupMenuHelper.getMenu(center, R.menu.wv_context_menu, this)
 
-        // Offer image saving when the long press hit an image (resolves #19)
-        val hitResult = wv!!.hitTestResult
-        val imageUrl = if (hitResult != null
-            && (hitResult.type == WebView.HitTestResult.IMAGE_TYPE
-                || hitResult.type == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE))
-            hitResult.extra
-        else
-            null
+        // Offer image saving when the long press hit an image (resolves #19).
+        // The actual hit data is logged to diagnose the missing menu entry (refs #389).
+        val imageUrl = ImageHitTestDiagnostics.imageUrl(wv!!)
         val saveImageItem = mPopupMenu!!.menu.findItem(R.id.cmItemSaveImage)
         if (saveImageItem != null) saveImageItem.isVisible = imageUrl != null
 
