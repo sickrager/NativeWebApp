@@ -48,8 +48,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import android.content.pm.PackageManager
 import androidx.core.app.ShareCompat
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.webkit.WebSettingsCompat
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewFeature
@@ -65,7 +63,8 @@ import com.sickrager.nativewebapp.helper.IconPopupMenuHelper
 import com.sickrager.nativewebapp.helper.ImageHitTestDiagnostics
 import com.sickrager.nativewebapp.helper.MultitouchGestureHelper
 import com.sickrager.nativewebapp.helper.TouchDiagnostics
-import com.sickrager.nativewebapp.helper.WindowInsetsPaddingHelper
+import com.sickrager.nativewebapp.helper.WebViewInsetsHelper
+import com.sickrager.nativewebapp.helper.WebViewViewportDiagnostics
 import com.sickrager.nativewebapp.helper.PermissionGrantedCallback
 import com.sickrager.nativewebapp.helper.SslErrorDialogHelper
 import com.sickrager.nativewebapp.helper.WebViewClientsHost
@@ -568,6 +567,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         this.setDarkModeIfNeeded()
+        wv?.let { WebViewViewportDiagnostics.logLifecycle("configuration", this, it) }
     }
 
     /** Führt die von den Gesten- und Refresh-Helpern gemeldete Aktion aus (refs #249, #351). */
@@ -636,6 +636,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
 
         wv!!.onResume()
         wv!!.resumeTimers()
+        wv?.let { WebViewViewportDiagnostics.logLifecycle("resume", this, it) }
         this.setDarkModeIfNeeded()
 
         if (webapp!!.isBiometricProtection) {
@@ -650,6 +651,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
     }
 
     override fun onPause() {
+        wv?.let { WebViewViewportDiagnostics.logLifecycle("pause", this, it) }
         super.onPause()
 
         wv!!.evaluateJavascript("document.querySelectorAll('audio').forEach(x => x.pause());document.querySelectorAll('video').forEach(x => x.pause());", null)
@@ -718,21 +720,11 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
      * Under enforced edge-to-edge (Android 15+) Window.setDecorFitsSystemWindows has no
      * effect, so the system bar insets must be applied as padding on the content view.
      * The IME inset is always honoured so the keyboard never covers page inputs
-     * (resolves #129).
+     * (resolves #129). Handled types are zeroed for the WebView to avoid double
+     * padding and ghost padding after app switches (refs #390).
      */
     private fun applyWindowInsets(showBars: Boolean) {
-        val content = findViewById<View>(android.R.id.content)
-        ViewCompat.setOnApplyWindowInsetsListener(content) { v, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val ime = insets.getInsets(WindowInsetsCompat.Type.ime())
-            val padding = WindowInsetsPaddingHelper.resolve(
-                showBars,
-                WindowInsetsPaddingHelper.Insets(bars.left, bars.top, bars.right, bars.bottom),
-                WindowInsetsPaddingHelper.Insets(ime.left, ime.top, ime.right, ime.bottom)
-            )
-            v.setPadding(padding.left, padding.top, padding.right, padding.bottom)
-            insets
-        }
+        WebViewInsetsHelper.apply(findViewById(android.R.id.content), showBars)
     }
 
     override fun hideSystemBars() {
