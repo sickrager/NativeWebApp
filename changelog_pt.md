@@ -3,6 +3,10 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.17.6
+
+- Alteração: adicionada diagnose DOM para a opção «Guardar imagem» em falta; a posição do toque, a cadeia de elementos e os candidatos de imagem são registados no registo de diagnose opcional sem alterar o comportamento do menu ou das transferências; a causa real no dispositivo ainda tem de ser confirmada (refs #389)
+
 ## Version 1.17.5
 
 - Alteração: adicionada diagnose para a opção «Guardar imagem» em falta e rejeição de URL de imagens vazios; a causa real no dispositivo ainda tem de ser confirmada através dos dados HitTest registados (refs #389)

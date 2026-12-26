@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.17.6
+
+- Zmena: Pridaná diagnostika DOM chýbajúcej položky „Uložiť obrázok“; poloha dotyku, hierarchia prvkov a kandidátske obrázky sa zaznamenávajú do voliteľného diagnostického protokolu bez zmeny správania ponuky alebo sťahovania; skutočnú príčinu v zariadení bude potrebné ešte potvrdiť (refs #389)
+
 ## Version 1.17.5
 
 - Zmena: Pridaná diagnostika chýbajúcej položky „Uložiť obrázok“ a odmietanie prázdnych adries URL obrázkov; skutočnú príčinu v zariadení bude potrebné ešte potvrdiť podľa protokolovaných údajov HitTest (refs #389)

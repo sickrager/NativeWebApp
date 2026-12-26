@@ -3,6 +3,10 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.17.6
+
+- Modifica: aggiunta diagnostica DOM per la voce «Salva immagine» mancante; posizione tattile, catena degli elementi e candidati immagine vengono registrati nel registro di diagnostica facoltativo senza modificare il comportamento del menu o dei download; la causa effettiva sul dispositivo deve ancora essere confermata (refs #389)
+
 ## Version 1.17.5
 
 - Modifica: aggiunta diagnostica per la voce «Salva immagine» mancante e rifiuto degli URL delle immagini vuoti; la causa effettiva sul dispositivo deve ancora essere confermata tramite i dati HitTest registrati (refs #389)

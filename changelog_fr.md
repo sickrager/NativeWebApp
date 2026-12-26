@@ -3,6 +3,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.17.6
+
+- Modification : ajout d’un diagnostic DOM pour l’entrée « Enregistrer l’image » manquante ; la position tactile, la chaîne d’éléments et les candidats d’image sont consignés dans le journal de diagnostic facultatif sans modifier le comportement du menu ou des téléchargements ; la cause réelle sur l’appareil reste à confirmer (refs #389)
+
 ## Version 1.17.5
 
 - Modification : ajout d’un diagnostic pour l’entrée « Enregistrer l’image » manquante et refus des URL d’image vides ; la cause réelle sur l’appareil reste à confirmer à partir des données HitTest consignées (refs #389)
