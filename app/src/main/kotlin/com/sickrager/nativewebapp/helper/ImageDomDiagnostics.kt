@@ -7,7 +7,7 @@ import java.util.Locale
  *
  * Die native Position wird sowohl direkt als auch über den visuellen Viewport
  * in CSS-Pixel umgerechnet. So bleibt eine abweichende Zoom- oder Scrollabbildung
- * im Protokoll sichtbar.
+ * im Protokoll sichtbar. Der Elemente-Stack macht auch verdeckte Treffer sichtbar.
  */
 internal object ImageDomDiagnostics {
 
@@ -52,6 +52,9 @@ internal object ImageDomDiagnostics {
     };
     const plainHit = document.elementFromPoint(plainX, plainY);
     const visualHit = document.elementFromPoint(visualX, visualY);
+    const stack = document.elementsFromPoint
+      ? document.elementsFromPoint(visualX, visualY).slice(0, 8).map(describe)
+      : [];
     const chain = [];
     let node = visualHit;
     for (let i = 0; node && i < 4; i++, node = node.parentElement) {
@@ -71,8 +74,10 @@ internal object ImageDomDiagnostics {
       offset: [offsetLeft, offsetTop],
       dpr: window.devicePixelRatio,
       viewport: [window.innerWidth, window.innerHeight],
+      url: short(window.location.href),
       plainHit: describe(plainHit),
       visualHit: describe(visualHit),
+      stack: stack,
       chain: chain,
       candidates: candidates.map(describe)
     });

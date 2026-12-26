@@ -36,6 +36,15 @@ class ImageDomDiagnosticsTest {
     }
 
     @Test
+    fun scriptContainsElementStackAndPageUrl() {
+        val script = ImageDomDiagnostics.buildScript(10f, 20f, 2f)
+        assertTrue(script.contains("document.elementsFromPoint(visualX, visualY)"))
+        assertTrue(script.contains(".slice(0, 8).map(describe)"))
+        assertTrue(script.contains("stack: stack"))
+        assertTrue(script.contains("url: short(window.location.href)"))
+    }
+
+    @Test
     fun invalidNumbersAreSanitized() {
         val script = ImageDomDiagnostics.buildScript(Float.NaN, Float.POSITIVE_INFINITY, 0f)
         assertTrue(script.contains("const density = 1.000;"))
