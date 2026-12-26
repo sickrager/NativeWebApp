@@ -63,6 +63,7 @@ class DiagnosticWebView(context: Context, attrs: AttributeSet?) : WebView(contex
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        ImageHitTestDiagnostics.recordTouch(this, event)
         TouchDiagnostics.logEvent(
             "WebView.dispatch", event, this, TouchEventFormatter.viewState(this, event)
         )
