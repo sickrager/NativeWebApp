@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.17.7
+
+- Change: extends DOM diagnostics for the missing "Save image" menu entry with an element stack, page URL and an additional measurement at touch-down; the early result is buffered until the menu opens, menu and download behavior remain unchanged, and the actual device cause still needs confirmation (refs #389)
+
+**Deutsch**
+
+- Änderung: DOM-Diagnose für den fehlenden Menüpunkt „Bild speichern“ um Elemente-Stack, Seitenadresse und eine zusätzliche Messung beim Aufsetzen des Fingers erweitert; das frühe Ergebnis wird bis zur Menüöffnung gepuffert, Menü- und Download-Verhalten bleiben unverändert, und die tatsächliche Geräteursache muss weiter bestätigt werden (refs #389)
+
 ## Version 1.17.6
 
 - Change: adds DOM diagnostics for the missing "Save image" menu entry; the touch position, element chain and image candidates are recorded in the optional diagnostic log without changing menu or download behavior; the actual device cause still needs to be confirmed (refs #389)
