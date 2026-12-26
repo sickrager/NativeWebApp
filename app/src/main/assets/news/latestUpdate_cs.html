@@ -26,15 +26,15 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.17.5</h3>
+        <h3>Version: v1.17.6</h3>
         <div class="list-wrapper">
           <ul>
-<li>Změna: Přidána diagnostika chybějící nabídky „Uložit obrázek“ a odmítnutí prázdných adres URL obrázků; skutečnou příčinu na zařízení ještě bude nutné potvrdit podle protokolovaných údajů HitTest</li>
-<li>Změna: Přidána diagnostika viewportu a zabráněno dvojímu použití již zpracovaných insetů okna; skutečnou příčinu a účinek na zařízení ještě bude nutné potvrdit</li>
+<li>Změna: Přidána diagnostika DOM pro chybějící nabídku „Uložit obrázek“; poloha doteku, hierarchie prvků a kandidátní obrázky se protokolují do volitelného diagnostického protokolu bez změny chování nabídky nebo stahování; skutečná příčina na zařízení se ještě musí potvrdit</li>
 </ul>
 <h3>Starší novinky (anglicky)</h3>
 <ul>
-<li>New: the adblock settings now provide an "Update filter list" button. It immediately refreshes all configured filter lists, shows progress, success or failure, and is disabled while an update is running</li>
+<li>Change: adds diagnostics for the missing "Save image" menu entry and rejects empty image URLs; the actual device cause still needs to be confirmed from the logged hit-test data</li>
+<li>Change: adds viewport diagnostics and prevents handled window insets from being applied twice; the actual device cause and effect still need to be confirmed</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
