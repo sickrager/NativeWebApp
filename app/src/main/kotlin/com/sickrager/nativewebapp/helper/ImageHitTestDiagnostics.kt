@@ -12,12 +12,16 @@ object ImageHitTestDiagnostics {
         val x: Float,
         val y: Float,
         val downTime: Long,
-        val pointers: Int
+        val pointers: Int,
+        var downDom: String? = null,
+        var downCaptureRequested: Boolean = false,
+        var menuOpened: Boolean = false,
+        var downDomLogged: Boolean = false
     )
 
     private val lastTouchPoints = WeakHashMap<WebView, TouchPoint>()
 
-    /** Speichert den Gestenbeginn und startet bei aktivierter Diagnose eine frühe DOM-Messung. */
+    /** Speichert den Gestenbeginn und puffert bei aktivierter Diagnose die frühe DOM-Messung. */
     @Synchronized
     fun recordTouch(webView: WebView, event: MotionEvent) {
         if (event.actionMasked != MotionEvent.ACTION_DOWN) return
@@ -27,20 +31,25 @@ object ImageHitTestDiagnostics {
             downTime = event.downTime,
             pointers = event.pointerCount
         )
+        point.downCaptureRequested = DiagnosticLog.isEnabled(webView.context)
         lastTouchPoints[webView] = point
-        logDomAtTouchDown(webView, point)
+        if (point.downCaptureRequested) captureDomAtTouchDown(webView, point)
     }
 
-    private fun logDomAtTouchDown(webView: WebView, point: TouchPoint) {
-        if (!DiagnosticLog.isEnabled(webView.context)) return
+    private fun captureDomAtTouchDown(webView: WebView, point: TouchPoint) {
         val density = webView.resources.displayMetrics.density
         val script = ImageDomDiagnostics.buildScript(point.x, point.y, density)
         webView.evaluateJavascript(script) { result ->
-            DiagnosticLog.i(
-                "Bildmenü",
-                "domDown down=${point.downTime} dom=${result ?: "null"}"
-            )
+            point.downDom = result ?: "null"
+            if (point.menuOpened) logDownDom(point)
         }
+    }
+
+    private fun logDownDom(point: TouchPoint) {
+        if (point.downDomLogged) return
+        val dom = point.downDom ?: return
+        DiagnosticLog.i("Bildmenü", "domDown down=${point.downTime} dom=$dom")
+        point.downDomLogged = true
     }
 
     fun imageUrl(webView: WebView): String? {
@@ -74,6 +83,18 @@ object ImageHitTestDiagnostics {
                 "view=${webView.width}x${webView.height} " +
                 "padding=${webView.paddingLeft},${webView.paddingTop}"
         )
+        point.menuOpened = true
+        when {
+            !point.downCaptureRequested -> DiagnosticLog.i(
+                "Bildmenü",
+                "domDown down=${point.downTime} dom=unavailable reason=diagnosticsDisabledAtDown"
+            )
+            point.downDom == null -> DiagnosticLog.i(
+                "Bildmenü",
+                "domDown down=${point.downTime} dom=pending"
+            )
+            else -> logDownDom(point)
+        }
         val script = ImageDomDiagnostics.buildScript(point.x, point.y, density)
         webView.evaluateJavascript(script) { result ->
             DiagnosticLog.i("Bildmenü", "dom=${result ?: "null"}")
