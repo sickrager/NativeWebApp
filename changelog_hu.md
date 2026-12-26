@@ -3,6 +3,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.17.6
+
+- Módosítás: DOM-diagnosztika készült a hiányzó „Kép mentése” menüponthoz; az érintési pozíciót, az elemláncot és a képjelölteket az opcionális diagnosztikai napló rögzíti a menü és a letöltés működésének módosítása nélkül; a készüléken tapasztalt tényleges okot még meg kell erősíteni (refs #389)
+
 ## Version 1.17.5
 
 - Módosítás: diagnosztika készült a hiányzó „Kép mentése” menüponthoz, és a rendszer elutasítja az üres kép-URL-eket; a készüléken tapasztalt tényleges okot a naplózott HitTest-adatok alapján még meg kell erősíteni (refs #389)

@@ -3,6 +3,10 @@
 
 Ta dokument vsebuje novosti trenutne izdaje v slovenščini. Celotna zgodovina (angleško): changelog.md
 
+## Version 1.17.6
+
+- Sprememba: dodana DOM-diagnostika za manjkajoči vnos »Shrani sliko«; položaj dotika, veriga elementov in kandidati za slike se zabeležijo v izbirni diagnostični dnevnik brez spreminjanja delovanja menija ali prenosov; dejanski vzrok v napravi je treba še potrditi (refs #389)
+
 ## Version 1.17.5
 
 - Sprememba: dodana diagnostika za manjkajoči vnos »Shrani sliko« in zavračanje praznih URL-jev slik; dejanski vzrok v napravi je treba še potrditi na podlagi zabeleženih podatkov HitTest (refs #389)
