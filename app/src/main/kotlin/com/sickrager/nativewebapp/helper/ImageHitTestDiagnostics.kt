@@ -17,16 +17,30 @@ object ImageHitTestDiagnostics {
 
     private val lastTouchPoints = WeakHashMap<WebView, TouchPoint>()
 
-    /** Speichert ausschließlich den Anfang der Geste, damit er zum HitTest zugeordnet werden kann. */
+    /** Speichert den Gestenbeginn und startet bei aktivierter Diagnose eine frühe DOM-Messung. */
     @Synchronized
     fun recordTouch(webView: WebView, event: MotionEvent) {
         if (event.actionMasked != MotionEvent.ACTION_DOWN) return
-        lastTouchPoints[webView] = TouchPoint(
+        val point = TouchPoint(
             x = event.x - webView.paddingLeft,
             y = event.y - webView.paddingTop,
             downTime = event.downTime,
             pointers = event.pointerCount
         )
+        lastTouchPoints[webView] = point
+        logDomAtTouchDown(webView, point)
+    }
+
+    private fun logDomAtTouchDown(webView: WebView, point: TouchPoint) {
+        if (!DiagnosticLog.isEnabled(webView.context)) return
+        val density = webView.resources.displayMetrics.density
+        val script = ImageDomDiagnostics.buildScript(point.x, point.y, density)
+        webView.evaluateJavascript(script) { result ->
+            DiagnosticLog.i(
+                "Bildmenü",
+                "domDown down=${point.downTime} dom=${result ?: "null"}"
+            )
+        }
     }
 
     fun imageUrl(webView: WebView): String? {
