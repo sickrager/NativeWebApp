@@ -26,15 +26,14 @@
     <main>
       <article id="update">
         <h1>Novità</h1>
-        <h3>Version: v1.17.6</h3>
+        <h3>Version: v1.17.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Modifica: aggiunta diagnostica DOM per la voce «Salva immagine» mancante; posizione tattile, catena degli elementi e candidati immagine vengono registrati nel registro di diagnostica facoltativo senza modificare il comportamento del menu o dei download; la causa effettiva sul dispositivo deve ancora essere confermata</li>
+<li>Modifica: la diagnostica DOM per la voce «Salva immagine» mancante viene estesa con lo stack degli elementi, l’URL della pagina e una misurazione aggiuntiva all’inizio del tocco; il risultato iniziale viene memorizzato temporaneamente fino all’apertura del menu, il comportamento del menu e dei download resta invariato e la causa effettiva sul dispositivo deve ancora essere confermata</li>
 </ul>
 <h3>Novità precedenti (in inglese)</h3>
 <ul>
-<li>Change: adds diagnostics for the missing "Save image" menu entry and rejects empty image URLs; the actual device cause still needs to be confirmed from the logged hit-test data</li>
-<li>Change: adds viewport diagnostics and prevents handled window insets from being applied twice; the actual device cause and effect still need to be confirmed</li>
+<li>Change: adds DOM diagnostics for the missing "Save image" menu entry; the touch position, element chain and image candidates are recorded in the optional diagnostic log without changing menu or download behavior; the actual device cause still needs to be confirmed</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

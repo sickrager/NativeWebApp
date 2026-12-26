@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.17.7
+
+- Änderung: DOM-Diagnose für den fehlenden Menüpunkt „Bild speichern“ um Elemente-Stack, Seitenadresse und eine zusätzliche Messung beim Aufsetzen des Fingers erweitert; das frühe Ergebnis wird bis zur Menüöffnung gepuffert, Menü- und Download-Verhalten bleiben unverändert, und die tatsächliche Geräteursache muss weiter bestätigt werden (refs #389)
+
 ## Version 1.17.6
 
 - Änderung: DOM-Diagnose für den fehlenden Menüpunkt „Bild speichern“ ergänzt; Berührungsposition, Elementkette und Bildkandidaten werden im optionalen Diagnose-Protokoll aufgezeichnet, ohne das Menü- oder Download-Verhalten zu ändern; die tatsächliche Geräteursache muss auf dem Gerät noch bestätigt werden (refs #389)

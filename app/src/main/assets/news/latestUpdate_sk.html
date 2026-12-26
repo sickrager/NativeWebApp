@@ -26,15 +26,14 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.17.6</h3>
+        <h3>Version: v1.17.7</h3>
         <div class="list-wrapper">
           <ul>
-<li>Zmena: Pridaná diagnostika DOM chýbajúcej položky „Uložiť obrázok“; poloha dotyku, hierarchia prvkov a kandidátske obrázky sa zaznamenávajú do voliteľného diagnostického protokolu bez zmeny správania ponuky alebo sťahovania; skutočnú príčinu v zariadení bude potrebné ešte potvrdiť</li>
+<li>Zmena: Diagnostika DOM chýbajúcej položky „Uložiť obrázok“ je rozšírená o hierarchiu prvkov, adresu URL stránky a ďalšie meranie pri začatí dotyku; prvotný výsledok sa ukladá do vyrovnávacej pamäte až do otvorenia ponuky, správanie ponuky a sťahovania zostáva nezmenené a skutočnú príčinu v zariadení bude potrebné naďalej potvrdiť</li>
 </ul>
 <h3>Staršie novinky (po anglicky)</h3>
 <ul>
-<li>Change: adds diagnostics for the missing "Save image" menu entry and rejects empty image URLs; the actual device cause still needs to be confirmed from the logged hit-test data</li>
-<li>Change: adds viewport diagnostics and prevents handled window insets from being applied twice; the actual device cause and effect still need to be confirmed</li>
+<li>Change: adds DOM diagnostics for the missing "Save image" menu entry; the touch position, element chain and image candidates are recorded in the optional diagnostic log without changing menu or download behavior; the actual device cause still needs to be confirmed</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
