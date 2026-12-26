@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.17.6
+
+- Change: adds DOM diagnostics for the missing "Save image" menu entry; the touch position, element chain and image candidates are recorded in the optional diagnostic log without changing menu or download behavior; the actual device cause still needs to be confirmed (refs #389)
+
+**Deutsch**
+
+- Änderung: DOM-Diagnose für den fehlenden Menüpunkt „Bild speichern“ ergänzt; Berührungsposition, Elementkette und Bildkandidaten werden im optionalen Diagnose-Protokoll aufgezeichnet, ohne das Menü- oder Download-Verhalten zu ändern; die tatsächliche Geräteursache muss auf dem Gerät noch bestätigt werden (refs #389)
+
 ## Version 1.17.5
 
 - Change: adds diagnostics for the missing "Save image" menu entry and rejects empty image URLs; the actual device cause still needs to be confirmed from the logged hit-test data (refs #389)

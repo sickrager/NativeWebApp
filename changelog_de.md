@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.17.6
+
+- Änderung: DOM-Diagnose für den fehlenden Menüpunkt „Bild speichern“ ergänzt; Berührungsposition, Elementkette und Bildkandidaten werden im optionalen Diagnose-Protokoll aufgezeichnet, ohne das Menü- oder Download-Verhalten zu ändern; die tatsächliche Geräteursache muss auf dem Gerät noch bestätigt werden (refs #389)
+
 ## Version 1.17.5
 
 - Änderung: Diagnose für den fehlenden Menüpunkt „Bild speichern“ ergänzt und leere Bild-URLs zurückgewiesen; die tatsächliche Geräteursache muss anhand der protokollierten HitTest-Daten noch bestätigt werden (refs #389)
