@@ -3,6 +3,10 @@
 
 Ovaj dokument sadrži novosti trenutnog izdanja na hrvatskom. Povijest (na engleskom): changelog.md
 
+## Version 1.17.7
+
+- Promjena: DOM dijagnostika za nedostajuću stavku „Spremi sliku“ proširena je stogom elemenata, URL-om stranice i dodatnim mjerenjem na početku dodira; početni rezultat privremeno se pohranjuje do otvaranja izbornika, ponašanje izbornika i preuzimanja ostaje nepromijenjeno, a stvarni uzrok na uređaju još treba potvrditi (refs #389)
+
 ## Version 1.17.6
 
 - Promjena: dodana DOM dijagnostika za nedostajuću stavku „Spremi sliku“; dodirna pozicija, lanac elemenata i kandidati za slike bilježe se u opcionalni dijagnostički zapisnik bez promjene ponašanja izbornika ili preuzimanja; stvarni uzrok na uređaju još treba potvrditi (refs #389)

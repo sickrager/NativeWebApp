@@ -3,6 +3,10 @@
 
 Ce document contient les nouveautés de la version actuelle en français. Historique complet (anglais) : changelog.md
 
+## Version 1.17.7
+
+- Modification : extension du diagnostic DOM pour l’entrée « Enregistrer l’image » manquante avec la pile d’éléments, l’URL de la page et une mesure supplémentaire au début du toucher ; le résultat initial est mis en mémoire tampon jusqu’à l’ouverture du menu, le comportement du menu et des téléchargements reste inchangé et la cause réelle sur l’appareil doit encore être confirmée (refs #389)
+
 ## Version 1.17.6
 
 - Modification : ajout d’un diagnostic DOM pour l’entrée « Enregistrer l’image » manquante ; la position tactile, la chaîne d’éléments et les candidats d’image sont consignés dans le journal de diagnostic facultatif sans modifier le comportement du menu ou des téléchargements ; la cause réelle sur l’appareil reste à confirmer (refs #389)

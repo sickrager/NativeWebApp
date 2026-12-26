@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálního vydání v češtině. Kompletní historie (anglicky): changelog.md
 
+## Version 1.17.7
+
+- Změna: Diagnostika DOM pro chybějící nabídku „Uložit obrázek“ je rozšířena o hierarchii prvků, adresu URL stránky a další měření při zahájení doteku; prvotní výsledek se ukládá do mezipaměti až do otevření nabídky, chování nabídky a stahování zůstává nezměněno a skutečná příčina na zařízení se musí dále potvrdit (refs #389)
+
 ## Version 1.17.6
 
 - Změna: Přidána diagnostika DOM pro chybějící nabídku „Uložit obrázek“; poloha doteku, hierarchie prvků a kandidátní obrázky se protokolují do volitelného diagnostického protokolu bez změny chování nabídky nebo stahování; skutečná příčina na zařízení se ještě musí potvrdit (refs #389)
