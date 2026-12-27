@@ -174,7 +174,5 @@ object ImageHitTestDiagnostics {
     @Synchronized
     private fun consumeTouchPoint(webView: WebView): TouchPoint? = lastTouchPoints.remove(webView)
 
-    private companion object {
-        const val DOM_FALLBACK_TIMEOUT_MS = 1000L
-    }
+    private const val DOM_FALLBACK_TIMEOUT_MS = 1000L
 }
