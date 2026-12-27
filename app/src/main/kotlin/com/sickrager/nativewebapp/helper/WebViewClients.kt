@@ -231,6 +231,7 @@ class CustomBrowser(
     override fun onPageFinished(view: WebView, url: String) {
         refreshController?.stopRefreshing()
         TouchDiagnostics.logPageLoad("Page.finished", view, url)
+        WebViewViewportDiagnostics.logLifecycle("pageFinished", host.hostActivity, view)
         if (url == "about:blank") {
             val langExtension = LocaleUtils.fileEnding
             host.wv!!.loadUrl("https://" + WebViewAssetLoader.DEFAULT_DOMAIN + "/assets/errorSite/error_" + langExtension + ".html")
