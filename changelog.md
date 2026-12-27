@@ -1,6 +1,14 @@
 
 # CHANGELOG
 
+## Version 1.17.8
+
+- Fix: adds a limited DOM fallback for image long-press when the native hit test returns UNKNOWN_TYPE; only the visual hit and its descendant images with a visible rectangle containing the touch point are considered, only HTTP(S) URLs are accepted, native image detection as well as PDF and existing blob: downloads remain unchanged, and the actual effect still needs to be confirmed on the device (refs #389)
+
+**Deutsch**
+
+- Fix: Bei „UNKNOWN_TYPE“ ergänzt ein begrenzter DOM-Fallback den Bild-Langdruck; berücksichtigt werden nur der visuelle Treffer und dessen nachgeordnete Bilder mit einem sichtbaren Rechteck, das den Berührungspunkt enthält, akzeptiert werden ausschließlich HTTP(S)-URLs; die native Bilderkennung sowie PDF- und bestehende blob:-Downloads bleiben unverändert, und die tatsächliche Wirkung muss auf dem Gerät noch bestätigt werden (refs #389)
+
 ## Version 1.17.7
 
 - Change: extends DOM diagnostics for the missing "Save image" menu entry with an element stack, page URL and an additional measurement at touch-down; the early result is buffered until the menu opens, menu and download behavior remain unchanged, and the actual device cause still needs confirmation (refs #389)

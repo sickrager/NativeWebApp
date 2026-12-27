@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Hírek</h1>
-        <h3>Version: v1.17.7</h3>
+        <h3>Version: v1.17.8</h3>
         <div class="list-wrapper">
           <ul>
-<li>Módosítás: A hiányzó „Kép mentése” menüponthoz készített DOM-diagnosztika elemlánccal, az oldal URL-címével és az érintés kezdetekor végzett további méréssel bővül; a korai eredményt a rendszer a menü megnyitásáig puffereli, a menü és a letöltés működése változatlan marad, a készüléken tapasztalt tényleges okot továbbra is meg kell erősíteni</li>
+<li>Javítás: Ha a natív találatvizsgálat UNKNOWN_TYPE értéket ad, a kép hosszú érintéséhez korlátozott DOM-alapú tartalékmechanizmus kapcsolódik; csak a vizuálisan eltalált elemet és annak leszármazott képeit veszi figyelembe látható, az érintési pontot tartalmazó téglalappal, és csak HTTP(S) URL-címeket fogad el; a natív képfelismerés, valamint a PDF- és a meglévő blob:-letöltések változatlanok maradnak, a tényleges hatást még a készüléken kell megerősíteni</li>
 </ul>
 <h3>Korábbi hírek (angolul)</h3>
 <ul>
-<li>Change: adds DOM diagnostics for the missing "Save image" menu entry; the touch position, element chain and image candidates are recorded in the optional diagnostic log without changing menu or download behavior; the actual device cause still needs to be confirmed</li>
+<li>Change: extends DOM diagnostics for the missing "Save image" menu entry with an element stack, page URL and an additional measurement at touch-down; the early result is buffered until the menu opens, menu and download behavior remain unchanged, and the actual device cause still needs confirmation</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

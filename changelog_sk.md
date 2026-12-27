@@ -3,6 +3,10 @@
 
 Tento dokument obsahuje novinky aktuálneho vydania v slovenčine. Kompletná história (anglicky): changelog.md
 
+## Version 1.17.8
+
+- Oprava: Ak natívny test zásahu vráti UNKNOWN_TYPE, pre dlhé stlačenie obrázka sa doplní obmedzený náhradný mechanizmus DOM; zohľadní sa iba vizuálne zasiahnutý prvok a jeho podriadené obrázky s viditeľným obdĺžnikom obsahujúcim bod dotyku a prijmú sa iba adresy HTTP(S); natívne rozpoznávanie obrázkov, sťahovanie PDF a existujúce sťahovanie blob: zostávajú nezmenené a skutočný účinok bude potrebné ešte potvrdiť v zariadení (refs #389)
+
 ## Version 1.17.7
 
 - Zmena: Diagnostika DOM chýbajúcej položky „Uložiť obrázok“ je rozšírená o hierarchiu prvkov, adresu URL stránky a ďalšie meranie pri začatí dotyku; prvotný výsledok sa ukladá do vyrovnávacej pamäte až do otvorenia ponuky, správanie ponuky a sťahovania zostáva nezmenené a skutočnú príčinu v zariadení bude potrebné naďalej potvrdiť (refs #389)

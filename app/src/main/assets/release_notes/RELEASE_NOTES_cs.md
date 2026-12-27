@@ -1,10 +1,10 @@
 
-# NativeWebApp v1.17.7 (Čeština)
+# NativeWebApp v1.17.8 (Čeština)
 
 NativeWebApp je nezávislý open-source projekt, publikovaný pod GPL-3.0. Existuje pouze jedna verze aplikace; předpřipravené APK jsou k dispozici na stránce vydání GitHub.
 
-## Poznámky k vydání v1.17.7
+## Poznámky k vydání v1.17.8
 
-- Změna: Diagnostika DOM pro chybějící nabídku „Uložit obrázek“ je rozšířena o hierarchii prvků, adresu URL stránky a další měření při zahájení doteku; prvotní výsledek se ukládá do mezipaměti až do otevření nabídky, chování nabídky a stahování zůstává nezměněno a skutečná příčina na zařízení se musí dále potvrdit (refs #389)
+- Oprava: Pokud nativní test zásahu vrátí UNKNOWN_TYPE, doplní se pro dlouhé stisknutí obrázku omezený náhradní mechanismus DOM; zohlední se pouze vizuálně zasažený prvek a jeho podřízené obrázky s viditelným obdélníkem obsahujícím bod doteku a přijímají se pouze adresy HTTP(S); nativní rozpoznávání obrázků, stahování PDF a stávající stahování blob: zůstávají beze změny a skutečný účinek ještě bude nutné potvrdit na zařízení (refs #389)
 
 Kompletní poznámky (anglicky): RELEASE_NOTES.md

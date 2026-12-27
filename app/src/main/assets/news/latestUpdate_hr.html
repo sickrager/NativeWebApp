@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Novosti</h1>
-        <h3>Version: v1.17.7</h3>
+        <h3>Version: v1.17.8</h3>
         <div class="list-wrapper">
           <ul>
-<li>Promjena: DOM dijagnostika za nedostajuću stavku „Spremi sliku“ proširena je stogom elemenata, URL-om stranice i dodatnim mjerenjem na početku dodira; početni rezultat privremeno se pohranjuje do otvaranja izbornika, ponašanje izbornika i preuzimanja ostaje nepromijenjeno, a stvarni uzrok na uređaju još treba potvrditi</li>
+<li>Ispravak: kada nativni test pogotka vrati UNKNOWN_TYPE, za dugi pritisak na sliku dodaje se ograničeni zamjenski DOM mehanizam; uzimaju se u obzir samo vizualno pogođeni element i njegove podređene slike s vidljivim pravokutnikom koji sadrži točku dodira, a prihvaćaju se samo HTTP(S) URL-ovi; nativno prepoznavanje slika te postojeća preuzimanja PDF-a i blob: ostaju nepromijenjena, a stvarni učinak još treba potvrditi na uređaju</li>
 </ul>
 <h3>Starije novosti (na engleskom)</h3>
 <ul>
-<li>Change: adds DOM diagnostics for the missing "Save image" menu entry; the touch position, element chain and image candidates are recorded in the optional diagnostic log without changing menu or download behavior; the actual device cause still needs to be confirmed</li>
+<li>Change: extends DOM diagnostics for the missing "Save image" menu entry with an element stack, page URL and an additional measurement at touch-down; the early result is buffered until the menu opens, menu and download behavior remain unchanged, and the actual device cause still needs confirmation</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

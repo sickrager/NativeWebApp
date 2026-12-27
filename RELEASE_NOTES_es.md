@@ -1,10 +1,10 @@
 
-# NativeWebApp v1.17.7 (Español)
+# NativeWebApp v1.17.8 (Español)
 
 NativeWebApp es un proyecto de código abierto independiente, publicado bajo GPL-3.0. Existe una sola versión de la aplicación; los APK precompilados están disponibles en la página de versiones de GitHub.
 
-## Notas de la versión v1.17.7
+## Notas de la versión v1.17.8
 
-- Cambio: se amplía el diagnóstico DOM para la opción «Guardar imagen» que falta con la pila de elementos, la URL de la página y una medición adicional al iniciar el toque; el resultado inicial se almacena temporalmente hasta que se abre el menú, el comportamiento del menú y de las descargas no cambia y la causa real en el dispositivo aún debe confirmarse (refs #389)
+- Corrección: cuando la prueba nativa de pulsación devuelve UNKNOWN_TYPE, se añade un mecanismo DOM alternativo limitado para la pulsación larga de imágenes; solo se consideran el elemento alcanzado visualmente y sus imágenes descendientes con un rectángulo visible que contiene el punto táctil, y solo se aceptan URL HTTP(S); la detección nativa de imágenes y las descargas de PDF y blob: existentes no cambian, y el efecto real aún debe confirmarse en el dispositivo (refs #389)
 
 Notas completas (inglés): RELEASE_NOTES.md
