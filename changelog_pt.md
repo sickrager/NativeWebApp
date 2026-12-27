@@ -3,6 +3,10 @@
 
 Este documento contém as novidades do release atual em português. Histórico completo (inglês): changelog.md
 
+## Version 1.17.8
+
+- Correção: quando o teste nativo de acerto devolve UNKNOWN_TYPE, é adicionado um mecanismo DOM alternativo limitado para um toque longo na imagem; são considerados apenas o elemento atingido visualmente e as imagens descendentes com um retângulo visível que contém o ponto de toque, e são aceites apenas URL HTTP(S); a deteção nativa de imagens e as transferências de PDF e blob: existentes mantêm-se inalteradas, e o efeito real ainda tem de ser confirmado no dispositivo (refs #389)
+
 ## Version 1.17.7
 
 - Alteração: a diagnose DOM para a opção «Guardar imagem» em falta é alargada com a pilha de elementos, o URL da página e uma medição adicional no início do toque; o resultado inicial é mantido em memória intermédia até à abertura do menu, o comportamento do menu e das transferências mantém-se inalterado e a causa real no dispositivo ainda tem de ser confirmada (refs #389)

@@ -3,6 +3,10 @@
 
 Questo documento contiene le novità del rilascio attuale in italiano. Cronologia completa (inglese): changelog.md
 
+## Version 1.17.8
+
+- Correzione: quando il hit test nativo restituisce UNKNOWN_TYPE, viene aggiunto un meccanismo DOM alternativo limitato per la pressione prolungata sull’immagine; vengono considerati solo l’elemento colpito visivamente e le immagini discendenti con un rettangolo visibile contenente il punto di tocco, e sono accettati solo URL HTTP(S); il rilevamento nativo delle immagini e i download PDF e blob: esistenti restano invariati, e l’effetto effettivo deve ancora essere confermato sul dispositivo (refs #389)
+
 ## Version 1.17.7
 
 - Modifica: la diagnostica DOM per la voce «Salva immagine» mancante viene estesa con lo stack degli elementi, l’URL della pagina e una misurazione aggiuntiva all’inizio del tocco; il risultato iniziale viene memorizzato temporaneamente fino all’apertura del menu, il comportamento del menu e dei download resta invariato e la causa effettiva sul dispositivo deve ancora essere confermata (refs #389)

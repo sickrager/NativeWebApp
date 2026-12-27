@@ -3,6 +3,10 @@
 
 Ez a dokumentum az aktuális kiadás újdonságait tartalmazza magyarul. Teljes történet (angolul): changelog.md
 
+## Version 1.17.8
+
+- Javítás: Ha a natív találatvizsgálat UNKNOWN_TYPE értéket ad, a kép hosszú érintéséhez korlátozott DOM-alapú tartalékmechanizmus kapcsolódik; csak a vizuálisan eltalált elemet és annak leszármazott képeit veszi figyelembe látható, az érintési pontot tartalmazó téglalappal, és csak HTTP(S) URL-címeket fogad el; a natív képfelismerés, valamint a PDF- és a meglévő blob:-letöltések változatlanok maradnak, a tényleges hatást még a készüléken kell megerősíteni (refs #389)
+
 ## Version 1.17.7
 
 - Módosítás: A hiányzó „Kép mentése” menüponthoz készített DOM-diagnosztika elemlánccal, az oldal URL-címével és az érintés kezdetekor végzett további méréssel bővül; a korai eredményt a rendszer a menü megnyitásáig puffereli, a menü és a letöltés működése változatlan marad, a készüléken tapasztalt tényleges okot továbbra is meg kell erősíteni (refs #389)

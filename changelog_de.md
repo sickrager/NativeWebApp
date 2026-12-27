@@ -3,6 +3,10 @@
 
 Dieses Dokument enthält die aktuelle Release-Sektion auf Deutsch; die vollständige Historie (englisch): changelog.md
 
+## Version 1.17.8
+
+- Fix: Bei „UNKNOWN_TYPE“ ergänzt ein begrenzter DOM-Fallback den Bild-Langdruck; berücksichtigt werden nur der visuelle Treffer und dessen nachgeordnete Bilder mit einem sichtbaren Rechteck, das den Berührungspunkt enthält, akzeptiert werden ausschließlich HTTP(S)-URLs; die native Bilderkennung sowie PDF- und bestehende blob:-Downloads bleiben unverändert, und die tatsächliche Wirkung muss auf dem Gerät noch bestätigt werden (refs #389)
+
 ## Version 1.17.7
 
 - Änderung: DOM-Diagnose für den fehlenden Menüpunkt „Bild speichern“ um Elemente-Stack, Seitenadresse und eine zusätzliche Messung beim Aufsetzen des Fingers erweitert; das frühe Ergebnis wird bis zur Menüöffnung gepuffert, Menü- und Download-Verhalten bleiben unverändert, und die tatsächliche Geräteursache muss weiter bestätigt werden (refs #389)
