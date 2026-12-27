@@ -57,7 +57,8 @@ object WebViewViewportDiagnostics {
         })();
     """
 
-    fun logLifecycle(stage: String, activity: Activity, webView: WebView) {
+    fun logLifecycle(stage: String, activity: Activity?, webView: WebView) {
+        if (activity == null) return
         if (!DiagnosticLog.isEnabled(activity)) return
         val metrics = activity.resources.displayMetrics
         DiagnosticLog.i(
