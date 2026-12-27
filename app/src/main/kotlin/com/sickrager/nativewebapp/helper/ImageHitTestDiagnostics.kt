@@ -1,11 +1,13 @@
 package com.sickrager.nativewebapp.helper
 
+import android.os.Handler
+import android.os.Looper
 import android.view.MotionEvent
 import android.webkit.WebView
 import com.sickrager.nativewebapp.util.DiagnosticLog
 import java.util.WeakHashMap
 
-/** Protokolliert HitTest- und DOM-Daten aus #389, ohne das Menüverhalten zu ändern. */
+/** Protokolliert HitTest- und DOM-Daten und löst den begrenzten Bild-Fallback aus #389 aus. */
 object ImageHitTestDiagnostics {
 
     private data class TouchPoint(
@@ -60,12 +62,72 @@ object ImageHitTestDiagnostics {
             WebView.HitTestResult.IMAGE_TYPE,
             WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE
         )
+        logHit(hitResult, imageUrl)
+        logDomHit(webView)
+        return imageUrl
+    }
+
+    /** Löst bei UNKNOWN_TYPE einmalig eine geometrisch passende DOM-Bild-URL auf. */
+    fun resolveImageUrl(webView: WebView, callback: (String?) -> Unit) {
+        val hitResult = webView.hitTestResult
+        if (hitResult?.type != WebView.HitTestResult.UNKNOWN_TYPE) {
+            callback(imageUrl(webView))
+            return
+        }
+        logHit(hitResult, null)
+        val point = consumeTouchPoint(webView)
+        when {
+            point == null -> {
+                DiagnosticLog.i("Bildmenü", "dom=unavailable reason=noTouchDown")
+                callback(null)
+            }
+            webView.settings.javaScriptEnabled != true -> {
+                DiagnosticLog.i("Bildmenü", "fallback reason=javascriptDisabled")
+                callback(null)
+            }
+            else -> evaluateDomFallback(webView, point, callback)
+        }
+    }
+
+    private fun evaluateDomFallback(webView: WebView, point: TouchPoint, callback: (String?) -> Unit) {
+        val handler = Handler(Looper.getMainLooper())
+        var completed = false
+        val timeout = Runnable {
+            if (!completed) {
+                completed = true
+                DiagnosticLog.i("Bildmenü", "fallback reason=timeout")
+                callback(null)
+            }
+        }
+        handler.postDelayed(timeout, DOM_FALLBACK_TIMEOUT_MS)
+        try {
+            logDomHit(webView, point) { result ->
+                if (!completed) {
+                    completed = true
+                    handler.removeCallbacks(timeout)
+                    val domImageUrl = ImageHitTestHelper.domImageUrl(result)
+                    DiagnosticLog.i(
+                        "Bildmenü",
+                        "fallback source=dom saveVisible=${domImageUrl != null} imageUrl=$domImageUrl"
+                    )
+                    callback(domImageUrl)
+                }
+            }
+        } catch (_: IllegalStateException) {
+            if (!completed) {
+                completed = true
+                handler.removeCallbacks(timeout)
+                DiagnosticLog.i("Bildmenü", "fallback reason=evaluationError")
+                callback(null)
+            }
+        }
+    }
+
+    private fun logHit(hitResult: WebView.HitTestResult?, imageUrl: String?) {
         DiagnosticLog.i(
             "Bildmenü",
             "type=${hitResult?.type} extra=${hitResult?.extra} saveVisible=${imageUrl != null}"
         )
-        logDomHit(webView)
-        return imageUrl
     }
 
     private fun logDomHit(webView: WebView) {
@@ -75,32 +137,42 @@ object ImageHitTestDiagnostics {
             DiagnosticLog.i("Bildmenü", "dom=unavailable reason=noTouchDown")
             return
         }
+        logDomHit(webView, point, null)
+    }
+
+    private fun logDomHit(webView: WebView, point: TouchPoint, onResult: ((String?) -> Unit)?) {
+        val diagnosticsEnabled = DiagnosticLog.isEnabled(webView.context)
         val density = webView.resources.displayMetrics.density
-        DiagnosticLog.i(
-            "Bildmenü",
-            "domNative down=${point.downTime} x=${point.x} y=${point.y} " +
-                "pointers=${point.pointers} density=$density " +
-                "view=${webView.width}x${webView.height} " +
-                "padding=${webView.paddingLeft},${webView.paddingTop}"
-        )
-        point.menuOpened = true
-        when {
-            !point.downCaptureRequested -> DiagnosticLog.i(
+        if (diagnosticsEnabled) {
+            DiagnosticLog.i(
                 "Bildmenü",
-                "domDown down=${point.downTime} dom=unavailable reason=diagnosticsDisabledAtDown"
+                "domNative down=${point.downTime} x=${point.x} y=${point.y} " +
+                    "pointers=${point.pointers} density=$density " +
+                    "view=${webView.width}x${webView.height} " +
+                    "padding=${webView.paddingLeft},${webView.paddingTop}"
             )
-            point.downDom == null -> DiagnosticLog.i(
-                "Bildmenü",
-                "domDown down=${point.downTime} dom=pending"
-            )
-            else -> logDownDom(point)
+            point.menuOpened = true
+            when {
+                !point.downCaptureRequested -> DiagnosticLog.i(
+                    "Bildmenü",
+                    "domDown down=${point.downTime} dom=unavailable reason=diagnosticsDisabledAtDown"
+                )
+                point.downDom == null -> DiagnosticLog.i(
+                    "Bildmenü",
+                    "domDown down=${point.downTime} dom=pending"
+                )
+                else -> logDownDom(point)
+            }
         }
         val script = ImageDomDiagnostics.buildScript(point.x, point.y, density)
         webView.evaluateJavascript(script) { result ->
-            DiagnosticLog.i("Bildmenü", "dom=${result ?: "null"}")
+            if (diagnosticsEnabled) DiagnosticLog.i("Bildmenü", "dom=${result ?: "null"}")
+            onResult?.invoke(result)
         }
     }
 
     @Synchronized
     private fun consumeTouchPoint(webView: WebView): TouchPoint? = lastTouchPoints.remove(webView)
+
+    private const val DOM_FALLBACK_TIMEOUT_MS = 1000L
 }
