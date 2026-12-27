@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Nouveautés</h1>
-        <h3>Version: v1.17.7</h3>
+        <h3>Version: v1.17.8</h3>
         <div class="list-wrapper">
           <ul>
-<li>Modification : extension du diagnostic DOM pour l’entrée « Enregistrer l’image » manquante avec la pile d’éléments, l’URL de la page et une mesure supplémentaire au début du toucher ; le résultat initial est mis en mémoire tampon jusqu’à l’ouverture du menu, le comportement du menu et des téléchargements reste inchangé et la cause réelle sur l’appareil doit encore être confirmée</li>
+<li>Correction : lorsque le test natif de cible renvoie UNKNOWN_TYPE, un mécanisme DOM alternatif limité est ajouté pour l’appui long sur une image ; seuls l’élément visuellement atteint et ses images descendantes dotées d’un rectangle visible contenant le point de contact sont pris en compte, et seules les URL HTTP(S) sont acceptées ; la détection native des images ainsi que les téléchargements PDF et blob: existants restent inchangés, et l’effet réel doit encore être confirmé sur l’appareil</li>
 </ul>
 <h3>Nouveautés précédentes (en anglais)</h3>
 <ul>
-<li>Change: adds DOM diagnostics for the missing "Save image" menu entry; the touch position, element chain and image candidates are recorded in the optional diagnostic log without changing menu or download behavior; the actual device cause still needs to be confirmed</li>
+<li>Change: extends DOM diagnostics for the missing "Save image" menu entry with an element stack, page URL and an additional measurement at touch-down; the early result is buffered until the menu opens, menu and download behavior remain unchanged, and the actual device cause still needs confirmation</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>

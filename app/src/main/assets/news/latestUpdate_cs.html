@@ -26,14 +26,14 @@
     <main>
       <article id="update">
         <h1>Novinky</h1>
-        <h3>Version: v1.17.7</h3>
+        <h3>Version: v1.17.8</h3>
         <div class="list-wrapper">
           <ul>
-<li>Změna: Diagnostika DOM pro chybějící nabídku „Uložit obrázek“ je rozšířena o hierarchii prvků, adresu URL stránky a další měření při zahájení doteku; prvotní výsledek se ukládá do mezipaměti až do otevření nabídky, chování nabídky a stahování zůstává nezměněno a skutečná příčina na zařízení se musí dále potvrdit</li>
+<li>Oprava: Pokud nativní test zásahu vrátí UNKNOWN_TYPE, doplní se pro dlouhé stisknutí obrázku omezený náhradní mechanismus DOM; zohlední se pouze vizuálně zasažený prvek a jeho podřízené obrázky s viditelným obdélníkem obsahujícím bod doteku a přijímají se pouze adresy HTTP(S); nativní rozpoznávání obrázků, stahování PDF a stávající stahování blob: zůstávají beze změny a skutečný účinek ještě bude nutné potvrdit na zařízení</li>
 </ul>
 <h3>Starší novinky (anglicky)</h3>
 <ul>
-<li>Change: adds DOM diagnostics for the missing "Save image" menu entry; the touch position, element chain and image candidates are recorded in the optional diagnostic log without changing menu or download behavior; the actual device cause still needs to be confirmed</li>
+<li>Change: extends DOM diagnostics for the missing "Save image" menu entry with an element stack, page URL and an additional measurement at touch-down; the early result is buffered until the menu opens, menu and download behavior remain unchanged, and the actual device cause still needs confirmation</li>
 </ul>
           <p><b>Note:</b> NativeWebApp is a hobby project. The software is provided without warranty of any kind; the APK is signed with a self-created, unofficial signing certificate.</p>
         </div>
