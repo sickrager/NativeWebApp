@@ -1,9 +1,10 @@
 
-# NativeWebApp v1.17.7
+# NativeWebApp v1.17.8
 
 NativeWebApp is an independent open-source project, published under GPL-3.0. There is only one version of the app, built from this repository; prebuilt APKs are available on the GitHub Releases page. The APK is signed with a self-created, unofficial signing certificate.
 
 ## Highlights since v1.5.2 of the original project
+- Fix: adds a limited DOM fallback for image long-press when the native hit test returns UNKNOWN_TYPE; only the visual hit and its descendant images with a visible rectangle containing the touch point are considered, only HTTP(S) URLs are accepted, native image detection as well as PDF and existing blob: downloads remain unchanged, and the actual effect still needs to be confirmed on the device (refs #389)
 - Change: extends DOM diagnostics for the missing "Save image" menu entry with an element stack, page URL and an additional measurement at touch-down; the early result is buffered until the menu opens, menu and download behavior remain unchanged, and the actual device cause still needs confirmation (refs #389)
 - Change: adds DOM diagnostics for the missing "Save image" menu entry; the touch position, element chain and image candidates are recorded in the optional diagnostic log without changing menu or download behavior; the actual device cause still needs to be confirmed (refs #389)
 - Change: adds diagnostics for the missing "Save image" menu entry and rejects empty image URLs; the actual device cause still needs to be confirmed from the logged hit-test data (refs #389)
