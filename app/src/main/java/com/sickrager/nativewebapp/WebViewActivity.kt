@@ -112,6 +112,8 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
     private var fallbackToDefaultLongClickBehaviour = false
     private var lastInstanceState: Bundle? = null
     private var mPopupMenu: PopupMenu? = null
+    private var popupMenuRequestId = 0L
+    private var popupImageUrl: String? = null
 
     // All download logic lives in WebViewDownloadHelper (refs #268, step 1):
     // DownloadManager requests, PDF viewer intents, MediaStore persistence of
@@ -314,7 +316,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
                 fallbackToDefaultLongClickBehaviour = false
                 return@setOnLongClickListener false
             }
-            showWebViewPopupMenu()
+            requestWebViewPopupMenu()
             true
         }
 
@@ -461,14 +463,24 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
         }
     }
 
+    private fun requestWebViewPopupMenu() {
+        val requestId = ++popupMenuRequestId
+        val webView = wv ?: return
+        ImageHitTestDiagnostics.resolveImageUrl(webView) { imageUrl ->
+            if (requestId == popupMenuRequestId && !isFinishing && !isDestroyed) {
+                popupImageUrl = imageUrl
+                showWebViewPopupMenu()
+            }
+        }
+    }
+
     private fun showWebViewPopupMenu() {
         val center = findViewById<View>(R.id.anchorCenterScreen)
         if (center == null) return
         mPopupMenu = IconPopupMenuHelper.getMenu(center, R.menu.wv_context_menu, this)
 
-        // Offer image saving when the long press hit an image (resolves #19).
-        // The actual hit data is logged to diagnose the missing menu entry (refs #389).
-        val imageUrl = ImageHitTestDiagnostics.imageUrl(wv!!)
+        // Native HitTest oder begrenzter DOM-Fallback liefert die Bild-URL (refs #19, #389).
+        val imageUrl = popupImageUrl
         val saveImageItem = mPopupMenu!!.menu.findItem(R.id.cmItemSaveImage)
         if (saveImageItem != null) saveImageItem.isVisible = imageUrl != null
 
@@ -560,7 +572,10 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
             }
         }
 
-        mPopupMenu!!.setOnDismissListener { mPopupMenu = null }
+        mPopupMenu!!.setOnDismissListener {
+            mPopupMenu = null
+            popupImageUrl = null
+        }
         mPopupMenu!!.show()
     }
 

@@ -45,6 +45,19 @@ class ImageDomDiagnosticsTest {
     }
 
     @Test
+    fun scriptContainsGeometricImageFallback() {
+        val script = ImageDomDiagnostics.buildScript(10f, 20f, 2f)
+        assertTrue(script.contains("const fallbackImageCandidate = imageNodes.find"))
+        assertTrue(script.contains("visualHit.querySelectorAll('img')"))
+        assertTrue(script.contains("visualX >= rect.left"))
+        assertTrue(script.contains("visualY >= rect.top"))
+        assertTrue(script.contains("rect.width > 0 && rect.height > 0"))
+        assertTrue(script.contains("fallbackImageUrl: fallbackImageCandidate"))
+        assertTrue(script.contains("fallbackImageCandidate.currentSrc || fallbackImageCandidate.src"))
+        assertTrue(script.contains("pointerEvents wird absichtlich nicht gefiltert"))
+    }
+
+    @Test
     fun invalidNumbersAreSanitized() {
         val script = ImageDomDiagnostics.buildScript(Float.NaN, Float.POSITIVE_INFINITY, 0f)
         assertTrue(script.contains("const density = 1.000;"))

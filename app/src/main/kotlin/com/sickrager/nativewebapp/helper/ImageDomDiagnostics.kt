@@ -3,7 +3,7 @@ package com.sickrager.nativewebapp.helper
 import java.util.Locale
 
 /**
- * Erzeugt das rein diagnostische JavaScript für #389.
+ * Erzeugt das JavaScript für Diagnose und begrenzten Bild-Fallback aus #389.
  *
  * Die native Position wird sowohl direkt als auch über den visuellen Viewport
  * in CSS-Pixel umgerechnet. So bleibt eine abweichende Zoom- oder Scrollabbildung
@@ -67,6 +67,25 @@ internal object ImageDomDiagnostics {
         candidates.push(found[i]);
       }
     }
+    const imageNodes = [];
+    if (visualHit && visualHit.tagName === 'IMG') imageNodes.push(visualHit);
+    if (visualHit) {
+      const foundImages = visualHit.querySelectorAll('img');
+      for (let i = 0; i < foundImages.length; i++) imageNodes.push(foundImages[i]);
+    }
+    // Nur der Treffer und seine Nachfahren zählen. Ein Bild unter einem Text-Overlay
+    // aus dem elementsFromPoint-Stack darf nicht zum Bild-Langdruck werden.
+    // pointerEvents wird absichtlich nicht gefiltert, Facebook setzt es auf none.
+    const fallbackImageCandidate = imageNodes.find(node => {
+      const style = window.getComputedStyle(node);
+      const rect = node.getBoundingClientRect();
+      return style.display !== 'none' &&
+        style.visibility !== 'hidden' && style.visibility !== 'collapse' &&
+        parseFloat(style.opacity || '1') > 0 &&
+        rect.width > 0 && rect.height > 0 &&
+        visualX >= rect.left && visualX <= rect.left + rect.width &&
+        visualY >= rect.top && visualY <= rect.top + rect.height;
+    }) || null;
     return JSON.stringify({
       plain: [plainX, plainY],
       visual: [visualX, visualY],
@@ -79,7 +98,11 @@ internal object ImageDomDiagnostics {
       visualHit: describe(visualHit),
       stack: stack,
       chain: chain,
-      candidates: candidates.map(describe)
+      candidates: candidates.map(describe),
+      fallbackImageCandidate: describe(fallbackImageCandidate),
+      fallbackImageUrl: fallbackImageCandidate
+        ? fallbackImageCandidate.currentSrc || fallbackImageCandidate.src || null
+        : null
     });
   } catch (e) {
     return JSON.stringify({error: String(e)});
