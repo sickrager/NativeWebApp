@@ -335,6 +335,7 @@ class WebViewActivity : AppCompatActivity(), WebViewClientsHost {
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
         TouchDiagnostics.logWindowFocus(hasFocus, this)
+        wv?.let { WebViewViewportDiagnostics.logLifecycle("focus=$hasFocus", this, it) }
     }
 
     @SuppressLint("RequiresFeature")
